@@ -1,0 +1,25 @@
+{
+  "hunt_id": null,
+  "execution_status": "NOT EXECUTED",
+  "fixtures": [
+    {
+      "case": "positive",
+      "input": [],
+      "expected": [],
+      "actual": null
+    },
+    {
+      "case": "negative",
+      "input": [],
+      "expected": [],
+      "actual": null
+    },
+    {
+      "case": "edge",
+      "input": [],
+      "expected": [],
+      "actual": null
+    }
+  ],
+  "limitations": "Template only; populate benign inputs and expected results before testing."
+}
