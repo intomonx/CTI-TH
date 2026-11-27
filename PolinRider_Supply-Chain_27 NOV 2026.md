@@ -1,5 +1,8 @@
 # PolinRider — Global Software Supply-Chain Attack
 
+**Quality enhancement navigation (28 Nov 2026):** [IOC/IOA register](#quality-ioc) · [Expanded hunting and detection](#quality-hunts).
+
+
 **SOFTWARE SUPPLY CHAIN SECURITY**  
 **POLINRIDER | 27 NOV 2026**  
 Defensive guidance | Intelligence cutoff: 27 November 2026 (UTC)
@@ -906,3 +909,42 @@ Source facts checked against the cited research; table/column names reviewed aga
 22. [MITRE ATT&CK — Enterprise techniques](https://attack.mitre.org/techniques/)
 
 [Return to executive briefing](#section-01)
+
+
+<a name="quality-ioc"></a>
+
+## IOC AND IOA INTELLIGENCE — DIRECT NAVIGATION AND HISTORICAL VALIDITY
+
+The original [source-attributed indicator table](#section-03) contains five historical/current IPs, two URLs, two SHA-256 loader hashes, two Git object IDs, three wallet references and two shared-service contextual domains. [SafeDep's 24 Nov original research](https://safedep.io/blog/polinrider-python-loader-ethereum-calldata) supplies the loader evidence. Git blob IDs are not raw SHA-1 file hashes; shared blockchain endpoints are not malicious by themselves. Historical IPs may change ownership. Use the original 16 hunts and the additional Sentinel time-scoped match below. Retain all original confidence and supply-chain attribution caveats.
+
+<a name="quality-hunts"></a>
+
+### POL-H17 | Historical campaign IP matching at the network boundary
+
+**Objective and prerequisite:** Historical source-reported day-level validity intervals, exclusive upper bound; latest indicator window stops after research date, not presumed current. CEF required. Platform: Sentinel CommonSecurityLog. Use historical review before scheduling. Any unexplained matching event merits investigation; prioritize corroborated unauthorized changes. Group by the projected entities and use a rolling interval covering measured ingestion latency for scheduled analytics.
+
+<details>
+<summary>Expand complete KQL</summary>
+
+```kusto
+let Indicators=datatable(Indicator:string,ValidFrom:datetime,ValidTo:datetime)["95.135.181.84",datetime(2026-11-12),datetime(2026-11-25),"95.135.181.151",datetime(2026-10-16),datetime(2026-11-13),"103.179.143.219",datetime(2026-10-14),datetime(2026-10-17),"23.27.13.72",datetime(2026-10-14),datetime(2026-10-15),"166.88.134.75",datetime(2026-09-04),datetime(2026-09-13)];
+CommonSecurityLog
+| where TimeGenerated >= datetime(2026-09-04) and TimeGenerated < datetime(2026-11-25)
+| mv-expand Address=pack_array(SourceIP,DestinationIP) to typeof(string)
+| join kind=inner Indicators on $left.Address==$right.Indicator
+| where TimeGenerated >= ValidFrom and TimeGenerated < ValidTo
+| summarize Hits=count(),First=min(TimeGenerated),Last=max(TimeGenerated),Actions=make_set(DeviceAction,10) by Indicator,SourceIP,DestinationIP,DestinationPort
+```
+
+</details>
+
+| Decision | Guidance |
+|---|---|
+| Investigation | Correlate developer or CI host, Git activity, process tree and original loader hashes; use separate enrichment for subsequent dates. |
+| False positives and blind spots | Reassigned IP, shared proxies, benign blocked events, unmonitored hosted runners. |
+| Positive test fixture | matching IP inside recorded interval |
+| Negative test fixture | same IP outside source interval |
+| ATT&CK | T1071.001 contextual only; confirm traffic. |
+
+
+[CommonSecurityLog schema](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/commonsecuritylog). Manual review only; no live or parser test. **Change history:** 28 Nov 2026 IST — added prominent IOC/IOA navigation and time-bounded network correlation; original content and publication date retained.
