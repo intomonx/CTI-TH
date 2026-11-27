@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-28 (IST) — v2.1 execution priority
+
+- Synchronized the user-approved scheduled-task instructions: one evidence-complete new nonduplicate report on `main` per run is the operating target, subject to unchanged release gates.
+- Added bounded repository census and rolling backlog review, ranked candidate selection and fallback, source-access handling, research-window expansion, explicit validation limitations and atomic publication/verification preference.
+- No report content or detection validation status changed. External source and environment availability remain constraints, not waived gates.
+
 ## 2026-11-28 (IST) — canonical report directory
 
 - Moved all 14 full reports from the root into `reports/` with unchanged filenames, report IDs, publication dates, anchors and code blocks; rebased report-local artifact links.
