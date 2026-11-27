@@ -1,0 +1,20 @@
+{
+  "checked_at_ist": "2026-11-28",
+  "inventory_commit": "ee86a71d587c603636225b860a236672cd8170e0",
+  "method": "Re-fetched 14 report blobs on main, computed Git SHA-1 blob hashes of reports and each extracted KQL block; compared with main tree blob SHAs. SHA-1 implementation checked against known abc vector.",
+  "report_hashes": {
+    "expected": 14,
+    "matched": 14,
+    "status": "PASS"
+  },
+  "query_export_hashes": {
+    "expected": 108,
+    "matched": 108,
+    "status": "PASS"
+  },
+  "kql_parser": "NOT EXECUTED",
+  "mermaid_render": "NOT EXECUTED",
+  "synthetic_hunt_tests": "NOT EXECUTED",
+  "tenant_backtesting": "NOT EXECUTED",
+  "full_v2_gate": "PARTIAL"
+}
