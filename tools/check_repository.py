@@ -23,7 +23,7 @@ for p in ROOT.rglob("*.md"):
     anchors = re.findall(r'<a\s+name="([^"]+)"', s)
     if len(anchors) != len(set(anchors)):
         fail(f"{p.relative_to(ROOT)}: duplicate explicit anchors")
-    for a in re.findall(r"\]\(#((?:section-\d+|quality-[\w-]+))\)", s):
+    for a in re.findall(r"\]\(#((?:section-\d+|quality-[\w-]+|v2-\d+))\)", s):
         if a not in anchors:
             fail(f"{p.relative_to(ROOT)}: missing anchor {a}")
 for p in ROOT.rglob("*.json"):
@@ -58,10 +58,30 @@ for p in (ROOT / "validation").glob("*/manifest.json"):
                 fail(f"{p.relative_to(ROOT)}: invalid maturity")
         if expected_blocks != exported_blocks:
             fail(f"{p.relative_to(ROOT)}: query exports differ from exact report code blocks")
-        if d.get("v2_status") == "PASS":
-            for n in range(24):
-                if not re.search(rf"^## {n:02d}\.", read(report), re.M):
-                    fail(f"{p.relative_to(ROOT)}: missing v2 section {n:02d}")
+        if d.get("publication_status") == "PUBLISHED_V2_STRUCTURE_MIGRATED_REVIEW_PENDING" or d.get("v2_status") == "PASS":
+            actual = re.findall(r"^## (\d{2})\. ", read(report), re.M)
+            if actual != [f"{n:02d}" for n in range(24)]:
+                fail(f"{p.relative_to(ROOT)}: v2 sections missing, duplicated or out of order")
+        scenario_path = p.parent / "scenario-coverage.csv"
+        evidence_path = p.parent / "source-evidence.csv"
+        if scenario_path.is_file() and evidence_path.is_file():
+            with scenario_path.open(encoding="utf-8", newline="") as f:
+                scenarios = list(csv.DictReader(f))
+            with evidence_path.open(encoding="utf-8", newline="") as f:
+                evidence = list(csv.DictReader(f))
+            scenario_ids = [r["scenario_id"] for r in scenarios]
+            evidence_ids = [r["evidence_id"] for r in evidence]
+            if len(scenario_ids) != len(set(scenario_ids)) or len(evidence_ids) != len(set(evidence_ids)):
+                fail(f"{p.relative_to(ROOT)}: duplicate candidate scenario/evidence ID")
+            for r in scenarios:
+                if r["evidence_id"] not in evidence_ids:
+                    fail(f"{p.relative_to(ROOT)}: unknown candidate evidence ID")
+                for hunt_id in filter(None, r["hunt_id"].split("; ")):
+                    if hunt_id not in qids:
+                        fail(f"{p.relative_to(ROOT)}: unknown candidate query ID {hunt_id}")
+            for hunt in d["query_inventory"]:
+                if any(s not in scenario_ids for s in hunt.get("scenario_ids", [])):
+                    fail(f"{p.relative_to(ROOT)}: unknown candidate scenario link")
     except (KeyError, TypeError, ValueError, OSError) as exc:
         fail(f"{p.relative_to(ROOT)}: invalid manifest: {exc}")
 for p in (ROOT / "indicators").glob("*/source-rows.json"):

@@ -9,6 +9,13 @@
 ## 2026-11-28 (IST) — legacy artifact inventory and structural checks
 
 - 14 original report paths and blob hashes preserved; 108 existing KQL blocks exported exactly (72 inferred Sentinel, 33 inferred Defender XDR, 3 unclassified), 55 Mermaid blocks inventoried, 133 source table rows staged in 14 CSV/JSON pairs.
-- Created report-specific audit manifests and [remediation ledger](validation/Legacy-Report-Migration-Ledger.md). All 14 remain PARTIAL against v2.0; no validation maturity was promoted.
+- Created report-specific audit manifests and [remediation ledger](validation/Report-Quality-Ledger.md). All 14 remain PARTIAL against v2.0; no validation maturity was promoted.
 - Independent content integrity check: all 108 KQL blob hashes matched source blocks; all 14 report Git hashes matched snapshot. This verifies extraction, not query correctness or deployment.
 - Strengthened offline QA to catch stale report hashes, exact query-block drift and source-row synchronization. Added read-only structural workflow; actual CI execution status must be checked separately.
+
+## 2026-11-28 (IST) — v2.0 report migration
+
+- Reorganized all 14 reports in place into the 24 canonical sections with direct navigation, retaining prior anchors and original code blocks (108 KQL, 55 Mermaid).
+- Added 14 report-specific SOC playbooks, 14 candidate evidence registers and 14 candidate scenario coverage matrices (44 candidate scenarios), synchronized source record line references and report/query manifests.
+- Replaced superseded legacy-only indexes and inventory with the current report index, inventory and quality ledger. Original extraction evidence retained under a current filename; Git history and report URLs preserved.
+- Structure migration is complete, content assurance PARTIAL. No source, parser, synthetic or live validation was newly executed by this migration.
