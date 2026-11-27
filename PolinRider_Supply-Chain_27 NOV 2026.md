@@ -1,0 +1,908 @@
+# PolinRider — Global Software Supply-Chain Attack
+
+**SOFTWARE SUPPLY CHAIN SECURITY**  
+**POLINRIDER | 27 NOV 2026**  
+Defensive guidance | Intelligence cutoff: 27 November 2026 (UTC)
+
+---
+
+<a name="section-01"></a>
+
+## EXECUTIVE BRIEFING / 01
+
+> [!IMPORTANT]
+> **Response priority: critical (P0) for confirmed execution or unauthorized repository access; high (P1) for a verified poisoned checkout with execution unknown.** This is an analyst priority, not a CVSS rating. A clean repository does not establish a clean developer identity or endpoint.
+
+| Incident profile | Assessment |
+| --- | --- |
+| Campaign | PolinRider; malicious changes to source repositories and build/test configuration. |
+| Global scope | Apiiro reports 7,609 GitHub repositories across variants; SafeDep identifies 375 repositories under 260 accounts containing the November Python loader. Do not sum these potentially overlapping populations. [1,2] |
+| Targets | Developers, maintainers, DevOps, CI/CD and coding-agent environments. |
+| Attribution | North Korea-linked according to researchers; relationship to Contagious Interview assessed, not a confirmed state attribution for every incident. [3,4,5] |
+| Exposure | Execution depends on checkout content, trigger, runtime and network access. Cloning alone is not evidence of execution. |
+| Identifier | No campaign-specific CVE or vendor patch identified; this is a source-code and identity compromise, not a demonstrated GitHub platform vulnerability. |
+| Business risk | Code integrity, credential theft, unauthorized releases, cloud/data access and reinfection. Actual downstream impact requires tenant evidence. |
+
+**Immediate decisions:** establish an incident commander, halt suspect builds/releases, isolate execution hosts, preserve Git and identity evidence, revoke exposed credentials from a clean device and trace dependent services.
+
+
+```mermaid
+flowchart TD
+node_repo["Poisoned source repository"] --> node_run["Developer or runner executes code"]
+node_run --> node_secret["Credentials potentially exposed"]
+node_secret --> node_repos["Additional repositories and cloud resources"]
+node_repos -.-> node_repo
+```
+
+*Figure 1. Reinfection risk persists beyond source-code cleanup.*
+
+### Report navigation
+
+<details open>
+<summary><strong>Table of contents — 15 sections</strong></summary>
+
+1. [Executive Briefing](#section-01)
+2. [Incident Intelligence](#section-02)
+3. [Technical Architecture](#section-03)
+4. [Exposure Assessment](#section-04)
+5. [Attack Paths and Blast Radius](#section-05)
+6. [Incident Response and Containment](#section-06)
+7. [Forensic Visibility and Telemetry](#section-07)
+8. [Asset Inventory and Coverage](#section-08)
+9. [Detection Engineering](#section-09)
+10. [Anomaly-Based Threat Hunting](#section-10)
+11. [Credential and Identity Threat Hunting](#section-11)
+12. [Downstream and Resource-Level Hunting](#section-12)
+13. [MITRE ATT&CK Mapping](#section-13)
+14. [SOC Investigation and Response](#section-14)
+15. [Closure Criteria and References](#section-15)
+
+</details>
+
+---
+
+<a name="section-02"></a>
+
+## INCIDENT INTELLIGENCE / 02
+
+| Date (UTC where available) | Development | Evidence |
+| --- | --- | --- |
+| Feb 2025 | Possible historical precursor; campaign propagation not established for that date. | Researcher assessment [4] |
+| Mar 2026 | OpenSourceMalware documents repository implants; Neutralinojs case identified. | Research [2,3] |
+| Jul–Sep 2026 | Multiple waves and blockchain resolver changes; JavaScript variants reported. | Research [2,3,5] |
+| 19 Oct 2026 | Malicious changes proposed in two AsyncAPI generator PRs; not merged. | Maintainer-linked research [1] |
+| 24 Oct–11 Nov 2026 | Python-associated wallet transactions show multiple JavaScript payload revisions. | Blockchain analysis [1] |
+| 27 Oct–6 Nov 2026 | Apiiro counts 2,040 repositories receiving loader pushes in this interval. | Census [2,4] |
+| 12 Nov 2026 | SafeDep reports new C2 address for the relevant resolver. | Research [1] |
+| 24 Nov 2026 | SafeDep publishes Python variant and 375-repository search results. | Primary [1] |
+| 26 Nov 2026 | The Hacker News reports broader 7,600+ scope. | Secondary [4] |
+
+
+
+```mermaid
+flowchart TD
+node_old["2025 possible precursor"] -.-> node_mar["Mar 2026 documented wave"]
+node_mar --> node_jul["Jul to Sep resolver changes"]
+node_jul --> node_oct["Oct malicious PRs and loader revisions"]
+node_oct --> node_nov["Nov Python research and wider census"]
+```
+
+*Figure 2. Campaign chronology; dotted edge is uncertain historical linkage.*
+
+
+| Confidence | Finding |
+| --- | --- |
+| High — source-observed | Poisoned repository files, historical C2s and loader hashes reported by SafeDep; Apiiro independently reports rewritten history. [1,2] |
+| Moderate — attribution | DPRK-linked cluster based on researcher linkage; do not assign Lazarus or a specific government unit to an individual host without corroboration. |
+| Conditional | Older variants may have credential theft, remote access and application persistence capabilities; not proof every Python-loader execution delivered the same payload. [2,3,5] |
+| Unknown | Private repository count, executed infections, first access for each account, current live C2, precise downstream theft, full victim list. |
+
+> [!NOTE]
+> Author and commit dates can be forged. Use server receipt time, webhook delivery, push audit, object IDs and independent timestamps. No authoritative campaign-specific CISA or NVD advisory was located in the reviewed material; absence is not evidence of no threat.
+
+---
+
+<a name="section-03"></a>
+
+## TECHNICAL ARCHITECTURE / 03
+
+There is no known affected version range of Python, Node.js, pytest or Jest: the attack abuses ordinary execution behavior. Source review, build provenance and credential controls are the relevant mitigations. JavaScript variants target build configurations and IDE automation; the newer Python variant uses utility-module imports or pytest collection. Some application entry points failed to resolve the planted package in SafeDep's tests. [1,2,5]
+
+
+
+```mermaid
+flowchart TD
+subgraph sg_source["Source trust boundary"]
+  node_git["GitHub repository and history"]
+  node_config["Untrusted test or build configuration"]
+end
+subgraph sg_runtime["Execution trust boundary"]
+  node_py["Python or test runner"]
+  node_js["Node.js child process"]
+end
+subgraph sg_external["External trust boundary"]
+  node_chain["Public blockchain services"]
+  node_c2["Reported C2 infrastructure"]
+end
+node_git --> node_config --> node_py --> node_js
+node_py --> node_chain
+node_js --> node_chain
+node_js --> node_c2
+```
+
+*Figure 3. Conceptual architecture for the Python variant; a source file is not a sandbox.*
+
+
+| Component | Exposure condition | Defensive check |
+| --- | --- | --- |
+| Python / pytest | Malicious import resolves or collection loads poisoned conftest.py | Inspect source without importing; identify executed test jobs. |
+| Node.js / Jest | Poisoned config or child runtime executes | Inspect process lineage and test/build records. |
+| GitHub | Account or app has write access to repos | Review push history, tokens, keys, apps, branch rules. |
+| IDEs and coding agents | Workspace tasks or build tools execute untrusted content | Restricted mode, approved tasks, no inherited secrets. |
+| CI runners | Checkout builds with accessible credentials or persistent workspace | Isolate runner, inspect job scopes and artifacts. |
+| Cloud services | Exposed credential has reachable privileges | Review issuer, scope, identity and resource audit. |
+
+The Python loader uses standard-library functionality and retrieves a JavaScript stage from Ethereum transaction data; the next stage resolves external infrastructure and can run beyond the original Python process. Dependency-only scans will miss this class of implanted source. Do not execute samples or contact C2 for validation.
+
+### Indicators of compromise — source register [1]
+
+| Indicator (defanged where applicable) | Type | Observed context |
+| --- | --- | --- |
+| 95.135.181[.]84 | IPv4 | C2 from 12 Nov; current as of 24 Nov research; HTTP on port 443 |
+| 95.135.181[.]151 | IPv4 | 16 Oct–12 Nov |
+| 103.179.143[.]219 | IPv4 | 14–16 Oct |
+| 23.27.13[.]72 | IPv4 | 14 Oct, one heartbeat |
+| 166.88.134[.]75 | IPv4 | 4–12 Sep |
+| hxxp://95.135.181[.]84:443/0x/cls | URL | Reported stage endpoint |
+| hxxp://95.135.181[.]84:443/0x/ls | URL | Reported stage endpoint |
+| 45f1e5c405d1253b0014a17619581d31e1b94fdca8733519d84b9795a460f53a | SHA-256 | Python loader LF |
+| adf94e02b0dea9efbf0c02c522fd39d7b833adc41067e747c3eb0843e36a1f91 | SHA-256 | Python loader CRLF |
+| 0302eeba73c5e1b9717b60e6c07de110349cb4e9 | Git blob | LF; not a raw file SHA-1 |
+| e9e0e43379fbb8297d0b2d57b57b4ab94217d7e4 | Git blob | CRLF |
+| 0x3b1574417524c11a7403c4b232CAcBb320CceBC6 | Ethereum wallet | Python payload reference |
+| 0x1eEf0849EDa15d87f64e51C73C8442Cf3c8bCEF3 | Ethereum wallet | C2 resolver reference |
+| 0x6e82b409a357be8d8e88e7d4fcb588ded3de104f | Ethereum wallet | Funding relationship; not proof of identity |
+| api.ethplorer[.]io; ethereum.publicnode[.]com | Shared service domains | Context-only, not malicious domains |
+
+> [!WARNING]
+> Historical IPs can be reassigned. Expire or revalidate blocks with the threat-intelligence owner; retain historical matches. Shared blockchain services require process and business-context correlation, not blanket malicious classification. No live probing was performed.
+
+**IOAs:** Python spawning Node.js from a temporary path; unexpected Node.js interactive children; source changes to conftest.py, jest.config.js or utility modules; large hidden changes in build configs; history rewrites preserving commit metadata; unapproved new keys or app grants; previously unseen runtime network destinations.
+
+---
+
+<a name="section-04"></a>
+
+## EXPOSURE ASSESSMENT / 04
+
+Inventory organization and personal forks used for work, mirror repositories, developer endpoints (including WSL), codespaces, hosted and self-hosted runners, registries, release pipelines, cloud principals and shared service accounts. Compare every affected checkout and artifact against a known-good commit from an independent source.
+
+
+```mermaid
+flowchart TD
+node_inventory["Enumerate repos, devices and jobs"] --> node_match{"Poisoned source or IOC match?"}
+node_match -->|Yes| node_execution{"Evidence of execution?"}
+node_match -->|No| node_review["Validate coverage and provenance"]
+node_execution -->|Yes| node_p0["P0 isolate and revoke"]
+node_execution -->|Unknown| node_p1["P1 preserve and investigate"]
+node_execution -->|Excluded| node_scope["Remove source and verify exclusion"]
+```
+
+*Figure 4. Exposure classification; a missing log is not a negative execution finding.*
+
+
+| Tier | Evidence | Action |
+| --- | --- | --- |
+| E0 | Inventory only, verified clean history and adequate telemetry | Monitor |
+| E1 | Poisoned source present, no execution established | Quarantine checkout, stop job, investigate |
+| E2 | Import/test/build executed, or execution cannot be excluded on privileged host | Isolate, presumptive credential rotation |
+| E3 | C2, confirmed unauthorized push, credential abuse or malicious artifact | P0, full IR and downstream scoping |
+
+Record repository ID, ref, before/after SHA, server timestamp, affected path, author versus authenticated actor, job ID, runner ID, device ID, user, credentials reachable, release digest and consumer list. Inspect all branches and tags, forks, PRs, release artifacts and caches; a clean main branch is insufficient. Use read-only object inspection from an isolated analysis system, not build or test execution.
+
+---
+
+<a name="section-05"></a>
+
+## ATTACK PATHS AND BLAST RADIUS / 05
+
+Initial access hypotheses include a malicious interview project, a poisoned dependency or repository, and abuse of existing stolen write credentials. Research describes earlier credential-stealing activity and repository propagation; the route into a specific organization remains unknown. [2,3,5]
+
+
+```mermaid
+flowchart TD
+node_untrusted["Untrusted source or account access"] --> node_exec["Execution or repository write"]
+node_exec --> node_identity["Developer or CI identity"]
+node_identity --> node_git["Source control and forks"]
+node_identity --> node_pipeline["Build and release pipeline"]
+node_identity --> node_cloud["Cloud and SaaS accounts"]
+node_pipeline --> node_artifact["Downstream artifact consumers"]
+node_cloud --> node_data["Vaults, storage and services"]
+```
+
+*Figure 5. Potential blast radius, not proof that all paths were traversed.*
+
+
+
+```mermaid
+flowchart TD
+node_host["Developer workstation or runner"] --> node_pat["PAT, OAuth or SSH credential"]
+node_host --> node_env["Environment and cached credentials"]
+node_pat --> node_repo["Repository permissions"]
+node_env --> node_sp["Cloud principal or federated identity"]
+node_sp --> node_vault["Resource and secret access"]
+node_repo --> node_ci["CI secrets and publishing rights"]
+```
+
+*Figure 6. Credential dependencies for scoping issuer-side revocation.*
+
+
+| Credential | Exposure / blast radius | Evidence to preserve |
+| --- | --- | --- |
+| GitHub PAT, OAuth, SSH/deploy key | Repositories, orgs, automation permitted by scope | Token ID/fingerprint, last-use, audit events; never raw secret |
+| GitHub Actions token | Job/repository scope and job lifetime; other secrets may outlive it | Workflow permissions, run ID, actor, job logs |
+| Entra user session | Apps and roles; refresh/access token lifecycle | Sign-in, conditional access, session/identity IDs |
+| Service principal / OIDC | Cloud roles; federation only if trust claims match | App ID, key ID, federated subject, role assignments |
+| Registry, SSH, database, API keys | Publishing, remote host and data access | Issuer access logs, artifact digests, key fingerprints |
+
+Do not assume GitHub credentials automatically grant Azure access. Establish the actual trust, scope and lifetime, then assess every reachable resource and consumer.
+
+---
+
+<a name="section-06"></a>
+
+## INCIDENT RESPONSE AND CONTAINMENT / 06
+
+> [!CAUTION]
+> Revoke from a trusted device. Never introduce replacement credentials into a suspected host or runner. Preserve evidence before destructive cleanup when safe; active misuse takes priority.
+
+- [ ] Activate IR, identify incident owner and legal/comms contacts; pause suspect release jobs and agent automation.
+- [ ] Isolate affected devices/runners; preserve volatile state, relevant EDR evidence, Git objects and server logs using approved procedures.
+- [ ] Revoke exposed PATs, OAuth grants, SSH/deploy keys, app credentials and sessions at the issuer; disable affected principals if misuse is active.
+- [ ] Identify dependent services, rotate secrets and verify old credentials fail; review new grants, federation and privileged roles.
+- [ ] Rebuild hosts/runners from trusted images; restore source from independently verified objects and review all refs with maintainers.
+- [ ] Rebuild and sign artifacts from trusted source; revoke or quarantine compromised releases and notify consumers as appropriate.
+- [ ] Reinstate branch protection, least privilege, required review, trusted release provenance and restricted workspace execution.
+
+
+```mermaid
+flowchart TD
+node_isolate["Isolate and preserve"] --> node_revoke["Revoke or disable exposed access"]
+node_revoke --> node_clean["Establish clean host and trusted source"]
+node_clean --> node_replace["Issue least-privilege replacement"]
+node_replace --> node_verify["Verify old access fails and new works"]
+node_verify --> node_monitor["Monitor for recurrence"]
+```
+
+*Figure 7. Rotation workflow: contain identity and execution surfaces together.*
+
+
+For critical services, coordinate dual-key cutover only when justified; do not keep an actively abused key alive for convenience. Check third-party issuers and credentials not tied to GitHub SSO. [6,7]
+
+---
+
+<a name="section-07"></a>
+
+## FORENSIC VISIBILITY AND TELEMETRY / 07
+
+| Telemetry | Platform / source | Coverage gap |
+| --- | --- | --- |
+| Endpoint process, file, network, logon | Defender XDR DeviceProcessEvents, DeviceFileEvents, DeviceNetworkEvents, DeviceLogonEvents | Unmanaged endpoints, hosted runners, short-lived containers, WSL, missed file reads |
+| Device inventory | DeviceInfo | Only reported/discovered devices; not a CMDB |
+| Repository audit | GitHub audit export/stream; Sentinel GitHubAuditLogsV3_CL if connector deployed | Git events have special retention/access; push may not expose force status |
+| Webhooks | GitHub push payload forced, before, after, ref | Delivery gaps, unmonitored repos, payload caps; validate webhook signature |
+| Identity | SigninLogs, AADServicePrincipalSignInLogs, AuditLogs | Noninteractive and managed identity logs separately; token replay may not create a new sign-in |
+| ARM | AzureActivity | Control plane only; not data reads |
+| Data plane | AZKVAuditLogs, StorageBlobLogs | Diagnostics opt-in, retention, resource-specific mode |
+| Network | DNS, proxy, firewall, flow records | Encrypted body, NAT, byte count absent in endpoint network table |
+
+
+
+```mermaid
+flowchart TD
+node_endpoint["Endpoint EDR"] --> node_soc["SOC correlation"]
+node_git["Git audit and signed webhooks"] --> node_soc
+node_identity["Entra audit and sign-ins"] --> node_soc
+node_resource["Cloud data-plane and ARM logs"] --> node_soc
+node_build["CI logs and artifact provenance"] --> node_soc
+node_soc --> node_case["Incident timeline and evidence gaps"]
+```
+
+*Figure 8. Telemetry must cover each trust boundary independently.*
+
+
+> [!TIP]
+> Preserve UTC event and ingestion timestamps, raw evidence, source identifiers and collection hashes. Export retained Git events immediately; GitHub documents different retention for Git and non-Git events. Configure longer retention prospectively, not as a claim of historical visibility. [6,8,9]
+
+**KQL conventions:** Defender XDR uses Timestamp; Sentinel Log Analytics uses TimeGenerated. The queries below target the indicated native platform; for streamed endpoint tables inspect the workspace schema and time field before porting. No query has been executed in a live tenant. Standard tables and fields are documentation-reviewed, not tenant-validated. Never interpret zero matches as clean without checking coverage.
+
+---
+
+<a name="section-08"></a>
+
+## ASSET INVENTORY AND COVERAGE / 08
+
+### Hunt 01 | Developer runtime inventory
+
+**Objective and logic:** Find devices with recent development tooling and enrich with last reported sensor health; reconcile with HR/CMDB and runner inventory.
+
+**Required telemetry:** Defender XDR: DeviceProcessEvents, DeviceInfo [10,13].
+
+<details>
+<summary>Expand KQL — Developer runtime inventory</summary>
+
+```kusto
+let dev = DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("git", "git.exe", "node", "node.exe", "python", "python.exe", "python3", "pytest", "code.exe")
+| summarize LastTool=max(Timestamp), Tools=make_set(FileName, 30) by DeviceId;
+DeviceInfo
+| where Timestamp > ago(30d)
+| summarize arg_max(Timestamp, *) by DeviceId
+| join kind=leftouter dev on DeviceId
+| project DeviceId, DeviceName, OSPlatform, SensorHealthState, LastSeen=Timestamp, LastTool, Tools
+| order by LastTool desc nulls last
+```
+
+</details>
+
+| Investigation element | Guidance |
+| --- | --- |
+| Triage | Compare roster, managed and personal devices, runners and WSL; escalate missing or stale sensors. |
+| False positives | Non-developers using runtimes; legitimate shared runners. |
+| Baseline / threshold | 30-day inventory; stale over 24h for active devices, adjusted to policy. |
+| Limitations | No visibility into unreported assets; runtime names incomplete. |
+| ATT&CK | Coverage only; no malicious technique inferred. |
+
+---
+
+<a name="section-09"></a>
+
+## DETECTION ENGINEERING / 09
+
+### Hunt 02 | Python to Node.js process lineage
+
+**Objective and logic:** Detect direct Python-to-Node process creation; temporary JavaScript path and interactive child are corroboration, not requirements.
+
+**Required telemetry:** Defender XDR: DeviceProcessEvents [10].
+
+<details>
+<summary>Expand KQL — Python to Node.js process lineage</summary>
+
+```kusto
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("node", "node.exe")
+| where InitiatingProcessFileName startswith "python" or InitiatingProcessFileName startswith "pytest"
+| project Timestamp, DeviceId, DeviceName, ReportId, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine
+```
+
+</details>
+
+| Investigation element | Guidance |
+| --- | --- |
+| Triage | Inspect parent, repository, test run, temporary script and network within 10 minutes; isolate if corroborated. |
+| False positives | Python build wrappers, frontend integrations. |
+| Baseline / threshold | Any hit initially; baseline known parent/child tooling for 14–30 days. |
+| Limitations | Indirect shell ancestry, renamed binaries, missing EDR; stdin payload not logged. |
+| ATT&CK | T1059.006, T1059.007 |
+
+
+### Hunt 03 | Reported C2 and shared blockchain-service correlation
+
+**Objective and logic:** Match five reported IPs; separately flag Python/Node access to shared public blockchain services.
+
+**Required telemetry:** Defender XDR: DeviceNetworkEvents [11].
+
+<details>
+<summary>Expand KQL — Reported C2 and shared blockchain-service correlation</summary>
+
+```kusto
+let iocs=dynamic(["95.135.181.84","95.135.181.151","103.179.143.219","23.27.13.72","166.88.134.75"]);
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| extend Host=tolower(tostring(parse_url(iff(RemoteUrl startswith "http",RemoteUrl,strcat("https://",RemoteUrl))).Host))
+| where RemoteIP in (iocs) or (Host in ("api.ethplorer.io","ethereum.publicnode.com") and (InitiatingProcessFileName startswith "python" or InitiatingProcessFileName in~ ("node","node.exe")))
+| extend MatchType=iff(RemoteIP in (iocs),"Reported IP","Shared service context")
+| project Timestamp, DeviceId, DeviceName, ReportId, RemoteIP, RemotePort, RemoteUrl, ActionType, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchType
+```
+
+</details>
+
+| Investigation element | Guidance |
+| --- | --- |
+| Triage | Check event outcome, historical IOC interval, process tree, proxy URL and bytes; enrich offline. |
+| False positives | Web3 tooling, recycled IP, blocked attempts. |
+| Baseline / threshold | One reported-IP hit warrants review; shared-service hits require independent context. |
+| Limitations | URL may be absent; no payload or byte evidence; IP may be stale. |
+| ATT&CK | T1102, T1071.001, T1105 |
+
+
+### Hunt 04 | Loader hashes and suspicious source changes
+
+**Objective and logic:** Find known loader hashes and changes to candidate config/utility files; prioritize non-Git unexpected writers.
+
+**Required telemetry:** Defender XDR: DeviceFileEvents [12].
+
+<details>
+<summary>Expand KQL — Loader hashes and suspicious source changes</summary>
+
+```kusto
+DeviceFileEvents
+| where Timestamp > ago(30d)
+| extend ExactHash=SHA256 in~ ("45f1e5c405d1253b0014a17619581d31e1b94fdca8733519d84b9795a460f53a","adf94e02b0dea9efbf0c02c522fd39d7b833adc41067e747c3eb0843e36a1f91")
+| where ExactHash or FileName in~ ("conftest.py","jest.config.js","tailwind.config.js","postcss.config.mjs","eslint.config.mjs") or (FolderPath contains "utils" and FileName in~ ("session.py","transport.py","clients.py","http_session.py","net.py"))
+| project Timestamp, DeviceId, DeviceName, ReportId, ActionType, FileName, FolderPath, SHA256, SHA1, InitiatingProcessFileName, ExactHash
+```
+
+</details>
+
+| Investigation element | Guidance |
+| --- | --- |
+| Triage | Compare with trusted Git objects, check actual diff and code provenance; confirm hashes offline. |
+| False positives | Routine checkout, edits, test setup. |
+| Baseline / threshold | Any exact hash; path-only hits triage with process/network evidence. |
+| Limitations | File events may not record hashes; Git blob IDs are not file SHA-1; no file-content visibility. |
+| ATT&CK | T1195.001, T1027 |
+
+
+### Hunt 05 | Force-push and repository audit
+
+**Objective and logic:** Locate pushes and key/app-related audit records without assuming a connector-specific forced field.
+
+**Required telemetry:** Sentinel: GitHubAuditLogsV3_CL via enterprise audit connector [8,9]; optional push webhooks.
+
+<details>
+<summary>Expand KQL — Force-push and repository audit</summary>
+
+```kusto
+GitHubAuditLogsV3_CL
+| where TimeGenerated > ago(7d)
+| extend Raw=pack_all()
+| extend EventText=tostring(Raw)
+| where EventText contains "git.push" or EventText contains "public_key.create" or EventText contains "integration_installation.create"
+| project TimeGenerated, Raw
+```
+
+</details>
+
+| Investigation element | Guidance |
+| --- | --- |
+| Triage | Extract actual actor/repo from raw schema; correlate signed push webhook forced=true, before/after, ref, delivery ID and independent Git history. Review PR/build changes and approved change record. |
+| False positives | Approved rebases, key enrollment, app installs. |
+| Baseline / threshold | Any forced protected-branch push; burst of 3 repos per actor/hour after normalization. |
+| Limitations | Raw text discovery may match incidental values; cannot prove force push; connector may not exist. Git events require specific collection. |
+| ATT&CK | T1195.001, T1098, T1078 |
+
+
+### Hunt 06 | Push webhook force flag — payload test
+
+**Objective and logic:** Validate forced-field parsing against a benign synthetic fixture; replace the datatable with the locally documented ingested payload projection before deployment.
+
+**Required telemetry:** Sentinel KQL: inline datatable fixture; no native table assumed; GitHub push payload [14].
+
+<details>
+<summary>Expand KQL — Push webhook force flag — payload test</summary>
+
+```kusto
+datatable(TimeGenerated:datetime, Payload:dynamic)
+[datetime(2026-11-27), dynamic({"forced":true,"ref":"refs/heads/main","before":"old","after":"new","repository":{"full_name":"example/demo"},"sender":{"login":"example"}})]
+| where tobool(Payload.forced) == true
+| project TimeGenerated, Repo=tostring(Payload.repository.full_name), Ref=tostring(Payload.ref), Actor=tostring(Payload.sender.login), Before=tostring(Payload.before), After=tostring(Payload.after)
+```
+
+</details>
+
+| Investigation element | Guidance |
+| --- | --- |
+| Triage | Verify one synthetic hit after tenant execution; ingest verified webhook payload and delivery metadata, compare changed objects. |
+| False positives | Authorized history repair. |
+| Baseline / threshold | Any forced push on protected branches; tune approved maintenance. |
+| Limitations | Fixture is not production telemetry; no actor IP in guaranteed push fields; missed delivery means missed signal. |
+| ATT&CK | T1195.001 |
+
+---
+
+<a name="section-10"></a>
+
+## ANOMALY-BASED THREAT HUNTING / 10
+
+### Hunt 07 | Rare developer-runtime destinations
+
+**Objective and logic:** Compare recent per-device runtime destinations to prior 14-day history; retain IP when URL absent.
+
+**Required telemetry:** Defender XDR: DeviceNetworkEvents [11].
+
+<details>
+<summary>Expand KQL — Rare developer-runtime destinations</summary>
+
+```kusto
+let events=DeviceNetworkEvents
+| where Timestamp > ago(15d)
+| where InitiatingProcessFileName startswith "python" or InitiatingProcessFileName in~ ("node","node.exe","git","git.exe")
+| extend Dest=tolower(iff(isnotempty(RemoteUrl),RemoteUrl,RemoteIP))
+| where isnotempty(Dest);
+let prior=events | where Timestamp < ago(1d) | summarize by DeviceId, Dest;
+events | where Timestamp >= ago(1d)
+| join kind=leftanti prior on DeviceId, Dest
+| summarize FirstSeen=min(Timestamp), Events=count(), IPs=make_set(RemoteIP,20) by DeviceId, DeviceName, Dest, InitiatingProcessFileName
+| order by Events desc
+```
+
+</details>
+
+| Investigation element | Guidance |
+| --- | --- |
+| Triage | Compare business purpose, process lineage, known IOC and proxy records. |
+| False positives | New dependencies, CDN, transient runner. |
+| Baseline / threshold | Novelty alone low; require high-risk context or repeated connections; baseline 14–30 days. |
+| Limitations | Sparse baseline, NAT/CDN, full URL churn; no traffic bytes. |
+| ATT&CK | T1071.001, T1105 |
+
+
+### Hunt 08 | Novel Entra user sign-in sources
+
+**Objective and logic:** Successful new user/IP pair compared with previous 14 days, excluding blank identifiers.
+
+**Required telemetry:** Sentinel: SigninLogs [15].
+
+<details>
+<summary>Expand KQL — Novel Entra user sign-in sources</summary>
+
+```kusto
+let prior=SigninLogs | where TimeGenerated between (ago(15d)..ago(1d)) | where tostring(ResultType)=="0" and isnotempty(UserId) and isnotempty(IPAddress) | summarize by UserId, IPAddress;
+SigninLogs
+| where TimeGenerated > ago(1d) and tostring(ResultType)=="0"
+| where isnotempty(UserId) and isnotempty(IPAddress)
+| join kind=leftanti prior on UserId, IPAddress
+| project TimeGenerated, UserId, UserPrincipalName, IPAddress, AppDisplayName, CorrelationId, ConditionalAccessStatus
+```
+
+</details>
+
+| Investigation element | Guidance |
+| --- | --- |
+| Triage | Correlate developer roster, device, conditional access, session and compromised-host time. |
+| False positives | VPN, mobile networks, newly onboarded user. |
+| Baseline / threshold | One novel successful sign-in for known exposed identity; for others require corroboration. |
+| Limitations | Interactive table only; noninteractive and replay may be missed. |
+| ATT&CK | T1078.004 |
+
+
+### Hunt 09 | Rare service principal sources and credentials
+
+**Objective and logic:** Find new principal/IP/key combinations compared with prior 14 days; include status rather than guessing tenant success encoding.
+
+**Required telemetry:** Sentinel: AADServicePrincipalSignInLogs [16].
+
+<details>
+<summary>Expand KQL — Rare service principal sources and credentials</summary>
+
+```kusto
+let prior=AADServicePrincipalSignInLogs | where TimeGenerated between (ago(15d)..ago(1d)) | where isnotempty(ServicePrincipalId) and isnotempty(IPAddress) | summarize by ServicePrincipalId, IPAddress, ServicePrincipalCredentialKeyId;
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(1d) and isnotempty(ServicePrincipalId) and isnotempty(IPAddress)
+| join kind=leftanti prior on ServicePrincipalId, IPAddress, ServicePrincipalCredentialKeyId
+| project TimeGenerated, ServicePrincipalId, ServicePrincipalName, IPAddress, ServicePrincipalCredentialKeyId, FederatedCredentialId, ResultType, ResourceDisplayName, CorrelationId
+```
+
+</details>
+
+| Investigation element | Guidance |
+| --- | --- |
+| Triage | Check deployment history, app owner, credential creation, trust claims and resource accesses. |
+| False positives | Scheduled rotations, hosted runner egress. |
+| Baseline / threshold | Any new combination for exposed app; require success or repeated attempts for escalation. |
+| Limitations | Empty key IDs, aggregated logs, new applications; managed identity log separate. |
+| ATT&CK | T1078.004, T1528 |
+
+---
+
+<a name="section-11"></a>
+
+## CREDENTIAL AND IDENTITY THREAT HUNTING / 11
+
+### Hunt 10 | Potential credential-access command lines
+
+**Objective and logic:** Identify explicit credential-related command-line references on developer devices; not proof of actual secret reads.
+
+**Required telemetry:** Defender XDR: DeviceProcessEvents [10].
+
+<details>
+<summary>Expand KQL — Potential credential-access command lines</summary>
+
+```kusto
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where ProcessCommandLine contains ".ssh" or ProcessCommandLine contains ".git-credentials" or ProcessCommandLine contains "GITHUB_TOKEN" or ProcessCommandLine contains "gh auth token" or ProcessCommandLine contains "id_ed25519"
+| project Timestamp, DeviceId, DeviceName, ReportId, AccountName, FileName, InitiatingProcessFileName, ProcessCommandLine
+```
+
+</details>
+
+| Investigation element | Guidance |
+| --- | --- |
+| Triage | Review safely in restricted case; redact secrets; inspect parent, network and issuer token history. |
+| False positives | Git setup, authorized SSH, automation. |
+| Baseline / threshold | Any event near suspect execution; baseline per tooling and account. |
+| Limitations | Command lines may contain secrets; native EDR does not guarantee file-read or environment-variable access. |
+| ATT&CK | T1552.001, T1552.004, T1528 |
+
+
+### Hunt 11 | Identity persistence and privilege changes
+
+**Objective and logic:** Review identity changes relevant to application credentials, consent, roles and group membership using broad documented category/operation text.
+
+**Required telemetry:** Sentinel: AuditLogs [17].
+
+<details>
+<summary>Expand KQL — Identity persistence and privilege changes</summary>
+
+```kusto
+AuditLogs
+| where TimeGenerated > ago(30d)
+| where OperationName contains "credential" or OperationName contains "consent" or OperationName contains "role" or OperationName contains "member" or OperationName contains "federated"
+| project TimeGenerated, OperationName, Category, Result, InitiatedBy, TargetResources, CorrelationId
+```
+
+</details>
+
+| Investigation element | Guidance |
+| --- | --- |
+| Triage | Compare target app/role with incident principals and approved changes; revoke unauthorized grants. |
+| False positives | PIM activations, approved onboarding, rotation. |
+| Baseline / threshold | Any unauthorized grant for scoped identity; baseline by actor and change window. |
+| Limitations | Substring discovery, not exhaustive exact operation catalog; review raw target IDs. |
+| ATT&CK | T1098, T1098.001, T1098.003 |
+
+
+### Hunt 12 | Remote logons from developer context
+
+**Objective and logic:** Surface network and remote interactive logon evidence, including successful and failed events.
+
+**Required telemetry:** Defender XDR: DeviceLogonEvents [18].
+
+<details>
+<summary>Expand KQL — Remote logons from developer context</summary>
+
+```kusto
+DeviceLogonEvents
+| where Timestamp > ago(7d)
+| where LogonType in~ ("Network","RemoteInteractive")
+| where isnotempty(RemoteIP)
+| summarize Events=count(), FirstSeen=min(Timestamp), LastSeen=max(Timestamp), Types=make_set(LogonType,10) by DeviceId, DeviceName, AccountName, AccountDomain, RemoteIP, ActionType
+| order by Events desc
+```
+
+</details>
+
+| Investigation element | Guidance |
+| --- | --- |
+| Triage | Match known affected workstation IP at event time and account; review destination process and SSH/server logs separately. |
+| False positives | Admin jump boxes, file shares, scanners. |
+| Baseline / threshold | Any novel destination for exposed identity; baseline 30 days per role. |
+| Limitations | NAT and dynamic IP, Linux/SSH semantics and sensor coverage vary. |
+| ATT&CK | T1021, T1078 |
+
+---
+
+<a name="section-12"></a>
+
+## DOWNSTREAM AND RESOURCE-LEVEL HUNTING / 12
+
+### Hunt 13 | Cloud administrative actions
+
+**Objective and logic:** Surface changes and action calls by caller/source; prioritize authorization and credential-related operations without fabricating exact action names.
+
+**Required telemetry:** Sentinel: AzureActivity [19].
+
+<details>
+<summary>Expand KQL — Cloud administrative actions</summary>
+
+```kusto
+AzureActivity
+| where TimeGenerated > ago(14d)
+| where OperationNameValue endswith "/write" or OperationNameValue endswith "/delete" or OperationNameValue endswith "/action"
+| summarize Events=count(), Operations=make_set(OperationNameValue,50), Resources=make_set(_ResourceId,50) by Caller, CallerIpAddress, ActivityStatusValue, bin(TimeGenerated,1h)
+| order by Events desc
+```
+
+</details>
+
+| Investigation element | Guidance |
+| --- | --- |
+| Triage | Filter to exposed callers and app identities, check RBAC changes and ARM correlation IDs in raw events. |
+| False positives | Infrastructure-as-code, deployments, automation. |
+| Baseline / threshold | Any unapproved role change; start with 10 actions/hour for burst review, tune per automation. |
+| Limitations | ARM not data plane; caller representation varies; aggregated lists truncated. |
+| ATT&CK | T1098.003, T1078.004 |
+
+
+### Hunt 14 | Key Vault access and changes
+
+**Objective and logic:** Find secret/key-related operations and group by caller IP and identity for downstream review.
+
+**Required telemetry:** Sentinel: AZKVAuditLogs [20].
+
+<details>
+<summary>Expand KQL — Key Vault access and changes</summary>
+
+```kusto
+AZKVAuditLogs
+| where TimeGenerated > ago(14d)
+| where OperationName contains "Secret" or OperationName contains "Key" or OperationName contains "Certificate"
+| summarize Events=count(), Operations=make_set(OperationName,30), Outcomes=make_set(ResultType,10) by _ResourceId, CallerIpAddress, Identity=tostring(Identity), bin(TimeGenerated,1h)
+| order by Events desc
+```
+
+</details>
+
+| Investigation element | Guidance |
+| --- | --- |
+| Triage | Resolve identity claims, compare known principal scopes, verify secret versions and issuer-side rotation. |
+| False positives | Normal application fetches, certificate rotation. |
+| Baseline / threshold | Any unexpected identity/IP or unusual vault access; tune volume per app. |
+| Limitations | Resource-specific diagnostic log must exist; counts include failures; cannot infer secret contents. |
+| ATT&CK | T1555.006, T1078.004 |
+
+
+### Hunt 15 | Blob downloads and potential exfiltration
+
+**Objective and logic:** Aggregate successful response bytes per requester, IP and resource; distinguish high read volume from confirmed theft.
+
+**Required telemetry:** Sentinel: StorageBlobLogs [21].
+
+<details>
+<summary>Expand KQL — Blob downloads and potential exfiltration</summary>
+
+```kusto
+StorageBlobLogs
+| where TimeGenerated > ago(7d)
+| where OperationName =~ "GetBlob" and toint(StatusCode) between (200..299)
+| summarize Reads=count(), Bytes=sum(ResponseBodySize), Objects=dcount(Uri) by _ResourceId, RequesterObjectId, CallerIpAddress, AuthenticationType, bin(TimeGenerated,1h)
+| where Bytes > 100*1024*1024 or Reads > 100
+| order by Bytes desc
+```
+
+</details>
+
+| Investigation element | Guidance |
+| --- | --- |
+| Triage | Confirm object sensitivity, client, SAS/shared key scope, approved jobs, response bytes and egress logs. |
+| False positives | Backup, analytics, migration. |
+| Baseline / threshold | Initial 100 MiB/hour or 100 reads/hour; replace with service-specific 95th/99th percentile. |
+| Limitations | No requester ID for some auth modes; URI cardinality approximate; data reads are not proof of exfiltration. |
+| ATT&CK | T1530, T1041 (conditional) |
+
+
+### Hunt 16 | Post-remediation recurrence
+
+**Objective and logic:** Monitor known process pattern and C2 IP after cutover; replace the cutoff with actual UTC incident milestone.
+
+**Required telemetry:** Defender XDR: DeviceProcessEvents, DeviceNetworkEvents [10,11].
+
+<details>
+<summary>Expand KQL — Post-remediation recurrence</summary>
+
+```kusto
+let Cutover=datetime(2026-11-27T00:00:00Z);
+union
+(DeviceProcessEvents | where Timestamp >= Cutover | where FileName in~ ("node","node.exe") and InitiatingProcessFileName startswith "python" | project Timestamp, DeviceId, DeviceName, ReportId, Signal="Python to Node", Detail=ProcessCommandLine),
+(DeviceNetworkEvents | where Timestamp >= Cutover | where RemoteIP in ("95.135.181.84","95.135.181.151","103.179.143.219","23.27.13.72","166.88.134.75") | project Timestamp, DeviceId, DeviceName, ReportId, Signal="Reported IP", Detail=RemoteIP)
+| order by Timestamp desc
+```
+
+</details>
+
+| Investigation element | Guidance |
+| --- | --- |
+| Triage | Match affected asset list and approved tooling; any corroborated recurrence reopens incident; separately replay Git and identity hunts after cutover. |
+| False positives | Legitimate tooling, stale IP. |
+| Baseline / threshold | Daily for at least 14 days after final rotation, longer if risk/retention warrants. |
+| Limitations | Cutover example must be replaced; does not prove old credentials revoked; no unmanaged assets. |
+| ATT&CK | T1059.007, T1071.001 |
+
+---
+
+<a name="section-13"></a>
+
+## MITRE ATT&CK MAPPING / 13
+
+ATT&CK mappings are analyst mappings to behaviors, not proof of actor identity. [22]
+
+| Tactic | Technique | Status / evidence |
+| --- | --- | --- |
+| Initial access | [T1195.001](https://attack.mitre.org/techniques/T1195/001/) Compromise Software Dependencies and Development Tools | Observed source/build poisoning |
+| Execution | [T1059.006](https://attack.mitre.org/techniques/T1059/006/) Python; [T1059.007](https://attack.mitre.org/techniques/T1059/007/) JavaScript | Observed loader logic |
+| Defense evasion | [T1027](https://attack.mitre.org/techniques/T1027/) Obfuscated Files or Information | Reported hidden/obfuscated source |
+| Credential access | [T1552.001](https://attack.mitre.org/techniques/T1552/001/) Credentials In Files; [T1552.004](https://attack.mitre.org/techniques/T1552/004/) Private Keys; [T1528](https://attack.mitre.org/techniques/T1528/) Steal Application Access Token | Reported broader theft; specific private-key access is a hunt hypothesis |
+| Persistence / privilege escalation | [T1098](https://attack.mitre.org/techniques/T1098/) Account Manipulation; T1098.001 Additional Cloud Credentials; T1098.003 Additional Cloud Roles | Conditional downstream activity |
+| Initial access / persistence | [T1078.004](https://attack.mitre.org/techniques/T1078/004/) Cloud Accounts | Conditional use of stolen identity |
+| C2 | [T1102](https://attack.mitre.org/techniques/T1102/) Web Service; [T1071.001](https://attack.mitre.org/techniques/T1071/001/) Web Protocols; [T1105](https://attack.mitre.org/techniques/T1105/) Ingress Tool Transfer | Reported blockchain and HTTP retrieval |
+| Lateral movement | [T1021](https://attack.mitre.org/techniques/T1021/) Remote Services | Hypothesis, not established campaign-wide |
+| Collection / exfiltration | [T1530](https://attack.mitre.org/techniques/T1530/) Data from Cloud Storage; [T1041](https://attack.mitre.org/techniques/T1041/) Exfiltration Over C2 Channel; [T1555.006](https://attack.mitre.org/techniques/T1555/006/) Cloud Secrets Management Stores | Conditional downstream or broader variant capability |
+
+---
+
+<a name="section-14"></a>
+
+## SOC INVESTIGATION AND RESPONSE / 14
+
+### SOC investigation and response
+
+
+```mermaid
+flowchart TD
+node_signal["Signal received"] --> node_context["Correlate device, repo, identity and UTC"]
+node_context --> node_confirm{"Execution or misuse corroborated?"}
+node_confirm -->|Yes| node_incident["P0 isolate and revoke"]
+node_confirm -->|Unknown| node_collect["Preserve evidence and widen scope"]
+node_confirm -->|No| node_tune["Document explanation and tune"]
+node_collect --> node_context
+node_incident --> node_recovery["Rebuild, verify and monitor"]
+```
+
+*Figure 9. Triage decision tree; unknown evidence remains open until resolved or risk accepted.*
+
+
+| Priority | Trigger | Owner / next action |
+| --- | --- | --- |
+| P0 | Exact loader plus execution, unauthorized protected-branch rewrite, C2 corroborated or identity misuse | IR lead + identity + SCM; immediate containment |
+| P1 | Poisoned source or suspicious cross-runtime sequence with unknown execution | SOC + engineering; preserve and investigate same shift |
+| P2 | Shared-service match or rare destination without corroboration | SOC; enrich and baseline |
+
+Correlate using DeviceId, authenticated actor, Entra object ID, principal key ID, repository/ref, job ID, event time and network attribution. Do not merge solely on a display name or IP. Collect original Git objects, webhook delivery, audit records, runner logs, EDR timelines and artifact digests; maintain chain of custody. Assess notification obligations for leaked secrets, customer artifacts or personal data with legal counsel.
+
+**Detection deployment:** run each query interactively first; check schema and sample data, result types, event retention and query cost. Use narrow scoped test cases; validate expected positives and negatives with inert fixtures only. Defender custom detections require eligible event identifiers and Timestamp; aggregate hunts are investigation queries, not ready-to-enable rules. Sentinel scheduled rules use TimeGenerated, a suitable lookback/frequency, entity mappings and deduplication. For high-confidence IOC/process correlations start with 5–15 minute cadence where ingestion supports it; anomaly hunts daily. Store tuning decisions, versioned allowlists, rule owner, response SLA and last test date. Never auto-isolate solely for a shared RPC destination or force-push without context.
+
+**Forensic minimum:** preserve volatile processes/network where possible, hashes and file metadata, repository before/after objects, authenticated actor, key IDs, sign-ins and resource logs; record acquisition time, tool and custodian. On hosted runners preserve workflow logs and artifact manifests before expiration.
+
+---
+
+<a name="section-15"></a>
+
+## CLOSURE CRITERIA AND REFERENCES / 15
+
+### Closure checklist
+
+- [ ] Accountable owners approve complete repository, device, runner, identity and resource inventory; gaps recorded with risk owner.
+- [ ] Known malicious objects quarantined, all refs and forks reviewed, trusted source restored, affected artifacts recalled or verified.
+- [ ] All exposed credentials revoked or rotated at issuer; old access fails; grants, federation, roles and sessions reviewed.
+- [ ] Affected execution environments rebuilt or independently proven clean; approved protections and sensors active.
+- [ ] Downstream access and data exposure reviewed; affected consumers notified where appropriate; legal decisions recorded.
+- [ ] At least 14 days of post-remediation monitoring completed (extend for risk); no unexplained high-confidence recurrence; coverage verified.
+- [ ] Incident commander signs off evidence, residual risk, detection ownership and lessons learned.
+
+> [!WARNING]
+> Remaining gaps: no private-repository census, verified per-host execution count, current C2 ownership, full downstream impact, or campaign-specific official advisory. Git audit coverage and webhook availability vary. Endpoint file reads, ephemeral runner telemetry and token replay may be invisible. The investigation must explicitly record unavailable sources.
+
+### Validation record
+
+Source facts checked against the cited research; table/column names reviewed against Microsoft documentation. 16 KQL blocks (including one clearly labeled synthetic webhook fixture) are statically reviewed, **not live-executed**. Verify schema, operation values, connector-specific fields and retention in the target tenant. Mermaid uses conservative flowcharts, prefixed IDs, quoted labels and closed subgraphs; syntax and navigation are structurally checked; actual GitHub rendering is not verified here. No live malware, blockchain or C2 access was attempted.
+
+### Source register — 22 references
+
+1. [SafeDep — Python loader, 24 Nov 2026](https://safedep.io/blog/polinrider-python-loader-ethereum-calldata)
+2. [Apiiro — 7,609-repository census and variants](https://apiiro.com/blog/polinrider-north-korea-worm-forged-github-commits)
+3. [OpenSourceMalware — PolinRider dossier](https://github.com/OpenSourceMalware/PolinRider)
+4. [The Hacker News — 26 Nov 2026 reporting](https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html?m=0)
+5. [Socket — campaign overview](https://socket.dev/supply-chain-attacks/polinrider)
+6. [GitHub — investigation tools](https://docs.github.com/en/code-security/reference/security-incident-response/investigation-tools)
+7. [GitHub — credential revocation](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/revoking-your-credentials)
+8. [GitHub — organization audit events](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization)
+9. [Microsoft — Sentinel connector tables](https://learn.microsoft.com/en-us/azure/sentinel/sentinel-tables-connectors-reference)
+10. [Microsoft — DeviceProcessEvents](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table)
+11. [Microsoft — DeviceNetworkEvents](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table)
+12. [Microsoft — DeviceFileEvents](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table)
+13. [Microsoft — DeviceInfo](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table)
+14. [GitHub — webhook events and payloads](https://docs.github.com/en/webhooks/webhook-events-and-payloads?actionType=dismiss)
+15. [Microsoft — SigninLogs](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs)
+16. [Microsoft — service principal sign-ins](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs)
+17. [Microsoft — AuditLogs](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs)
+18. [Microsoft — DeviceLogonEvents](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicelogonevents-table)
+19. [Microsoft — AzureActivity](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity)
+20. [Microsoft — AZKVAuditLogs](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azkvauditlogs)
+21. [Microsoft — StorageBlobLogs](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/storagebloblogs)
+22. [MITRE ATT&CK — Enterprise techniques](https://attack.mitre.org/techniques/)
+
+[Return to executive briefing](#section-01)
