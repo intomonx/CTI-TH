@@ -1,0 +1,9 @@
+let AppIds=dynamic([]); // Populate APIM-linked application IDs
+MicrosoftGraphActivityLogs
+| where TimeGenerated >= ago(90d)
+| where AppId in~ (AppIds)
+| summarize Requests=count(), FirstSeen=min(TimeGenerated),
+    LastSeen=max(TimeGenerated), URIs=make_set(RequestUri,30),
+    Methods=make_set(RequestMethod,10), Codes=make_set(ResponseStatusCode,15)
+    by AppId, IPAddress
+| order by Requests desc

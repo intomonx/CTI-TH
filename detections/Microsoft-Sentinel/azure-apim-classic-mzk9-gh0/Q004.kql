@@ -1,0 +1,5 @@
+AzureActivity
+| where TimeGenerated >= ago(90d)
+| where ResourceProviderValue =~ "MICROSOFT.APIMANAGEMENT"
+| summarize Events=count() by OperationNameValue, ActivityStatusValue
+| order by Events desc

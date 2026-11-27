@@ -1,0 +1,5 @@
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("node", "node.exe")
+| where InitiatingProcessFileName startswith "python" or InitiatingProcessFileName startswith "pytest"
+| project Timestamp, DeviceId, DeviceName, ReportId, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine

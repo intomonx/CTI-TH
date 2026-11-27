@@ -1,0 +1,5 @@
+let Cutover=datetime(2026-11-27T00:00:00Z);
+union
+(DeviceProcessEvents | where Timestamp >= Cutover | where FileName in~ ("node","node.exe") and InitiatingProcessFileName startswith "python" | project Timestamp, DeviceId, DeviceName, ReportId, Signal="Python to Node", Detail=ProcessCommandLine),
+(DeviceNetworkEvents | where Timestamp >= Cutover | where RemoteIP in ("95.135.181.84","95.135.181.151","103.179.143.219","23.27.13.72","166.88.134.75") | project Timestamp, DeviceId, DeviceName, ReportId, Signal="Reported IP", Detail=RemoteIP)
+| order by Timestamp desc

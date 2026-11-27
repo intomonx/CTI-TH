@@ -1,0 +1,5 @@
+AzureActivity
+| where TimeGenerated > ago(14d)
+| where OperationNameValue endswith "/write" or OperationNameValue endswith "/delete" or OperationNameValue endswith "/action"
+| summarize Events=count(), Operations=make_set(OperationNameValue,50), Resources=make_set(_ResourceId,50) by Caller, CallerIpAddress, ActivityStatusValue, bin(TimeGenerated,1h)
+| order by Events desc

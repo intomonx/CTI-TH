@@ -1,0 +1,4 @@
+datatable(TimeGenerated:datetime, Payload:dynamic)
+[datetime(2026-11-27), dynamic({"forced":true,"ref":"refs/heads/main","before":"old","after":"new","repository":{"full_name":"example/demo"},"sender":{"login":"example"}})]
+| where tobool(Payload.forced) == true
+| project TimeGenerated, Repo=tostring(Payload.repository.full_name), Ref=tostring(Payload.ref), Actor=tostring(Payload.sender.login), Before=tostring(Payload.before), After=tostring(Payload.after)

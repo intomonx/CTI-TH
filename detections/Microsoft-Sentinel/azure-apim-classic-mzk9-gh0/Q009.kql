@@ -1,0 +1,11 @@
+let AppIds=dynamic([]); // Populate app client IDs
+let MIObjectIds=dynamic([]); // Populate managed identity principal IDs
+union withsource=LogType AADServicePrincipalSignInLogs,
+    AADManagedIdentitySignInLogs
+| where TimeGenerated >= ago(90d)
+| where AppId in~ (AppIds) or ServicePrincipalId in~ (MIObjectIds)
+| summarize SignIns=count(), FirstSeen=min(TimeGenerated),
+    LastSeen=max(TimeGenerated), Results=make_set(ResultType,10),
+    Resources=make_set(ResourceDisplayName,25)
+    by LogType, AppId, ServicePrincipalId, ServicePrincipalName, IPAddress
+| order by LastSeen desc

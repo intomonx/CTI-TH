@@ -1,0 +1,9 @@
+Resources
+| where type =~ "microsoft.apimanagement/service"
+| where tostring(sku.name) in~ ("Developer","Basic","Standard","Premium")
+| project APIMId=tolower(id), ServiceName=name, subscriptionId,
+    resourceGroup, location, Tier=tostring(sku.name),
+    VNetMode=tostring(properties.virtualNetworkType),
+    PublicAccess=tostring(properties.publicNetworkAccess),
+    IdentityType=tostring(identity.type), PrincipalId=tostring(identity.principalId)
+| order by subscriptionId asc, ServiceName asc

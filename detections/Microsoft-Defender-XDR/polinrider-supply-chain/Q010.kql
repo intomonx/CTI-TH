@@ -1,0 +1,4 @@
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where ProcessCommandLine contains ".ssh" or ProcessCommandLine contains ".git-credentials" or ProcessCommandLine contains "GITHUB_TOKEN" or ProcessCommandLine contains "gh auth token" or ProcessCommandLine contains "id_ed25519"
+| project Timestamp, DeviceId, DeviceName, ReportId, AccountName, FileName, InitiatingProcessFileName, ProcessCommandLine

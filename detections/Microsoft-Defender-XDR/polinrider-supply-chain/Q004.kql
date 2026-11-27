@@ -1,0 +1,5 @@
+DeviceFileEvents
+| where Timestamp > ago(30d)
+| extend ExactHash=SHA256 in~ ("45f1e5c405d1253b0014a17619581d31e1b94fdca8733519d84b9795a460f53a","adf94e02b0dea9efbf0c02c522fd39d7b833adc41067e747c3eb0843e36a1f91")
+| where ExactHash or FileName in~ ("conftest.py","jest.config.js","tailwind.config.js","postcss.config.mjs","eslint.config.mjs") or (FolderPath contains "utils" and FileName in~ ("session.py","transport.py","clients.py","http_session.py","net.py"))
+| project Timestamp, DeviceId, DeviceName, ReportId, ActionType, FileName, FolderPath, SHA256, SHA1, InitiatingProcessFileName, ExactHash

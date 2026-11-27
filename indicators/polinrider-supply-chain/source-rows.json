@@ -1,0 +1,159 @@
+{
+  "report_id": "polinrider-supply-chain",
+  "source_blob_sha": "32621b1b41aec3e1ac3f63563753bdcc7e47c883",
+  "source_report": "PolinRider_Supply-Chain_27 NOV 2026.md",
+  "status": "STAGING_ONLY_NOT_REVERIFIED",
+  "limitations": "Verbatim selected report table cells, not normalized indicators. Rows may contain multiple values, behavior descriptions, exposure artifacts or context. No source reconciliation, independent validation, count of unique IOCs, or blocklist authorization is implied. Empty rows do not mean no IOCs exist.",
+  "rows": [
+    {
+      "row_id": "ROW-001",
+      "report_path": "PolinRider_Supply-Chain_27 NOV 2026.md",
+      "source_section": "Indicators of compromise — source register [1]",
+      "source_line": "154",
+      "table_id": "TABLE-1",
+      "column_names": "[\"Indicator (defanged where applicable)\",\"Type\",\"Observed context\"]",
+      "source_cells": "[\"95.135.181[.]84\",\"IPv4\",\"C2 from 12 Nov; current as of 24 Nov research; HTTP on port 443\"]",
+      "status": "STAGING_ONLY_NOT_REVERIFIED"
+    },
+    {
+      "row_id": "ROW-002",
+      "report_path": "PolinRider_Supply-Chain_27 NOV 2026.md",
+      "source_section": "Indicators of compromise — source register [1]",
+      "source_line": "155",
+      "table_id": "TABLE-1",
+      "column_names": "[\"Indicator (defanged where applicable)\",\"Type\",\"Observed context\"]",
+      "source_cells": "[\"95.135.181[.]151\",\"IPv4\",\"16 Oct–12 Nov\"]",
+      "status": "STAGING_ONLY_NOT_REVERIFIED"
+    },
+    {
+      "row_id": "ROW-003",
+      "report_path": "PolinRider_Supply-Chain_27 NOV 2026.md",
+      "source_section": "Indicators of compromise — source register [1]",
+      "source_line": "156",
+      "table_id": "TABLE-1",
+      "column_names": "[\"Indicator (defanged where applicable)\",\"Type\",\"Observed context\"]",
+      "source_cells": "[\"103.179.143[.]219\",\"IPv4\",\"14–16 Oct\"]",
+      "status": "STAGING_ONLY_NOT_REVERIFIED"
+    },
+    {
+      "row_id": "ROW-004",
+      "report_path": "PolinRider_Supply-Chain_27 NOV 2026.md",
+      "source_section": "Indicators of compromise — source register [1]",
+      "source_line": "157",
+      "table_id": "TABLE-1",
+      "column_names": "[\"Indicator (defanged where applicable)\",\"Type\",\"Observed context\"]",
+      "source_cells": "[\"23.27.13[.]72\",\"IPv4\",\"14 Oct, one heartbeat\"]",
+      "status": "STAGING_ONLY_NOT_REVERIFIED"
+    },
+    {
+      "row_id": "ROW-005",
+      "report_path": "PolinRider_Supply-Chain_27 NOV 2026.md",
+      "source_section": "Indicators of compromise — source register [1]",
+      "source_line": "158",
+      "table_id": "TABLE-1",
+      "column_names": "[\"Indicator (defanged where applicable)\",\"Type\",\"Observed context\"]",
+      "source_cells": "[\"166.88.134[.]75\",\"IPv4\",\"4–12 Sep\"]",
+      "status": "STAGING_ONLY_NOT_REVERIFIED"
+    },
+    {
+      "row_id": "ROW-006",
+      "report_path": "PolinRider_Supply-Chain_27 NOV 2026.md",
+      "source_section": "Indicators of compromise — source register [1]",
+      "source_line": "159",
+      "table_id": "TABLE-1",
+      "column_names": "[\"Indicator (defanged where applicable)\",\"Type\",\"Observed context\"]",
+      "source_cells": "[\"hxxp://95.135.181[.]84:443/0x/cls\",\"URL\",\"Reported stage endpoint\"]",
+      "status": "STAGING_ONLY_NOT_REVERIFIED"
+    },
+    {
+      "row_id": "ROW-007",
+      "report_path": "PolinRider_Supply-Chain_27 NOV 2026.md",
+      "source_section": "Indicators of compromise — source register [1]",
+      "source_line": "160",
+      "table_id": "TABLE-1",
+      "column_names": "[\"Indicator (defanged where applicable)\",\"Type\",\"Observed context\"]",
+      "source_cells": "[\"hxxp://95.135.181[.]84:443/0x/ls\",\"URL\",\"Reported stage endpoint\"]",
+      "status": "STAGING_ONLY_NOT_REVERIFIED"
+    },
+    {
+      "row_id": "ROW-008",
+      "report_path": "PolinRider_Supply-Chain_27 NOV 2026.md",
+      "source_section": "Indicators of compromise — source register [1]",
+      "source_line": "161",
+      "table_id": "TABLE-1",
+      "column_names": "[\"Indicator (defanged where applicable)\",\"Type\",\"Observed context\"]",
+      "source_cells": "[\"45f1e5c405d1253b0014a17619581d31e1b94fdca8733519d84b9795a460f53a\",\"SHA-256\",\"Python loader LF\"]",
+      "status": "STAGING_ONLY_NOT_REVERIFIED"
+    },
+    {
+      "row_id": "ROW-009",
+      "report_path": "PolinRider_Supply-Chain_27 NOV 2026.md",
+      "source_section": "Indicators of compromise — source register [1]",
+      "source_line": "162",
+      "table_id": "TABLE-1",
+      "column_names": "[\"Indicator (defanged where applicable)\",\"Type\",\"Observed context\"]",
+      "source_cells": "[\"adf94e02b0dea9efbf0c02c522fd39d7b833adc41067e747c3eb0843e36a1f91\",\"SHA-256\",\"Python loader CRLF\"]",
+      "status": "STAGING_ONLY_NOT_REVERIFIED"
+    },
+    {
+      "row_id": "ROW-010",
+      "report_path": "PolinRider_Supply-Chain_27 NOV 2026.md",
+      "source_section": "Indicators of compromise — source register [1]",
+      "source_line": "163",
+      "table_id": "TABLE-1",
+      "column_names": "[\"Indicator (defanged where applicable)\",\"Type\",\"Observed context\"]",
+      "source_cells": "[\"0302eeba73c5e1b9717b60e6c07de110349cb4e9\",\"Git blob\",\"LF; not a raw file SHA-1\"]",
+      "status": "STAGING_ONLY_NOT_REVERIFIED"
+    },
+    {
+      "row_id": "ROW-011",
+      "report_path": "PolinRider_Supply-Chain_27 NOV 2026.md",
+      "source_section": "Indicators of compromise — source register [1]",
+      "source_line": "164",
+      "table_id": "TABLE-1",
+      "column_names": "[\"Indicator (defanged where applicable)\",\"Type\",\"Observed context\"]",
+      "source_cells": "[\"e9e0e43379fbb8297d0b2d57b57b4ab94217d7e4\",\"Git blob\",\"CRLF\"]",
+      "status": "STAGING_ONLY_NOT_REVERIFIED"
+    },
+    {
+      "row_id": "ROW-012",
+      "report_path": "PolinRider_Supply-Chain_27 NOV 2026.md",
+      "source_section": "Indicators of compromise — source register [1]",
+      "source_line": "165",
+      "table_id": "TABLE-1",
+      "column_names": "[\"Indicator (defanged where applicable)\",\"Type\",\"Observed context\"]",
+      "source_cells": "[\"0x3b1574417524c11a7403c4b232CAcBb320CceBC6\",\"Ethereum wallet\",\"Python payload reference\"]",
+      "status": "STAGING_ONLY_NOT_REVERIFIED"
+    },
+    {
+      "row_id": "ROW-013",
+      "report_path": "PolinRider_Supply-Chain_27 NOV 2026.md",
+      "source_section": "Indicators of compromise — source register [1]",
+      "source_line": "166",
+      "table_id": "TABLE-1",
+      "column_names": "[\"Indicator (defanged where applicable)\",\"Type\",\"Observed context\"]",
+      "source_cells": "[\"0x1eEf0849EDa15d87f64e51C73C8442Cf3c8bCEF3\",\"Ethereum wallet\",\"C2 resolver reference\"]",
+      "status": "STAGING_ONLY_NOT_REVERIFIED"
+    },
+    {
+      "row_id": "ROW-014",
+      "report_path": "PolinRider_Supply-Chain_27 NOV 2026.md",
+      "source_section": "Indicators of compromise — source register [1]",
+      "source_line": "167",
+      "table_id": "TABLE-1",
+      "column_names": "[\"Indicator (defanged where applicable)\",\"Type\",\"Observed context\"]",
+      "source_cells": "[\"0x6e82b409a357be8d8e88e7d4fcb588ded3de104f\",\"Ethereum wallet\",\"Funding relationship; not proof of identity\"]",
+      "status": "STAGING_ONLY_NOT_REVERIFIED"
+    },
+    {
+      "row_id": "ROW-015",
+      "report_path": "PolinRider_Supply-Chain_27 NOV 2026.md",
+      "source_section": "Indicators of compromise — source register [1]",
+      "source_line": "168",
+      "table_id": "TABLE-1",
+      "column_names": "[\"Indicator (defanged where applicable)\",\"Type\",\"Observed context\"]",
+      "source_cells": "[\"api.ethplorer[.]io; ethereum.publicnode[.]com\",\"Shared service domains\",\"Context-only, not malicious domains\"]",
+      "status": "STAGING_ONLY_NOT_REVERIFIED"
+    }
+  ]
+}

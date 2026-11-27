@@ -1,0 +1,6 @@
+DeviceLogonEvents
+| where Timestamp > ago(7d)
+| where LogonType in~ ("Network","RemoteInteractive")
+| where isnotempty(RemoteIP)
+| summarize Events=count(), FirstSeen=min(Timestamp), LastSeen=max(Timestamp), Types=make_set(LogonType,10) by DeviceId, DeviceName, AccountName, AccountDomain, RemoteIP, ActionType
+| order by Events desc

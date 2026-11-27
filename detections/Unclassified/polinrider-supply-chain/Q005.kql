@@ -1,0 +1,6 @@
+GitHubAuditLogsV3_CL
+| where TimeGenerated > ago(7d)
+| extend Raw=pack_all()
+| extend EventText=tostring(Raw)
+| where EventText contains "git.push" or EventText contains "public_key.create" or EventText contains "integration_installation.create"
+| project TimeGenerated, Raw

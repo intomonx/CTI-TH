@@ -1,0 +1,10 @@
+let dev = DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where FileName in~ ("git", "git.exe", "node", "node.exe", "python", "python.exe", "python3", "pytest", "code.exe")
+| summarize LastTool=max(Timestamp), Tools=make_set(FileName, 30) by DeviceId;
+DeviceInfo
+| where Timestamp > ago(30d)
+| summarize arg_max(Timestamp, *) by DeviceId
+| join kind=leftouter dev on DeviceId
+| project DeviceId, DeviceName, OSPlatform, SensorHealthState, LastSeen=Timestamp, LastTool, Tools
+| order by LastTool desc nulls last

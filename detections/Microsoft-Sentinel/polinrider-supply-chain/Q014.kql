@@ -1,0 +1,5 @@
+AZKVAuditLogs
+| where TimeGenerated > ago(14d)
+| where OperationName contains "Secret" or OperationName contains "Key" or OperationName contains "Certificate"
+| summarize Events=count(), Operations=make_set(OperationName,30), Outcomes=make_set(ResultType,10) by _ResourceId, CallerIpAddress, Identity=tostring(Identity), bin(TimeGenerated,1h)
+| order by Events desc

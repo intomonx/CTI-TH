@@ -1,0 +1,19 @@
+let Review=7d;
+let Assets=_GetWatchlist('APIMClassicAssets')
+    | project APIMId=tolower(tostring(SearchKey)) | distinct APIMId;
+let G=materialize(ApiManagementGatewayLogs
+    | where TimeGenerated >= ago(67d)
+    | extend APIMId=tolower(_ResourceId)
+    | where APIMId in (Assets)
+    | where isnotempty(ApimSubscriptionId) and isnotempty(CallerIpAddress)
+    | project TimeGenerated, APIMId, ApimSubscriptionId, CallerIpAddress,
+        ApiId, ResponseCode);
+let Known=G | where TimeGenerated < ago(Review)
+    | distinct APIMId, ApimSubscriptionId, CallerIpAddress;
+G | where TimeGenerated >= ago(Review)
+| join kind=leftanti Known on APIMId, ApimSubscriptionId, CallerIpAddress
+| summarize Requests=count(), FirstSeen=min(TimeGenerated),
+    LastSeen=max(TimeGenerated), APIs=make_set(ApiId,30),
+    Statuses=make_set(ResponseCode,15)
+    by APIMId, ApimSubscriptionId, CallerIpAddress
+| order by Requests desc

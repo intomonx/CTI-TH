@@ -1,0 +1,24 @@
+let Assets = _GetWatchlist('APIMClassicAssets')
+    | project APIMId=tolower(tostring(SearchKey)) | distinct APIMId;
+let ParentPattern = @"^(/subscriptions/[^/]+/resourcegroups/[^/]+/"
+    @"providers/microsoft\.apimanagement/service/[^/]+)(?:/|$)";
+AzureActivity
+| where TimeGenerated >= ago(90d)
+| where ResourceProviderValue =~ "MICROSOFT.APIMANAGEMENT"
+| extend APIMId=extract(ParentPattern,1,tolower(coalesce(_ResourceId,ResourceId)))
+| where APIMId in (Assets)
+| extend Op=tolower(OperationNameValue)
+| extend Category=case(
+    Op contains "listsecrets" or Op contains "listvalue"
+        or Op contains "listkeys", "Credential retrieval",
+    Op contains "regenerate", "Credential regeneration",
+    Op contains "/policies/" and Op endswith "/write", "Policy change",
+    Op contains "/namedvalues/" and Op endswith "/write", "Named Value change",
+    Op contains "/backends/" and Op endswith "/write", "Backend change",
+    Op contains "/identityproviders/" or Op contains "/openidconnectproviders/",
+        "Identity configuration",
+    Op endswith "/delete", "Resource deletion", "Other")
+| where Category != "Other"
+| project TimeGenerated, Category, Caller, CallerIpAddress, OperationNameValue,
+    ActivityStatusValue, SubscriptionId, APIMId, _ResourceId, CorrelationId
+| order by TimeGenerated desc

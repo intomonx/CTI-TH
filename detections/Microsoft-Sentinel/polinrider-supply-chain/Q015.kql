@@ -1,0 +1,6 @@
+StorageBlobLogs
+| where TimeGenerated > ago(7d)
+| where OperationName =~ "GetBlob" and toint(StatusCode) between (200..299)
+| summarize Reads=count(), Bytes=sum(ResponseBodySize), Objects=dcount(Uri) by _ResourceId, RequesterObjectId, CallerIpAddress, AuthenticationType, bin(TimeGenerated,1h)
+| where Bytes > 100*1024*1024 or Reads > 100
+| order by Bytes desc

@@ -1,0 +1,2 @@
+_GetWatchlist('APIMClassicAssets')
+| summarize Rows=count(), DistinctAssets=dcount(tolower(tostring(SearchKey)))

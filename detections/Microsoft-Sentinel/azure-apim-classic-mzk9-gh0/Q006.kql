@@ -1,0 +1,26 @@
+let Review = 7d;
+let Baseline = 60d;
+let Assets = _GetWatchlist('APIMClassicAssets')
+    | project APIMId=tolower(tostring(SearchKey)) | distinct APIMId;
+let ParentPattern = @"^(/subscriptions/[^/]+/resourcegroups/[^/]+/"
+    @"providers/microsoft\.apimanagement/service/[^/]+)(?:/|$)";
+let A = materialize(AzureActivity
+    | where TimeGenerated >= ago(Baseline + Review)
+    | where ResourceProviderValue =~ "MICROSOFT.APIMANAGEMENT"
+    | extend APIMId=extract(ParentPattern,1,
+        tolower(coalesce(_ResourceId,ResourceId)))
+    | where APIMId in (Assets)
+    | where isnotempty(CallerIpAddress) and isnotempty(Caller)
+    | extend Actor=tolower(Caller), IP=CallerIpAddress
+    | project TimeGenerated, Actor, IP, APIMId,
+        OperationNameValue, ActivityStatusValue, CorrelationId);
+let Known = A | where TimeGenerated < ago(Review)
+    | distinct Actor, IP, APIMId;
+A | where TimeGenerated >= ago(Review)
+| join kind=leftanti Known on Actor, IP, APIMId
+| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated),
+    Events=count(), Operations=make_set(OperationNameValue,30),
+    Results=make_set(ActivityStatusValue,10),
+    Resources=make_set(APIMId,30), Correlations=make_set(CorrelationId,30)
+    by Actor, IP
+| order by Events desc

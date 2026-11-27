@@ -1,0 +1,238 @@
+{
+  "snapshot_ist": "2026-11-28",
+  "status": "PARTIAL",
+  "report_count": 14,
+  "kql_blocks": 108,
+  "platform_counts": {
+    "Unclassified": 3,
+    "Microsoft-Sentinel": 72,
+    "Microsoft-Defender-XDR": 33
+  },
+  "source_rows": 133,
+  "report_inventory": [
+    {
+      "id": "azure-apim-classic-mzk9-gh0",
+      "path": "Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
+      "blob": "ad9e35193ca4474ca6a7a198720f7517fb0c6b4f",
+      "queries": 11,
+      "diagrams": 7,
+      "rows": 4,
+      "sections": 0,
+      "structural": {
+        "fences": "PASS",
+        "details": "PASS",
+        "explicit_anchors": "PASS",
+        "missing_anchors": [],
+        "canonical_v2_sections": []
+      }
+    },
+    {
+      "id": "cisco-expressway-cve-2026-76466",
+      "path": "Cisco_Expressway_CVE-2026-76466_28 NOV 2026.md",
+      "blob": "2dc6658e12eac1481f8756c66ba9da93c1080314",
+      "queries": 4,
+      "diagrams": 3,
+      "rows": 4,
+      "sections": 0,
+      "structural": {
+        "fences": "PASS",
+        "details": "PASS",
+        "explicit_anchors": "PASS",
+        "missing_anchors": [],
+        "canonical_v2_sections": []
+      }
+    },
+    {
+      "id": "danfoss-ak-sm-800a-cve-2023-25915",
+      "path": "Danfoss_AK-SM_800A_CVE-2023-25915_28 NOV 2026.md",
+      "blob": "d180202cd43ba03868e157d8e74b86944c14b67b",
+      "queries": 4,
+      "diagrams": 3,
+      "rows": 4,
+      "sections": 0,
+      "structural": {
+        "fences": "PASS",
+        "details": "PASS",
+        "explicit_anchors": "PASS",
+        "missing_anchors": [],
+        "canonical_v2_sections": []
+      }
+    },
+    {
+      "id": "drupal-core-cve-2026-136716",
+      "path": "Drupal_Core_CVE-2026-136716_28 NOV 2026.md",
+      "blob": "5b9369faca16c28ba80a3667efbdb28faf428ecc",
+      "queries": 6,
+      "diagrams": 3,
+      "rows": 4,
+      "sections": 0,
+      "structural": {
+        "fences": "PASS",
+        "details": "PASS",
+        "explicit_anchors": "PASS",
+        "missing_anchors": [],
+        "canonical_v2_sections": []
+      }
+    },
+    {
+      "id": "idunno-anticsrf-cve-2026-131914",
+      "path": "Idunno_AntiCsrf_CVE-2026-131914_28 NOV 2026.md",
+      "blob": "1905d232b36669b9ba9a72d9ad6f9517d5357944",
+      "queries": 6,
+      "diagrams": 2,
+      "rows": 8,
+      "sections": 0,
+      "structural": {
+        "fences": "PASS",
+        "details": "PASS",
+        "explicit_anchors": "PASS",
+        "missing_anchors": [],
+        "canonical_v2_sections": []
+      }
+    },
+    {
+      "id": "juniper-session-smart-cve-2026-103406",
+      "path": "Juniper_Session_Smart_CVE-2026-103406_28 NOV 2026.md",
+      "blob": "5ef447d88cfab518e8fd6fc9e26833107a584e4f",
+      "queries": 4,
+      "diagrams": 3,
+      "rows": 4,
+      "sections": 0,
+      "structural": {
+        "fences": "PASS",
+        "details": "PASS",
+        "explicit_anchors": "PASS",
+        "missing_anchors": [],
+        "canonical_v2_sections": []
+      }
+    },
+    {
+      "id": "monai-label-cve-2026-133968",
+      "path": "MONAI_Label_CVE-2026-133968_28 NOV 2026.md",
+      "blob": "6bb5a5be71adaeed03c0b2edc59b03688200788d",
+      "queries": 5,
+      "diagrams": 3,
+      "rows": 4,
+      "sections": 0,
+      "structural": {
+        "fences": "PASS",
+        "details": "PASS",
+        "explicit_anchors": "PASS",
+        "missing_anchors": [],
+        "canonical_v2_sections": []
+      }
+    },
+    {
+      "id": "mitel-micollab-cve-2026-133323",
+      "path": "Mitel_MiCollab_CVE-2026-133323_27 NOV 2026.md",
+      "blob": "ca9fb3d1bbb858fd8a3a752d71afcc0084b46a19",
+      "queries": 25,
+      "diagrams": 9,
+      "rows": 9,
+      "sections": 0,
+      "structural": {
+        "fences": "PASS",
+        "details": "PASS",
+        "explicit_anchors": "PASS",
+        "missing_anchors": [],
+        "canonical_v2_sections": []
+      }
+    },
+    {
+      "id": "n-able-mailassure-cve-2026-134624",
+      "path": "N-able_MailAssure_CVE-2026-134624_28 NOV 2026.md",
+      "blob": "fe1d5298fa728df1d891de0f59ece65a404cee5a",
+      "queries": 4,
+      "diagrams": 3,
+      "rows": 4,
+      "sections": 0,
+      "structural": {
+        "fences": "PASS",
+        "details": "PASS",
+        "explicit_anchors": "PASS",
+        "missing_anchors": [],
+        "canonical_v2_sections": []
+      }
+    },
+    {
+      "id": "optimizely-web-experimentation-cve-2026-132224",
+      "path": "Optimizely_Web_Experimentation_CVE-2026-132224_28 NOV 2026.md",
+      "blob": "5979f7f710d2831e459fb27a932f28f24a6b8034",
+      "queries": 4,
+      "diagrams": 2,
+      "rows": 35,
+      "sections": 0,
+      "structural": {
+        "fences": "PASS",
+        "details": "PASS",
+        "explicit_anchors": "PASS",
+        "missing_anchors": [],
+        "canonical_v2_sections": []
+      }
+    },
+    {
+      "id": "polinrider-supply-chain",
+      "path": "PolinRider_Supply-Chain_27 NOV 2026.md",
+      "blob": "32621b1b41aec3e1ac3f63563753bdcc7e47c883",
+      "queries": 17,
+      "diagrams": 9,
+      "rows": 15,
+      "sections": 0,
+      "structural": {
+        "fences": "PASS",
+        "details": "PASS",
+        "explicit_anchors": "PASS",
+        "missing_anchors": [],
+        "canonical_v2_sections": []
+      }
+    },
+    {
+      "id": "sap-netweaver-cve-2025-42884",
+      "path": "SAP_NetWeaver_Enterprise_Portal_CVE-2025-42884_28 NOV 2026.md",
+      "blob": "f1714e3a9e596b67f28e5fb3401e15861a4380fa",
+      "queries": 5,
+      "diagrams": 3,
+      "rows": 4,
+      "sections": 0,
+      "structural": {
+        "fences": "PASS",
+        "details": "PASS",
+        "explicit_anchors": "PASS",
+        "missing_anchors": [],
+        "canonical_v2_sections": []
+      }
+    },
+    {
+      "id": "vmware-vcenter-cve-2026-123890",
+      "path": "VMware_vCenter_CVE-2026-123890_28 NOV 2026.md",
+      "blob": "932f592c31ee16de4fd4a68155cd7656cfb84246",
+      "queries": 6,
+      "diagrams": 3,
+      "rows": 19,
+      "sections": 0,
+      "structural": {
+        "fences": "PASS",
+        "details": "PASS",
+        "explicit_anchors": "PASS",
+        "missing_anchors": [],
+        "canonical_v2_sections": []
+      }
+    },
+    {
+      "id": "xen-orchestra-cve-2026-133469",
+      "path": "Xen_Orchestra_CVE-2026-133469_28 NOV 2026.md",
+      "blob": "a81bbb8f55efa8c4df0937d9ba5feab37832d4ed",
+      "queries": 7,
+      "diagrams": 2,
+      "rows": 15,
+      "sections": 0,
+      "structural": {
+        "fences": "PASS",
+        "details": "PASS",
+        "explicit_anchors": "PASS",
+        "missing_anchors": [],
+        "canonical_v2_sections": []
+      }
+    }
+  ]
+}

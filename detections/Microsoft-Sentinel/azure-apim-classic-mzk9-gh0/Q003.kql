@@ -1,0 +1,7 @@
+AzureActivity
+| where TimeGenerated >= ago(90d)
+| where ResourceProviderValue =~ "MICROSOFT.APIMANAGEMENT"
+| summarize Records=count(), FirstSeen=min(TimeGenerated),
+    LastSeen=max(TimeGenerated), Statuses=make_set(ActivityStatusValue, 20)
+    by SubscriptionId
+| order by FirstSeen asc

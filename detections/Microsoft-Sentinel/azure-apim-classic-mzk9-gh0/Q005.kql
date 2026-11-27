@@ -1,0 +1,34 @@
+let Assets = _GetWatchlist('APIMClassicAssets')
+    | project APIMId=tolower(tostring(SearchKey)) | distinct APIMId;
+let ParentPattern = @"^(/subscriptions/[^/]+/resourcegroups/[^/]+/"
+    @"providers/microsoft\.apimanagement/service/[^/]+)(?:/|$)";
+AzureActivity
+| where TimeGenerated >= ago(90d)
+| where ResourceProviderValue =~ "MICROSOFT.APIMANAGEMENT"
+| extend APIMId=extract(ParentPattern,1,tolower(coalesce(_ResourceId,ResourceId)))
+| where APIMId in (Assets)
+| extend Op=tolower(OperationNameValue), IP=tostring(CallerIpAddress),
+    Actor=tolower(tostring(Caller)), Status=tolower(ActivityStatusValue)
+| where Status in ("success","succeeded","failed","failure")
+| extend Source=iff(isnotempty(IP),IP,strcat("identity:",Actor))
+| where Source != "identity:"
+| extend Sensitive=Op matches regex @"/(listsecrets|listvalue|listkeys)/action$",
+    Changed=Op endswith "/write" or Op endswith "/delete"
+| extend OpKey=coalesce(OperationId,EventDataId,
+    strcat(CorrelationId,"|",Op,"|",APIMId,"|",tostring(TimeGenerated)))
+| summarize arg_max(TimeGenerated,*) by APIMId, Op, OpKey, Source
+| summarize Operations=count(), OpTypes=dcount(Op),
+    Instances=dcount(APIMId), Subscriptions=dcount(SubscriptionId),
+    SecretOps=countif(Sensitive), Changes=countif(Changed),
+    SecretSuccess=countif(Sensitive and Status in ("success","succeeded")),
+    Failed=countif(Status in ("failed","failure")),
+    Actors=make_set(Actor,25), IPs=make_set(IP,25),
+    Resources=make_set(APIMId,50), OpNames=make_set(Op,50),
+    Correlations=make_set(CorrelationId,50), FirstSeen=min(TimeGenerated),
+    LastSeen=max(TimeGenerated) by Source, TimeWindow=bin(TimeGenerated,5m)
+| where Operations >= 25 or Instances >= 3 or SecretOps >= 3 or SecretSuccess > 0
+| extend Priority=case(SecretSuccess > 0 and Instances >= 3,"Critical",
+    SecretOps >= 3 or SecretSuccess > 0 or (Instances >= 3 and Changes > 0),
+    "High","Medium")
+| extend Rank=case(Priority == "Critical",3,Priority == "High",2,1)
+| order by Rank desc, SecretSuccess desc, Operations desc

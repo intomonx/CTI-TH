@@ -1,0 +1,6 @@
+let prior=SigninLogs | where TimeGenerated between (ago(15d)..ago(1d)) | where tostring(ResultType)=="0" and isnotempty(UserId) and isnotempty(IPAddress) | summarize by UserId, IPAddress;
+SigninLogs
+| where TimeGenerated > ago(1d) and tostring(ResultType)=="0"
+| where isnotempty(UserId) and isnotempty(IPAddress)
+| join kind=leftanti prior on UserId, IPAddress
+| project TimeGenerated, UserId, UserPrincipalName, IPAddress, AppDisplayName, CorrelationId, ConditionalAccessStatus

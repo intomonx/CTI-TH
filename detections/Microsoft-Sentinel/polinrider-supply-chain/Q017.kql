@@ -1,0 +1,7 @@
+let Indicators=datatable(Indicator:string,ValidFrom:datetime,ValidTo:datetime)["95.135.181.84",datetime(2026-11-12),datetime(2026-11-25),"95.135.181.151",datetime(2026-10-16),datetime(2026-11-13),"103.179.143.219",datetime(2026-10-14),datetime(2026-10-17),"23.27.13.72",datetime(2026-10-14),datetime(2026-10-15),"166.88.134.75",datetime(2026-09-04),datetime(2026-09-13)];
+CommonSecurityLog
+| where TimeGenerated >= datetime(2026-09-04) and TimeGenerated < datetime(2026-11-25)
+| mv-expand Address=pack_array(SourceIP,DestinationIP) to typeof(string)
+| join kind=inner Indicators on $left.Address==$right.Indicator
+| where TimeGenerated >= ValidFrom and TimeGenerated < ValidTo
+| summarize Hits=count(),First=min(TimeGenerated),Last=max(TimeGenerated),Actions=make_set(DeviceAction,10) by Indicator,SourceIP,DestinationIP,DestinationPort

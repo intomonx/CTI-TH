@@ -1,0 +1,7 @@
+let iocs=dynamic(["95.135.181.84","95.135.181.151","103.179.143.219","23.27.13.72","166.88.134.75"]);
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| extend Host=tolower(tostring(parse_url(iff(RemoteUrl startswith "http",RemoteUrl,strcat("https://",RemoteUrl))).Host))
+| where RemoteIP in (iocs) or (Host in ("api.ethplorer.io","ethereum.publicnode.com") and (InitiatingProcessFileName startswith "python" or InitiatingProcessFileName in~ ("node","node.exe")))
+| extend MatchType=iff(RemoteIP in (iocs),"Reported IP","Shared service context")
+| project Timestamp, DeviceId, DeviceName, ReportId, RemoteIP, RemotePort, RemoteUrl, ActionType, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchType

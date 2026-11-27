@@ -1,0 +1,5 @@
+let prior=AADServicePrincipalSignInLogs | where TimeGenerated between (ago(15d)..ago(1d)) | where isnotempty(ServicePrincipalId) and isnotempty(IPAddress) | summarize by ServicePrincipalId, IPAddress, ServicePrincipalCredentialKeyId;
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(1d) and isnotempty(ServicePrincipalId) and isnotempty(IPAddress)
+| join kind=leftanti prior on ServicePrincipalId, IPAddress, ServicePrincipalCredentialKeyId
+| project TimeGenerated, ServicePrincipalId, ServicePrincipalName, IPAddress, ServicePrincipalCredentialKeyId, FederatedCredentialId, ResultType, ResourceDisplayName, CorrelationId

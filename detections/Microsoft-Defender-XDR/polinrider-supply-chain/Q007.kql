@@ -1,0 +1,10 @@
+let events=DeviceNetworkEvents
+| where Timestamp > ago(15d)
+| where InitiatingProcessFileName startswith "python" or InitiatingProcessFileName in~ ("node","node.exe","git","git.exe")
+| extend Dest=tolower(iff(isnotempty(RemoteUrl),RemoteUrl,RemoteIP))
+| where isnotempty(Dest);
+let prior=events | where Timestamp < ago(1d) | summarize by DeviceId, Dest;
+events | where Timestamp >= ago(1d)
+| join kind=leftanti prior on DeviceId, Dest
+| summarize FirstSeen=min(Timestamp), Events=count(), IPs=make_set(RemoteIP,20) by DeviceId, DeviceName, Dest, InitiatingProcessFileName
+| order by Events desc

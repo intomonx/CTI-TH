@@ -1,0 +1,49 @@
+{
+  "report_id": "azure-apim-classic-mzk9-gh0",
+  "source_blob_sha": "ad9e35193ca4474ca6a7a198720f7517fb0c6b4f",
+  "source_report": "Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
+  "status": "STAGING_ONLY_NOT_REVERIFIED",
+  "limitations": "Verbatim selected report table cells, not normalized indicators. Rows may contain multiple values, behavior descriptions, exposure artifacts or context. No source reconciliation, independent validation, count of unique IOCs, or blocklist authorization is implied. Empty rows do not mean no IOCs exist.",
+  "rows": [
+    {
+      "row_id": "ROW-001",
+      "report_path": "Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
+      "source_section": "DEDICATED IOC AND IOA REGISTER — QUALITY ENHANCEMENT",
+      "source_line": "798",
+      "table_id": "TABLE-1",
+      "column_names": "[\"Type\",\"Indicator / artifact\",\"Evidence classification and scope\",\"Source / date\",\"Confidence / pivot\"]",
+      "source_cells": "[\"Advisory ID\",\"MZK9-GH0\",\"Provider advisory identifier, not IOC\",\"Original report references; 19–25 Nov 2026\",\"High as scope identifier; consult tenant Service Health\"]",
+      "status": "STAGING_ONLY_NOT_REVERIFIED"
+    },
+    {
+      "row_id": "ROW-002",
+      "report_path": "Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
+      "source_section": "DEDICATED IOC AND IOA REGISTER — QUALITY ENHANCEMENT",
+      "source_line": "799",
+      "table_id": "TABLE-1",
+      "column_names": "[\"Type\",\"Indicator / artifact\",\"Evidence classification and scope\",\"Source / date\",\"Confidence / pivot\"]",
+      "source_cells": "[\"Management activity\",\"Unexpected APIM administrative caller or secret access\",\"Behavioral lead; original hunts 02–04\",\"Original report evidence register\",\"Investigate exact asset, caller, operation and time\"]",
+      "status": "STAGING_ONLY_NOT_REVERIFIED"
+    },
+    {
+      "row_id": "ROW-003",
+      "report_path": "Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
+      "source_section": "DEDICATED IOC AND IOA REGISTER — QUALITY ENHANCEMENT",
+      "source_line": "800",
+      "table_id": "TABLE-1",
+      "column_names": "[\"Type\",\"Indicator / artifact\",\"Evidence classification and scope\",\"Source / date\",\"Confidence / pivot\"]",
+      "source_cells": "[\"Identity\",\"Unfamiliar principal or source in downstream identity logs\",\"Behavioral hypothesis\",\"Original hunts 05–08\",\"Correlate with tenant and key exposure\"]",
+      "status": "STAGING_ONLY_NOT_REVERIFIED"
+    },
+    {
+      "row_id": "ROW-004",
+      "report_path": "Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
+      "source_section": "DEDICATED IOC AND IOA REGISTER — QUALITY ENHANCEMENT",
+      "source_line": "801",
+      "table_id": "TABLE-1",
+      "column_names": "[\"Type\",\"Indicator / artifact\",\"Evidence classification and scope\",\"Source / date\",\"Confidence / pivot\"]",
+      "source_cells": "[\"Credential\",\"Use of superseded key or secret after rotation\",\"Behavioral hypothesis\",\"Original rotation workflow\",\"Escalate confirmed old-key usage; distinguish cached clients\"]",
+      "status": "STAGING_ONLY_NOT_REVERIFIED"
+    }
+  ]
+}

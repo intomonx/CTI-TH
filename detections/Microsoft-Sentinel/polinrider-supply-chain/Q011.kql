@@ -1,0 +1,4 @@
+AuditLogs
+| where TimeGenerated > ago(30d)
+| where OperationName contains "credential" or OperationName contains "consent" or OperationName contains "role" or OperationName contains "member" or OperationName contains "federated"
+| project TimeGenerated, OperationName, Category, Result, InitiatedBy, TargetResources, CorrelationId

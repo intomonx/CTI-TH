@@ -1,0 +1,16 @@
+let Vaults=dynamic([]); // Populate full lowercase vault resource IDs
+AZKVAuditLogs
+| where TimeGenerated >= ago(90d)
+| where tolower(_ResourceId) in (Vaults)
+| where OperationName in~ ("SecretGet","SecretList","SecretListVersions")
+| extend Actor=tostring(Identity), IP=tostring(CallerIpAddress),
+    Allowed=toint(HttpStatusCode) between (200 .. 299)
+| summarize Requests=count(),
+    SuccessfulGets=countif(OperationName =~ "SecretGet" and Allowed),
+    Lists=countif(OperationName in~ ("SecretList","SecretListVersions")),
+    Targets=make_set(RequestUri,50), Codes=make_set(HttpStatusCode,10),
+    VaultCount=dcount(_ResourceId), VaultIds=make_set(_ResourceId,25),
+    FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated)
+    by Actor, IP, Window=bin(TimeGenerated,10m)
+| where Requests >= 20 or VaultCount >= 3 or SuccessfulGets > 0
+| order by SuccessfulGets desc, Requests desc
