@@ -25,3 +25,7 @@
 - Added 14 report-specific SOC playbooks, 14 candidate evidence registers and 14 candidate scenario coverage matrices (44 candidate scenarios), synchronized source record line references and report/query manifests.
 - Replaced superseded legacy-only indexes and inventory with the current report index, inventory and quality ledger. Original extraction evidence retained under a current filename; Git history and report URLs preserved.
 - Structure migration is complete, content assurance PARTIAL. No source, parser, synthetic or live validation was newly executed by this migration.
+
+## 2026-11-28 (IST) — Drupal forensic evidence correction
+
+- Reconciled vendor guidance about pre-update evidence preservation and installation-state changes. Updated report, evidence register, manifest, staging hash, inventory and playbook; report line count, indicator source rows and fenced code retained. No new report or validation maturity promotion.

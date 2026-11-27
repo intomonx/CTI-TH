@@ -47,7 +47,7 @@
     {
       "id": "drupal-core-cve-2026-136716",
       "path": "reports/Drupal_Core_CVE-2026-136716_28 NOV 2026.md",
-      "blob": "c51a7f8cfdc04cf5c5422e0dd92e429d4c6c6282",
+      "blob": "ec1f5e3075265d26acb0f7f69b612d20a9587217",
       "prior_blob": "5b9369faca16c28ba80a3667efbdb28faf428ecc",
       "queries": 6,
       "diagrams": 3,
