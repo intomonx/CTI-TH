@@ -1,5 +1,8 @@
 # Azure API Management Classic
 
+**Quality enhancement navigation (28 Nov 2026):** [Dedicated IOC/IOA register](#quality-ioc).
+
+
 **CLOUD SECURITY**  
 **MZK9-GH0 | 25 NOV 2026**  
 Defensive guidance
@@ -784,3 +787,19 @@ Request Microsoft’s per-resource exposure evidence, earliest exploitation date
 | Closure | Log coverage, finding disposition, owner, unresolved gaps and risk acceptance. |
 
 Original PDF diagram artwork: Azure APIM / Key Vault icons adapted from benc-uk/icon-collection; Font Awesome Free. Markdown diagrams use Mermaid.
+
+
+<a name="quality-ioc"></a>
+
+## DEDICATED IOC AND IOA REGISTER — QUALITY ENHANCEMENT
+
+| Type | Indicator / artifact | Evidence classification and scope | Source / date | Confidence / pivot |
+|---|---|---|---|---|
+| Advisory ID | MZK9-GH0 | Provider advisory identifier, not IOC | Original report references; 19–25 Nov 2026 | High as scope identifier; consult tenant Service Health |
+| Management activity | Unexpected APIM administrative caller or secret access | Behavioral lead; original hunts 02–04 | Original report evidence register | Investigate exact asset, caller, operation and time |
+| Identity | Unfamiliar principal or source in downstream identity logs | Behavioral hypothesis | Original hunts 05–08 | Correlate with tenant and key exposure |
+| Credential | Use of superseded key or secret after rotation | Behavioral hypothesis | Original rotation workflow | Escalate confirmed old-key usage; distinguish cached clients |
+
+No publicly validated campaign IP, domain, hash, filename or malicious account is established in the original evidence register. Do not promote secondary feed values or secret material to public IOCs. Use the original inventory, administrative, vault, Entra, gateway and Graph hunts 01–08; collect tenant-specific confirmed caller IDs, source IPs, operations and timestamps through the restricted provider advisory and authorized incident evidence. This addition makes the IOC/IOA location explicit without duplicating or reducing the original 11 KQL blocks.
+
+**Change history:** 28 Nov 2026 IST — added a dedicated indicator register, cross-referencing existing detailed hunts and source limitations. Original evidence, publication date and hunting sections retained.
