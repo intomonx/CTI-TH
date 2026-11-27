@@ -1,245 +1,325 @@
 {
   "report_id": "polinrider-supply-chain",
   "report_path": "PolinRider_Supply-Chain_27 NOV 2026.md",
-  "source_blob_sha": "32621b1b41aec3e1ac3f63563753bdcc7e47c883",
+  "source_blob_sha": "da6bfbeef4f912f8889c681bdaa101491342863c",
+  "prior_report_blob_sha": "32621b1b41aec3e1ac3f63563753bdcc7e47c883",
   "audited_at_ist": "2026-11-28",
   "v2_status": "PARTIAL",
-  "publication_status": "LEGACY_PUBLISHED_NOT_V2_CERTIFIED",
+  "publication_status": "PUBLISHED_V2_STRUCTURE_MIGRATED_REVIEW_PENDING",
   "structural_checks": {
+    "canonical_v2_sections": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23"
+    ],
     "fences": "PASS",
-    "details": "PASS",
-    "explicit_anchors": "PASS",
-    "missing_anchors": [],
-    "canonical_v2_sections": []
+    "original_code_blocks": "PASS",
+    "original_anchors": "PASS",
+    "details": "PASS"
   },
   "inventory": {
     "kql_blocks": 17,
     "mermaid_blocks": 9,
     "source_indicator_rows": 15,
     "indicator_count": null,
-    "indicator_count_reason": "Rows are staging evidence, not deduplicated verified indicators."
+    "indicator_count_reason": "Source rows not deduplicated or source-verified.",
+    "scenario_candidates": 4,
+    "candidate_query_mappings": 4,
+    "verified_scenario_denominator": null
   },
   "query_inventory": [
     {
       "id": "Q001",
       "original_heading": "Hunt 01 | Developer runtime inventory",
       "platform": "Microsoft-Defender-XDR",
-      "platform_basis": "Inferred from recognized table names; verify manually",
       "path": "detections/Microsoft-Defender-XDR/polinrider-supply-chain/Q001.kql",
-      "source_line": 337,
+      "source_line": 277,
+      "section": "07. Exposure assessment and asset inventory",
       "validation_status": "UNASSESSED",
       "deployment_status": "NOT DEPLOYMENT READY",
       "parser": "NOT EXECUTED",
       "synthetic": "NOT EXECUTED",
-      "environment": "NOT EXECUTED"
+      "environment": "NOT EXECUTED",
+      "scenario_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-S01"
+      ]
     },
     {
       "id": "Q002",
       "original_heading": "Hunt 02 | Python to Node.js process lineage",
       "platform": "Microsoft-Defender-XDR",
-      "platform_basis": "Inferred from recognized table names; verify manually",
       "path": "detections/Microsoft-Defender-XDR/polinrider-supply-chain/Q002.kql",
-      "source_line": 375,
+      "source_line": 581,
+      "section": "13. Behavior-based threat hunting",
       "validation_status": "UNASSESSED",
       "deployment_status": "NOT DEPLOYMENT READY",
       "parser": "NOT EXECUTED",
       "synthetic": "NOT EXECUTED",
-      "environment": "NOT EXECUTED"
+      "environment": "NOT EXECUTED",
+      "scenario_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-S02"
+      ]
     },
     {
       "id": "Q003",
       "original_heading": "Hunt 03 | Reported C2 and shared blockchain-service correlation",
       "platform": "Microsoft-Defender-XDR",
-      "platform_basis": "Inferred from recognized table names; verify manually",
       "path": "detections/Microsoft-Defender-XDR/polinrider-supply-chain/Q003.kql",
-      "source_line": 403,
+      "source_line": 487,
+      "section": "12. Indicator-based threat hunting",
       "validation_status": "UNASSESSED",
       "deployment_status": "NOT DEPLOYMENT READY",
       "parser": "NOT EXECUTED",
       "synthetic": "NOT EXECUTED",
-      "environment": "NOT EXECUTED"
+      "environment": "NOT EXECUTED",
+      "scenario_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-S02"
+      ]
     },
     {
       "id": "Q004",
       "original_heading": "Hunt 04 | Loader hashes and suspicious source changes",
       "platform": "Microsoft-Defender-XDR",
-      "platform_basis": "Inferred from recognized table names; verify manually",
       "path": "detections/Microsoft-Defender-XDR/polinrider-supply-chain/Q004.kql",
-      "source_line": 433,
+      "source_line": 516,
+      "section": "12. Indicator-based threat hunting",
       "validation_status": "UNASSESSED",
       "deployment_status": "NOT DEPLOYMENT READY",
       "parser": "NOT EXECUTED",
       "synthetic": "NOT EXECUTED",
-      "environment": "NOT EXECUTED"
+      "environment": "NOT EXECUTED",
+      "scenario_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-S02"
+      ]
     },
     {
       "id": "Q005",
       "original_heading": "Hunt 05 | Force-push and repository audit",
       "platform": "Unclassified",
-      "platform_basis": "Inferred from recognized table names; verify manually",
       "path": "detections/Unclassified/polinrider-supply-chain/Q005.kql",
-      "source_line": 461,
+      "source_line": 608,
+      "section": "13. Behavior-based threat hunting",
       "validation_status": "UNASSESSED",
       "deployment_status": "NOT DEPLOYMENT READY",
       "parser": "NOT EXECUTED",
       "synthetic": "NOT EXECUTED",
-      "environment": "NOT EXECUTED"
+      "environment": "NOT EXECUTED",
+      "scenario_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-S01"
+      ]
     },
     {
       "id": "Q006",
       "original_heading": "Hunt 06 | Push webhook force flag — payload test",
       "platform": "Unclassified",
-      "platform_basis": "Inferred from recognized table names; verify manually",
       "path": "detections/Unclassified/polinrider-supply-chain/Q006.kql",
-      "source_line": 490,
+      "source_line": 636,
+      "section": "13. Behavior-based threat hunting",
       "validation_status": "UNASSESSED",
       "deployment_status": "NOT DEPLOYMENT READY",
       "parser": "NOT EXECUTED",
       "synthetic": "NOT EXECUTED",
-      "environment": "NOT EXECUTED"
+      "environment": "NOT EXECUTED",
+      "scenario_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-S01"
+      ]
     },
     {
       "id": "Q007",
       "original_heading": "Hunt 07 | Rare developer-runtime destinations",
       "platform": "Microsoft-Defender-XDR",
-      "platform_basis": "Inferred from recognized table names; verify manually",
       "path": "detections/Microsoft-Defender-XDR/polinrider-supply-chain/Q007.kql",
-      "source_line": 522,
+      "source_line": 701,
+      "section": "14. Anomaly-based threat hunting",
       "validation_status": "UNASSESSED",
       "deployment_status": "NOT DEPLOYMENT READY",
       "parser": "NOT EXECUTED",
       "synthetic": "NOT EXECUTED",
-      "environment": "NOT EXECUTED"
+      "environment": "NOT EXECUTED",
+      "scenario_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-S02"
+      ]
     },
     {
       "id": "Q008",
       "original_heading": "Hunt 08 | Novel Entra user sign-in sources",
       "platform": "Microsoft-Sentinel",
-      "platform_basis": "Inferred from recognized table names; verify manually",
       "path": "detections/Microsoft-Sentinel/polinrider-supply-chain/Q008.kql",
-      "source_line": 555,
+      "source_line": 739,
+      "section": "15. Identity and downstream resource hunting",
       "validation_status": "UNASSESSED",
       "deployment_status": "NOT DEPLOYMENT READY",
       "parser": "NOT EXECUTED",
       "synthetic": "NOT EXECUTED",
-      "environment": "NOT EXECUTED"
+      "environment": "NOT EXECUTED",
+      "scenario_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-S03"
+      ]
     },
     {
       "id": "Q009",
       "original_heading": "Hunt 09 | Rare service principal sources and credentials",
       "platform": "Microsoft-Sentinel",
-      "platform_basis": "Inferred from recognized table names; verify manually",
       "path": "detections/Microsoft-Sentinel/polinrider-supply-chain/Q009.kql",
-      "source_line": 584,
+      "source_line": 767,
+      "section": "15. Identity and downstream resource hunting",
       "validation_status": "UNASSESSED",
       "deployment_status": "NOT DEPLOYMENT READY",
       "parser": "NOT EXECUTED",
       "synthetic": "NOT EXECUTED",
-      "environment": "NOT EXECUTED"
+      "environment": "NOT EXECUTED",
+      "scenario_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-S03"
+      ]
     },
     {
       "id": "Q010",
       "original_heading": "Hunt 10 | Potential credential-access command lines",
       "platform": "Microsoft-Defender-XDR",
-      "platform_basis": "Inferred from recognized table names; verify manually",
       "path": "detections/Microsoft-Defender-XDR/polinrider-supply-chain/Q010.kql",
-      "source_line": 617,
+      "source_line": 800,
+      "section": "15. Identity and downstream resource hunting",
       "validation_status": "UNASSESSED",
       "deployment_status": "NOT DEPLOYMENT READY",
       "parser": "NOT EXECUTED",
       "synthetic": "NOT EXECUTED",
-      "environment": "NOT EXECUTED"
+      "environment": "NOT EXECUTED",
+      "scenario_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-S03"
+      ]
     },
     {
       "id": "Q011",
       "original_heading": "Hunt 11 | Identity persistence and privilege changes",
       "platform": "Microsoft-Sentinel",
-      "platform_basis": "Inferred from recognized table names; verify manually",
       "path": "detections/Microsoft-Sentinel/polinrider-supply-chain/Q011.kql",
-      "source_line": 644,
+      "source_line": 826,
+      "section": "15. Identity and downstream resource hunting",
       "validation_status": "UNASSESSED",
       "deployment_status": "NOT DEPLOYMENT READY",
       "parser": "NOT EXECUTED",
       "synthetic": "NOT EXECUTED",
-      "environment": "NOT EXECUTED"
+      "environment": "NOT EXECUTED",
+      "scenario_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-S03"
+      ]
     },
     {
       "id": "Q012",
       "original_heading": "Hunt 12 | Remote logons from developer context",
       "platform": "Microsoft-Defender-XDR",
-      "platform_basis": "Inferred from recognized table names; verify manually",
       "path": "detections/Microsoft-Defender-XDR/polinrider-supply-chain/Q012.kql",
-      "source_line": 671,
+      "source_line": 852,
+      "section": "15. Identity and downstream resource hunting",
       "validation_status": "UNASSESSED",
       "deployment_status": "NOT DEPLOYMENT READY",
       "parser": "NOT EXECUTED",
       "synthetic": "NOT EXECUTED",
-      "environment": "NOT EXECUTED"
+      "environment": "NOT EXECUTED",
+      "scenario_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-S03"
+      ]
     },
     {
       "id": "Q013",
       "original_heading": "Hunt 13 | Cloud administrative actions",
       "platform": "Microsoft-Sentinel",
-      "platform_basis": "Inferred from recognized table names; verify manually",
       "path": "detections/Microsoft-Sentinel/polinrider-supply-chain/Q013.kql",
-      "source_line": 705,
+      "source_line": 664,
+      "section": "13. Behavior-based threat hunting",
       "validation_status": "UNASSESSED",
       "deployment_status": "NOT DEPLOYMENT READY",
       "parser": "NOT EXECUTED",
       "synthetic": "NOT EXECUTED",
-      "environment": "NOT EXECUTED"
+      "environment": "NOT EXECUTED",
+      "scenario_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-S04"
+      ]
     },
     {
       "id": "Q014",
       "original_heading": "Hunt 14 | Key Vault access and changes",
       "platform": "Microsoft-Sentinel",
-      "platform_basis": "Inferred from recognized table names; verify manually",
       "path": "detections/Microsoft-Sentinel/polinrider-supply-chain/Q014.kql",
-      "source_line": 733,
+      "source_line": 886,
+      "section": "15. Identity and downstream resource hunting",
       "validation_status": "UNASSESSED",
       "deployment_status": "NOT DEPLOYMENT READY",
       "parser": "NOT EXECUTED",
       "synthetic": "NOT EXECUTED",
-      "environment": "NOT EXECUTED"
+      "environment": "NOT EXECUTED",
+      "scenario_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-S04"
+      ]
     },
     {
       "id": "Q015",
       "original_heading": "Hunt 15 | Blob downloads and potential exfiltration",
       "platform": "Microsoft-Sentinel",
-      "platform_basis": "Inferred from recognized table names; verify manually",
       "path": "detections/Microsoft-Sentinel/polinrider-supply-chain/Q015.kql",
-      "source_line": 761,
+      "source_line": 913,
+      "section": "15. Identity and downstream resource hunting",
       "validation_status": "UNASSESSED",
       "deployment_status": "NOT DEPLOYMENT READY",
       "parser": "NOT EXECUTED",
       "synthetic": "NOT EXECUTED",
-      "environment": "NOT EXECUTED"
+      "environment": "NOT EXECUTED",
+      "scenario_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-S04"
+      ]
     },
     {
       "id": "Q016",
       "original_heading": "Hunt 16 | Post-remediation recurrence",
       "platform": "Microsoft-Defender-XDR",
-      "platform_basis": "Inferred from recognized table names; verify manually",
       "path": "detections/Microsoft-Defender-XDR/polinrider-supply-chain/Q016.kql",
-      "source_line": 790,
+      "source_line": 1042,
+      "section": "20. Post-remediation threat hunting",
       "validation_status": "UNASSESSED",
       "deployment_status": "NOT DEPLOYMENT READY",
       "parser": "NOT EXECUTED",
       "synthetic": "NOT EXECUTED",
-      "environment": "NOT EXECUTED"
+      "environment": "NOT EXECUTED",
+      "scenario_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-S04"
+      ]
     },
     {
       "id": "Q017",
       "original_heading": "POL-H17 | Historical campaign IP matching at the network boundary",
       "platform": "Microsoft-Sentinel",
-      "platform_basis": "Inferred from recognized table names; verify manually",
       "path": "detections/Microsoft-Sentinel/polinrider-supply-chain/Q017.kql",
-      "source_line": 929,
+      "source_line": 543,
+      "section": "12. Indicator-based threat hunting",
       "validation_status": "UNASSESSED",
       "deployment_status": "NOT DEPLOYMENT READY",
       "parser": "NOT EXECUTED",
       "synthetic": "NOT EXECUTED",
-      "environment": "NOT EXECUTED"
+      "environment": "NOT EXECUTED",
+      "scenario_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-S02"
+      ]
     }
   ],
   "quality_gates": {
@@ -247,31 +327,12 @@
     "detection": "PARTIAL",
     "validation": "NOT EXECUTED",
     "documentation": "PARTIAL",
-    "operational": "NOT EXECUTED"
+    "operational": "PARTIAL"
   },
   "blockers": [
-    "Full independent source and indicator-category reconciliation not performed in repository migration.",
-    "Legacy headings not certified against 24-section master template; content-preserving migration and review required.",
-    "Evidence/Scenario/Hunt/Indicator referential integrity and scenario denominator require analyst mapping.",
-    "Individual maturity, parser/schema verification, executed synthetic tests, Mermaid rendering and authorized tenant backtesting not performed.",
-    "Source-row extracts are not normalized IOC/IOA feeds; final schema validation and cross-artifact synchronization pending."
-  ],
-  "source_sections": [
-    "EXECUTIVE BRIEFING / 01",
-    "INCIDENT INTELLIGENCE / 02",
-    "TECHNICAL ARCHITECTURE / 03",
-    "EXPOSURE ASSESSMENT / 04",
-    "ATTACK PATHS AND BLAST RADIUS / 05",
-    "INCIDENT RESPONSE AND CONTAINMENT / 06",
-    "FORENSIC VISIBILITY AND TELEMETRY / 07",
-    "ASSET INVENTORY AND COVERAGE / 08",
-    "DETECTION ENGINEERING / 09",
-    "ANOMALY-BASED THREAT HUNTING / 10",
-    "CREDENTIAL AND IDENTITY THREAT HUNTING / 11",
-    "DOWNSTREAM AND RESOURCE-LEVEL HUNTING / 12",
-    "MITRE ATT&CK MAPPING / 13",
-    "SOC INVESTIGATION AND RESPONSE / 14",
-    "CLOSURE CRITERIA AND REFERENCES / 15",
-    "IOC AND IOA INTELLIGENCE — DIRECT NAVIGATION AND HISTORICAL VALIDITY"
+    "Primary source and indicator-category reconciliation not performed in this migration.",
+    "Evidence IDs and scenario matrix are candidates derived from existing report; independent source evidence and full denominator review required.",
+    "Normalize and validate source IOC/IOA rows, stable individual indicator IDs and exact historical validity.",
+    "Per-hunt 27-field review, ATT&CK verification, parser/schema/synthetic, Mermaid rendering and authorized environment tests pending."
   ]
 }

@@ -1,22 +1,10 @@
-# polinrider-supply-chain — legacy report audit
+# polinrider-supply-chain — v2.0 report review
 
-[Original report](../../PolinRider_Supply-Chain_27%20NOV%202026.md) · [Inventory manifest](manifest.json) · [Indicator source rows](../../indicators/polinrider-supply-chain/source-rows.json)
+[Report](../../PolinRider_Supply-Chain_27%20NOV%202026.md) · [Manifest](manifest.json) · [Scenario coverage](scenario-coverage.csv) · [Candidate evidence](source-evidence.csv) · [Indicator source records](../../indicators/polinrider-supply-chain/source-rows.json) · [SOC playbook](../../playbooks/polinrider-supply-chain.md)
 
-**PARTIAL — not certified against v2.0.** This read-only inventory was produced from Git blob `32621b1b41aec3e1ac3f63563753bdcc7e47c883` on 28 Nov 2026 IST; no source re-research or per-hunt testing occurred.
+24/24 sections present; original code bodies and anchors preserved. **PARTIAL content assurance**; no detection validation or intelligence promotion.
 
-| Item | Result |
-|---|---|
-| KQL code blocks | 17 |
-| Mermaid blocks | 9 |
-| Indicator source table rows (not IOC count) | 15 |
-| Exact v2 heading format | 0/24 |
-| Fences | PASS |
-| Explicit anchors | PASS |
-| Details balance | PASS |
-
-## Query inventory
-
-| ID | Source heading | Platform (inferred) | Review status |
+| Query | Original heading | Inferred platform | Maturity |
 |---|---|---|---|
 | [Q001](../../detections/Microsoft-Defender-XDR/polinrider-supply-chain/Q001.kql) | Hunt 01 / Developer runtime inventory | Microsoft-Defender-XDR | UNASSESSED |
 | [Q002](../../detections/Microsoft-Defender-XDR/polinrider-supply-chain/Q002.kql) | Hunt 02 / Python to Node.js process lineage | Microsoft-Defender-XDR | UNASSESSED |
@@ -36,10 +24,7 @@
 | [Q016](../../detections/Microsoft-Defender-XDR/polinrider-supply-chain/Q016.kql) | Hunt 16 / Post-remediation recurrence | Microsoft-Defender-XDR | UNASSESSED |
 | [Q017](../../detections/Microsoft-Sentinel/polinrider-supply-chain/Q017.kql) | POL-H17 / Historical campaign IP matching at the network boundary | Microsoft-Sentinel | UNASSESSED |
 
-## Outstanding gates
-
-- Full independent source and indicator-category reconciliation not performed in repository migration.
-- Legacy headings not certified against 24-section master template; content-preserving migration and review required.
-- Evidence/Scenario/Hunt/Indicator referential integrity and scenario denominator require analyst mapping.
-- Individual maturity, parser/schema verification, executed synthetic tests, Mermaid rendering and authorized tenant backtesting not performed.
-- Source-row extracts are not normalized IOC/IOA feeds; final schema validation and cross-artifact synchronization pending.
+- Primary source and indicator-category reconciliation not performed in this migration.
+- Evidence IDs and scenario matrix are candidates derived from existing report; independent source evidence and full denominator review required.
+- Normalize and validate source IOC/IOA rows, stable individual indicator IDs and exact historical validity.
+- Per-hunt 27-field review, ATT&CK verification, parser/schema/synthetic, Mermaid rendering and authorized environment tests pending.
