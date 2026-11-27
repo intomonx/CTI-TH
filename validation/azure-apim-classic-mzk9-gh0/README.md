@@ -1,6 +1,6 @@
 # azure-apim-classic-mzk9-gh0 — v2.0 report review
 
-[Report](../../Azure_APIM_Classic_MZK9-GH0_25%20NOV%202026.md) · [Manifest](manifest.json) · [Scenario coverage](scenario-coverage.csv) · [Candidate evidence](source-evidence.csv) · [Indicator source records](../../indicators/azure-apim-classic-mzk9-gh0/source-rows.json) · [SOC playbook](../../playbooks/azure-apim-classic-mzk9-gh0.md)
+[Report](../../reports/Azure_APIM_Classic_MZK9-GH0_25%20NOV%202026.md) · [Manifest](manifest.json) · [Scenario coverage](scenario-coverage.csv) · [Candidate evidence](source-evidence.csv) · [Indicator source records](../../indicators/azure-apim-classic-mzk9-gh0/source-rows.json) · [SOC playbook](../../playbooks/azure-apim-classic-mzk9-gh0.md)
 
 24/24 sections present; original code bodies and anchors preserved. **PARTIAL content assurance**; no detection validation or intelligence promotion.
 

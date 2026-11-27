@@ -1,6 +1,6 @@
 # polinrider-supply-chain — v2.0 report review
 
-[Report](../../PolinRider_Supply-Chain_27%20NOV%202026.md) · [Manifest](manifest.json) · [Scenario coverage](scenario-coverage.csv) · [Candidate evidence](source-evidence.csv) · [Indicator source records](../../indicators/polinrider-supply-chain/source-rows.json) · [SOC playbook](../../playbooks/polinrider-supply-chain.md)
+[Report](../../reports/PolinRider_Supply-Chain_27%20NOV%202026.md) · [Manifest](manifest.json) · [Scenario coverage](scenario-coverage.csv) · [Candidate evidence](source-evidence.csv) · [Indicator source records](../../indicators/polinrider-supply-chain/source-rows.json) · [SOC playbook](../../playbooks/polinrider-supply-chain.md)
 
 24/24 sections present; original code bodies and anchors preserved. **PARTIAL content assurance**; no detection validation or intelligence promotion.
 

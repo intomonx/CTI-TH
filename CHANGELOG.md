@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-28 (IST) — canonical report directory
+
+- Moved all 14 full reports from the root into `reports/` with unchanged filenames, report IDs, publication dates, anchors and code blocks; rebased report-local artifact links.
+- Updated navigation, playbook references, validation manifests, inventory, indicator CSV/JSON source paths and source hashes. Historical commit-pinned evidence URLs remain unchanged.
+- Synchronized master scheduled instructions and strengthened structural QA to reject root-level reports and noncanonical manifest paths. No intelligence or detection validation status was promoted.
+
 ## 2026-11-28 (IST) — v2.0 repository foundation
 
 - Saved master instructions synchronized as a repository reference; added 24-section report template, 27-field hunt template and independent publication quality gate.

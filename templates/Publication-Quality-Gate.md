@@ -7,7 +7,7 @@ Complete independently before release. Values: PASS, FAIL, PARTIAL, NOT EXECUTED
 | Intelligence | Primary sources; claim/Evidence ID; conflicts; exploitation vs compromise; metrics and versions; IOC reconciliation | NOT EXECUTED | Template |
 | Detection | Scenario coverage; product-specific hunts; native/identity/downstream; FP/FN | NOT EXECUTED | Template |
 | Validation | Official schemas; parser; fixtures; edge cases; maturity; readiness | NOT EXECUTED | Template |
-| Documentation | 24 sections; direct navigation; IOC register; references; history; artifacts | NOT EXECUTED | Template |
+| Documentation | 24 sections; canonical reports/ path; no root-level report; synchronized references and source hashes; direct navigation; IOC register; references; history; artifacts | NOT EXECUTED | Template |
 | Operational | SOC actions; safe response; continuity; monitoring; closure | NOT EXECUTED | Template |
 
 ## Publication status

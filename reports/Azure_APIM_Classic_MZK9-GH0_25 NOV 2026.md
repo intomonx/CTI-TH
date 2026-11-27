@@ -46,7 +46,7 @@ Defensive guidance
 | Validation | Historical claims retained; individual exported hunts UNASSESSED pending evidence review |
 
 > [!NOTE]
-> This revision reorganizes existing intelligence without changing the report URL. It does not certify current source completeness or detection readiness. The [report-specific validation manifest](validation/azure-apim-classic-mzk9-gh0/manifest.json), [candidate coverage matrix](validation/azure-apim-classic-mzk9-gh0/scenario-coverage.csv), and [indicator source records](indicators/azure-apim-classic-mzk9-gh0/source-rows.json) track outstanding work.
+> This revision reorganizes existing intelligence without changing the report URL. It does not certify current source completeness or detection readiness. The [report-specific validation manifest](../validation/azure-apim-classic-mzk9-gh0/manifest.json), [candidate coverage matrix](../validation/azure-apim-classic-mzk9-gh0/scenario-coverage.csv), and [indicator source records](../indicators/azure-apim-classic-mzk9-gh0/source-rows.json) track outstanding work.
 
 <a name="v2-01"></a>
 
@@ -121,7 +121,7 @@ flowchart TD
 
 ## 02. Incident chronology and intelligence confidence
 
-The evidence IDs below identify investigation candidates derived from the preceding published revision. Primary-source citations in the preserved sections remain the authority; these new IDs are not claims of independent confirmation. See [evidence candidate register](validation/azure-apim-classic-mzk9-gh0/source-evidence.csv).
+The evidence IDs below identify investigation candidates derived from the preceding published revision. Primary-source citations in the preserved sections remain the authority; these new IDs are not claims of independent confirmation. See [evidence candidate register](../validation/azure-apim-classic-mzk9-gh0/source-evidence.csv).
 
 <a name="section-02"></a>
 
@@ -343,7 +343,7 @@ The following scenario traceability is **candidate-level**, not measured detecti
 | AZURE-APIM-CLASSIC-MZK9-GH0-S02 | AZURE-APIM-CLASSIC-MZK9-GH0-E02 | Potential exposed secret access or change | Q007; Q008 | PARTIAL — candidate query mapping; not validated |
 | AZURE-APIM-CLASSIC-MZK9-GH0-S03 | AZURE-APIM-CLASSIC-MZK9-GH0-E03 | Potential use of downstream service identity or key | Q009; Q010; Q011 | PARTIAL — candidate query mapping; not validated |
 
-[Machine-readable scenario coverage matrix](validation/azure-apim-classic-mzk9-gh0/scenario-coverage.csv).
+[Machine-readable scenario coverage matrix](../validation/azure-apim-classic-mzk9-gh0/scenario-coverage.csv).
 
 ### MITRE ATT&CK mapping (investigation hypotheses)
 
@@ -398,7 +398,7 @@ flowchart TD
 
 ## 10. Dedicated IOC and IOA intelligence register
 
-Existing source-attributed indicators and IOAs are retained below where available. [CSV](indicators/azure-apim-classic-mzk9-gh0/source-rows.csv) and [JSON](indicators/azure-apim-classic-mzk9-gh0/source-rows.json) are source-table staging records, not a normalized verified IOC list or blocklist. Public source-category reconciliation and individual indicator IDs/validity checks remain outstanding. No absent-category assumption is made.
+Existing source-attributed indicators and IOAs are retained below where available. [CSV](../indicators/azure-apim-classic-mzk9-gh0/source-rows.csv) and [JSON](../indicators/azure-apim-classic-mzk9-gh0/source-rows.json) are source-table staging records, not a normalized verified IOC list or blocklist. Public source-category reconciliation and individual indicator IDs/validity checks remain outstanding. No absent-category assumption is made.
 
 <a name="quality-ioc"></a>
 
@@ -489,7 +489,7 @@ Cross-check IP, object ID, app ID, credential version and UTC time against targe
 
 ## 12. Indicator-based threat hunting
 
-Use exact source-attributed and time-scoped IOC matches only where applicable; exposure artifacts are not malicious indicators. See [indicator register](#v2-10) and [query inventory](validation/azure-apim-classic-mzk9-gh0/README.md). Unmapped/unsupported matches remain an explicit review gap.
+Use exact source-attributed and time-scoped IOC matches only where applicable; exposure artifacts are not malicious indicators. See [indicator register](#v2-10) and [query inventory](../validation/azure-apim-classic-mzk9-gh0/README.md). Unmapped/unsupported matches remain an explicit review gap.
 
 <a name="v2-13"></a>
 
@@ -745,13 +745,13 @@ Review read/write operations against directory, mail, files and other resources 
 
 ## 16. Product-native forensic investigation
 
-Use product-supported audit/configuration and approved read-only collection; do not invent native schemas or assume endpoint sensor availability. Where procedure details remain incomplete, see [validation manifest](validation/azure-apim-classic-mzk9-gh0/manifest.json).
+Use product-supported audit/configuration and approved read-only collection; do not invent native schemas or assume endpoint sensor availability. Where procedure details remain incomplete, see [validation manifest](../validation/azure-apim-classic-mzk9-gh0/manifest.json).
 
 <a name="v2-17"></a>
 
 ## 17. Detection engineering
 
-The [query inventory](validation/azure-apim-classic-mzk9-gh0/README.md) links the existing KQL files. Historical hunts are not scheduled analytics or custom detections until event identifiers, entity mappings, ingestion latency, tuning and deployment evidence are reviewed. The 27-field hunt specification is not certified merely by this reorganization.
+The [query inventory](../validation/azure-apim-classic-mzk9-gh0/README.md) links the existing KQL files. Historical hunts are not scheduled analytics or custom detections until event identifiers, entity mappings, ingestion latency, tuning and deployment evidence are reviewed. The 27-field hunt specification is not certified merely by this reorganization.
 
 ### Implementation notes
 
@@ -824,7 +824,7 @@ Use historical queries for retrospective hunting; for scheduled rules, begin wit
 
 ## 18. SOC triage and investigation playbook
 
-Use the [report-specific investigation playbook](playbooks/azure-apim-classic-mzk9-gh0.md) as a triage navigation aid and consult the source-specific response procedures. Severity and escalation depend on corroborated local evidence, safety and continuity.
+Use the [report-specific investigation playbook](../playbooks/azure-apim-classic-mzk9-gh0.md) as a triage navigation aid and consult the source-specific response procedures. Severity and escalation depend on corroborated local evidence, safety and continuity.
 
 ### Escalation criteria
 
@@ -918,7 +918,7 @@ Review recurrence and configuration/trust integrity after remediation. Use appli
 
 ## 21. Detection testing and validation
 
-**Validation state:** No parser, synthetic, Mermaid rendering, authorized tenant backtest or deployment performed during this migration. The [per-report manifest](validation/azure-apim-classic-mzk9-gh0/manifest.json) records exact code inventory and outstanding checks. Historical validation statements below retain their original scope. No maturity promotion is made.
+**Validation state:** No parser, synthetic, Mermaid rendering, authorized tenant backtest or deployment performed during this migration. The [per-report manifest](../validation/azure-apim-classic-mzk9-gh0/manifest.json) records exact code inventory and outstanding checks. Historical validation statements below retain their original scope. No maturity promotion is made.
 
 <a name="v2-22"></a>
 
@@ -952,7 +952,7 @@ Original PDF diagram artwork: Azure APIM / Key Vault icons adapted from benc-uk/
 
 ## 23. References and unresolved intelligence gaps
 
-**Revision history:** 28 November 2026 IST — reorganized existing content into the 24-section v2.0 structure; preserved original report URL, source references, diagrams and query bodies. Source reconciliation, normalized verified indicators, individual hunt validation and full coverage review remain PARTIAL. See [migration and quality ledger](validation/Report-Quality-Ledger.md).
+**Revision history:** 28 November 2026 IST — reorganized existing content into the 24-section v2.0 structure; preserved original report URL, source references, diagrams and query bodies. Source reconciliation, normalized verified indicators, individual hunt validation and full coverage review remain PARTIAL. See [migration and quality ledger](../validation/Report-Quality-Ledger.md).
 
 <a name="section-15"></a>
 

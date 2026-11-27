@@ -48,7 +48,7 @@ Defensive guidance | Intelligence cutoff: 27 November 2026 (UTC)
 | Validation | Historical claims retained; individual exported hunts UNASSESSED pending evidence review |
 
 > [!NOTE]
-> This revision reorganizes existing intelligence without changing the report URL. It does not certify current source completeness or detection readiness. The [report-specific validation manifest](validation/polinrider-supply-chain/manifest.json), [candidate coverage matrix](validation/polinrider-supply-chain/scenario-coverage.csv), and [indicator source records](indicators/polinrider-supply-chain/source-rows.json) track outstanding work.
+> This revision reorganizes existing intelligence without changing the report URL. It does not certify current source completeness or detection readiness. The [report-specific validation manifest](../validation/polinrider-supply-chain/manifest.json), [candidate coverage matrix](../validation/polinrider-supply-chain/scenario-coverage.csv), and [indicator source records](../indicators/polinrider-supply-chain/source-rows.json) track outstanding work.
 
 <a name="v2-01"></a>
 
@@ -115,7 +115,7 @@ node_repos -.-> node_repo
 
 ## 02. Incident chronology and intelligence confidence
 
-The evidence IDs below identify investigation candidates derived from the preceding published revision. Primary-source citations in the preserved sections remain the authority; these new IDs are not claims of independent confirmation. See [evidence candidate register](validation/polinrider-supply-chain/source-evidence.csv).
+The evidence IDs below identify investigation candidates derived from the preceding published revision. Primary-source citations in the preserved sections remain the authority; these new IDs are not claims of independent confirmation. See [evidence candidate register](../validation/polinrider-supply-chain/source-evidence.csv).
 
 <a name="section-02"></a>
 
@@ -312,7 +312,7 @@ The following scenario traceability is **candidate-level**, not measured detecti
 | POLINRIDER-SUPPLY-CHAIN-S03 | POLINRIDER-SUPPLY-CHAIN-E03 | Potential credential or privilege misuse | Q008; Q009; Q010; Q011; Q012 | PARTIAL — candidate query mapping; not validated |
 | POLINRIDER-SUPPLY-CHAIN-S04 | POLINRIDER-SUPPLY-CHAIN-E04 | Potential downstream cloud access or recurrence | Q013; Q014; Q015; Q016 | PARTIAL — candidate query mapping; not validated |
 
-[Machine-readable scenario coverage matrix](validation/polinrider-supply-chain/scenario-coverage.csv).
+[Machine-readable scenario coverage matrix](../validation/polinrider-supply-chain/scenario-coverage.csv).
 
 <a name="section-05"></a>
 
@@ -391,7 +391,7 @@ Assess PolinRider developer and CI supply-chain exposure dependencies, condition
 
 ## 10. Dedicated IOC and IOA intelligence register
 
-Existing source-attributed indicators and IOAs are retained below where available. [CSV](indicators/polinrider-supply-chain/source-rows.csv) and [JSON](indicators/polinrider-supply-chain/source-rows.json) are source-table staging records, not a normalized verified IOC list or blocklist. Public source-category reconciliation and individual indicator IDs/validity checks remain outstanding. No absent-category assumption is made.
+Existing source-attributed indicators and IOAs are retained below where available. [CSV](../indicators/polinrider-supply-chain/source-rows.csv) and [JSON](../indicators/polinrider-supply-chain/source-rows.json) are source-table staging records, not a normalized verified IOC list or blocklist. Public source-category reconciliation and individual indicator IDs/validity checks remain outstanding. No absent-category assumption is made.
 
 ### Indicators of compromise — source register [1]
 
@@ -473,7 +473,7 @@ node_soc --> node_case["Incident timeline and evidence gaps"]
 
 ## 12. Indicator-based threat hunting
 
-Use exact source-attributed and time-scoped IOC matches only where applicable; exposure artifacts are not malicious indicators. See [indicator register](#v2-10) and [query inventory](validation/polinrider-supply-chain/README.md). Unmapped/unsupported matches remain an explicit review gap.
+Use exact source-attributed and time-scoped IOC matches only where applicable; exposure artifacts are not malicious indicators. See [indicator register](#v2-10) and [query inventory](../validation/polinrider-supply-chain/README.md). Unmapped/unsupported matches remain an explicit review gap.
 
 ### Hunt 03 | Reported C2 and shared blockchain-service correlation
 
@@ -933,13 +933,13 @@ StorageBlobLogs
 
 ## 16. Product-native forensic investigation
 
-Use product-supported audit/configuration and approved read-only collection; do not invent native schemas or assume endpoint sensor availability. Where procedure details remain incomplete, see [validation manifest](validation/polinrider-supply-chain/manifest.json).
+Use product-supported audit/configuration and approved read-only collection; do not invent native schemas or assume endpoint sensor availability. Where procedure details remain incomplete, see [validation manifest](../validation/polinrider-supply-chain/manifest.json).
 
 <a name="v2-17"></a>
 
 ## 17. Detection engineering
 
-The [query inventory](validation/polinrider-supply-chain/README.md) links the existing KQL files. Historical hunts are not scheduled analytics or custom detections until event identifiers, entity mappings, ingestion latency, tuning and deployment evidence are reviewed. The 27-field hunt specification is not certified merely by this reorganization.
+The [query inventory](../validation/polinrider-supply-chain/README.md) links the existing KQL files. Historical hunts are not scheduled analytics or custom detections until event identifiers, entity mappings, ingestion latency, tuning and deployment evidence are reviewed. The 27-field hunt specification is not certified merely by this reorganization.
 
 <a name="section-09"></a>
 
@@ -949,7 +949,7 @@ The [query inventory](validation/polinrider-supply-chain/README.md) links the ex
 
 ## 18. SOC triage and investigation playbook
 
-Use the [report-specific investigation playbook](playbooks/polinrider-supply-chain.md) as a triage navigation aid and consult the source-specific response procedures. Severity and escalation depend on corroborated local evidence, safety and continuity.
+Use the [report-specific investigation playbook](../playbooks/polinrider-supply-chain.md) as a triage navigation aid and consult the source-specific response procedures. Severity and escalation depend on corroborated local evidence, safety and continuity.
 
 <a name="section-14"></a>
 
@@ -1063,7 +1063,7 @@ union
 
 ## 21. Detection testing and validation
 
-**Validation state:** No parser, synthetic, Mermaid rendering, authorized tenant backtest or deployment performed during this migration. The [per-report manifest](validation/polinrider-supply-chain/manifest.json) records exact code inventory and outstanding checks. Historical validation statements below retain their original scope. No maturity promotion is made.
+**Validation state:** No parser, synthetic, Mermaid rendering, authorized tenant backtest or deployment performed during this migration. The [per-report manifest](../validation/polinrider-supply-chain/manifest.json) records exact code inventory and outstanding checks. Historical validation statements below retain their original scope. No maturity promotion is made.
 
 ### Validation record
 
@@ -1096,7 +1096,7 @@ Closure requires actual affected-asset disposition, trusted recovery, incident e
 
 ## 23. References and unresolved intelligence gaps
 
-**Revision history:** 28 November 2026 IST — reorganized existing content into the 24-section v2.0 structure; preserved original report URL, source references, diagrams and query bodies. Source reconciliation, normalized verified indicators, individual hunt validation and full coverage review remain PARTIAL. See [migration and quality ledger](validation/Report-Quality-Ledger.md).
+**Revision history:** 28 November 2026 IST — reorganized existing content into the 24-section v2.0 structure; preserved original report URL, source references, diagrams and query bodies. Source reconciliation, normalized verified indicators, individual hunt validation and full coverage review remain PARTIAL. See [migration and quality ledger](../validation/Report-Quality-Ledger.md).
 
 ### Source register — 22 references
 

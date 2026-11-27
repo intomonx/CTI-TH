@@ -1,7 +1,7 @@
 # CTI report — unified v2.0 template
 
 > [!IMPORTANT]
-> Template only. Remove instructional text and supply source-backed content. Unknown or not applicable requires rationale. Do not publish placeholders as reviewed intelligence.
+> Template only. Publish the completed report in `reports/`, never the root. Use relative links to supporting artifact folders (`../validation/`, `../indicators/`, `../playbooks/`, `../detections/`). Remove instructional text and supply source-backed content. Unknown or not applicable requires rationale. Do not publish placeholders as reviewed intelligence.
 
 ## Navigation
 

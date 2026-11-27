@@ -1,7 +1,7 @@
 {
   "report_id": "polinrider-supply-chain",
-  "report_path": "PolinRider_Supply-Chain_27 NOV 2026.md",
-  "source_blob_sha": "da6bfbeef4f912f8889c681bdaa101491342863c",
+  "report_path": "reports/PolinRider_Supply-Chain_27 NOV 2026.md",
+  "source_blob_sha": "4aea355615b1a6fcf60366e6f5ebb98bb3d75dba",
   "prior_report_blob_sha": "32621b1b41aec3e1ac3f63563753bdcc7e47c883",
   "audited_at_ist": "2026-11-28",
   "v2_status": "PARTIAL",

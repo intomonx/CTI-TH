@@ -1,7 +1,7 @@
 {
   "report_id": "azure-apim-classic-mzk9-gh0",
-  "report_path": "Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
-  "source_blob_sha": "6cbc3c284e267cd50915dd2d8191d7f0c90e61f7",
+  "report_path": "reports/Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
+  "source_blob_sha": "56992fa1dc5b47056d8e2c1dbd1fa052bcb37568",
   "prior_report_blob_sha": "ad9e35193ca4474ca6a7a198720f7517fb0c6b4f",
   "audited_at_ist": "2026-11-28",
   "v2_status": "PARTIAL",

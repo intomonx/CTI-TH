@@ -1,13 +1,13 @@
 {
   "report_id": "azure-apim-classic-mzk9-gh0",
-  "source_blob_sha": "6cbc3c284e267cd50915dd2d8191d7f0c90e61f7",
-  "source_report": "Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
+  "source_blob_sha": "56992fa1dc5b47056d8e2c1dbd1fa052bcb37568",
+  "source_report": "reports/Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
   "status": "STAGING_ONLY_NOT_REVERIFIED",
   "limitations": "Selected source-table rows, not normalized unique or independently verified malicious IOC records.",
   "rows": [
     {
       "row_id": "ROW-001",
-      "report_path": "Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
+      "report_path": "reports/Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
       "source_section": "DEDICATED IOC AND IOA REGISTER",
       "source_line": "409",
       "table_id": "TABLE-1",
@@ -17,7 +17,7 @@
     },
     {
       "row_id": "ROW-002",
-      "report_path": "Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
+      "report_path": "reports/Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
       "source_section": "DEDICATED IOC AND IOA REGISTER",
       "source_line": "410",
       "table_id": "TABLE-1",
@@ -27,7 +27,7 @@
     },
     {
       "row_id": "ROW-003",
-      "report_path": "Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
+      "report_path": "reports/Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
       "source_section": "DEDICATED IOC AND IOA REGISTER",
       "source_line": "411",
       "table_id": "TABLE-1",
@@ -37,7 +37,7 @@
     },
     {
       "row_id": "ROW-004",
-      "report_path": "Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
+      "report_path": "reports/Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
       "source_section": "DEDICATED IOC AND IOA REGISTER",
       "source_line": "412",
       "table_id": "TABLE-1",

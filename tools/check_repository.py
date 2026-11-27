@@ -12,6 +12,9 @@ def read(p):
 def git_blob(p):
     b = p.read_bytes()
     return hashlib.sha1(f"blob {len(b)}\0".encode() + b).hexdigest()
+for p in ROOT.glob("*.md"):
+    if p.name not in {"README.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "LICENSE.md", "CODE_OF_CONDUCT.md", "AGENTS.md"}:
+        fail(f"{p.relative_to(ROOT)}: unexpected root Markdown; reports belong in reports/")
 for p in ROOT.rglob("*.md"):
     if ".git" in p.parts:
         continue
@@ -37,6 +40,8 @@ for p in (ROOT / "validation").glob("*/manifest.json"):
     try:
         d = json.loads(read(p))
         report = ROOT / d["report_path"]
+        if report.parent != ROOT / "reports":
+            fail(f"{p.relative_to(ROOT)}: report path must be directly under reports/")
         if not report.is_file():
             fail(f"{p.relative_to(ROOT)}: report missing")
             continue
@@ -95,10 +100,27 @@ for p in (ROOT / "indicators").glob("*/source-rows.json"):
         if len({r["row_id"] for r in rows}) != len(rows):
             fail(f"{p.relative_to(ROOT)}: duplicate source-row ID")
         report = ROOT / d["source_report"]
+        if report.parent != ROOT / "reports":
+            fail(f"{p.relative_to(ROOT)}: source report path must be directly under reports/")
         if not report.is_file() or git_blob(report) != d["source_blob_sha"]:
             fail(f"{p.relative_to(ROOT)}: source report changed; reconcile indicator staging")
     except (KeyError, TypeError, ValueError, OSError) as exc:
         fail(f"{p.relative_to(ROOT)}: invalid source row pair: {exc}")
+try:
+    inventory = json.loads(read(ROOT / "validation" / "report-inventory.json"))
+    entries = inventory["report_inventory"]
+    paths = [r["path"] for r in entries]
+    if len(paths) != len(set(paths)) or inventory["report_count"] != len(paths):
+        fail("report inventory count or uniqueness mismatch")
+    actual = {str(p.relative_to(ROOT).as_posix()) for p in (ROOT / "reports").glob("*.md") if p.name not in {"README.md", "index.md"}}
+    if set(paths) != actual:
+        fail("report inventory differs from canonical reports/ files")
+    for r in entries:
+        path = ROOT / r["path"]
+        if not path.is_file() or git_blob(path) != r["blob"]:
+            fail(f"inventory: stale path or blob {r['path']}")
+except (KeyError, TypeError, ValueError, OSError) as exc:
+    fail(f"invalid report inventory: {exc}")
 print("Structural QA only; no intelligence, KQL parser, Mermaid rendering, synthetic or tenant tests performed.")
 for error in errors:
     print("FAIL:", error)
