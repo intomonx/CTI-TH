@@ -1,8 +1,8 @@
 {
   "snapshot_ist": "2026-11-28",
-  "status": "STRUCTURE_MIGRATED_CONTENT_REVIEW_PARTIAL",
-  "report_count": 14,
-  "kql_blocks": 108,
+  "status": "LEGACY_REVIEW_PARTIAL_WITH_NEW_INTELLIGENCE_REVIEWED_REPORT",
+  "report_count": 15,
+  "kql_blocks": 113,
   "source_rows": 133,
   "report_inventory": [
     {
@@ -186,6 +186,19 @@
       "scenario_candidates": 3,
       "scenario_candidate_mappings": 3,
       "status": "PARTIAL"
+    },
+    {
+      "id": "wp-rocket-cve-2026-125812",
+      "path": "reports/WP_Rocket_CVE-2026-125812_28 NOV 2026.md",
+      "blob": "75c9b6e8b027cdaa2f08398e973c8760fdea50b7",
+      "prior_blob": null,
+      "queries": 5,
+      "diagrams": 3,
+      "rows": 23,
+      "sections": 24,
+      "scenario_candidates": 5,
+      "scenario_candidate_mappings": 5,
+      "status": "INTELLIGENCE REVIEWED"
     }
   ]
 }

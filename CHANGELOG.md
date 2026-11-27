@@ -35,3 +35,7 @@
 ## 2026-11-28 (IST) — Drupal forensic evidence correction
 
 - Reconciled vendor guidance about pre-update evidence preservation and installation-state changes. Updated report, evidence register, manifest, staging hash, inventory and playbook; report line count, indicator source rows and fenced code retained. No new report or validation maturity promotion.
+
+## 2026-11-28 (IST) — WP Rocket CVE-2026-125812
+
+- Added a 24-section intelligence-reviewed report, 10 suspicious historical source IPs and 13 contextual/behavior/exposure records, five KQL and five native hunts, coverage, evidence, fixtures and playbook. V1 review only; direct KEV check unavailable; no production readiness.
