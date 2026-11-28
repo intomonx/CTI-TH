@@ -1979,7 +1979,7 @@
       "path": "drafts/reports/Microsoft_SharePoint_application_integrity_CVE-2026-65660_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "7caf320ec983dd632dee3a45f72716a033d10b66",
+      "current_blob": "4c45e6bb8f32a81f9ecb2398d5e485ff023d8f72",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL",
@@ -1993,9 +1993,15 @@
         "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.",
         "Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.",
         "Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.",
-        "Business continuity objectives, evidence custody and the final observation period require service-owner agreement."
+        "Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+        "Revision 2: conditional KQL design; full independent intelligence, applicability/coverage and runtime verification pending."
       ],
-      "fixes_applied": [],
+      "fixes_applied": [
+        {
+          "rev": "2",
+          "summary": "Five documented-schema KQL investigations, three mapped scenarios, contextual indicators and synchronized artifacts; no certification."
+        }
+      ],
       "blockers": [
         "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.",
         "Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.",
@@ -2003,7 +2009,7 @@
         "Business continuity objectives, evidence custody and the final observation period require service-owner agreement."
       ],
       "attempts": 0,
-      "next_action": "Independent evidence and gate review for exact draft blob 7caf320ec983dd632dee3a45f72716a033d10b66"
+      "next_action": "INDEPENDENT RE-VERIFY revision 2; source reconciliation and actual KQL validation."
     },
     {
       "report_id": "f5-big-ip-apm-oauth-policy-cve-2026-94127",
@@ -2568,7 +2574,7 @@
       "path": "drafts/reports/Microsoft_SQL_Server_internal_processing_CVE-2019-1068_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "8a43619202f7952bd64e1b152e09946891c1eb05",
+      "current_blob": "ca79ac7c70de19cce85247aca33e68c1e64b3fc3",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL",
@@ -2582,9 +2588,15 @@
         "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.",
         "Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.",
         "Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.",
-        "Business continuity objectives, evidence custody and the final observation period require service-owner agreement."
+        "Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+        "Revision 2: conditional KQL design; full independent intelligence, applicability/coverage and runtime verification pending."
       ],
-      "fixes_applied": [],
+      "fixes_applied": [
+        {
+          "rev": "2",
+          "summary": "Five documented-schema KQL investigations, three mapped scenarios, contextual indicators and synchronized artifacts; no certification."
+        }
+      ],
       "blockers": [
         "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.",
         "Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.",
@@ -2592,7 +2604,7 @@
         "Business continuity objectives, evidence custody and the final observation period require service-owner agreement."
       ],
       "attempts": 0,
-      "next_action": "Independent evidence and gate review for exact draft blob 8a43619202f7952bd64e1b152e09946891c1eb05"
+      "next_action": "INDEPENDENT RE-VERIFY revision 2; source reconciliation and actual KQL validation."
     },
     {
       "report_id": "gitea-repository-hook-integrity-cve-2026-60004",
