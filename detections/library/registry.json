@@ -1,0 +1,34 @@
+{
+  "schema_version": "3.0",
+  "groups": [
+    {
+      "id": "HUNT-NET-NOVEL-SOURCE-1",
+      "version": "1.0.0",
+      "canonical_path": "detections/library/network/novel-source-v1.kql",
+      "git_blob_sha": "ac113bf9b57db3efe43ca45c2e5cb4bb4923d8aa",
+      "compatibility_exports": [
+        "detections/Microsoft-Sentinel/cisco-expressway-cve-2026-76466/Q001.kql",
+        "detections/Microsoft-Sentinel/monai-label-cve-2026-133968/Q001.kql",
+        "detections/Microsoft-Sentinel/n-able-mailassure-cve-2026-134624/Q001.kql",
+        "detections/Microsoft-Sentinel/sap-netweaver-cve-2025-42884/Q001.kql",
+        "detections/Microsoft-Sentinel/vmware-vcenter-cve-2026-123890/Q001.kql"
+      ],
+      "status": "UNASSESSED",
+      "limitations": "Historical generic network novelty query; documentation-only asset placeholder, no execution or product-specific exploitation proof. Do not deploy unchanged. Distinct output aliases preserved; semantic equivalence not certified."
+    },
+    {
+      "id": "HUNT-NET-NOVEL-SOURCE-2",
+      "version": "1.0.0",
+      "canonical_path": "detections/library/network/novel-source-v2.kql",
+      "git_blob_sha": "bb7bab8837c170438fda54d4406000a90e2a7f55",
+      "compatibility_exports": [
+        "detections/Microsoft-Sentinel/danfoss-ak-sm-800a-cve-2023-25915/Q001.kql",
+        "detections/Microsoft-Sentinel/idunno-anticsrf-cve-2026-131914/Q001.kql",
+        "detections/Microsoft-Sentinel/juniper-session-smart-cve-2026-103406/Q001.kql",
+        "detections/Microsoft-Sentinel/xen-orchestra-cve-2026-133469/Q001.kql"
+      ],
+      "status": "UNASSESSED",
+      "limitations": "Historical generic network novelty query; documentation-only asset placeholder, no execution or product-specific exploitation proof. Do not deploy unchanged. Distinct output aliases preserved; semantic equivalence not certified."
+    }
+  ]
+}

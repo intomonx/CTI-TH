@@ -1,0 +1,172 @@
+{
+  "version": "3.0",
+  "reports": [
+    {
+      "id": "azure-apim-classic-mzk9-gh0",
+      "path": "reports/Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
+      "cves": [],
+      "status": "PARTIAL",
+      "aliases": [],
+      "alias_review": "PENDING where not explicitly known"
+    },
+    {
+      "id": "cisco-expressway-cve-2026-76466",
+      "path": "reports/Cisco_Expressway_CVE-2026-76466_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-76466"
+      ],
+      "status": "PARTIAL",
+      "aliases": [],
+      "alias_review": "PENDING where not explicitly known"
+    },
+    {
+      "id": "danfoss-ak-sm-800a-cve-2023-25915",
+      "path": "reports/Danfoss_AK-SM_800A_CVE-2023-25915_28 NOV 2026.md",
+      "cves": [
+        "CVE-2023-25915"
+      ],
+      "status": "PARTIAL",
+      "aliases": [],
+      "alias_review": "PENDING where not explicitly known"
+    },
+    {
+      "id": "drupal-core-cve-2026-136716",
+      "path": "reports/Drupal_Core_CVE-2026-136716_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-136716",
+        "CVE-2026-132165"
+      ],
+      "status": "PARTIAL",
+      "aliases": [],
+      "alias_review": "PENDING where not explicitly known"
+    },
+    {
+      "id": "idunno-anticsrf-cve-2026-131914",
+      "path": "reports/Idunno_AntiCsrf_CVE-2026-131914_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-131914"
+      ],
+      "status": "PARTIAL",
+      "aliases": [],
+      "alias_review": "PENDING where not explicitly known"
+    },
+    {
+      "id": "juniper-session-smart-cve-2026-103406",
+      "path": "reports/Juniper_Session_Smart_CVE-2026-103406_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-103406"
+      ],
+      "status": "PARTIAL",
+      "aliases": [],
+      "alias_review": "PENDING where not explicitly known"
+    },
+    {
+      "id": "monai-label-cve-2026-133968",
+      "path": "reports/MONAI_Label_CVE-2026-133968_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-133968"
+      ],
+      "status": "PARTIAL",
+      "aliases": [],
+      "alias_review": "PENDING where not explicitly known"
+    },
+    {
+      "id": "mitel-micollab-cve-2026-133323",
+      "path": "reports/Mitel_MiCollab_CVE-2026-133323_27 NOV 2026.md",
+      "cves": [
+        "CVE-2026-133323"
+      ],
+      "status": "PARTIAL",
+      "aliases": [],
+      "alias_review": "PENDING where not explicitly known"
+    },
+    {
+      "id": "n-able-mailassure-cve-2026-134624",
+      "path": "reports/N-able_MailAssure_CVE-2026-134624_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-134624"
+      ],
+      "status": "PARTIAL",
+      "aliases": [],
+      "alias_review": "PENDING where not explicitly known"
+    },
+    {
+      "id": "optimizely-web-experimentation-cve-2026-132224",
+      "path": "reports/Optimizely_Web_Experimentation_CVE-2026-132224_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-132224"
+      ],
+      "status": "PARTIAL",
+      "aliases": [],
+      "alias_review": "PENDING where not explicitly known"
+    },
+    {
+      "id": "polinrider-supply-chain",
+      "path": "reports/PolinRider_Supply-Chain_27 NOV 2026.md",
+      "cves": [],
+      "status": "PARTIAL",
+      "aliases": [],
+      "alias_review": "PENDING where not explicitly known"
+    },
+    {
+      "id": "sap-netweaver-cve-2025-42884",
+      "path": "reports/SAP_NetWeaver_Enterprise_Portal_CVE-2025-42884_28 NOV 2026.md",
+      "cves": [
+        "CVE-2025-42884"
+      ],
+      "status": "PARTIAL",
+      "aliases": [],
+      "alias_review": "PENDING where not explicitly known"
+    },
+    {
+      "id": "vmware-vcenter-cve-2026-123890",
+      "path": "reports/VMware_vCenter_CVE-2026-123890_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-123890"
+      ],
+      "status": "PARTIAL",
+      "aliases": [],
+      "alias_review": "PENDING where not explicitly known"
+    },
+    {
+      "id": "xen-orchestra-cve-2026-133469",
+      "path": "reports/Xen_Orchestra_CVE-2026-133469_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-133469"
+      ],
+      "status": "PARTIAL",
+      "aliases": [],
+      "alias_review": "PENDING where not explicitly known"
+    },
+    {
+      "id": "wp-rocket-cve-2026-125812",
+      "path": "reports/WP_Rocket_CVE-2026-125812_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-125812"
+      ],
+      "status": "INTELLIGENCE REVIEWED",
+      "aliases": [],
+      "alias_review": "PENDING where not explicitly known"
+    },
+    {
+      "id": "traefik-cve-2026-137481",
+      "path": "reports/Traefik_CVE-2026-137481_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-137481"
+      ],
+      "status": "INTELLIGENCE REVIEWED",
+      "aliases": [],
+      "alias_review": "PENDING where not explicitly known"
+    },
+    {
+      "id": "apache-http-server-cve-2026-119618",
+      "path": "reports/Apache_HTTP_Server_CVE-2026-119618_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-119618"
+      ],
+      "status": "INTELLIGENCE REVIEWED",
+      "aliases": [],
+      "alias_review": "PENDING where not explicitly known"
+    }
+  ]
+}

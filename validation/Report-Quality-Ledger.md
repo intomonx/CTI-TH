@@ -43,3 +43,6 @@
 
 ### 2026-11-28 — Apache HTTP Server CVE-2026-119618
 - [Report](../reports/Apache_HTTP_Server_CVE-2026-119618_28%20NOV%202026.md); Intelligence Reviewed, 24 sections, six 27-field investigations (2 KQL / 4 native), V1 only. 10 contextual/exposure/behavioral records; no verified malicious literal IOC. CSA-reported exploitation; current KEV not verified. Six scenarios mapped, all partial; parser, Mermaid renderer, fixture and tenant checks not executed. Artifact integrity verification follows publication.
+
+### 2026-11-28 — v3.0 foundation migration
+- Two exact duplicate query groups mapped to shared definitions; existing report and query bytes retained. Policy synchronized and navigation simplified. No new report quota credit or intelligence/detection maturity upgrade. See [migration status](v3-migration.md).

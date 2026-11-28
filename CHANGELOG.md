@@ -46,3 +46,7 @@
 
 ### 2026-11-28 — Apache HTTP Server
 - Added apache-http-server-cve-2026-119618, with evidence, indicator register, scoped hunts, fixture specifications, validation manifest and playbook. V1 manual review; no executed detections or production readiness.
+
+## 2026-11-28 — v3.0 repository foundation
+
+- Synchronize saved v3 master policy, simplify root navigation, introduce canonical detection registry and persistent identity/candidate state. Preserve all report and compatibility export paths. No new intelligence publication or validation certification.
