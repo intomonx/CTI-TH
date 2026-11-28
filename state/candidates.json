@@ -360,73 +360,101 @@
     },
     {
       "id": "redcap-cve-2026-90817",
-      "product": "REDCap",
+      "product": "Research Electronic Data Capture (REDCap)",
       "cves": [
         "CVE-2026-90817"
       ],
       "aliases": [],
-      "priority": "P2",
+      "priority": "P1",
       "rank": 15,
       "source_urls": [
         "https://strikecyber.com/radar/month/2026-11/",
-        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4334cb5"
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4334cb5",
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/90xxx/CVE-2026-90817.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-90817",
+        "https://ccts.uic.edu/wp-content/uploads/sites/569/2020/03/redcap-terms-of-use.pdf"
       ],
       "source_date": "2026-11-18",
-      "evidence_hashes": [],
-      "state": "DISCOVERED",
-      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Find authoritative vendor/CNA evidence and verify KEV via alternate primary source; no private patient data.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/90xxx/CVE-2026-90817.json",
+          "sha256": "7e46e5f3f11f195e51638619b928d12d420456008d7f6fb91f285a372bdc9551"
+        }
+      ],
+      "state": "DRAFTED",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 5ed70309d0845e4ab637e124de4a49f81ccbbba5",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "drafts/reports/REDCap_CVE-2026-90817_28 NOV 2026.md"
     },
     {
       "id": "apache-axis-cve-2026-90436",
-      "product": "Apache Axis",
+      "product": "Axis",
       "cves": [
         "CVE-2026-90436"
       ],
       "aliases": [],
-      "priority": "P2",
+      "priority": "P1",
       "rank": 16,
       "source_urls": [
         "https://strikecyber.com/radar/month/2026-11/",
-        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4334cb5"
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4334cb5",
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/90xxx/CVE-2026-90436.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-90436",
+        "https://www.suse.com/security/cve/CVE-2026-90436.html"
       ],
       "source_date": "2026-11-18",
-      "evidence_hashes": [],
-      "state": "DISCOVERED",
-      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Find authoritative advisory and affected supported versions; verify KEV through alternate source.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/90xxx/CVE-2026-90436.json",
+          "sha256": "baeeb726c46480e1438f952861825c17b5e74c7e03cbc5f4cd9c78ff375cd5f1"
+        }
+      ],
+      "state": "DRAFTED",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 9af1592664d04f63780484bc238e43ca27140939",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "drafts/reports/Apache_Axis_1.x_CVE-2026-90436_28 NOV 2026.md"
     },
     {
       "id": "puppet-cve-2026-115731",
-      "product": "Puppet Enterprise/OpenVox",
+      "product": "Puppet Enterprise",
       "cves": [
         "CVE-2026-115731"
       ],
       "aliases": [],
-      "priority": "P2",
+      "priority": "P1",
       "rank": 17,
       "source_urls": [
         "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4332383",
         "https://access.redhat.com/security/cve/cve-2026-115731",
-        "https://portal.perforce.com/s/feed/0D5Qi00001kB3W7KAK"
+        "https://portal.perforce.com/s/feed/0D5Qi00001kB3W7KAK",
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/115xxx/CVE-2026-115731.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-115731",
+        "https://www.puppet.com/products/puppet-enterprise/whats-new",
+        "https://help.puppet.com/core/current/content/puppetcore/report.htm"
       ],
       "source_date": "2026-11-17",
-      "evidence_hashes": [],
-      "state": "DISCOVERED",
-      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Verify primary bulletin and upstream scope, management-plane trust and downstream node investigations.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/115xxx/CVE-2026-115731.json",
+          "sha256": "35c73de29eef71c80fc9a5398f5918f6b8113b52486f50cf262e041cc55caa28"
+        }
+      ],
+      "state": "DRAFTED",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 2072f0b3c48488e1ac3315ec6b3d522df1713fec",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "drafts/reports/Puppet_Enterprise_CVE-2026-115731_28 NOV 2026.md"
     },
     {
       "id": "chromium-cve-2026-125350",

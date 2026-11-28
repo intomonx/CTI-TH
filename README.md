@@ -28,4 +28,4 @@ The v3 migration is incremental. Existing report and query URLs are retained. Ex
 
 [Changelog](CHANGELOG.md)
 
-Latest research draft: [IBM Aspera Faspex CVE-2026-123218](drafts/reports/IBM_Aspera_Faspex_CVE-2026-123218_28%20NOV%202026.md) — V0; independent review pending. See the draft index for all drafts.
+Latest research drafts are listed in the [draft index](drafts/index.md), together with their validation status.

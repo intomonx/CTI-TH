@@ -78,14 +78,18 @@ for p in (ROOT / "validation").glob("*/manifest.json"):
                 evidence = list(csv.DictReader(f))
             scenario_ids = [r["scenario_id"] for r in scenarios]
             evidence_ids = [r["evidence_id"] for r in evidence]
+            native_ids = [hunt["id"] for hunt in d.get("native_hunts", [])]
+            if len(native_ids) != len(set(native_ids)) or qids.intersection(native_ids):
+                fail(f"{p.relative_to(ROOT)}: duplicate native or query hunt ID")
+            available_hunts = qids.union(native_ids)
             if len(scenario_ids) != len(set(scenario_ids)) or len(evidence_ids) != len(set(evidence_ids)):
                 fail(f"{p.relative_to(ROOT)}: duplicate candidate scenario/evidence ID")
             for r in scenarios:
                 if r["evidence_id"] not in evidence_ids:
                     fail(f"{p.relative_to(ROOT)}: unknown candidate evidence ID")
                 for hunt_id in filter(None, r["hunt_id"].split("; ")):
-                    if hunt_id not in qids:
-                        fail(f"{p.relative_to(ROOT)}: unknown candidate query ID {hunt_id}")
+                    if hunt_id not in available_hunts:
+                        fail(f"{p.relative_to(ROOT)}: unknown candidate hunt ID {hunt_id}")
             for hunt in d["query_inventory"]:
                 if any(s not in scenario_ids for s in hunt.get("scenario_ids", [])):
                     fail(f"{p.relative_to(ROOT)}: unknown candidate scenario link")

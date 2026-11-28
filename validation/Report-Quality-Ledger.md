@@ -57,3 +57,9 @@
 - [1password-backend-incident-nov-2026](../drafts/reports/1Password_Backend_Security_Incident_28%20NOV%202026.md) — RESEARCH DRAFT; 24 sections, 3 native V0 hunts, 1 V0 visibility query, 3 behavioral hypotheses, 4 scenarios. Publisher Draft Floor PASS; five higher-tier gates PARTIAL; independent review pending.
 
 - [ibm-aspera-cve-2026-123218](../drafts/reports/IBM_Aspera_Faspex_CVE-2026-123218_28%20NOV%202026.md) — RESEARCH DRAFT; 24 sections, 5 native V0 hunts, 1 exposure and 4 behavioral hypothesis records, 5 candidate scenarios, no verified malicious atomic IOCs. Publisher Draft Floor PASS; five gates PARTIAL; independent review pending.
+
+- [redcap-cve-2026-90817](../drafts/reports/REDCap_CVE-2026-90817_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](redcap-cve-2026-90817/manifest.json). Independent review pending.
+
+- [apache-axis-cve-2026-90436](../drafts/reports/Apache_Axis_1.x_CVE-2026-90436_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](apache-axis-cve-2026-90436/manifest.json). Independent review pending.
+
+- [puppet-cve-2026-115731](../drafts/reports/Puppet_Enterprise_CVE-2026-115731_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](puppet-cve-2026-115731/manifest.json). Independent review pending.

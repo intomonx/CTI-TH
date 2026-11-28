@@ -315,6 +315,45 @@
       ],
       "reserved_path": "reports/IBM_Aspera_Faspex_CVE-2026-123218_28 NOV 2026.md",
       "alias_review": "29 report bodies checked for CVE and product; no match"
+    },
+    {
+      "id": "redcap-cve-2026-90817",
+      "path": "drafts/reports/REDCap_CVE-2026-90817_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-90817"
+      ],
+      "aliases": [
+        "Research Electronic Data Capture (REDCap)"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/REDCap_CVE-2026-90817_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "apache-axis-cve-2026-90436",
+      "path": "drafts/reports/Apache_Axis_1.x_CVE-2026-90436_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-90436"
+      ],
+      "aliases": [
+        "Axis"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Apache_Axis_1.x_CVE-2026-90436_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "puppet-cve-2026-115731",
+      "path": "drafts/reports/Puppet_Enterprise_CVE-2026-115731_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-115731"
+      ],
+      "aliases": [
+        "Puppet Enterprise"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Puppet_Enterprise_CVE-2026-115731_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
     }
   ]
 }

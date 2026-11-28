@@ -1,9 +1,9 @@
 {
   "snapshot_ist": "2026-11-28",
   "status": "MIXED_LEGACY_REVIEW_AND_PROVISIONAL_PUBLICATIONS",
-  "report_count": 30,
+  "report_count": 33,
   "kql_blocks": 118,
-  "source_rows": 188,
+  "source_rows": 191,
   "report_inventory": [
     {
       "id": "azure-apim-classic-mzk9-gh0",
@@ -396,6 +396,45 @@
       "sections": 24,
       "scenario_candidates": 5,
       "scenario_candidate_mappings": 5,
+      "status": "RESEARCH DRAFT"
+    },
+    {
+      "id": "redcap-cve-2026-90817",
+      "path": "drafts/reports/REDCap_CVE-2026-90817_28 NOV 2026.md",
+      "blob": "5ed70309d0845e4ab637e124de4a49f81ccbbba5",
+      "prior_blob": null,
+      "queries": 0,
+      "diagrams": 1,
+      "rows": 1,
+      "sections": 24,
+      "scenario_candidates": 2,
+      "scenario_candidate_mappings": 2,
+      "status": "RESEARCH DRAFT"
+    },
+    {
+      "id": "apache-axis-cve-2026-90436",
+      "path": "drafts/reports/Apache_Axis_1.x_CVE-2026-90436_28 NOV 2026.md",
+      "blob": "9af1592664d04f63780484bc238e43ca27140939",
+      "prior_blob": null,
+      "queries": 0,
+      "diagrams": 1,
+      "rows": 1,
+      "sections": 24,
+      "scenario_candidates": 2,
+      "scenario_candidate_mappings": 2,
+      "status": "RESEARCH DRAFT"
+    },
+    {
+      "id": "puppet-cve-2026-115731",
+      "path": "drafts/reports/Puppet_Enterprise_CVE-2026-115731_28 NOV 2026.md",
+      "blob": "2072f0b3c48488e1ac3315ec6b3d522df1713fec",
+      "prior_blob": null,
+      "queries": 0,
+      "diagrams": 1,
+      "rows": 1,
+      "sections": 24,
+      "scenario_candidates": 2,
+      "scenario_candidate_mappings": 2,
       "status": "RESEARCH DRAFT"
     }
   ]

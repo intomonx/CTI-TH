@@ -9,3 +9,9 @@ Research drafts and provisional reports are not independently certified. This in
 - [1Password backend and source-control security incident — November 2026](reports/1Password_Backend_Security_Incident_28%20NOV%202026.md) — 28 Nov 2026 IST; V0, independent review pending.
 
 - [IBM Aspera Faspex — CVE-2026-123218 authorization bypass](reports/IBM_Aspera_Faspex_CVE-2026-123218_28%20NOV%202026.md) — 28 Nov 2026 IST; five native V0 investigations, independent review pending.
+
+- [REDCap — CVE-2026-90817](reports/REDCap_CVE-2026-90817_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Apache Axis 1.x — CVE-2026-90436](reports/Apache_Axis_1.x_CVE-2026-90436_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Puppet Enterprise — CVE-2026-115731](reports/Puppet_Enterprise_CVE-2026-115731_28%20NOV%202026.md) — Research Draft, two native V0 investigations.

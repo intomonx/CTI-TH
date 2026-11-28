@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-28 (IST) — Defensive research drafts
+
+- [REDCap — CVE-2026-90817](drafts/reports/REDCap_CVE-2026-90817_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Apache Axis 1.x — CVE-2026-90436](drafts/reports/Apache_Axis_1.x_CVE-2026-90436_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Puppet Enterprise — CVE-2026-115731](drafts/reports/Puppet_Enterprise_CVE-2026-115731_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+
 ## 2026-11-28 (IST) — v4.1 ten-report execution target (user-approved)
 
 - User requested ten new reports every run and alignment of the scheduler and repository after any shortfall. Exactly ten distinct eligible reports independently confirmed on main is the success target and ceiling; every shortfall is NOT MET with actual attempted alternatives, blockers and checkpoints. Replaced the fixed 50/40/10 allocation with new-publication-first capacity until the target is met or reasonable alternatives are exhausted or materially blocked, followed by remediation and maintenance.
