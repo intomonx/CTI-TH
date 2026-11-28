@@ -18,8 +18,9 @@
         "Actual parser, semantic schema, benign positive/negative/edge and native fixture execution absent",
         "Independent reviewer approval absent"
       ],
-      "next_action": "Continue staged rev 2; CISA KEV addition confirmed via official 2026-11-18 bulletin; reconcile current KEV fields/NVD/CWE/EPSS. Complete S2–S4 coverage, execute real test engines, then hand off exact revision to verifier.",
-      "staged_report_blob": "fd2f8469d31201bad67b777ef3e674ee41f1dde6"
+      "next_action": "Continue staged rev 2; CISA KEV addition confirmed via official 2026-11-18 bulletin; reconcile current KEV fields/NVD/CWE/EPSS. Complete S2–S4 coverage, execute real test engines, then hand off exact revision to verifier. Read scoped static checkpoint; it does not substitute for original QA or independent verification. PR #2 semantic pilot is ready for review; obtain actual CI evidence before relying on it.",
+      "staged_report_blob": "fd2f8469d31201bad67b777ef3e674ee41f1dde6",
+      "static_checkpoint": "validation/synology-cve-2024-10441/staged-static-checkpoint.json"
     }
   ]
 }
