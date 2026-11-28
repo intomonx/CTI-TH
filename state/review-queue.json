@@ -19,15 +19,30 @@
         "Actual parser, semantic schema, positive/negative/edge and native fixture execution absent; no-cost policy disables Actions and emulator",
         "Independent reviewer approval absent"
       ],
-      "next_action": "Resume rev 3, not rev 2. Four KQL exports including Q003 Syslog and Q004 downstream DeviceFileEvents are synchronized and read back. Complete remaining applicable scenario design, canonical artifacts, available no-cost QA and independent review. Do not treat rev 2 static checks or retired emulator harness as rev 3 test evidence. Use state/remediation-worklist.json for next report when a bounded item is blocked; never request paid infrastructure, GitHub Actions or emulator.",
+      "next_action": "Resume rev 3, not rev 2. Four KQL exports including Q003 Syslog and Q004 downstream DeviceFileEvents are synchronized and read back. Complete remaining applicable scenario design, canonical artifacts, available no-cost QA and independent review. Do not treat rev 2 static checks or retired emulator harness as rev 3 test evidence. Use state/remediation-worklist.json for next report when a bounded item is blocked; never request paid infrastructure, GitHub Actions or emulator. PR #3 closed without merge at user request; retain branch, continue permitted remediation there, do not reopen until a complete eligible review revision exists.",
       "staged_report_blob": "a0ce9202fb6349003c0770a1073abf7a554d96c2",
       "retired_fixture_harness": {
         "path": "tests/synology-cve-2024-10441/kusto-fixture-runner.mjs",
         "blob": "52759b07bc37bd85b13b18bf6285a6d419b484b6",
         "note": "Historical optional harness; emulator disabled; no execution claim"
       },
-      "historical_static_checkpoint": "validation/synology-cve-2024-10441/staged-static-checkpoint.json"
+      "historical_static_checkpoint": "validation/synology-cve-2024-10441/staged-static-checkpoint.json",
+      "pull_request": {
+        "number": 3,
+        "state": "closed",
+        "merged": false,
+        "head": "874fdfbe24edfac35ca9c58d10780b99743005a9",
+        "disposition": "User-directed closure of incomplete PR; preserve branch for authoring; do not reopen until eligible for review."
+      }
     }
   ],
-  "backlog_worklist": "state/remediation-worklist.json"
+  "backlog_worklist": "state/remediation-worklist.json",
+  "retired_validation_pilot": {
+    "pull_request": 2,
+    "state": "closed",
+    "merged": false,
+    "branch": "review/kql-parser-ci-pilot",
+    "head": "55d2d5e05d5b5ca250a306d2d884cfb3c6af4792",
+    "disposition": "Unvalidated pilot retired; no Actions/emulator dependency; retain history only, no merge or automatic reopening."
+  }
 }
