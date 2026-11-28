@@ -1,0 +1,3 @@
+# Canonical intelligence — v3 pilot
+
+The Apache record is a lossless report-content pilot, not a fresh intelligence review. It preserves 24 Markdown sections, six 27-field hunts, evidence, scenarios, playbook and fixtures while normalizing the indicator export. The canonical record is the editable source for its generated views. Run python3 tools/generate_reports.py to check, or --write to regenerate; review diff and update manifest report hash deliberately for a substantive report revision. Historical report text and exact KQL remain intact. Migrate other reports only with equivalence and independent evidence review. No production validation implied.

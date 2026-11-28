@@ -125,4 +125,7 @@ print("Structural QA only; no intelligence, KQL parser, Mermaid rendering, synth
 for error in errors:
     print("FAIL:", error)
 print(f"{len(errors)} structural error(s)")
-sys.exit(bool(errors))
+if errors:
+    sys.exit(1)
+import subprocess
+sys.exit(subprocess.call([sys.executable, str(ROOT / "tools" / "check_v3.py")]))

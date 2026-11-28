@@ -7,3 +7,7 @@ The [structural workflow](../.github/workflows/cti-structural-qa.yml) uses read-
 For migrated reports, structural checks enforce ordered 00–23 sections, v2 navigation anchors and candidate scenario/evidence/query ID integrity. Passing these checks does not establish full source reconciliation or the 27-field hunt review.
 
 Canonical layout checks reject unexpected root Markdown, noncanonical manifest/source paths, and inventory path/hash drift.
+
+## v3 canonical generation
+
+Run `python3 tools/generate_reports.py` to compare all canonical views byte-for-byte. `--write` regenerates only registered report artifacts. Run `python3 tools/check_repository.py` for legacy structural and v3 data checks. The v3 checker implements the currently used schema keyword subset, checks reviewed indicator CSV/JSON and references, pilot hunt validation, canonical generation and shared-query equivalence. It is not a general JSON Schema implementation, parser, detection test, source review or environment validation. Legacy staging records are not certified. No live execution.
