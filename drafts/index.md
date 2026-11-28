@@ -89,3 +89,13 @@ Research drafts and provisional reports are not independently certified. This in
 - [Microsoft SharePoint application integrity — CVE-2026-65660](reports/Microsoft_SharePoint_application_integrity_CVE-2026-65660_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
 
 - [F5 BIG-IP APM OAuth policy — CVE-2026-94127](reports/F5_BIG-IP_APM_OAuth_policy_CVE-2026-94127_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Zyxel GS1900 switch management — CVE-2026-7273](reports/Zyxel_GS1900_switch_management_CVE-2026-7273_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Google Pixel cellular modem — CVE-2026-58704](reports/Google_Pixel_cellular_modem_CVE-2026-58704_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Cisco Identity Services Engine API authorization — CVE-2026-76460](reports/Cisco_Identity_Services_Engine_API_authorization_CVE-2026-76460_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Acronis Backup hosting plugins — CVE-2026-87886](reports/Acronis_Backup_hosting_plugins_CVE-2026-87886_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [ConnectWise ScreenConnect client consent — CVE-2026-84869](reports/ConnectWise_ScreenConnect_client_consent_CVE-2026-84869_28%20NOV%202026.md) — Research Draft, two native V0 investigations.

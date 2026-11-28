@@ -137,3 +137,13 @@
 - [microsoft-sharepoint-application-integrity-cve-2026-65660](../drafts/reports/Microsoft_SharePoint_application_integrity_CVE-2026-65660_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](microsoft-sharepoint-application-integrity-cve-2026-65660/manifest.json). Independent review pending.
 
 - [f5-big-ip-apm-oauth-policy-cve-2026-94127](../drafts/reports/F5_BIG-IP_APM_OAuth_policy_CVE-2026-94127_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](f5-big-ip-apm-oauth-policy-cve-2026-94127/manifest.json). Independent review pending.
+
+- [zyxel-gs1900-switch-management-cve-2026-7273](../drafts/reports/Zyxel_GS1900_switch_management_CVE-2026-7273_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](zyxel-gs1900-switch-management-cve-2026-7273/manifest.json). Independent review pending.
+
+- [google-pixel-cellular-modem-cve-2026-58704](../drafts/reports/Google_Pixel_cellular_modem_CVE-2026-58704_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](google-pixel-cellular-modem-cve-2026-58704/manifest.json). Independent review pending.
+
+- [cisco-identity-services-engine-api-authorization-cve-2026-76460](../drafts/reports/Cisco_Identity_Services_Engine_API_authorization_CVE-2026-76460_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](cisco-identity-services-engine-api-authorization-cve-2026-76460/manifest.json). Independent review pending.
+
+- [acronis-backup-hosting-plugins-cve-2026-87886](../drafts/reports/Acronis_Backup_hosting_plugins_CVE-2026-87886_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](acronis-backup-hosting-plugins-cve-2026-87886/manifest.json). Independent review pending.
+
+- [connectwise-screenconnect-client-consent-cve-2026-84869](../drafts/reports/ConnectWise_ScreenConnect_client_consent_CVE-2026-84869_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](connectwise-screenconnect-client-consent-cve-2026-84869/manifest.json). Independent review pending.

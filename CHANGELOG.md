@@ -2,6 +2,14 @@
 
 ## 2026-11-28 (IST) — Defensive research drafts
 
+- [Zyxel GS1900 switch management — CVE-2026-7273](drafts/reports/Zyxel_GS1900_switch_management_CVE-2026-7273_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Google Pixel cellular modem — CVE-2026-58704](drafts/reports/Google_Pixel_cellular_modem_CVE-2026-58704_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Cisco Identity Services Engine API authorization — CVE-2026-76460](drafts/reports/Cisco_Identity_Services_Engine_API_authorization_CVE-2026-76460_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Acronis Backup hosting plugins — CVE-2026-87886](drafts/reports/Acronis_Backup_hosting_plugins_CVE-2026-87886_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [ConnectWise ScreenConnect client consent — CVE-2026-84869](drafts/reports/ConnectWise_ScreenConnect_client_consent_CVE-2026-84869_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+
+## 2026-11-28 (IST) — Defensive research drafts
+
 - [FortiMail appliance file handling — CVE-2026-104286](drafts/reports/FortiMail_appliance_file_handling_CVE-2026-104286_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Cisco Catalyst SD-WAN Manager session trust — CVE-2026-76504](drafts/reports/Cisco_Catalyst_SD-WAN_Manager_session_trust_CVE-2026-76504_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [MikroTik RouterOS SSH authorization — CVE-2026-67279](drafts/reports/MikroTik_RouterOS_SSH_authorization_CVE-2026-67279_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
