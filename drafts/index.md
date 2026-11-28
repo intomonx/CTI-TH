@@ -129,3 +129,13 @@ Research drafts and provisional reports are not independently certified. This in
 - [Gitea repository hook integrity — CVE-2026-60004](reports/Gitea_repository_hook_integrity_CVE-2026-60004_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
 
 - [Oracle HTTP and WebLogic proxy integration — CVE-2026-21962](reports/Oracle_HTTP_and_WebLogic_proxy_integration_CVE-2026-21962_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Zimbra Collaboration SNMP integration — CVE-2026-73570](reports/Zimbra_Collaboration_SNMP_integration_CVE-2026-73570_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [TrueConf Server communications service — CVE-2026-72530](reports/TrueConf_Server_communications_service_CVE-2026-72530_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [MLflow webhook destination trust — CVE-2026-64849](reports/MLflow_webhook_destination_trust_CVE-2026-64849_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Windows IKE service extensions — CVE-2026-33824](reports/Windows_IKE_service_extensions_CVE-2026-33824_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Ray developer dashboard trust — CVE-2025-62593](reports/Ray_developer_dashboard_trust_CVE-2025-62593_28%20NOV%202026.md) — Research Draft, two native V0 investigations.

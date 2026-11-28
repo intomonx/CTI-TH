@@ -2649,6 +2649,161 @@
       ],
       "attempts": 0,
       "next_action": "Independent evidence and gate review for exact draft blob ad6d2108f9d45c05cea3d4b0fb1238846bca36d9"
+    },
+    {
+      "report_id": "zimbra-collaboration-snmp-integration-cve-2026-73570",
+      "path": "drafts/reports/Zimbra_Collaboration_SNMP_integration_CVE-2026-73570_28 NOV 2026.md",
+      "status_at_queue": "RESEARCH DRAFT",
+      "revision_hash_verified": null,
+      "current_blob": "45d01a36fefc3d271480fda42f9f0eb5a3b84992",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "PARTIAL",
+        "detection": "PARTIAL",
+        "validation": "NOT EXECUTED",
+        "documentation": "PARTIAL",
+        "operational": "PARTIAL",
+        "draft_floor": "PASS (publisher floor only)"
+      },
+      "open_gaps": [
+        "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.",
+        "Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.",
+        "Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.",
+        "Business continuity objectives, evidence custody and the final observation period require service-owner agreement."
+      ],
+      "fixes_applied": [],
+      "blockers": [
+        "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.",
+        "Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.",
+        "Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.",
+        "Business continuity objectives, evidence custody and the final observation period require service-owner agreement."
+      ],
+      "attempts": 0,
+      "next_action": "Independent evidence and gate review for exact draft blob 45d01a36fefc3d271480fda42f9f0eb5a3b84992"
+    },
+    {
+      "report_id": "trueconf-server-communications-service-cve-2026-72530",
+      "path": "drafts/reports/TrueConf_Server_communications_service_CVE-2026-72530_28 NOV 2026.md",
+      "status_at_queue": "RESEARCH DRAFT",
+      "revision_hash_verified": null,
+      "current_blob": "9b358cdce33d7ac6d403c0a8ee55641e8cad9f67",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "PARTIAL",
+        "detection": "PARTIAL",
+        "validation": "NOT EXECUTED",
+        "documentation": "PARTIAL",
+        "operational": "PARTIAL",
+        "draft_floor": "PASS (publisher floor only)"
+      },
+      "open_gaps": [
+        "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.",
+        "Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.",
+        "Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.",
+        "Business continuity objectives, evidence custody and the final observation period require service-owner agreement."
+      ],
+      "fixes_applied": [],
+      "blockers": [
+        "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.",
+        "Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.",
+        "Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.",
+        "Business continuity objectives, evidence custody and the final observation period require service-owner agreement."
+      ],
+      "attempts": 0,
+      "next_action": "Independent evidence and gate review for exact draft blob 9b358cdce33d7ac6d403c0a8ee55641e8cad9f67"
+    },
+    {
+      "report_id": "mlflow-webhook-destination-trust-cve-2026-64849",
+      "path": "drafts/reports/MLflow_webhook_destination_trust_CVE-2026-64849_28 NOV 2026.md",
+      "status_at_queue": "RESEARCH DRAFT",
+      "revision_hash_verified": null,
+      "current_blob": "4dc2b603bd5559b3bb93075f2b04d3e51291b64d",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "PARTIAL",
+        "detection": "PARTIAL",
+        "validation": "NOT EXECUTED",
+        "documentation": "PARTIAL",
+        "operational": "PARTIAL",
+        "draft_floor": "PASS (publisher floor only)"
+      },
+      "open_gaps": [
+        "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.",
+        "Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.",
+        "Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.",
+        "Business continuity objectives, evidence custody and the final observation period require service-owner agreement."
+      ],
+      "fixes_applied": [],
+      "blockers": [
+        "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.",
+        "Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.",
+        "Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.",
+        "Business continuity objectives, evidence custody and the final observation period require service-owner agreement."
+      ],
+      "attempts": 0,
+      "next_action": "Independent evidence and gate review for exact draft blob 4dc2b603bd5559b3bb93075f2b04d3e51291b64d"
+    },
+    {
+      "report_id": "windows-ike-service-extensions-cve-2026-33824",
+      "path": "drafts/reports/Windows_IKE_service_extensions_CVE-2026-33824_28 NOV 2026.md",
+      "status_at_queue": "RESEARCH DRAFT",
+      "revision_hash_verified": null,
+      "current_blob": "cf7066ce54988fd79ad3cf72e77303ac08f337ef",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "PARTIAL",
+        "detection": "PARTIAL",
+        "validation": "NOT EXECUTED",
+        "documentation": "PARTIAL",
+        "operational": "PARTIAL",
+        "draft_floor": "PASS (publisher floor only)"
+      },
+      "open_gaps": [
+        "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.",
+        "Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.",
+        "Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.",
+        "Business continuity objectives, evidence custody and the final observation period require service-owner agreement."
+      ],
+      "fixes_applied": [],
+      "blockers": [
+        "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.",
+        "Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.",
+        "Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.",
+        "Business continuity objectives, evidence custody and the final observation period require service-owner agreement."
+      ],
+      "attempts": 0,
+      "next_action": "Independent evidence and gate review for exact draft blob cf7066ce54988fd79ad3cf72e77303ac08f337ef"
+    },
+    {
+      "report_id": "ray-developer-dashboard-trust-cve-2025-62593",
+      "path": "drafts/reports/Ray_developer_dashboard_trust_CVE-2025-62593_28 NOV 2026.md",
+      "status_at_queue": "RESEARCH DRAFT",
+      "revision_hash_verified": null,
+      "current_blob": "9ea24942630f8dcb2506e55856ea735e9b4f54aa",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "PARTIAL",
+        "detection": "PARTIAL",
+        "validation": "NOT EXECUTED",
+        "documentation": "PARTIAL",
+        "operational": "PARTIAL",
+        "draft_floor": "PASS (publisher floor only)"
+      },
+      "open_gaps": [
+        "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.",
+        "Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.",
+        "Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.",
+        "Business continuity objectives, evidence custody and the final observation period require service-owner agreement."
+      ],
+      "fixes_applied": [],
+      "blockers": [
+        "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.",
+        "Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.",
+        "Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.",
+        "Business continuity objectives, evidence custody and the final observation period require service-owner agreement."
+      ],
+      "attempts": 0,
+      "next_action": "Independent evidence and gate review for exact draft blob 9ea24942630f8dcb2506e55856ea735e9b4f54aa"
     }
   ]
 }

@@ -1095,6 +1095,71 @@
       "status": "RESEARCH DRAFT",
       "reserved_path": "reports/Oracle_HTTP_and_WebLogic_proxy_integration_CVE-2026-21962_28 NOV 2026.md",
       "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "zimbra-collaboration-snmp-integration-cve-2026-73570",
+      "path": "drafts/reports/Zimbra_Collaboration_SNMP_integration_CVE-2026-73570_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-73570"
+      ],
+      "aliases": [
+        "Zimbra Collaboration Suite (ZCS)"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Zimbra_Collaboration_SNMP_integration_CVE-2026-73570_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "trueconf-server-communications-service-cve-2026-72530",
+      "path": "drafts/reports/TrueConf_Server_communications_service_CVE-2026-72530_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-72530"
+      ],
+      "aliases": [
+        "Server"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/TrueConf_Server_communications_service_CVE-2026-72530_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "mlflow-webhook-destination-trust-cve-2026-64849",
+      "path": "drafts/reports/MLflow_webhook_destination_trust_CVE-2026-64849_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-64849"
+      ],
+      "aliases": [
+        "MLflow"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/MLflow_webhook_destination_trust_CVE-2026-64849_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "windows-ike-service-extensions-cve-2026-33824",
+      "path": "drafts/reports/Windows_IKE_service_extensions_CVE-2026-33824_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-33824"
+      ],
+      "aliases": [
+        "Internet Key Exchange (IKE) Service Extensions"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Windows_IKE_service_extensions_CVE-2026-33824_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "ray-developer-dashboard-trust-cve-2025-62593",
+      "path": "drafts/reports/Ray_developer_dashboard_trust_CVE-2025-62593_28 NOV 2026.md",
+      "cves": [
+        "CVE-2025-62593"
+      ],
+      "aliases": [
+        "Ray"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Ray_developer_dashboard_trust_CVE-2025-62593_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
     }
   ]
 }

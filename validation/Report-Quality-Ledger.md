@@ -177,3 +177,13 @@
 - [gitea-repository-hook-integrity-cve-2026-60004](../drafts/reports/Gitea_repository_hook_integrity_CVE-2026-60004_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](gitea-repository-hook-integrity-cve-2026-60004/manifest.json). Independent review pending.
 
 - [oracle-http-and-weblogic-proxy-integration-cve-2026-21962](../drafts/reports/Oracle_HTTP_and_WebLogic_proxy_integration_CVE-2026-21962_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](oracle-http-and-weblogic-proxy-integration-cve-2026-21962/manifest.json). Independent review pending.
+
+- [zimbra-collaboration-snmp-integration-cve-2026-73570](../drafts/reports/Zimbra_Collaboration_SNMP_integration_CVE-2026-73570_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](zimbra-collaboration-snmp-integration-cve-2026-73570/manifest.json). Independent review pending.
+
+- [trueconf-server-communications-service-cve-2026-72530](../drafts/reports/TrueConf_Server_communications_service_CVE-2026-72530_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](trueconf-server-communications-service-cve-2026-72530/manifest.json). Independent review pending.
+
+- [mlflow-webhook-destination-trust-cve-2026-64849](../drafts/reports/MLflow_webhook_destination_trust_CVE-2026-64849_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](mlflow-webhook-destination-trust-cve-2026-64849/manifest.json). Independent review pending.
+
+- [windows-ike-service-extensions-cve-2026-33824](../drafts/reports/Windows_IKE_service_extensions_CVE-2026-33824_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](windows-ike-service-extensions-cve-2026-33824/manifest.json). Independent review pending.
+
+- [ray-developer-dashboard-trust-cve-2025-62593](../drafts/reports/Ray_developer_dashboard_trust_CVE-2025-62593_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](ray-developer-dashboard-trust-cve-2025-62593/manifest.json). Independent review pending.

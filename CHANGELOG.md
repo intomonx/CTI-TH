@@ -2,6 +2,14 @@
 
 ## 2026-11-28 (IST) — Defensive research drafts
 
+- [Zimbra Collaboration SNMP integration — CVE-2026-73570](drafts/reports/Zimbra_Collaboration_SNMP_integration_CVE-2026-73570_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [TrueConf Server communications service — CVE-2026-72530](drafts/reports/TrueConf_Server_communications_service_CVE-2026-72530_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [MLflow webhook destination trust — CVE-2026-64849](drafts/reports/MLflow_webhook_destination_trust_CVE-2026-64849_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Windows IKE service extensions — CVE-2026-33824](drafts/reports/Windows_IKE_service_extensions_CVE-2026-33824_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Ray developer dashboard trust — CVE-2025-62593](drafts/reports/Ray_developer_dashboard_trust_CVE-2025-62593_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+
+## 2026-11-28 (IST) — Defensive research drafts
+
 - [Linux libuser account database integrity — CVE-2015-3246](drafts/reports/Linux_libuser_account_database_integrity_CVE-2015-3246_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Red Hat ABRT privileged crash handling — CVE-2015-5287](drafts/reports/Red_Hat_ABRT_privileged_crash_handling_CVE-2015-5287_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Microsoft SQL Server internal processing — CVE-2019-1068](drafts/reports/Microsoft_SQL_Server_internal_processing_CVE-2019-1068_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.

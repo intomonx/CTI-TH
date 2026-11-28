@@ -2166,6 +2166,145 @@
       "next_action": "Independently verify ad6d2108f9d45c05cea3d4b0fb1238846bca36d9",
       "retry_status": "PENDING",
       "publication_reference": "drafts/reports/Oracle_HTTP_and_WebLogic_proxy_integration_CVE-2026-21962_28 NOV 2026.md"
+    },
+    {
+      "id": "zimbra-collaboration-snmp-integration-cve-2026-73570",
+      "product": "Zimbra Collaboration Suite (ZCS)",
+      "cves": [
+        "CVE-2026-73570"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/73xxx/CVE-2026-73570.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-73570",
+        "https://wiki.zimbra.com/wiki/Zimbra_Security_Advisories"
+      ],
+      "source_date": "2026-08-21",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/73xxx/CVE-2026-73570.json",
+          "sha256": "d65b4ea2fa989d381d2932746b67641ff1b40cc523dfc78f7c023401e582b707"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 45d01a36fefc3d271480fda42f9f0eb5a3b84992",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Zimbra_Collaboration_SNMP_integration_CVE-2026-73570_28 NOV 2026.md"
+    },
+    {
+      "id": "trueconf-server-communications-service-cve-2026-72530",
+      "product": "Server",
+      "cves": [
+        "CVE-2026-72530"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/72xxx/CVE-2026-72530.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-72530",
+        "https://trueconf.com/blog/news/security-fixes-updates-and-advisories"
+      ],
+      "source_date": "2026-08-20",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/72xxx/CVE-2026-72530.json",
+          "sha256": "e803b24f6a93c8e54cf9680964b7fffcff994b15c6dbd3b546e9e7421df37b33"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 9b358cdce33d7ac6d403c0a8ee55641e8cad9f67",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/TrueConf_Server_communications_service_CVE-2026-72530_28 NOV 2026.md"
+    },
+    {
+      "id": "mlflow-webhook-destination-trust-cve-2026-64849",
+      "product": "MLflow",
+      "cves": [
+        "CVE-2026-64849"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/64xxx/CVE-2026-64849.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-64849",
+        "https://github.com/mlflow/mlflow/security/advisories/GHSA-7gwp-5pfp-969j"
+      ],
+      "source_date": "2026-08-19",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/64xxx/CVE-2026-64849.json",
+          "sha256": "a5014aed6f95585005c01628bddd0dc77cb6df9850c9f00bfd9d242c404b56cf"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 4dc2b603bd5559b3bb93075f2b04d3e51291b64d",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/MLflow_webhook_destination_trust_CVE-2026-64849_28 NOV 2026.md"
+    },
+    {
+      "id": "windows-ike-service-extensions-cve-2026-33824",
+      "product": "Internet Key Exchange (IKE) Service Extensions",
+      "cves": [
+        "CVE-2026-33824"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/33xxx/CVE-2026-33824.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-33824"
+      ],
+      "source_date": "2026-08-18",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/33xxx/CVE-2026-33824.json",
+          "sha256": "e1403100f29b09a7542b180fc4a7368fce101262d6d02b623e4771eec188177c"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify cf7066ce54988fd79ad3cf72e77303ac08f337ef",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Windows_IKE_service_extensions_CVE-2026-33824_28 NOV 2026.md"
+    },
+    {
+      "id": "ray-developer-dashboard-trust-cve-2025-62593",
+      "product": "Ray",
+      "cves": [
+        "CVE-2025-62593"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2025/62xxx/CVE-2025-62593.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2025-62593",
+        "https://github.com/ray-project/ray/security/advisories/GHSA-q279-jhrf-cc6v"
+      ],
+      "source_date": "2026-08-17",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2025/62xxx/CVE-2025-62593.json",
+          "sha256": "1b72411b76d20af504915b452284f2d3f02a2a01c51a889ad301877b09da4f53"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 9ea24942630f8dcb2506e55856ea735e9b4f54aa",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Ray_developer_dashboard_trust_CVE-2025-62593_28 NOV 2026.md"
     }
   ]
 }
