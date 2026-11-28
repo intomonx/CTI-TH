@@ -7,6 +7,11 @@ static string[] Errors(string text) => KustoCode.Parse(text).GetDiagnostics()
     .Where(d => string.Equals(d.Severity, "Error", StringComparison.OrdinalIgnoreCase))
     .Select(d => d.ToString()).ToArray();
 
+if (args.Length == 1 && args[0] == "--semantic-self-test")
+    return SemanticPilot.SelfTest();
+if (args.Length == 3 && args[0] == "--semantic")
+    return SemanticPilot.Analyze(args[1], args[2]);
+
 if (args.Length == 1 && args[0] == "--self-test")
 {
     bool passed = Errors("print result = 1").Length == 0

@@ -53,5 +53,6 @@ jobs:
         run: |
           dotnet build tools/kql-parser/KqlParser.csproj --configuration Release
           dotnet run --project tools/kql-parser/KqlParser.csproj --configuration Release --no-build -- --self-test
+          dotnet run --project tools/kql-parser/KqlParser.csproj --configuration Release --no-build -- --semantic-self-test
       - name: Parse exact query exports
         run: dotnet run --project tools/kql-parser/KqlParser.csproj --configuration Release --no-build -- detections
