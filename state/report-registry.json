@@ -290,6 +290,17 @@
       ],
       "status": "RESEARCH DRAFT",
       "alias_review": "27 report bodies and registry/queue checked; no matching incident identity; related CVEs separate"
+    },
+    {
+      "id": "1password-backend-incident-nov-2026",
+      "path": "drafts/reports/1Password_Backend_Security_Incident_28 NOV 2026.md",
+      "reserved_report_path": "reports/1Password_Backend_Security_Incident_28 NOV 2026.md",
+      "cves": [],
+      "aliases": [
+        "1Password backend incident November 2026"
+      ],
+      "status": "RESEARCH DRAFT",
+      "alias_review": "28 report bodies checked for identity; no match; distinct from Hex.pm and other supply-chain incidents"
     }
   ]
 }

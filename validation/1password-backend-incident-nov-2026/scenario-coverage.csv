@@ -1,0 +1,5 @@
+"scenario_id","evidence_id","scenario","investigation_id","hunt_id","coverage","limitation"
+"S01","E01","Unexpected recovery or invitation requests","H01","","partial","Hypothetical local impact; V0; actual records and validation pending"
+"S02","E01","Account and privileged access changes","H02","","partial","Hypothetical local impact; V0; actual records and validation pending"
+"S03","E01","Source-control and release provenance review","H03","","partial","Hypothetical local impact; V0; actual records and validation pending"
+"S04","E02","Sentinel event coverage for investigation","","Q01","partial","Visibility only, not compromise detection; tenant not tested"

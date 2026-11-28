@@ -1,0 +1,130 @@
+[
+  {
+    "hunt_id": "H01",
+    "maturity": "V0",
+    "checks": [
+      {
+        "check": "Field and reference completeness",
+        "status": "PASS",
+        "evidence": "Scoped 27-field and ID checks",
+        "blocker": null
+      },
+      {
+        "check": "Applicable parser and local schema",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No authorized environment or official parser available in this run"
+      },
+      {
+        "check": "Positive/negative/edge fixture execution",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No authorized environment or official parser available in this run"
+      },
+      {
+        "check": "Authorized environment execution",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No authorized environment or official parser available in this run"
+      }
+    ],
+    "tested_at": null,
+    "limitations": "V0; structural checks are not detection validation."
+  },
+  {
+    "hunt_id": "H02",
+    "maturity": "V0",
+    "checks": [
+      {
+        "check": "Field and reference completeness",
+        "status": "PASS",
+        "evidence": "Scoped 27-field and ID checks",
+        "blocker": null
+      },
+      {
+        "check": "Applicable parser and local schema",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No authorized environment or official parser available in this run"
+      },
+      {
+        "check": "Positive/negative/edge fixture execution",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No authorized environment or official parser available in this run"
+      },
+      {
+        "check": "Authorized environment execution",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No authorized environment or official parser available in this run"
+      }
+    ],
+    "tested_at": null,
+    "limitations": "V0; structural checks are not detection validation."
+  },
+  {
+    "hunt_id": "H03",
+    "maturity": "V0",
+    "checks": [
+      {
+        "check": "Field and reference completeness",
+        "status": "PASS",
+        "evidence": "Scoped 27-field and ID checks",
+        "blocker": null
+      },
+      {
+        "check": "Applicable parser and local schema",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No authorized environment or official parser available in this run"
+      },
+      {
+        "check": "Positive/negative/edge fixture execution",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No authorized environment or official parser available in this run"
+      },
+      {
+        "check": "Authorized environment execution",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No authorized environment or official parser available in this run"
+      }
+    ],
+    "tested_at": null,
+    "limitations": "V0; structural checks are not detection validation."
+  },
+  {
+    "hunt_id": "Q01",
+    "maturity": "V0",
+    "checks": [
+      {
+        "check": "Field and reference completeness",
+        "status": "PASS",
+        "evidence": "Scoped 27-field and ID checks",
+        "blocker": null
+      },
+      {
+        "check": "Applicable parser and local schema",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No authorized environment or official parser available in this run"
+      },
+      {
+        "check": "Positive/negative/edge fixture execution",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No authorized environment or official parser available in this run"
+      },
+      {
+        "check": "Authorized environment execution",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No authorized environment or official parser available in this run"
+      }
+    ],
+    "tested_at": null,
+    "limitations": "V0; structural checks are not detection validation."
+  }
+]

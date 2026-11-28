@@ -1,0 +1,224 @@
+{
+  "report_id": "1password-backend-incident-nov-2026",
+  "report_path": "drafts/reports/1Password_Backend_Security_Incident_28 NOV 2026.md",
+  "source_blob_sha": "98162bdcad9776f85d8ee88d671bac019c4b0e0b",
+  "audited_at_ist": "2026-11-28",
+  "research_cutoff": "2026-11-28 UTC (date precision)",
+  "v2_status": "PARTIAL",
+  "publication_status": "RESEARCH DRAFT",
+  "structural_checks": {
+    "sections": 24,
+    "hunts": 4,
+    "fields": [
+      27,
+      27,
+      27,
+      27
+    ],
+    "indicators": 3,
+    "scenarios": 4,
+    "kql": 1,
+    "mermaid": 1,
+    "anchors": 24
+  },
+  "inventory": {
+    "kql_blocks": 1,
+    "mermaid_blocks": 1,
+    "source_indicator_rows": 3,
+    "indicator_count": 3,
+    "scenario_candidates": 4,
+    "verified_scenario_denominator": null
+  },
+  "query_inventory": [
+    {
+      "id": "Q01",
+      "original_heading": "Q01 — Sentinel event coverage",
+      "platform": "Microsoft Sentinel",
+      "path": "detections/Microsoft-Sentinel/1password-backend-incident-nov-2026/Q01.kql",
+      "validation_status": "V0",
+      "deployment_status": "NOT DEPLOYMENT READY",
+      "parser": "NOT EXECUTED",
+      "synthetic": "NOT EXECUTED",
+      "environment": "NOT EXECUTED",
+      "scenario_ids": [
+        "S04"
+      ]
+    }
+  ],
+  "native_hunts": [
+    {
+      "id": "H01",
+      "validation_status": "V0",
+      "execution": "NOT EXECUTED"
+    },
+    {
+      "id": "H02",
+      "validation_status": "V0",
+      "execution": "NOT EXECUTED"
+    },
+    {
+      "id": "H03",
+      "validation_status": "V0",
+      "execution": "NOT EXECUTED"
+    }
+  ],
+  "quality_gates": {
+    "intelligence": "PARTIAL",
+    "detection": "PARTIAL",
+    "validation": "PARTIAL",
+    "documentation": "PARTIAL",
+    "operational": "PARTIAL"
+  },
+  "draft_floor": {
+    "status": "PASS",
+    "scope": "Publisher Draft Floor only; no independent Reviewed certification",
+    "checks": [
+      "banner and metadata",
+      "direct source URLs; scoped factual claims",
+      "explicit hypotheses and unknowns",
+      "no invented metrics",
+      "defensive-only content",
+      "V0 and unexecuted status",
+      "28 report bodies checked for identity; no incident match; query is incident-specific visibility; no malicious atomic IOC overlap",
+      "24 sections and 27 fields/hunt",
+      "draft path, links and registry",
+      "bounded secret-pattern scan/manual review"
+    ]
+  },
+  "blockers": [
+    "RCA and independent exposure verification pending",
+    "Full public indicator reconciliation and local telemetry pending",
+    "Parser, fixtures, full-tree QA and Mermaid render not executed",
+    "Independent review and approval pending"
+  ],
+  "per_hunt": [
+    {
+      "id": "H01",
+      "fields": {
+        "ID / title": "H01 — Unexpected recovery or invitation requests",
+        "Objective": "Identify account-related social engineering and possible recovery abuse",
+        "Hypothesis": "Exposed contact metadata may enable convincing phishing; no customer campaign asserted",
+        "Evidence": "E01 E02",
+        "Scenario": "S01",
+        "IOC/IOA": "I01 (analyst-derived behavior, not malicious IOC)",
+        "ATT&CK (status)": "No observed ATT&CK mapping asserted",
+        "Platform": "Native read-only investigation",
+        "Telemetry": "User reports, message metadata, sign-in attempts and account audit records",
+        "Fields or native evidence": "Use actual local event fields, action, actor, outcome and time; verify coverage",
+        "Scope and parameters": "Owned 1Password Business accounts and approved mail/identity records",
+        "Lookback / baseline": "19–28 Nov 2026 UTC; compare 20 Oct–18 Nov UTC when retained (Q01 counts current window only)",
+        "Procedure or query": "Compare unsolicited provisioning/recovery requests to owner-confirmed tickets and trusted vendor notifications; correlate with account activity in authorized logs. Do not open unexpected links.",
+        "Logic / threshold": "Unapproved recovery plus corroborating identity activity merits escalation; message alone is not account takeover.",
+        "Expected result and interpretation": "Correlated lead or visibility gap; absence is not proof of safety",
+        "Investigation pivots": "Restricted message ID, pseudonymous account, event time, approved ticket",
+        "False positives": "Legitimate invitation or help-desk recovery",
+        "False negatives": "Off-platform phishing, unavailable logs",
+        "Tuning": "Use trusted channel and owner confirmation, not display name",
+        "Positive fixture": "Synthetic unexpected request plus unexplained account change",
+        "Negative fixture": "Synthetic approved recovery",
+        "Edge fixture": "Synthetic missing mail headers",
+        "Maturity / validation": "V0 conceptual, execution NOT EXECUTED",
+        "Prerequisites": "Owner authorization, read-only evidence, UTC normalization and retention",
+        "Frequency": "Daily during 14-day watch",
+        "Severity / entities": "Medium, high when corroborated; account and message",
+        "SOC response": "Preserve evidence and escalate through identity IR"
+      }
+    },
+    {
+      "id": "H02",
+      "fields": {
+        "ID / title": "H02 — Account and privileged access changes",
+        "Objective": "Identify unusual sign-in, group or vault access activity",
+        "Hypothesis": "Potential identity abuse may cause unexplained privileged changes; not observed locally",
+        "Evidence": "E01 E02 E03",
+        "Scenario": "S02",
+        "IOC/IOA": "I02 (analyst-derived behavior, not malicious IOC)",
+        "ATT&CK (status)": "No observed ATT&CK mapping asserted",
+        "Platform": "Native read-only investigation",
+        "Telemetry": "Events Reporting sign-in attempts, audit and item usage; approved IdP records",
+        "Fields or native evidence": "Use actual local event fields, action, actor, outcome and time; verify coverage",
+        "Scope and parameters": "Owned 1Password Business tenant",
+        "Lookback / baseline": "19–28 Nov 2026 UTC; compare 20 Oct–18 Nov UTC when retained (Q01 counts current window only)",
+        "Procedure or query": "Review account and group changes and item-usage deviations against prior authorized activity and change records. Validate actor, timestamp, action, outcome in actual event fields; never collect vault contents.",
+        "Logic / threshold": "Unexplained privileged change or unusual access with corroboration triggers investigation. Missing data means unknown.",
+        "Expected result and interpretation": "Correlated lead or visibility gap; absence is not proof of safety",
+        "Investigation pivots": "Account, group, vault identifier held privately, timestamp, change ticket",
+        "False positives": "Approved administrative changes and onboarding",
+        "False negatives": "Retention gaps or uncollected activity",
+        "Tuning": "Disjoint baseline; exclude only approved changes",
+        "Positive fixture": "Synthetic unapproved privilege change with sign-in anomaly",
+        "Negative fixture": "Synthetic approved group update",
+        "Edge fixture": "Synthetic missing actor ID",
+        "Maturity / validation": "V0 conceptual, execution NOT EXECUTED",
+        "Prerequisites": "Owner authorization, read-only evidence, UTC normalization and retention",
+        "Frequency": "Daily and after owner recovery",
+        "Severity / entities": "High for corroborated privilege abuse; account and group",
+        "SOC response": "Escalate to account owner and IR; preserve relevant event IDs"
+      }
+    },
+    {
+      "id": "H03",
+      "fields": {
+        "ID / title": "H03 — Source-control and release provenance review",
+        "Objective": "Assess analogous compromise risk in the organization's own delivery systems",
+        "Hypothesis": "Unexpected source-control access or release provenance may expose an owned build; hypothetical, not a claim about customer compromise",
+        "Evidence": "E01 E05",
+        "Scenario": "S03",
+        "IOC/IOA": "I03 (analyst-derived behavior, not malicious IOC)",
+        "ATT&CK (status)": "No observed ATT&CK mapping asserted",
+        "Platform": "Native read-only investigation",
+        "Telemetry": "Organization audit, repository history, reviewed changes, CI run and artifact provenance",
+        "Fields or native evidence": "Use actual local event fields, action, actor, outcome and time; verify coverage",
+        "Scope and parameters": "Authorized GitHub organization and its own CI/CD pipelines",
+        "Lookback / baseline": "19–28 Nov 2026 UTC; compare 20 Oct–18 Nov UTC when retained (Q01 counts current window only)",
+        "Procedure or query": "Compare release commits and build provenance to approved changes; inspect unexplained repository access, workflow/permission changes and artifacts. Reconcile with change owner and IdP events. Do not access vendor systems or secret values.",
+        "Logic / threshold": "An unapproved release or permissions change with independent evidence is a lead; ordinary code changes are not evidence of compromise.",
+        "Expected result and interpretation": "Correlated lead or visibility gap; absence is not proof of safety",
+        "Investigation pivots": "Repository, commit, build ID, change owner, timestamp",
+        "False positives": "Approved automation and releases",
+        "False negatives": "Incomplete Git audit and CI retention",
+        "Tuning": "Use owner-maintained scope and verified release reference",
+        "Positive fixture": "Synthetic release with unapproved workflow change",
+        "Negative fixture": "Synthetic approved signed release",
+        "Edge fixture": "Synthetic missing CI audit history",
+        "Maturity / validation": "V0 conceptual, execution NOT EXECUTED",
+        "Prerequisites": "Owner authorization, read-only evidence, UTC normalization and retention",
+        "Frequency": "Per release plus daily review",
+        "Severity / entities": "High for confirmed provenance discrepancy; repo and build",
+        "SOC response": "Escalate to engineering security owner; preserve artifacts, no live modification"
+      }
+    },
+    {
+      "id": "Q01",
+      "fields": {
+        "ID / title": "Q01 — Sentinel event coverage for investigation",
+        "Objective": "Establish whether the expected account event categories are present across the incident window",
+        "Hypothesis": "Missing or inconsistent telemetry limits investigation; counts alone do not establish compromise",
+        "Evidence": "E02 E03 E04",
+        "Scenario": "S04",
+        "IOC/IOA": "No indicator; visibility only",
+        "ATT&CK (status)": "No observed ATT&CK mapping asserted",
+        "Platform": "Microsoft Sentinel",
+        "Telemetry": "OnePasswordEventLogs_CL; TimeGenerated and log_source from connector definition",
+        "Fields or native evidence": "TimeGenerated, log_source (public connector definition); local schema not tested",
+        "Scope and parameters": "A dedicated authorized workspace containing only in-scope account data; default disabled",
+        "Lookback / baseline": "19–28 Nov 2026 UTC; compare 20 Oct–18 Nov UTC when retained (Q01 counts current window only)",
+        "Procedure or query": "Run only with approval in dedicated workspace after setting ApprovedDedicatedWorkspace true; inspect daily event counts. Compare each expected event category to connector health and retention; missing rows mean unknown, not zero activity. Query is a visibility check, not an alert.",
+        "Logic / threshold": "Review counts by category and day; do not interpret as attack signal. Missing categories require ingestion/retention review.",
+        "Expected result and interpretation": "Correlated lead or visibility gap; absence is not proof of safety",
+        "Investigation pivots": "Day, category, count and connector status",
+        "False positives": "Legitimate low usage, disabled event categories, ingest delay",
+        "False negatives": "Missing table, partial ingestion, shared workspace",
+        "Tuning": "Keep default false until scope confirmed; adjust dates and confirm expected data types",
+        "Positive fixture": "Synthetic authorized records within window",
+        "Negative fixture": "Synthetic records outside window or disabled scope",
+        "Edge fixture": "Synthetic missing event category or empty dataset",
+        "Maturity / validation": "V0 conceptual, execution NOT EXECUTED",
+        "Prerequisites": "Authorized read-only dedicated workspace, connector confirmed, scope enabled by owner",
+        "Frequency": "Once per investigation and daily if needed",
+        "Severity / entities": "Informational visibility; workspace and category",
+        "SOC response": "Route coverage gaps to monitoring owner before concluding no compromise"
+      }
+    }
+  ]
+}

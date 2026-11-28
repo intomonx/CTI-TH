@@ -1,0 +1,82 @@
+[
+  {
+    "indicator_id": "I01",
+    "type": "behavior",
+    "value": "Unsolicited 1Password recovery or invitation request with unexplained identity activity",
+    "classification": "behavioral_ioa",
+    "evidence_ids": [
+      "E01",
+      "E02"
+    ],
+    "source_urls": [
+      "https://1password.com/blog/update-on-nov-2026-security-incident",
+      "https://support.1password.com/events-reporting/"
+    ],
+    "first_seen": null,
+    "last_seen": null,
+    "confidence": "unknown",
+    "campaign": null,
+    "scenario_ids": [
+      "S01"
+    ],
+    "hunt_ids": [
+      "H01"
+    ],
+    "handling": "hunt",
+    "limitations": "Analyst defensive hypothesis; not published actor infrastructure or observed customer compromise; do not block automatically."
+  },
+  {
+    "indicator_id": "I02",
+    "type": "behavior",
+    "value": "Unexpected 1Password administrative or privileged access change",
+    "classification": "behavioral_ioa",
+    "evidence_ids": [
+      "E01",
+      "E02",
+      "E03"
+    ],
+    "source_urls": [
+      "https://1password.com/blog/update-on-nov-2026-security-incident",
+      "https://support.1password.com/events-reporting/",
+      "https://support.1password.com/1password-sentinel-integration/"
+    ],
+    "first_seen": null,
+    "last_seen": null,
+    "confidence": "unknown",
+    "campaign": null,
+    "scenario_ids": [
+      "S02"
+    ],
+    "hunt_ids": [
+      "H02"
+    ],
+    "handling": "hunt",
+    "limitations": "Analyst defensive hypothesis; not published actor infrastructure or observed customer compromise; do not block automatically."
+  },
+  {
+    "indicator_id": "I03",
+    "type": "behavior",
+    "value": "Unapproved source-control or CI release provenance change in an owned environment",
+    "classification": "behavioral_ioa",
+    "evidence_ids": [
+      "E01",
+      "E05"
+    ],
+    "source_urls": [
+      "https://1password.com/blog/update-on-nov-2026-security-incident",
+      "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization"
+    ],
+    "first_seen": null,
+    "last_seen": null,
+    "confidence": "unknown",
+    "campaign": null,
+    "scenario_ids": [
+      "S03"
+    ],
+    "hunt_ids": [
+      "H03"
+    ],
+    "handling": "hunt",
+    "limitations": "Analyst defensive hypothesis; not published actor infrastructure or observed customer compromise; do not block automatically."
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "status": "NOT EXECUTED",
+  "fixtures": [
+    {
+      "hunt_id": "H01",
+      "positive": "Synthetic unexpected request plus unexplained account change",
+      "negative": "Synthetic approved recovery",
+      "edge": "Synthetic missing mail headers",
+      "execution_status": "NOT EXECUTED"
+    },
+    {
+      "hunt_id": "H02",
+      "positive": "Synthetic unapproved privilege change with sign-in anomaly",
+      "negative": "Synthetic approved group update",
+      "edge": "Synthetic missing actor ID",
+      "execution_status": "NOT EXECUTED"
+    },
+    {
+      "hunt_id": "H03",
+      "positive": "Synthetic release with unapproved workflow change",
+      "negative": "Synthetic approved signed release",
+      "edge": "Synthetic missing CI audit history",
+      "execution_status": "NOT EXECUTED"
+    },
+    {
+      "hunt_id": "Q01",
+      "positive": "Synthetic authorized records within window",
+      "negative": "Synthetic records outside window or disabled scope",
+      "edge": "Synthetic missing event category or empty dataset",
+      "execution_status": "NOT EXECUTED"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+let ApprovedDedicatedWorkspace = false; // Set true only after owner confirms the workspace contains only in-scope account data.
+let Start = datetime(2026-11-19T00:00:00Z);
+let End = datetime(2026-11-29T00:00:00Z);
+OnePasswordEventLogs_CL
+| where ApprovedDedicatedWorkspace and TimeGenerated >= Start and TimeGenerated < End
+| where log_source in ('signinattempts', 'auditevents', 'itemusages')
+| summarize EventCount=count() by log_source, bin(TimeGenerated, 1d)
+| order by TimeGenerated asc

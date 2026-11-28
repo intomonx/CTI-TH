@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "census_head": "e2ad5194db5c670302e7c9d23ae37e5de6cdb364",
+  "census_head": "85769e5e08b2a634c73890ebe092c6d4082a2bcd",
   "last_checked": "2026-11-28",
   "note": "Manual run discovery checkpoint; ranks are analyst triage, not confirmed exposure or publication eligibility. Source dates are advisory/KEV/update dates, not first-seen timestamps. Direct CISA catalog returned HTTP 403; 18 Nov bulletin retrieval failed; secondary sources are leads only. All 17 report bodies checked for initial candidate CVEs/advisories except newly discovered alias 2026-82384 and 2026-120705, which require follow-up. Full semantic dedup, source/IOC reconciliation, report construction, all release gates and validation remain pending.\n2026-11-28 manual v4.0 run: pinned policy matched main. Initial census 27 registered reports, 0 draft report files, 10 legacy provisional entries under reports/. Existing generator rejects drafts/reports paths; strict v4 draft support, legacy path reconciliation and full QA not executed. CISA catalog and JSON feed HTTP 403. Primary source discovery checkpoint only; no report publication, full body/semantic dedup, tests or approval inferred. Candidate ranks retained; appended leads are not a completed ranking.\n2026-11-28 subsequent manual run: main policy drift (blob a79ca776244b69cf2906c06b912f5c9834b07098); verified original pinned blob 7c75b9a390fda0fedda809bf37a0ccb68a1a123b used. Refreshed three existing P1 candidates from original sources. Direct CISA Nov 27 alert inaccessible. Canonical shape audit: 10 of 11 JSON records lack required renderer keys and section/hunt structure. No full QA or publication. See validation/v4-publication-blockers.md.",
   "candidates": [
@@ -642,19 +642,24 @@
       ],
       "priority": "P1",
       "source_urls": [
-        "https://1password.com/blog/update-on-nov-2026-security-incident"
+        "https://1password.com/blog/update-on-nov-2026-security-incident",
+        "https://support.1password.com/events-reporting/",
+        "https://support.1password.com/1password-sentinel-integration/",
+        "https://github.com/Azure/Azure-Sentinel/blob/master/Solutions/1Password/Data%20Connectors/1Password_ccpv2/1Password_DataConnectorDefinition.json",
+        "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization"
       ],
       "source_date": "2026-11-25",
-      "missing_evidence": "Independent RCA, IOC pass, timeline bounds and scenario-specific review pending.",
-      "next_action": "Track vendor RCA; distinguish customer phishing risk from hypothetical downstream CI/CD impact.",
+      "missing_evidence": "RCA and independent exposure verification pending; Full public indicator reconciliation and local telemetry pending; Parser, fixtures, full-tree QA and Mermaid render not executed; Independent review and approval pending",
+      "next_action": "Independent review of published revision 98162bdcad9776f85d8ee88d671bac019c4b0e0b",
       "rank": 27,
       "evidence_hashes": [],
-      "state": "RESEARCHING",
-      "dedup_outcome": "No initial ID/product/alias match in report path, registry or queue; body, semantic, IOC and query dedup pending. Not eligible for publication yet.",
+      "state": "DRAFTED",
+      "dedup_outcome": "No matching incident in 28 report bodies, registry, tree or queue; no atomic malicious indicator overlap; incident-specific Sentinel coverage query",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null,
-      "evidence_summary": "Nov 25 vendor statement attributes incident to corporate GitHub account access followed by backend code changes; limited customer account metadata copied. Vendor reports vault contents unaffected; RCA pending. No customer-specific data retained."
+      "publication_reference": "drafts/reports/1Password_Backend_Security_Incident_28 NOV 2026.md",
+      "evidence_summary": "Nov 25 vendor statement attributes incident to corporate GitHub account access followed by backend code changes; limited customer account metadata copied. Vendor reports vault contents unaffected; RCA pending. No customer-specific data retained.",
+      "publication_tier": "RESEARCH DRAFT"
     },
     {
       "id": "hex-pm-security-incident-nov-2026",

@@ -723,6 +723,37 @@
       ],
       "attempts": 0,
       "next_action": "Independently verify exact rev 1 and resolve remaining gaps; no promotion approval inferred"
+    },
+    {
+      "report_id": "1password-backend-incident-nov-2026",
+      "path": "drafts/reports/1Password_Backend_Security_Incident_28 NOV 2026.md",
+      "status_at_queue": "RESEARCH DRAFT",
+      "revision_hash_verified": null,
+      "current_blob": "98162bdcad9776f85d8ee88d671bac019c4b0e0b",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "PARTIAL",
+        "detection": "PARTIAL",
+        "validation": "PARTIAL",
+        "documentation": "PARTIAL",
+        "operational": "PARTIAL",
+        "draft_floor": "PASS (publisher floor only)"
+      },
+      "open_gaps": [
+        "RCA and independent exposure verification pending",
+        "Full public indicator reconciliation and local telemetry pending",
+        "Parser, fixtures, full-tree QA and Mermaid render not executed",
+        "Independent review and approval pending"
+      ],
+      "fixes_applied": [],
+      "blockers": [
+        "RCA and independent exposure verification pending",
+        "Full public indicator reconciliation and local telemetry pending",
+        "Parser, fixtures, full-tree QA and Mermaid render not executed",
+        "Independent review and approval pending"
+      ],
+      "attempts": 0,
+      "next_action": "Independent review of rev 1; no approval inferred"
     }
   ]
 }

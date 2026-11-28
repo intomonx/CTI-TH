@@ -1,9 +1,9 @@
 {
   "snapshot_ist": "2026-11-28",
   "status": "MIXED_LEGACY_REVIEW_AND_PROVISIONAL_PUBLICATIONS",
-  "report_count": 28,
-  "kql_blocks": 117,
-  "source_rows": 180,
+  "report_count": 29,
+  "kql_blocks": 118,
+  "source_rows": 183,
   "report_inventory": [
     {
       "id": "azure-apim-classic-mzk9-gh0",
@@ -367,6 +367,19 @@
       "queries": 0,
       "diagrams": 1,
       "rows": 4,
+      "sections": 24,
+      "scenario_candidates": 4,
+      "scenario_candidate_mappings": 4,
+      "status": "RESEARCH DRAFT"
+    },
+    {
+      "id": "1password-backend-incident-nov-2026",
+      "path": "drafts/reports/1Password_Backend_Security_Incident_28 NOV 2026.md",
+      "blob": "98162bdcad9776f85d8ee88d671bac019c4b0e0b",
+      "prior_blob": null,
+      "queries": 1,
+      "diagrams": 1,
+      "rows": 3,
       "sections": 24,
       "scenario_candidates": 4,
       "scenario_candidate_mappings": 4,
