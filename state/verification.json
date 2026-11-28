@@ -402,14 +402,15 @@
         {
           "rev": 2,
           "summary": "Corrected affected-version boundaries; added CNA MNDT-2026-0041/0042, NVD, KEV feed, EPSS, CSA, SecurityWeek sources; CVSS/CWE reconciliation; chronology; scenarios S3-S4; hunt H2; refined H1",
-          "commit": "PENDING"
+          "commit": "365bd9c8b860a9483942874482ca5a0ccdf6a1e3"
         }
       ],
       "blockers": [
         "Canonical record not v3 schema (tools/check_repository.py error); provisional tier stored in reports/ not drafts/reports/ (§3.1)"
       ],
       "attempts": 1,
-      "next_action": "RE-VERIFY rev 2 in a later run (same-run rule)"
+      "next_action": "RE-VERIFY rev 2 in a later run (same-run rule)",
+      "read_back": "GitHub-confirmed: all 7 changed blobs on main match intended content (2026-11-28 UTC)"
     },
     {
       "report_id": "openssh-cve-2026-123158",
