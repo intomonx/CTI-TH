@@ -99,8 +99,8 @@
     {
       "id": "mitel-micollab-cve-2026-133323",
       "path": "reports/Mitel_MiCollab_CVE-2026-133323_27 NOV 2026.md",
-      "blob": "4815cc0270ff3b2f71e6f936fd870cc6abfd9bb8",
-      "prior_blob": "ca9fb3d1bbb858fd8a3a752d71afcc0084b46a19",
+      "blob": "8108f54384bcf61ca4b58dbb21539ba6d653149e",
+      "prior_blob": "4815cc0270ff3b2f71e6f936fd870cc6abfd9bb8",
       "queries": 25,
       "diagrams": 9,
       "rows": 9,

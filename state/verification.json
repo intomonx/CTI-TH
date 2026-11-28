@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "policy": "templates/CTI-TH-Master-Policy.md v4.0",
-  "updated_utc": "2026-11-28T01:49:33Z",
+  "updated_utc": "2026-11-28T01:56:30Z",
   "notes": "Maintained by CTI-TH Verifier (delegated by user). Gates for unassessed reports are NOT ASSESSED, not FAIL. Publisher remediation scope expanded to every registered report by explicit user request; no existing assessment or approval overwritten. Initial queue entries are not certification.",
   "entries": [
     {
@@ -170,23 +170,33 @@
       "path": "reports/Mitel_MiCollab_CVE-2026-133323_27 NOV 2026.md",
       "status_at_queue": "PARTIAL",
       "revision_hash_verified": null,
-      "current_blob": "4815cc0270ff3b2f71e6f936fd870cc6abfd9bb8",
+      "current_blob": "8108f54384bcf61ca4b58dbb21539ba6d653149e (v2.1, verifier-authored)",
       "last_verified_utc": null,
       "gates": {
-        "intelligence": "NOT ASSESSED",
+        "intelligence": "PARTIAL (primary metrics re-observed 2026-11-28T01:5xZ: CNA CVSS 3.1 10.0, NVD 9.8, CWE-78, CNA range <=10.3 (10.3.0.18), KEV added 2026-11-25 due 2026-11-28, EPSS 0.05628 p0.9372; these were absent from the report and are now added; full source/IOC reconciliation NOT ASSESSED)",
         "detection": "NOT ASSESSED",
-        "validation": "NOT ASSESSED",
+        "validation": "PARTIAL (all 9 Mermaid blocks rendered with mmdc this run; KQL not assessed)",
         "documentation": "NOT ASSESSED",
         "operational": "NOT ASSESSED",
         "draft_floor": "NOT ASSESSED"
       },
       "open_gaps": [
-        "Not yet independently verified by CTI-TH Verifier"
+        "Full verification not yet performed (1433-line report)",
+        "Source re-fetch of MISA-2026-0012, APEX Labs indicators and CERT advisories",
+        "IOC reconciliation against APEX Labs source tables",
+        "KQL table/column check against Microsoft docs",
+        "Exploit-chain attribution per CVE (external)"
       ],
-      "fixes_applied": [],
+      "fixes_applied": [
+        {
+          "rev": "2.1",
+          "summary": "Added sourced primary metric table to §03 (refs [30]-[33]); recorded Mermaid render result in §23; synced manifest, indicator staging and inventory hashes",
+          "commit": "PENDING"
+        }
+      ],
       "blockers": [],
-      "attempts": 0,
-      "next_action": "VERIFY (queued; capacity)"
+      "attempts": 1,
+      "next_action": "RE-VERIFY (material change this run; full verification next run — KEV due date 2026-11-28)"
     },
     {
       "report_id": "n-able-mailassure-cve-2026-134624",
@@ -380,9 +390,9 @@
       "report_id": "barracuda-nov-2026",
       "path": "reports/Barracuda_CVE-2026-116606_28 NOV 2026.md",
       "status_at_queue": "PROVISIONAL",
-      "revision_hash_verified": "6b0970dbb6ef1a89e9c6139954357d1695288491 (rev 1, assessed 2026-11-28T01:45Z)",
+      "revision_hash_verified": "cccf108255a606d20626718679ca70592dc78835 (rev 2, assessed 2026-11-28T01:56:30Z)",
       "current_blob": "b19d3d508aeacebf65f175136625335c38decad0",
-      "last_verified_utc": "2026-11-28T01:45:02Z (primary-source observation time; assessment of rev 1)",
+      "last_verified_utc": "2026-11-28T01:56:30Z (assessment of rev 2)",
       "gates": {
         "intelligence": "FAIL (rev 1: CVE-2026-111560 version boundaries stated as exclusive, CNA says inclusive; no CVSS/CWE/EPSS/KEV due date; CNA research not cited)",
         "detection": "PARTIAL (one generic V0 native hunt)",
@@ -416,11 +426,28 @@
         "Full Python regeneration and integration not executed; legacy provisional placement remains",
         "Independent re-review of rev 3 required"
       ],
-      "attempts": 1,
-      "next_action": "Independently review rev 3 at b19d3d508aeacebf65f175136625335c38decad0; run full regeneration and verify source claims, version boundaries, IOA completeness and Draft Floor Gate",
+      "attempts": 2,
+      "next_action": "VERIFY rev 3 (publisher-authored b9ebc24, blob b19d3d508aeacebf65f175136625335c38decad0) in a later run; carry forward: §19 multi-update citation should cite vendor [E1]; check Detection network hunt, continuity guidance, drafts/ placement",
       "read_back": "GitHub-confirmed: all 7 changed blobs on main match intended content (2026-11-28 UTC)",
       "current_revision": 3,
-      "current_revision_review": "PENDING INDEPENDENT REVIEW"
+      "current_revision_review": "PENDING INDEPENDENT REVIEW",
+      "assessment_history": [
+        {
+          "revision": "rev 2 (blob cccf108255a606d20626718679ca70592dc78835)",
+          "assessed_utc": "2026-11-28T01:56:30Z",
+          "assessor": "CTI-TH Verifier (delegated by user)",
+          "gates": {
+            "intelligence": "PASS (CVE 5 CNA records, NVD API, CISA KEV JSON incl. forensicTriage=Yes, FIRST EPSS 2026-11-27, MNDT-2026-0041/0042, vendor advisory (modified 2026-11-10T01:47Z) and Cyber Centre re-fetched 2026-11-28T01:52Z; all stated values match; boundary disagreements documented as open)",
+            "detection": "PARTIAL (2 native V0 hunts, 27 fields each; no verified appliance log schema; no network-telemetry hunt for admin-UI access from untrusted sources)",
+            "validation": "PARTIAL (Mermaid render PASS via mmdc this run; parser/schema/synthetic NOT EXECUTED; no validation register beyond provisional manifest)",
+            "documentation": "FAIL for Reviewed tier (canonical record not v3 schema; companion IOC CSV/JSON and playbook absent; PROVISIONAL report outside drafts/reports/)",
+            "operational": "PARTIAL (no business-continuity guidance for isolating inline mail/web appliances)",
+            "draft_floor": "PASS except item 9 location (report in reports/ not drafts/reports/) — repository blocker"
+          },
+          "result": "NOT PROMOTED — Documentation FAIL for Reviewed tier; Detection/Validation/Operational PARTIAL. Superseded by publisher rev 3 (b9ebc24) during this run; verifier's non-material rev 2.1 sync was discarded to avoid conflict.",
+          "notes": "Intelligence facts re-fetched and matched: KEV dateAdded 2026-11-10/due 2026-11-13/forensicTriage Yes/ransomware Unknown; EPSS 0.13801 p0.97184 and 0.10795 p0.96573 (2026-11-27); NVD 3.1 9.8/7.2 Analyzed; CNA 4.0 9.3/8.6; CWE-288/CWE-78; CNA ranges ESG <9.4.0.030 (116606), ESG <=9.4.0.27, ADC <=6.4.0, WAF <=11.0.1, WSG <=16.1.100.100, BMA <=5.5.4.0, WCC <=2.2.1 (111560); vendor patch IDs and 2026-11-05/2026-11-09 EST updates match. Minor: §19 attributed the multi-update statement to news; it is on the vendor advisory [E1]. Rev 2 §06 Mermaid diagram rendered PASS with local mmdc this run (resolves rev 2 Mermaid status discrepancy for that diagram)."
+        }
+      ]
     },
     {
       "report_id": "openssh-cve-2026-123158",

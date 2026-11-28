@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-28 (IST) — Verifier: Barracuda rev 2 assessed (not promoted); Mitel §03 metrics added
+
+- CTI-TH Verifier (delegated, policy §3.4) independently re-verified `barracuda-nov-2026` rev 2 against freshly fetched CVE 5 CNA records, NVD API, CISA KEV JSON, FIRST EPSS, MNDT-2026-0041/0042, the vendor advisory and Cyber Centre AV26-1112. No factual error found. Gates: Intelligence PASS; Detection PARTIAL; Validation PARTIAL; Documentation FAIL for Reviewed tier; Operational PARTIAL. Not promoted. The publisher's rev 3 (b9ebc24) landed during the run, so rev 3 is queued for fresh verification and no Barracuda report bytes were changed by the verifier.
+- `mitel-micollab-cve-2026-133323` v2.1: added sourced primary metrics to §03 (CNA CVSS 3.1 10.0, NVD 9.8, CWE-78, CNA affected range, KEV added 2026-11-25 / due 2026-11-28, EPSS 2026-11-27) with refs [30]–[33]; recorded local Mermaid render PASS for all nine diagrams. Material change: independent re-verification pending in a later run. Indicator rows unchanged; staging, manifest and inventory hashes synced.
+- No approvals recorded.
+
 ## 2026-11-28 (IST) — Barracuda canonical migration pilot
 
 - Retained original paths and evidence; converted Barracuda rev 2 canonical record to renderer format with legacy snapshot, complete 27-field native hunts and generated companion artifacts. Rev 3 remains PROVISIONAL, V0, independent review pending. No source recertification, environment test or promotion occurred.
