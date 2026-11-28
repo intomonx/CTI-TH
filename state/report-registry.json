@@ -900,6 +900,71 @@
       "status": "RESEARCH DRAFT",
       "reserved_path": "reports/ConnectWise_ScreenConnect_client_consent_CVE-2026-84869_28 NOV 2026.md",
       "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "jfrog-artifactory-token-scope-cve-2026-42016",
+      "path": "drafts/reports/JFrog_Artifactory_token_scope_CVE-2026-42016_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-42016"
+      ],
+      "aliases": [
+        "Artifactory"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/JFrog_Artifactory_token_scope_CVE-2026-42016_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "cisco-secure-firewall-management-center-web-trust-cve-2026-20079",
+      "path": "drafts/reports/Cisco_Secure_Firewall_Management_Center_web_trust_CVE-2026-20079_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-20079"
+      ],
+      "aliases": [
+        "Secure Firewall Management Center (FMC) and Security Cloud Control (SCC) Firewall Management"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Cisco_Secure_Firewall_Management_Center_web_trust_CVE-2026-20079_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "n-able-n-central-management-service-cve-2026-86218",
+      "path": "drafts/reports/N-able_N-central_management_service_CVE-2026-86218_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-86218"
+      ],
+      "aliases": [
+        "N-central"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/N-able_N-central_management_service_CVE-2026-86218_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "starlette-request-url-integrity-cve-2026-48710",
+      "path": "drafts/reports/Starlette_request_URL_integrity_CVE-2026-48710_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-48710"
+      ],
+      "aliases": [
+        "Starlette"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Starlette_request_URL_integrity_CVE-2026-48710_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "kestra-oss-workflow-authorization-cve-2026-49869",
+      "path": "drafts/reports/Kestra_OSS_workflow_authorization_CVE-2026-49869_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-49869"
+      ],
+      "aliases": [
+        "Kestra OSS"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Kestra_OSS_workflow_authorization_CVE-2026-49869_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
     }
   ]
 }

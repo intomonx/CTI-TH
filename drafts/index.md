@@ -99,3 +99,13 @@ Research drafts and provisional reports are not independently certified. This in
 - [Acronis Backup hosting plugins — CVE-2026-87886](reports/Acronis_Backup_hosting_plugins_CVE-2026-87886_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
 
 - [ConnectWise ScreenConnect client consent — CVE-2026-84869](reports/ConnectWise_ScreenConnect_client_consent_CVE-2026-84869_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [JFrog Artifactory token scope — CVE-2026-42016](reports/JFrog_Artifactory_token_scope_CVE-2026-42016_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Cisco Secure Firewall Management Center web trust — CVE-2026-20079](reports/Cisco_Secure_Firewall_Management_Center_web_trust_CVE-2026-20079_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [N-able N-central management service — CVE-2026-86218](reports/N-able_N-central_management_service_CVE-2026-86218_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Starlette request URL integrity — CVE-2026-48710](reports/Starlette_request_URL_integrity_CVE-2026-48710_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Kestra OSS workflow authorization — CVE-2026-49869](reports/Kestra_OSS_workflow_authorization_CVE-2026-49869_28%20NOV%202026.md) — Research Draft, two native V0 investigations.

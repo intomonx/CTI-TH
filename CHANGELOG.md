@@ -2,6 +2,14 @@
 
 ## 2026-11-28 (IST) — Defensive research drafts
 
+- [JFrog Artifactory token scope — CVE-2026-42016](drafts/reports/JFrog_Artifactory_token_scope_CVE-2026-42016_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Cisco Secure Firewall Management Center web trust — CVE-2026-20079](drafts/reports/Cisco_Secure_Firewall_Management_Center_web_trust_CVE-2026-20079_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [N-able N-central management service — CVE-2026-86218](drafts/reports/N-able_N-central_management_service_CVE-2026-86218_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Starlette request URL integrity — CVE-2026-48710](drafts/reports/Starlette_request_URL_integrity_CVE-2026-48710_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Kestra OSS workflow authorization — CVE-2026-49869](drafts/reports/Kestra_OSS_workflow_authorization_CVE-2026-49869_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+
+## 2026-11-28 (IST) — Defensive research drafts
+
 - [Zyxel GS1900 switch management — CVE-2026-7273](drafts/reports/Zyxel_GS1900_switch_management_CVE-2026-7273_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Google Pixel cellular modem — CVE-2026-58704](drafts/reports/Google_Pixel_cellular_modem_CVE-2026-58704_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Cisco Identity Services Engine API authorization — CVE-2026-76460](drafts/reports/Cisco_Identity_Services_Engine_API_authorization_CVE-2026-76460_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.

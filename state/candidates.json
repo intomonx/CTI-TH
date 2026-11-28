@@ -1755,6 +1755,145 @@
       "next_action": "Independently verify 6964182659c84820eeb1f030ae9765d45800b9d7",
       "retry_status": "PENDING",
       "publication_reference": "drafts/reports/ConnectWise_ScreenConnect_client_consent_CVE-2026-84869_28 NOV 2026.md"
+    },
+    {
+      "id": "jfrog-artifactory-token-scope-cve-2026-42016",
+      "product": "Artifactory",
+      "cves": [
+        "CVE-2026-42016"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/42xxx/CVE-2026-42016.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-42016",
+        "https://docs.jfrog.com/releases/docs/jfrog-security-advisories"
+      ],
+      "source_date": "2026-09-11",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/42xxx/CVE-2026-42016.json",
+          "sha256": "5d4d365937eca11d6347099656349312866361136944bb373681fc535dff8116"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify e8e19262132df7eb0152ffd00d000d7ec93cb695",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/JFrog_Artifactory_token_scope_CVE-2026-42016_28 NOV 2026.md"
+    },
+    {
+      "id": "cisco-secure-firewall-management-center-web-trust-cve-2026-20079",
+      "product": "Secure Firewall Management Center (FMC) and Security Cloud Control (SCC) Firewall Management",
+      "cves": [
+        "CVE-2026-20079"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/20xxx/CVE-2026-20079.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-20079"
+      ],
+      "source_date": "2026-09-09",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/20xxx/CVE-2026-20079.json",
+          "sha256": "a11fd88b2b42f2d0e79c0631fab531f02c3a58ec775ac76d6b87e0f634544da2"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 0436cb4f96c3f7f32b1f690bd33a50eb4e9e119f",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Cisco_Secure_Firewall_Management_Center_web_trust_CVE-2026-20079_28 NOV 2026.md"
+    },
+    {
+      "id": "n-able-n-central-management-service-cve-2026-86218",
+      "product": "N-central",
+      "cves": [
+        "CVE-2026-86218"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/86xxx/CVE-2026-86218.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-86218",
+        "https://status.n-able.com/2026/09/06/n-central-2026-3-hotfix-4-cve-2026-86218/"
+      ],
+      "source_date": "2026-09-08",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/86xxx/CVE-2026-86218.json",
+          "sha256": "6c141836c481bff0f5c56ac459efbb7b1dcc5a184b05038b3fe12e091489da56"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 5b99f76871babdebc26193dc764dda961e1c4d27",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/N-able_N-central_management_service_CVE-2026-86218_28 NOV 2026.md"
+    },
+    {
+      "id": "starlette-request-url-integrity-cve-2026-48710",
+      "product": "Starlette",
+      "cves": [
+        "CVE-2026-48710"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/48xxx/CVE-2026-48710.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-48710",
+        "https://github.com/Kludex/starlette/security/advisories/GHSA-86qp-5c8j-p5mr"
+      ],
+      "source_date": "2026-09-02",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/48xxx/CVE-2026-48710.json",
+          "sha256": "5720c2d9ab6feeab0687f5284b0eb4f29a05d3025df6453d3f2a7bb9478c2526"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 5d10b2be106b22d1083aa81cea7ddd72f9610e62",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Starlette_request_URL_integrity_CVE-2026-48710_28 NOV 2026.md"
+    },
+    {
+      "id": "kestra-oss-workflow-authorization-cve-2026-49869",
+      "product": "Kestra OSS",
+      "cves": [
+        "CVE-2026-49869"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/49xxx/CVE-2026-49869.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-49869",
+        "https://github.com/kestra-io/kestra/security/advisories/GHSA-5vc5-wxxq-3fjx"
+      ],
+      "source_date": "2026-09-02",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/49xxx/CVE-2026-49869.json",
+          "sha256": "197df4583a6687391e2a1b0dffef2c2f9e3bd5676c9088af2a2870616b1235b9"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify e98a3c4505635bd5e62f40acec480ff5714d725f",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Kestra_OSS_workflow_authorization_CVE-2026-49869_28 NOV 2026.md"
     }
   ]
 }
