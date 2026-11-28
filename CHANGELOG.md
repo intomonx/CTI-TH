@@ -2,6 +2,14 @@
 
 ## 2026-11-28 (IST) — Defensive research drafts
 
+- [Strapi user-data exposure — CVE-2023-22894](drafts/reports/Strapi_user-data_exposure_CVE-2023-22894_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [ONLYOFFICE Document Server — CVE-2021-3199](drafts/reports/ONLYOFFICE_Document_Server_CVE-2021-3199_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [ProFTPD copy-module access — CVE-2015-3306](drafts/reports/ProFTPD_copy-module_access_CVE-2015-3306_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [NetScaler ADC and Gateway memory safety — CVE-2026-88779](drafts/reports/NetScaler_ADC_and_Gateway_memory_safety_CVE-2026-88779_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Zammad package privilege boundary — CVE-2026-102490](drafts/reports/Zammad_package_privilege_boundary_CVE-2026-102490_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+
+## 2026-11-28 (IST) — Defensive research drafts
+
 - [Atlassian Data Center file exposure — CVE-2026-21589](drafts/reports/Atlassian_Data_Center_file_exposure_CVE-2026-21589_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Cisco Secure Email Gateway — CVE-2026-76519](drafts/reports/Cisco_Secure_Email_Gateway_CVE-2026-76519_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Palo Alto Networks PAN-OS management — CVE-2026-0322](drafts/reports/Palo_Alto_Networks_PAN-OS_management_CVE-2026-0322_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.

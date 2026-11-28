@@ -1343,6 +1343,144 @@
       "next_action": "Independently verify 738c0f6908d146871928f94a4d69a65cdced8e80",
       "retry_status": "PENDING",
       "publication_reference": "drafts/reports/Apache_Struts_legacy_action_processing_CVE-2016-3081_28 NOV 2026.md"
+    },
+    {
+      "id": "strapi-user-data-exposure-cve-2023-22894",
+      "product": "Strapi",
+      "cves": [
+        "CVE-2023-22894"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2023/22xxx/CVE-2023-22894.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2023-22894",
+        "https://strapi.io/blog/security-disclosure-of-vulnerabilities-cve"
+      ],
+      "source_date": "2026-10-08",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2023/22xxx/CVE-2023-22894.json",
+          "sha256": "8805beb91756b551bdcba2593e657166212f0a5b0fb6348d70d4485c2d5b033c"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify b44308f65e228be43774b7805ecf05040e70e173",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Strapi_user-data_exposure_CVE-2023-22894_28 NOV 2026.md"
+    },
+    {
+      "id": "onlyoffice-document-server-cve-2021-3199",
+      "product": "Docs",
+      "cves": [
+        "CVE-2021-3199"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/3xxx/CVE-2021-3199.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2021-3199"
+      ],
+      "source_date": "2026-10-08",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/3xxx/CVE-2021-3199.json",
+          "sha256": "27b6094ed860142bfabc0d4ca5d4d3d295efef62a311a4661e1f0a23a9907f83"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify b8684f6fdcac25dd3243cfba851730aed19c20df",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/ONLYOFFICE_Document_Server_CVE-2021-3199_28 NOV 2026.md"
+    },
+    {
+      "id": "proftpd-copy-module-access-cve-2015-3306",
+      "product": "ProFTPD",
+      "cves": [
+        "CVE-2015-3306"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2015/3xxx/CVE-2015-3306.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2015-3306"
+      ],
+      "source_date": "2026-10-08",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2015/3xxx/CVE-2015-3306.json",
+          "sha256": "6c786f067bc4635554017eca7e518b64d2e0c2a6054d488ec939fa96e859a2b7"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify fb1bb74c88ebcf33aad90091de66090481c526cf",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/ProFTPD_copy-module_access_CVE-2015-3306_28 NOV 2026.md"
+    },
+    {
+      "id": "netscaler-adc-and-gateway-memory-safety-cve-2026-88779",
+      "product": "NetScaler",
+      "cves": [
+        "CVE-2026-88779"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/88xxx/CVE-2026-88779.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-88779",
+        "https://community.citrix.com/techzone-blogs/110_security-updates/understanding-and-addressing-cve-2026-88779-in-citrix-netscaler-adc-and-citrix-netscaler-gateway/"
+      ],
+      "source_date": "2026-10-04",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/88xxx/CVE-2026-88779.json",
+          "sha256": "89762192ef1bc8bf38e7f58b44d7e85697946bba0f0b223d1a157d33759b64c1"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 914463d821c62859d045106bb59131e58a2f4768",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/NetScaler_ADC_and_Gateway_memory_safety_CVE-2026-88779_28 NOV 2026.md"
+    },
+    {
+      "id": "zammad-package-privilege-boundary-cve-2026-102490",
+      "product": "Zammad",
+      "cves": [
+        "CVE-2026-102490"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/102xxx/CVE-2026-102490.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-102490",
+        "https://zammad.com/en/advisories/cve-2026-102489-cve-2026-102490"
+      ],
+      "source_date": "2026-10-02",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/102xxx/CVE-2026-102490.json",
+          "sha256": "a4da07b655f0f349a546862ed9d04b653255ab96c72f38c98e436b406ee76ee4"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify b788150cea4de8d3a33eb50939025340871b7b40",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Zammad_package_privilege_boundary_CVE-2026-102490_28 NOV 2026.md"
     }
   ]
 }

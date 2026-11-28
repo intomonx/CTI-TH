@@ -705,6 +705,71 @@
       "status": "RESEARCH DRAFT",
       "reserved_path": "reports/Apache_Struts_legacy_action_processing_CVE-2016-3081_28 NOV 2026.md",
       "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "strapi-user-data-exposure-cve-2023-22894",
+      "path": "drafts/reports/Strapi_user-data_exposure_CVE-2023-22894_28 NOV 2026.md",
+      "cves": [
+        "CVE-2023-22894"
+      ],
+      "aliases": [
+        "Strapi"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Strapi_user-data_exposure_CVE-2023-22894_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "onlyoffice-document-server-cve-2021-3199",
+      "path": "drafts/reports/ONLYOFFICE_Document_Server_CVE-2021-3199_28 NOV 2026.md",
+      "cves": [
+        "CVE-2021-3199"
+      ],
+      "aliases": [
+        "Docs"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/ONLYOFFICE_Document_Server_CVE-2021-3199_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "proftpd-copy-module-access-cve-2015-3306",
+      "path": "drafts/reports/ProFTPD_copy-module_access_CVE-2015-3306_28 NOV 2026.md",
+      "cves": [
+        "CVE-2015-3306"
+      ],
+      "aliases": [
+        "ProFTPD"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/ProFTPD_copy-module_access_CVE-2015-3306_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "netscaler-adc-and-gateway-memory-safety-cve-2026-88779",
+      "path": "drafts/reports/NetScaler_ADC_and_Gateway_memory_safety_CVE-2026-88779_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-88779"
+      ],
+      "aliases": [
+        "NetScaler"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/NetScaler_ADC_and_Gateway_memory_safety_CVE-2026-88779_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "zammad-package-privilege-boundary-cve-2026-102490",
+      "path": "drafts/reports/Zammad_package_privilege_boundary_CVE-2026-102490_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-102490"
+      ],
+      "aliases": [
+        "Zammad"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Zammad_package_privilege_boundary_CVE-2026-102490_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
     }
   ]
 }

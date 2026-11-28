@@ -69,3 +69,13 @@ Research drafts and provisional reports are not independently certified. This in
 - [ISC BIND availability — CVE-2015-5477](reports/ISC_BIND_availability_CVE-2015-5477_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
 
 - [Apache Struts legacy action processing — CVE-2016-3081](reports/Apache_Struts_legacy_action_processing_CVE-2016-3081_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Strapi user-data exposure — CVE-2023-22894](reports/Strapi_user-data_exposure_CVE-2023-22894_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [ONLYOFFICE Document Server — CVE-2021-3199](reports/ONLYOFFICE_Document_Server_CVE-2021-3199_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [ProFTPD copy-module access — CVE-2015-3306](reports/ProFTPD_copy-module_access_CVE-2015-3306_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [NetScaler ADC and Gateway memory safety — CVE-2026-88779](reports/NetScaler_ADC_and_Gateway_memory_safety_CVE-2026-88779_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Zammad package privilege boundary — CVE-2026-102490](reports/Zammad_package_privilege_boundary_CVE-2026-102490_28%20NOV%202026.md) — Research Draft, two native V0 investigations.

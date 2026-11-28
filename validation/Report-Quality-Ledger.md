@@ -117,3 +117,13 @@
 - [isc-bind-availability-cve-2015-5477](../drafts/reports/ISC_BIND_availability_CVE-2015-5477_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](isc-bind-availability-cve-2015-5477/manifest.json). Independent review pending.
 
 - [apache-struts-legacy-action-processing-cve-2016-3081](../drafts/reports/Apache_Struts_legacy_action_processing_CVE-2016-3081_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](apache-struts-legacy-action-processing-cve-2016-3081/manifest.json). Independent review pending.
+
+- [strapi-user-data-exposure-cve-2023-22894](../drafts/reports/Strapi_user-data_exposure_CVE-2023-22894_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](strapi-user-data-exposure-cve-2023-22894/manifest.json). Independent review pending.
+
+- [onlyoffice-document-server-cve-2021-3199](../drafts/reports/ONLYOFFICE_Document_Server_CVE-2021-3199_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](onlyoffice-document-server-cve-2021-3199/manifest.json). Independent review pending.
+
+- [proftpd-copy-module-access-cve-2015-3306](../drafts/reports/ProFTPD_copy-module_access_CVE-2015-3306_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](proftpd-copy-module-access-cve-2015-3306/manifest.json). Independent review pending.
+
+- [netscaler-adc-and-gateway-memory-safety-cve-2026-88779](../drafts/reports/NetScaler_ADC_and_Gateway_memory_safety_CVE-2026-88779_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](netscaler-adc-and-gateway-memory-safety-cve-2026-88779/manifest.json). Independent review pending.
+
+- [zammad-package-privilege-boundary-cve-2026-102490](../drafts/reports/Zammad_package_privilege_boundary_CVE-2026-102490_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](zammad-package-privilege-boundary-cve-2026-102490/manifest.json). Independent review pending.
