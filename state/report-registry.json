@@ -510,6 +510,71 @@
       "status": "RESEARCH DRAFT",
       "reserved_path": "reports/VMware_ESX_audit_coverage_CVE-2026-41709_28 NOV 2026.md",
       "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "linux-kernel-network-buffer-integrity-cve-2026-46300",
+      "path": "drafts/reports/Linux_kernel_network-buffer_integrity_CVE-2026-46300_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-46300"
+      ],
+      "aliases": [
+        "Kernel"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Linux_kernel_network-buffer_integrity_CVE-2026-46300_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "adobe-commerce-media-handling-cve-2026-48356",
+      "path": "drafts/reports/Adobe_Commerce_media_handling_CVE-2026-48356_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-48356"
+      ],
+      "aliases": [
+        "Commerce and Magento"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Adobe_Commerce_media_handling_CVE-2026-48356_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "google-brotli-decoder-cve-2026-111497",
+      "path": "drafts/reports/Google_Brotli_decoder_CVE-2026-111497_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-111497"
+      ],
+      "aliases": [
+        "Brotli"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Google_Brotli_decoder_CVE-2026-111497_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "arista-velocloud-orchestrator-cve-2026-114625",
+      "path": "drafts/reports/Arista_VeloCloud_Orchestrator_CVE-2026-114625_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-114625"
+      ],
+      "aliases": [
+        "VeloCloud Orchestrator"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Arista_VeloCloud_Orchestrator_CVE-2026-114625_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "collabora-built-in-code-server-cve-2026-110447",
+      "path": "drafts/reports/Collabora_built-in_CODE_Server_CVE-2026-110447_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-110447"
+      ],
+      "aliases": [
+        "Collabora Online – Built-in CODE Server"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Collabora_built-in_CODE_Server_CVE-2026-110447_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
     }
   ]
 }

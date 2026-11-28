@@ -2,6 +2,14 @@
 
 ## 2026-11-28 (IST) — Defensive research drafts
 
+- [Linux kernel network-buffer integrity — CVE-2026-46300](drafts/reports/Linux_kernel_network-buffer_integrity_CVE-2026-46300_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Adobe Commerce media handling — CVE-2026-48356](drafts/reports/Adobe_Commerce_media_handling_CVE-2026-48356_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Google Brotli decoder — CVE-2026-111497](drafts/reports/Google_Brotli_decoder_CVE-2026-111497_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Arista VeloCloud Orchestrator — CVE-2026-114625](drafts/reports/Arista_VeloCloud_Orchestrator_CVE-2026-114625_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Collabora built-in CODE Server — CVE-2026-110447](drafts/reports/Collabora_built-in_CODE_Server_CVE-2026-110447_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+
+## 2026-11-28 (IST) — Defensive research drafts
+
 - [WordPress Core upgrade integrity — CVE-2026-119977](drafts/reports/WordPress_Core_upgrade_integrity_CVE-2026-119977_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Ivanti Connect Secure file handling — CVE-2026-118527](drafts/reports/Ivanti_Connect_Secure_file_handling_CVE-2026-118527_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [GitLab CI configuration processing — CVE-2026-97229](drafts/reports/GitLab_CI_configuration_processing_CVE-2026-97229_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.

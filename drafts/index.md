@@ -39,3 +39,13 @@ Research drafts and provisional reports are not independently certified. This in
 - [Cisco ASA and FTD remote-access availability — CVE-2026-76418](reports/Cisco_ASA_and_FTD_remote-access_availability_CVE-2026-76418_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
 
 - [VMware ESX audit coverage — CVE-2026-41709](reports/VMware_ESX_audit_coverage_CVE-2026-41709_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Linux kernel network-buffer integrity — CVE-2026-46300](reports/Linux_kernel_network-buffer_integrity_CVE-2026-46300_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Adobe Commerce media handling — CVE-2026-48356](reports/Adobe_Commerce_media_handling_CVE-2026-48356_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Google Brotli decoder — CVE-2026-111497](reports/Google_Brotli_decoder_CVE-2026-111497_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Arista VeloCloud Orchestrator — CVE-2026-114625](reports/Arista_VeloCloud_Orchestrator_CVE-2026-114625_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Collabora built-in CODE Server — CVE-2026-110447](reports/Collabora_built-in_CODE_Server_CVE-2026-110447_28%20NOV%202026.md) — Research Draft, two native V0 investigations.

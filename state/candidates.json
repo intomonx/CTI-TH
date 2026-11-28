@@ -925,6 +925,145 @@
       "next_action": "Independently verify 23c22cc6f88bdcc0603054260392eac5294af69e",
       "retry_status": "PENDING",
       "publication_reference": "drafts/reports/VMware_ESX_audit_coverage_CVE-2026-41709_28 NOV 2026.md"
+    },
+    {
+      "id": "linux-kernel-network-buffer-integrity-cve-2026-46300",
+      "product": "Kernel",
+      "cves": [
+        "CVE-2026-46300"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/46xxx/CVE-2026-46300.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-46300"
+      ],
+      "source_date": "2026-10-28",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/46xxx/CVE-2026-46300.json",
+          "sha256": "daaa00ecf607fa57f37d441e921865acca1345afec07e23e83a871162e0d177e"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify d1c7a9873b81250284c4201b9b1bf0b3d5df2b06",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Linux_kernel_network-buffer_integrity_CVE-2026-46300_28 NOV 2026.md"
+    },
+    {
+      "id": "adobe-commerce-media-handling-cve-2026-48356",
+      "product": "Commerce and Magento",
+      "cves": [
+        "CVE-2026-48356"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/48xxx/CVE-2026-48356.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-48356",
+        "https://www.adobe.com/trust/security/products/commerce/apsb26-73.html"
+      ],
+      "source_date": "2026-10-27",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/48xxx/CVE-2026-48356.json",
+          "sha256": "79278b16fd1dc44bf1418f2bfa45df6fafc8084ba643998c4ba476026d5b5044"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 0b6cdb7465a72a888eec391597c38f55a01b0bcb",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Adobe_Commerce_media_handling_CVE-2026-48356_28 NOV 2026.md"
+    },
+    {
+      "id": "google-brotli-decoder-cve-2026-111497",
+      "product": "Brotli",
+      "cves": [
+        "CVE-2026-111497"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/111xxx/CVE-2026-111497.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-111497",
+        "https://github.com/google/brotli/releases/tag/v1.2.1"
+      ],
+      "source_date": "2026-10-27",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/111xxx/CVE-2026-111497.json",
+          "sha256": "796a7a686f652a7d3664ad279ddcb48c2d776af88d21b6fb6e5e6d88010d0ca5"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 5bcc747cdb3c70c4542b3ad7d16fd6a458a7aee0",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Google_Brotli_decoder_CVE-2026-111497_28 NOV 2026.md"
+    },
+    {
+      "id": "arista-velocloud-orchestrator-cve-2026-114625",
+      "product": "VeloCloud Orchestrator",
+      "cves": [
+        "CVE-2026-114625"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/114xxx/CVE-2026-114625.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-114625",
+        "https://www.arista.com/en/support/advisories-notices/security-advisory/24838-security-advisory-0199"
+      ],
+      "source_date": "2026-10-23",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/114xxx/CVE-2026-114625.json",
+          "sha256": "0d711873d077fc09338fd9e0f0a53476ba8de20f9a241cfcd83f747b630f9fbf"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify c72e86b00635b02c63bbc231d00b630d8116058f",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Arista_VeloCloud_Orchestrator_CVE-2026-114625_28 NOV 2026.md"
+    },
+    {
+      "id": "collabora-built-in-code-server-cve-2026-110447",
+      "product": "Collabora Online – Built-in CODE Server",
+      "cves": [
+        "CVE-2026-110447"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/110xxx/CVE-2026-110447.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-110447",
+        "https://help.nextcloud.com/t/to-collabora-built-in-user-update-asap/250516"
+      ],
+      "source_date": "2026-10-23",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/110xxx/CVE-2026-110447.json",
+          "sha256": "04af7d7320706aa9c605f94ad00f9942fd900abd85ccc62465569b0233530a9b"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 4f8f16d5cfc5f49ccaa682182a3f2ca57d0fe613",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Collabora_built-in_CODE_Server_CVE-2026-110447_28 NOV 2026.md"
     }
   ]
 }

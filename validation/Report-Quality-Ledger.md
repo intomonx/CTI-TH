@@ -87,3 +87,13 @@
 - [cisco-asa-and-ftd-remote-access-availability-cve-2026-76418](../drafts/reports/Cisco_ASA_and_FTD_remote-access_availability_CVE-2026-76418_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](cisco-asa-and-ftd-remote-access-availability-cve-2026-76418/manifest.json). Independent review pending.
 
 - [vmware-esx-audit-coverage-cve-2026-41709](../drafts/reports/VMware_ESX_audit_coverage_CVE-2026-41709_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](vmware-esx-audit-coverage-cve-2026-41709/manifest.json). Independent review pending.
+
+- [linux-kernel-network-buffer-integrity-cve-2026-46300](../drafts/reports/Linux_kernel_network-buffer_integrity_CVE-2026-46300_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](linux-kernel-network-buffer-integrity-cve-2026-46300/manifest.json). Independent review pending.
+
+- [adobe-commerce-media-handling-cve-2026-48356](../drafts/reports/Adobe_Commerce_media_handling_CVE-2026-48356_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](adobe-commerce-media-handling-cve-2026-48356/manifest.json). Independent review pending.
+
+- [google-brotli-decoder-cve-2026-111497](../drafts/reports/Google_Brotli_decoder_CVE-2026-111497_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](google-brotli-decoder-cve-2026-111497/manifest.json). Independent review pending.
+
+- [arista-velocloud-orchestrator-cve-2026-114625](../drafts/reports/Arista_VeloCloud_Orchestrator_CVE-2026-114625_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](arista-velocloud-orchestrator-cve-2026-114625/manifest.json). Independent review pending.
+
+- [collabora-built-in-code-server-cve-2026-110447](../drafts/reports/Collabora_built-in_CODE_Server_CVE-2026-110447_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](collabora-built-in-code-server-cve-2026-110447/manifest.json). Independent review pending.
