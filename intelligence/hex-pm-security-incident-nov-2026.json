@@ -1,0 +1,733 @@
+{
+  "schema_version": "3.0",
+  "report_id": "hex-pm-security-incident-nov-2026",
+  "report_path": "drafts/reports/Hex_pm_CVE-2026-129514_28 NOV 2026.md",
+  "migration_status": "NEW_RESEARCH_DRAFT",
+  "preamble": "# Hex.pm registry security incident — CVE-2026-129514\n\n> [!IMPORTANT]\n> RESEARCH DRAFT — EXTERNAL VERIFICATION PENDING. Not deployment-ready.\n\n## Navigation\n\n- [00. Report metadata](#section-00)\n- [01. Executive briefing](#section-01)\n- [02. Incident chronology and intelligence confidence](#section-02)\n- [03. Vulnerability intelligence](#section-03)\n- [04. Threat actor and campaign intelligence](#section-04)\n- [05. Technical vulnerability analysis](#section-05)\n- [06. Technical architecture and trust boundaries](#section-06)\n- [07. Exposure assessment and asset inventory](#section-07)\n- [08. Attack scenarios and attack lifecycle](#section-08)\n- [09. Business impact and blast radius](#section-09)\n- [10. Dedicated IOC and IOA intelligence register](#section-10)\n- [11. Telemetry and forensic visibility](#section-11)\n- [12. Indicator-based threat hunting](#section-12)\n- [13. Behavior-based threat hunting](#section-13)\n- [14. Anomaly-based threat hunting](#section-14)\n- [15. Identity and downstream resource hunting](#section-15)\n- [16. Product-native forensic investigation](#section-16)\n- [17. Detection engineering](#section-17)\n- [18. SOC triage and investigation playbook](#section-18)\n- [19. Containment, remediation and recovery](#section-19)\n- [20. Post-remediation threat hunting](#section-20)\n- [21. Detection testing and validation](#section-21)\n- [22. Incident closure](#section-22)\n- [23. References and unresolved intelligence gaps](#section-23)\n\n",
+  "sections": [
+    {
+      "number": "00",
+      "markdown": "<a name=\"section-00\"></a>\n\n## 00. Report metadata\n\n| Field | Value |\n|---|---|\n| Stable ID | hex-pm-security-incident-nov-2026 |\n| Product | Hex.pm registry server; Hex consumers assessed separately |\n| CVE/advisory | CVE-2026-129514 / GHSA-9pmm-hf4r-27pg |\n| Publication / revision | 28 Nov 2026 IST; rev 1 |\n| Research cutoff | 28 Nov 2026 UTC (date precision) |\n| Tier | RESEARCH DRAFT — EXTERNAL VERIFICATION PENDING |\n| Confidence | High for operator/CNA statements; unknown for local exposure and attribution |\n| Gates | Intelligence PARTIAL; Detection PARTIAL; Validation PARTIAL; Documentation PARTIAL; Operational PARTIAL |\n| Hunt maturity | H01–H04 V0, NOT DEPLOYMENT READY |\n| Promotion history | None; independent verification and approval required |\n\n"
+    },
+    {
+      "number": "01",
+      "markdown": "<a name=\"section-01\"></a>\n\n## 01. Executive briefing\n\nOperator confirms a registry-server compromise on 23 Nov, not a confirmed malicious package release [E01](https://hex.pm/blog/security-incident-on-hexpm). CNA identifies critical CVE-2026-129514 [E02](https://cna.erlef.org/cves/CVE-2026-129514.html). Prioritize registry owners, maintainers and build-system owners. Separate actual vendor incident from possible consumer exposure: assess dependency origin and provenance, follow official account guidance, and retain evidence. A clean build alone does not exclude account exposure.\n\n"
+    },
+    {
+      "number": "02",
+      "markdown": "<a name=\"section-02\"></a>\n\n## 02. Incident chronology and intelligence confidence\n\n| Date (UTC) | Source-supported event |\n|---|---|\n| 23 Nov 2026 | Operator detected exploitation, blocked traffic and deployed a correction [E01](https://hex.pm/blog/security-incident-on-hexpm) |\n| 24 Nov 2026 | Operator disclosure and CNA/advisory publication [E01](https://hex.pm/blog/security-incident-on-hexpm) [E02](https://cna.erlef.org/cves/CVE-2026-129514.html) [E03](https://github.com/hexpm/hexpm/security/advisories/GHSA-9pmm-hf4r-27pg) |\n| 27 Nov 2026 | EPSS snapshot [E04](https://api.first.org/data/v1/epss?cve=CVE-2026-129514) |\n\nEvidence register: [E01](https://hex.pm/blog/security-incident-on-hexpm) [E02](https://cna.erlef.org/cves/CVE-2026-129514.html) [E03](https://github.com/hexpm/hexpm/security/advisories/GHSA-9pmm-hf4r-27pg) [E04](https://api.first.org/data/v1/epss?cve=CVE-2026-129514) [E05](https://hex.hexdocs.pm/Mix.Tasks.Hex.Config.html). No independent customer forensic evidence supplied; attribution and signing-transition status unresolved.\n\n"
+    },
+    {
+      "number": "03",
+      "markdown": "<a name=\"section-03\"></a>\n\n## 03. Vulnerability intelligence\n\n| Field | Value |\n|---|---|\n| CWE | CWE-502 [E02](https://cna.erlef.org/cves/CVE-2026-129514.html) |\n| CNA CVSS | 4.0 10.0; CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:A [E02](https://cna.erlef.org/cves/CVE-2026-129514.html) |\n| EPSS | 0.03162 (3.162%), percentile 0.88752, 27 Nov [E04](https://api.first.org/data/v1/epss?cve=CVE-2026-129514) |\n| KEV | Unknown: official feed retrieval returned 403; due date unknown |\n| Affected hosted service | 2016-02-23 to before 2026-11-23 [E03](https://github.com/hexpm/hexpm/security/advisories/GHSA-9pmm-hf4r-27pg) |\n| Affected server source | ab1bbcef7cc8395d1056d3b1aa6a174353492d59 to before 379b0a29bcc95164249f38ad7d772a37a8ff9533 [E03](https://github.com/hexpm/hexpm/security/advisories/GHSA-9pmm-hf4r-27pg) |\n| Fixed server source | 379b0a29bcc95164249f38ad7d772a37a8ff9533 [E03](https://github.com/hexpm/hexpm/security/advisories/GHSA-9pmm-hf4r-27pg) |\n| Client version | Not the same version range; verify vendor release guidance |\n| Ransomware | Unknown |\n\nNo local build or patch state asserted. EPSS is predictive, not evidence against actual exploitation.\n\n"
+    },
+    {
+      "number": "04",
+      "markdown": "<a name=\"section-04\"></a>\n\n## 04. Threat actor and campaign intelligence\n\nActor, campaign, geography, motivation and victim distribution are unknown in reviewed operator/CNA sources [E01](https://hex.pm/blog/security-incident-on-hexpm) [E02](https://cna.erlef.org/cves/CVE-2026-129514.html). Do not attribute activity to any prior supply-chain campaign. Customer phishing and dependency misuse are defensive hypotheses, not observed findings.\n\n"
+    },
+    {
+      "number": "05",
+      "markdown": "<a name=\"section-05\"></a>\n\n## 05. Technical vulnerability analysis\n\nThe CNA describes unsafe deserialization in registry request handling, allowing unauthenticated server-side execution [E02](https://cna.erlef.org/cves/CVE-2026-129514.html). This affects registry server trust boundaries, not automatically every downstream dependency or client. No reproduction instructions, exploit payloads or probing provided.\n\n"
+    },
+    {
+      "number": "06",
+      "markdown": "<a name=\"section-06\"></a>\n\n## 06. Technical architecture and trust boundaries\n\nConceptual analyst architecture, not an assertion of local topology.\n\n```mermaid\nflowchart LR\n  A[Registry client] --> B[Registry service]\n  B --> C[Package storage]\n  B --> D[Account data]\n  A --> E[Build pipeline]\n  E --> F[Deployed artifact]\n  B --> G[Audit and error records]\n```\n\nTrust boundaries: registry service and data stores; registry to consuming build; build to deployment. Inventory owners at each boundary.\n\n"
+    },
+    {
+      "number": "07",
+      "markdown": "<a name=\"section-07\"></a>\n\n## 07. Exposure assessment and asset inventory\n\nUsing existing CMDB, approved release records and CI configuration, enumerate owned Hex consumers and any self-hosted registry. Record running server revision, verified fix ancestry, package sources, signature verification settings, account owners, log retention and dependent services. Compare against CNA range [E03](https://github.com/hexpm/hexpm/security/advisories/GHSA-9pmm-hf4r-27pg) and client configuration guidance [E05](https://hex.hexdocs.pm/Mix.Tasks.Hex.Config.html). Assign affected, unaffected, patched-with-evidence or unknown; no live probing.\n\n"
+    },
+    {
+      "number": "08",
+      "markdown": "<a name=\"section-08\"></a>\n\n## 08. Attack scenarios and attack lifecycle\n\n| Scenario | Evidence | Investigation | Coverage |\n|---|---|---|---|\n| S01 Self-hosted registry integrity | [E02](https://cna.erlef.org/cves/CVE-2026-129514.html) [E03](https://github.com/hexpm/hexpm/security/advisories/GHSA-9pmm-hf4r-27pg) | H01 | Partial — V0; source-reported incident, local exposure hypothetical |\n| S02 Package provenance and build integrity | [E01](https://hex.pm/blog/security-incident-on-hexpm) [E05](https://hex.hexdocs.pm/Mix.Tasks.Hex.Config.html) | H02 | Partial — V0; hypothesis only |\n| S03 Registry account and publishing activity | [E01](https://hex.pm/blog/security-incident-on-hexpm) | H03 | Partial — V0; hypothesis only |\n| S04 Phishing and downstream identity review | [E01](https://hex.pm/blog/security-incident-on-hexpm) | H04 | Partial — V0; hypothesis only |\n\nFour candidate scenarios, none independently validated. No inferred persistence, exfiltration or customer compromise.\n\n"
+    },
+    {
+      "number": "09",
+      "markdown": "<a name=\"section-09\"></a>\n\n## 09. Business impact and blast radius\n\nOperator found no unexpected package modifications, but unlogged database reads and some private reads could not be ruled out [E01](https://hex.pm/blog/security-incident-on-hexpm). Assess conditional confidentiality exposure separately from supply-chain integrity. Business owners map builds, release signing, package publishing identities, repositories and dependent production systems. Record RTO/RPO locally; no customer outage asserted.\n\n"
+    },
+    {
+      "number": "10",
+      "markdown": "<a name=\"section-10\"></a>\n\n## 10. Dedicated IOC and IOA intelligence register\n\nNo malicious atomic IOCs published in this scoped evidence set; full public IOC reconciliation remains pending. The commit IDs in §03 are software provenance, not malicious file hashes.\n\n| ID | Class | Value | Evidence | Handling |\n|---|---|---|---|---|\n| I01 | exposure | Registry deployed revision before confirmed fix or unknown ancestry | [E02](https://cna.erlef.org/cves/CVE-2026-129514.html) [E03](https://github.com/hexpm/hexpm/security/advisories/GHSA-9pmm-hf4r-27pg) | enrich; not a blocklist |\n| I02 | behavioral_ioa | Unapproved dependency source or unexplained package integrity mismatch | [E01](https://hex.pm/blog/security-incident-on-hexpm) [E05](https://hex.hexdocs.pm/Mix.Tasks.Hex.Config.html) | hunt; not a blocklist |\n| I03 | behavioral_ioa | Unapproved package release or ownership change | [E01](https://hex.pm/blog/security-incident-on-hexpm) | hunt; not a blocklist |\n| I04 | behavioral_ioa | Unexpected Hex-themed recovery request with independent identity anomaly | [E01](https://hex.pm/blog/security-incident-on-hexpm) | hunt; not a blocklist |\n\nFirst/last seen and campaign are null. [JSON](../../indicators/hex-pm-security-incident-nov-2026/indicators.json) · [CSV](../../indicators/hex-pm-security-incident-nov-2026/indicators.csv).\n\n"
+    },
+    {
+      "number": "11",
+      "markdown": "<a name=\"section-11\"></a>\n\n## 11. Telemetry and forensic visibility\n\n| Evidence plane | Required existing evidence | Gap / alternative |\n|---|---|---|\n| Registry owner | Deployment provenance, errors, approved releases | Confirm retention and running revision |\n| Consumer CI | Build metadata, lock history, source configuration | Compare signed/approved release records |\n| Account | Package releases, ownership and identity audit | Ask owner for restricted records if missing |\n| Email | Reported messages and identity events | Use approved support verification |\n\nFor each acquisition record collector role, UTC timestamp, source, scope, SHA-256 and transfers in restricted case storage; no personal data or secrets in repo. No actual connector/table schema verified; native procedures used.\n\n"
+    },
+    {
+      "number": "12",
+      "markdown": "<a name=\"section-12\"></a>\n\n## 12. Indicator-based threat hunting\n\nDo not deploy an empty IOC query or block official package infrastructure. Where local security tooling contains independently verified incident indicators, use approved time-scoped exact matching, asset scope and source provenance. This draft contains no malicious atomic indicators; H01–H04 cover exposure and behavior hypotheses.\n\n"
+    },
+    {
+      "number": "13",
+      "markdown": "<a name=\"section-13\"></a>\n\n## 13. Behavior-based threat hunting\n\nH01 reviews registry build provenance; H02 reviews dependency integrity. Use actual build history rather than interpreting generic process or network alerts as incident evidence. H03 covers unauthorized package-management changes; correlate independently before escalating.\n\n"
+    },
+    {
+      "number": "14",
+      "markdown": "<a name=\"section-14\"></a>\n\n## 14. Anomaly-based threat hunting\n\nUse 23–28 Nov UTC as current window, 24 Oct–22 Nov UTC as disjoint comparison window when retained. Compare approved versus unexpected package releases, source configuration changes and recovery events. New projects and approved changes are expected exceptions; missing baseline means unknown, not anomalous.\n\n"
+    },
+    {
+      "number": "15",
+      "markdown": "<a name=\"section-15\"></a>\n\n## 15. Identity and downstream resource hunting\n\nH03/H04: package maintainers and service owners review unexpected release, ownership, recovery and sign-in changes; correlate approved tickets and known release identities. Vendor reports replacing infrastructure credentials after the incident [E01](https://hex.pm/blog/security-incident-on-hexpm); local credentials are not presumed compromised. No credential testing, exposure of tokens or changes performed.\n\n"
+    },
+    {
+      "number": "16",
+      "markdown": "<a name=\"section-16\"></a>\n\n## 16. Product-native forensic investigation\n\nAll investigations are scoped to owned systems and existing records. Use these four complete analyst-authored native hunt specifications; no live execution performed.\n\n### H01\n\n| Field | Value |\n|---|---|\n| ID / title | H01 — Self-hosted registry integrity |\n| Objective | Identify affected or unverified registry deployments |\n| Hypothesis | A deployed source revision may predate the fixed build |\n| Evidence | E02 E03 |\n| Scenario | S01 |\n| IOC/IOA | I01 (contextual exposure/behavior, not malicious IOC) |\n| ATT&CK (status) | Not asserted; no observed ATT&CK mapping from this review |\n| Platform | Native read-only investigation |\n| Telemetry | Release records, build provenance, running revision, service owner |\n| Fields or native evidence | Use actual local field names for event time, asset/account, action, outcome and relevant provenance; schema unverified |\n| Scope and parameters | Owned registry and deployment inventory |\n| Lookback / baseline | 23–28 Nov 2026 UTC, extend as justified; compare with 24 Oct–22 Nov UTC non-overlapping baseline if retained |\n| Procedure or query | Compare running revision to approved fixed ancestry using existing release records; mark unverified ancestry unknown. Review registry errors and approved deployments with service owner. |\n| Logic / threshold | Affected or unknown ancestry requires investigation; error alone is not compromise. |\n| Expected result and interpretation | Correlated lead with source and timestamp; absence does not establish safety |\n| Investigation pivots | Build ID, asset, time, change ticket |\n| False positives | Approved backport; different registry implementation |\n| False negatives | Incomplete inventory or build provenance |\n| Tuning | Only compare vendor-confirmed lineage; no live probing |\n| Positive fixture | Synthetic pre-fix build in inventory |\n| Negative fixture | Synthetic verified fixed deployment |\n| Edge fixture | Synthetic missing running revision |\n| Maturity / validation | V0 — conceptual; execution NOT EXECUTED |\n| Prerequisites | Authorized read-only evidence, owner, UTC timestamps, coverage and retention checks |\n| Frequency | Daily until exposure disposition |\n| Severity / entities | High for affected exposed owned server; service and owner |\n| SOC response | Escalate to registry owner for patch decision and forensic review |\n\n### H02\n\n| Field | Value |\n|---|---|\n| ID / title | H02 — Package provenance and build integrity |\n| Objective | Identify untrusted dependency acquisition or unexplained integrity changes |\n| Hypothesis | A consumer could have downloaded from an untrusted mirror or used weakened integrity controls; not observed in incident |\n| Evidence | E01 E05 |\n| Scenario | S02 |\n| IOC/IOA | I02 (contextual exposure/behavior, not malicious IOC) |\n| ATT&CK (status) | Not asserted; no observed ATT&CK mapping from this review |\n| Platform | Native read-only investigation |\n| Telemetry | CI artifact metadata, dependency lock history, approved repository configuration, preserved logs |\n| Fields or native evidence | Use actual local field names for event time, asset/account, action, outcome and relevant provenance; schema unverified |\n| Scope and parameters | Owned Hex consumer CI projects |\n| Lookback / baseline | 23–28 Nov 2026 UTC, extend as justified; compare with 24 Oct–22 Nov UTC non-overlapping baseline if retained |\n| Procedure or query | Compare dependency source, lockfile and approved repository/signature configuration to prior trusted build. Investigate integrity mismatch with release owner; do not fetch suspicious artifacts. |\n| Logic / threshold | Unapproved source or unexplained integrity mismatch is a lead; corroborate before declaring compromise. |\n| Expected result and interpretation | Correlated lead with source and timestamp; absence does not establish safety |\n| Investigation pivots | Project, package version, build ID, source, approval |\n| False positives | Approved dependency update or authorized internal repository |\n| False negatives | Missing logs or compromised baseline |\n| Tuning | Require independent trusted reference; distinguish public registry from private internal repositories |\n| Positive fixture | Synthetic unexpected mirror and unexplained checksum mismatch |\n| Negative fixture | Synthetic approved package change with matching provenance |\n| Edge fixture | Synthetic absent checksum or truncated logs |\n| Maturity / validation | V0 — conceptual; execution NOT EXECUTED |\n| Prerequisites | Authorized read-only evidence, owner, UTC timestamps, coverage and retention checks |\n| Frequency | Per build review and daily during triage |\n| Severity / entities | High for confirmed mismatch; project and build |\n| SOC response | Quarantine affected build artifacts through authorized owner and preserve records |\n\n### H03\n\n| Field | Value |\n|---|---|\n| ID / title | H03 — Registry account and publishing activity |\n| Objective | Review account and package-management anomalies after potential data exposure |\n| Hypothesis | Credential or session misuse may manifest in unusual package ownership or releases; hypothetical |\n| Evidence | E01 |\n| Scenario | S03 |\n| IOC/IOA | I03 (contextual exposure/behavior, not malicious IOC) |\n| ATT&CK (status) | Not asserted; no observed ATT&CK mapping from this review |\n| Platform | Native read-only investigation |\n| Telemetry | Available account records, release history, organization administration and IdP logs |\n| Fields or native evidence | Use actual local field names for event time, asset/account, action, outcome and relevant provenance; schema unverified |\n| Scope and parameters | Owned Hex organizations and package accounts |\n| Lookback / baseline | 23–28 Nov 2026 UTC, extend as justified; compare with 24 Oct–22 Nov UTC non-overlapping baseline if retained |\n| Procedure or query | Compare release and ownership changes to authorized CI and change tickets; check identity events around unexplained changes; confirm vendor notification via known channel. |\n| Logic / threshold | Unapproved release or ownership change requires independent corroboration; unavailable records remain unknown. |\n| Expected result and interpretation | Correlated lead with source and timestamp; absence does not establish safety |\n| Investigation pivots | Account alias in restricted case, package, version, release time, owner |\n| False positives | Legitimate release or owner transfer |\n| False negatives | Unlogged reads; incomplete account history |\n| Tuning | Exclude documented approved operations; keep separate baseline |\n| Positive fixture | Synthetic unexpected ownership change with missing ticket |\n| Negative fixture | Synthetic approved release by known maintainer |\n| Edge fixture | Synthetic missing ownership history |\n| Maturity / validation | V0 — conceptual; execution NOT EXECUTED |\n| Prerequisites | Authorized read-only evidence, owner, UTC timestamps, coverage and retention checks |\n| Frequency | Daily for 14 days after recovery decisions, adjusted by owner |\n| Severity / entities | High for unapproved release with corroboration; package and owner |\n| SOC response | Escalate to package owner and IR; follow vendor account recovery guidance |\n\n### H04\n\n| Field | Value |\n|---|---|\n| ID / title | H04 — Phishing and downstream identity review |\n| Objective | Find suspicious registry-themed requests and unauthorized account recovery |\n| Hypothesis | Potentially disclosed account metadata may support social engineering; no observed campaign asserted |\n| Evidence | E01 |\n| Scenario | S04 |\n| IOC/IOA | I04 (contextual exposure/behavior, not malicious IOC) |\n| ATT&CK (status) | Not asserted; no observed ATT&CK mapping from this review |\n| Platform | Native read-only investigation |\n| Telemetry | Mail security records, user reports, identity and ticket history |\n| Fields or native evidence | Use actual local field names for event time, asset/account, action, outcome and relevant provenance; schema unverified |\n| Scope and parameters | Owned email and identity environment, known Hex maintainers |\n| Lookback / baseline | 23–28 Nov 2026 UTC, extend as justified; compare with 24 Oct–22 Nov UTC non-overlapping baseline if retained |\n| Procedure or query | Review suspicious Hex-themed messages reported by users; compare sender authentication and request context with verified vendor channel. Correlate unexpected recovery or sign-in events using local identity records. |\n| Logic / threshold | Suspicious message plus unexplained identity event is higher-priority lead; no automated block from theme alone. |\n| Expected result and interpretation | Correlated lead with source and timestamp; absence does not establish safety |\n| Investigation pivots | Message ID, recipient pseudonym, identity event time, support ticket |\n| False positives | Legitimate vendor notification or approved recovery |\n| False negatives | Unavailable mail telemetry or off-platform social engineering |\n| Tuning | Use known sender validation and approved ticket context; do not retain secrets |\n| Positive fixture | Synthetic unsolicited reset-themed email and unexpected recovery |\n| Negative fixture | Synthetic verified vendor notice and no identity anomaly |\n| Edge fixture | Synthetic message without headers |\n| Maturity / validation | V0 — conceptual; execution NOT EXECUTED |\n| Prerequisites | Authorized read-only evidence, owner, UTC timestamps, coverage and retention checks |\n| Frequency | Daily during 14-day monitoring window |\n| Severity / entities | Medium initially, high with corroboration; account and message |\n| SOC response | Preserve headers in restricted storage; route to identity IR |\n\n"
+    },
+    {
+      "number": "17",
+      "markdown": "<a name=\"section-17\"></a>\n\n## 17. Detection engineering\n\nNative hunts only; Microsoft Sentinel/Defender schemas and mappings for this specific registry/CI data have not been verified. No KQL blocks provided rather than inventing tables. For eventual engineering, map normalized local event fields with owner approval, require ingestion coverage and use independently tested filters. Entity and severity guidance is in each hunt. All V0, not deployment-ready.\n\n"
+    },
+    {
+      "number": "18",
+      "markdown": "<a name=\"section-18\"></a>\n\n## 18. SOC triage and investigation playbook\n\n1. Identify service owner and classify registry versus consumer exposure.\n2. Preserve approved deployment, CI, package and account records.\n3. Run H01–H04 read-only when authorized; record gaps and scope.\n4. Escalate unexplained integrity or account change to incident response with corroboration.\n5. Track affected builds and owners; avoid organization-wide conclusions from a single missing record.\n\n"
+    },
+    {
+      "number": "19",
+      "markdown": "<a name=\"section-19\"></a>\n\n## 19. Containment, remediation and recovery\n\nOperator recommends account password/2FA reset and using the official package service rather than untrusted mirrors while registry-signing changes were pending [E01](https://hex.pm/blog/security-incident-on-hexpm). Verify latest vendor guidance before owner-approved changes. Self-hosted owners review patched ancestry, plan safe change and rollback. Consumers preserve evidence, independently verify build provenance, quarantine suspicious artifacts through authorized process, then rebuild from approved dependencies if warranted. No actual containment or changes performed.\n\n"
+    },
+    {
+      "number": "20",
+      "markdown": "<a name=\"section-20\"></a>\n\n## 20. Post-remediation threat hunting\n\nFor at least 14 days after owner-approved recovery, review unexpected release/ownership events, package provenance and identity recovery anomalies daily; extend if gaps persist. Record dates, covered assets, source retention and findings. Review trusted registry configuration after upgrades; do not relax signature checks.\n\n"
+    },
+    {
+      "number": "21",
+      "markdown": "<a name=\"section-21\"></a>\n\n## 21. Detection testing and validation\n\n| Gate | Result and basis |\n|---|---|\n| Intelligence | PARTIAL — source-backed CNA and operator facts, full IOC/KEV and latest signing status pending |\n| Detection | PARTIAL — four native V0 procedures; full scenario denominator and Microsoft mappings unverified |\n| Validation | PARTIAL — scoped structural/schema field checks and consistency only; local execution NOT EXECUTED |\n| Documentation | PARTIAL — 24 sections and 27 fields/hunt; full CI and Mermaid render NOT EXECUTED |\n| Operational | PARTIAL — actionable owner workflow, local recovery evidence unavailable |\n\nFixture specifications (positive, negative, edge) are not executed. No parser, tenant, backtest, Mermaid or live tests run. Scoped draft checks use deterministic serialization, schema-contract checks and bounded secret-pattern scan plus manual review; not a full repository QA result. [Validation](../../validation/hex-pm-security-incident-nov-2026/hunt-validation.json) · [Fixtures](../../tests/hex-pm-security-incident-nov-2026/fixtures.json).\n\n"
+    },
+    {
+      "number": "22",
+      "markdown": "<a name=\"section-22\"></a>\n\n## 22. Incident closure\n\nClose a local case only after every scoped registry/build/account owner records disposition, provenance or patch evidence is verified, unexplained findings resolved or formally accepted, monitoring interval completed, and recovery/continuity tested by the owner. No closure asserted in this draft.\n\n"
+    },
+    {
+      "number": "23",
+      "markdown": "<a name=\"section-23\"></a>\n\n## 23. References and unresolved intelligence gaps\n\n- [E01](https://hex.pm/blog/security-incident-on-hexpm) — Hex operator; publication 2026-11-24; accessed 28 Nov 2026 UTC. First-party incident findings; not customer telemetry.\n- [E02](https://cna.erlef.org/cves/CVE-2026-129514.html) — EEF CNA; publication 2026-11-24; accessed 28 Nov 2026 UTC. Source repository version range is not the Hex client version.\n- [E03](https://github.com/hexpm/hexpm/security/advisories/GHSA-9pmm-hf4r-27pg) — Hex vendor advisory; publication 2026-11-24; accessed 28 Nov 2026 UTC. Same project disclosure; not independent forensic verification.\n- [E04](https://api.first.org/data/v1/epss?cve=CVE-2026-129514) — FIRST EPSS; publication not stated; accessed 28 Nov 2026 UTC. Predictive score does not negate confirmed exploitation.\n- [E05](https://hex.hexdocs.pm/Mix.Tasks.Hex.Config.html) — Hex client configuration documentation; publication not stated; accessed 28 Nov 2026 UTC. Current public documentation; local version and settings not assessed.\n- Official KEV feed: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json (HTTP 403 on this run).\n\n**Open gaps:** current registry-signing migration and client release; complete public indicator and related advisory reconciliation; independent customer evidence, attribution, source build applicability, exact local schemas and scope; Microsoft-specific mappings; actual detection, renderer and full-tree QA. Review related CVEs separately; do not treat them as aliases. Research Draft, independent review and revision-specific approval pending.\n\n[Canonical record](../../intelligence/hex-pm-security-incident-nov-2026.json) · [Evidence JSON](../../validation/hex-pm-security-incident-nov-2026/evidence.json) · [Evidence CSV](../../validation/hex-pm-security-incident-nov-2026/source-evidence.csv) · [Coverage](../../validation/hex-pm-security-incident-nov-2026/scenario-coverage.csv) · [Manifest](../../validation/hex-pm-security-incident-nov-2026/manifest.json) · [Playbook](../../playbooks/hex-pm-security-incident-nov-2026.md).\n\nRevision 1: initial publication, 28 Nov 2026 IST.\n\n"
+    }
+  ],
+  "evidence": {
+    "header": [
+      "evidence_id",
+      "source",
+      "url",
+      "publication",
+      "finding_and_limitation"
+    ],
+    "rows": [
+      {
+        "evidence_id": "E01",
+        "source": "Hex operator",
+        "url": "https://hex.pm/blog/security-incident-on-hexpm",
+        "publication": "2026-11-24",
+        "finding_and_limitation": "Operator reports exploitation on Nov 23, patched service, credential rotation, no unexpected package writes found; unlogged reads leave confidentiality unresolved. Registry signing transition was pending in the disclosure. First-party incident findings; not customer telemetry."
+      },
+      {
+        "evidence_id": "E02",
+        "source": "EEF CNA",
+        "url": "https://cna.erlef.org/cves/CVE-2026-129514.html",
+        "publication": "2026-11-24",
+        "finding_and_limitation": "CVE-2026-129514, CWE-502, CVSS 4.0 10.0; actively exploited against the hosted registry; affected source range and fix identified. Source repository version range is not the Hex client version."
+      },
+      {
+        "evidence_id": "E03",
+        "source": "Hex vendor advisory",
+        "url": "https://github.com/hexpm/hexpm/security/advisories/GHSA-9pmm-hf4r-27pg",
+        "publication": "2026-11-24",
+        "finding_and_limitation": "GHSA-9pmm-hf4r-27pg confirms patched hosted service date and fixed source commit. Same project disclosure; not independent forensic verification."
+      },
+      {
+        "evidence_id": "E04",
+        "source": "FIRST EPSS",
+        "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-129514",
+        "publication": "Unknown; observed 2026-11-28",
+        "finding_and_limitation": "2026-11-27 score 0.031620000; percentile 0.887520000. Predictive score does not negate confirmed exploitation."
+      },
+      {
+        "evidence_id": "E05",
+        "source": "Hex client configuration documentation",
+        "url": "https://hex.hexdocs.pm/Mix.Tasks.Hex.Config.html",
+        "publication": "Unknown; observed 2026-11-28",
+        "finding_and_limitation": "Client supports registry signature verification; review local configuration for disabled verification. Current public documentation; local version and settings not assessed."
+      }
+    ]
+  },
+  "source_evidence": [
+    {
+      "evidence_id": "E01",
+      "claim": "Operator reports exploitation on Nov 23, patched service, credential rotation, no unexpected package writes found; unlogged reads leave confidentiality unresolved. Registry signing transition was pending in the disclosure.",
+      "source_url": "https://hex.pm/blog/security-incident-on-hexpm",
+      "published_at": "2026-11-24",
+      "accessed_at": "2026-11-28",
+      "classification": "source_reported",
+      "confidence": "high",
+      "limitations": "First-party incident findings; not customer telemetry."
+    },
+    {
+      "evidence_id": "E02",
+      "claim": "CVE-2026-129514, CWE-502, CVSS 4.0 10.0; actively exploited against the hosted registry; affected source range and fix identified.",
+      "source_url": "https://cna.erlef.org/cves/CVE-2026-129514.html",
+      "published_at": "2026-11-24",
+      "accessed_at": "2026-11-28",
+      "classification": "source_reported",
+      "confidence": "high",
+      "limitations": "Source repository version range is not the Hex client version."
+    },
+    {
+      "evidence_id": "E03",
+      "claim": "GHSA-9pmm-hf4r-27pg confirms patched hosted service date and fixed source commit.",
+      "source_url": "https://github.com/hexpm/hexpm/security/advisories/GHSA-9pmm-hf4r-27pg",
+      "published_at": "2026-11-24",
+      "accessed_at": "2026-11-28",
+      "classification": "source_reported",
+      "confidence": "high",
+      "limitations": "Same project disclosure; not independent forensic verification."
+    },
+    {
+      "evidence_id": "E04",
+      "claim": "2026-11-27 score 0.031620000; percentile 0.887520000.",
+      "source_url": "https://api.first.org/data/v1/epss?cve=CVE-2026-129514",
+      "published_at": null,
+      "accessed_at": "2026-11-28",
+      "classification": "source_reported",
+      "confidence": "high",
+      "limitations": "Predictive score does not negate confirmed exploitation."
+    },
+    {
+      "evidence_id": "E05",
+      "claim": "Client supports registry signature verification; review local configuration for disabled verification.",
+      "source_url": "https://hex.hexdocs.pm/Mix.Tasks.Hex.Config.html",
+      "published_at": null,
+      "accessed_at": "2026-11-28",
+      "classification": "source_reported",
+      "confidence": "high",
+      "limitations": "Current public documentation; local version and settings not assessed."
+    }
+  ],
+  "scenarios": {
+    "header": [
+      "scenario_id",
+      "evidence_id",
+      "scenario",
+      "investigation_id",
+      "hunt_id",
+      "coverage",
+      "limitation"
+    ],
+    "rows": [
+      {
+        "scenario_id": "S01",
+        "evidence_id": "E02",
+        "scenario": "Self-hosted registry integrity",
+        "investigation_id": "H01",
+        "hunt_id": "",
+        "coverage": "partial",
+        "limitation": "Conceptual V0 investigation; local telemetry and actual scenario validation pending. Operator incident observed; local exposure hypothetical."
+      },
+      {
+        "scenario_id": "S02",
+        "evidence_id": "E01",
+        "scenario": "Package provenance and build integrity",
+        "investigation_id": "H02",
+        "hunt_id": "",
+        "coverage": "partial",
+        "limitation": "Conceptual V0 investigation; local telemetry and actual scenario validation pending. Downstream hypothesis, not confirmed incident outcome."
+      },
+      {
+        "scenario_id": "S03",
+        "evidence_id": "E01",
+        "scenario": "Registry account and publishing activity",
+        "investigation_id": "H03",
+        "hunt_id": "",
+        "coverage": "partial",
+        "limitation": "Conceptual V0 investigation; local telemetry and actual scenario validation pending. Downstream hypothesis, not confirmed incident outcome."
+      },
+      {
+        "scenario_id": "S04",
+        "evidence_id": "E01",
+        "scenario": "Phishing and downstream identity review",
+        "investigation_id": "H04",
+        "hunt_id": "",
+        "coverage": "partial",
+        "limitation": "Conceptual V0 investigation; local telemetry and actual scenario validation pending. Downstream hypothesis, not confirmed incident outcome."
+      }
+    ]
+  },
+  "indicators": [
+    {
+      "indicator_id": "I01",
+      "type": "behavior",
+      "value": "Registry deployed revision before confirmed fix or unknown ancestry",
+      "classification": "exposure",
+      "evidence_ids": [
+        "E02",
+        "E03"
+      ],
+      "source_urls": [
+        "https://cna.erlef.org/cves/CVE-2026-129514.html",
+        "https://github.com/hexpm/hexpm/security/advisories/GHSA-9pmm-hf4r-27pg"
+      ],
+      "first_seen": null,
+      "last_seen": null,
+      "confidence": "unknown",
+      "campaign": null,
+      "scenario_ids": [
+        "S01"
+      ],
+      "hunt_ids": [
+        "H01"
+      ],
+      "handling": "enrich",
+      "limitations": "Analyst hypothesis derived from cited incident and guidance; not a published malicious indicator, not for automated blocking."
+    },
+    {
+      "indicator_id": "I02",
+      "type": "behavior",
+      "value": "Unapproved dependency source or unexplained package integrity mismatch",
+      "classification": "behavioral_ioa",
+      "evidence_ids": [
+        "E01",
+        "E05"
+      ],
+      "source_urls": [
+        "https://hex.pm/blog/security-incident-on-hexpm",
+        "https://hex.hexdocs.pm/Mix.Tasks.Hex.Config.html"
+      ],
+      "first_seen": null,
+      "last_seen": null,
+      "confidence": "unknown",
+      "campaign": null,
+      "scenario_ids": [
+        "S02"
+      ],
+      "hunt_ids": [
+        "H02"
+      ],
+      "handling": "hunt",
+      "limitations": "Analyst hypothesis derived from cited incident and guidance; not a published malicious indicator, not for automated blocking."
+    },
+    {
+      "indicator_id": "I03",
+      "type": "behavior",
+      "value": "Unapproved package release or ownership change",
+      "classification": "behavioral_ioa",
+      "evidence_ids": [
+        "E01"
+      ],
+      "source_urls": [
+        "https://hex.pm/blog/security-incident-on-hexpm"
+      ],
+      "first_seen": null,
+      "last_seen": null,
+      "confidence": "unknown",
+      "campaign": null,
+      "scenario_ids": [
+        "S03"
+      ],
+      "hunt_ids": [
+        "H03"
+      ],
+      "handling": "hunt",
+      "limitations": "Analyst hypothesis derived from cited incident and guidance; not a published malicious indicator, not for automated blocking."
+    },
+    {
+      "indicator_id": "I04",
+      "type": "behavior",
+      "value": "Unexpected Hex-themed recovery request with independent identity anomaly",
+      "classification": "behavioral_ioa",
+      "evidence_ids": [
+        "E01"
+      ],
+      "source_urls": [
+        "https://hex.pm/blog/security-incident-on-hexpm"
+      ],
+      "first_seen": null,
+      "last_seen": null,
+      "confidence": "unknown",
+      "campaign": null,
+      "scenario_ids": [
+        "S04"
+      ],
+      "hunt_ids": [
+        "H04"
+      ],
+      "handling": "hunt",
+      "limitations": "Analyst hypothesis derived from cited incident and guidance; not a published malicious indicator, not for automated blocking."
+    }
+  ],
+  "hunts": [
+    {
+      "id": "H01",
+      "fields": {
+        "ID / title": "H01 — Self-hosted registry integrity",
+        "Objective": "Identify affected or unverified registry deployments",
+        "Hypothesis": "A deployed source revision may predate the fixed build",
+        "Evidence": "E02 E03",
+        "Scenario": "S01",
+        "IOC/IOA": "I01 (contextual exposure/behavior, not malicious IOC)",
+        "ATT&CK (status)": "Not asserted; no observed ATT&CK mapping from this review",
+        "Platform": "Native read-only investigation",
+        "Telemetry": "Release records, build provenance, running revision, service owner",
+        "Fields or native evidence": "Use actual local field names for event time, asset/account, action, outcome and relevant provenance; schema unverified",
+        "Scope and parameters": "Owned registry and deployment inventory",
+        "Lookback / baseline": "23–28 Nov 2026 UTC, extend as justified; compare with 24 Oct–22 Nov UTC non-overlapping baseline if retained",
+        "Procedure or query": "Compare running revision to approved fixed ancestry using existing release records; mark unverified ancestry unknown. Review registry errors and approved deployments with service owner.",
+        "Logic / threshold": "Affected or unknown ancestry requires investigation; error alone is not compromise.",
+        "Expected result and interpretation": "Correlated lead with source and timestamp; absence does not establish safety",
+        "Investigation pivots": "Build ID, asset, time, change ticket",
+        "False positives": "Approved backport; different registry implementation",
+        "False negatives": "Incomplete inventory or build provenance",
+        "Tuning": "Only compare vendor-confirmed lineage; no live probing",
+        "Positive fixture": "Synthetic pre-fix build in inventory",
+        "Negative fixture": "Synthetic verified fixed deployment",
+        "Edge fixture": "Synthetic missing running revision",
+        "Maturity / validation": "V0 — conceptual; execution NOT EXECUTED",
+        "Prerequisites": "Authorized read-only evidence, owner, UTC timestamps, coverage and retention checks",
+        "Frequency": "Daily until exposure disposition",
+        "Severity / entities": "High for affected exposed owned server; service and owner",
+        "SOC response": "Escalate to registry owner for patch decision and forensic review"
+      }
+    },
+    {
+      "id": "H02",
+      "fields": {
+        "ID / title": "H02 — Package provenance and build integrity",
+        "Objective": "Identify untrusted dependency acquisition or unexplained integrity changes",
+        "Hypothesis": "A consumer could have downloaded from an untrusted mirror or used weakened integrity controls; not observed in incident",
+        "Evidence": "E01 E05",
+        "Scenario": "S02",
+        "IOC/IOA": "I02 (contextual exposure/behavior, not malicious IOC)",
+        "ATT&CK (status)": "Not asserted; no observed ATT&CK mapping from this review",
+        "Platform": "Native read-only investigation",
+        "Telemetry": "CI artifact metadata, dependency lock history, approved repository configuration, preserved logs",
+        "Fields or native evidence": "Use actual local field names for event time, asset/account, action, outcome and relevant provenance; schema unverified",
+        "Scope and parameters": "Owned Hex consumer CI projects",
+        "Lookback / baseline": "23–28 Nov 2026 UTC, extend as justified; compare with 24 Oct–22 Nov UTC non-overlapping baseline if retained",
+        "Procedure or query": "Compare dependency source, lockfile and approved repository/signature configuration to prior trusted build. Investigate integrity mismatch with release owner; do not fetch suspicious artifacts.",
+        "Logic / threshold": "Unapproved source or unexplained integrity mismatch is a lead; corroborate before declaring compromise.",
+        "Expected result and interpretation": "Correlated lead with source and timestamp; absence does not establish safety",
+        "Investigation pivots": "Project, package version, build ID, source, approval",
+        "False positives": "Approved dependency update or authorized internal repository",
+        "False negatives": "Missing logs or compromised baseline",
+        "Tuning": "Require independent trusted reference; distinguish public registry from private internal repositories",
+        "Positive fixture": "Synthetic unexpected mirror and unexplained checksum mismatch",
+        "Negative fixture": "Synthetic approved package change with matching provenance",
+        "Edge fixture": "Synthetic absent checksum or truncated logs",
+        "Maturity / validation": "V0 — conceptual; execution NOT EXECUTED",
+        "Prerequisites": "Authorized read-only evidence, owner, UTC timestamps, coverage and retention checks",
+        "Frequency": "Per build review and daily during triage",
+        "Severity / entities": "High for confirmed mismatch; project and build",
+        "SOC response": "Quarantine affected build artifacts through authorized owner and preserve records"
+      }
+    },
+    {
+      "id": "H03",
+      "fields": {
+        "ID / title": "H03 — Registry account and publishing activity",
+        "Objective": "Review account and package-management anomalies after potential data exposure",
+        "Hypothesis": "Credential or session misuse may manifest in unusual package ownership or releases; hypothetical",
+        "Evidence": "E01",
+        "Scenario": "S03",
+        "IOC/IOA": "I03 (contextual exposure/behavior, not malicious IOC)",
+        "ATT&CK (status)": "Not asserted; no observed ATT&CK mapping from this review",
+        "Platform": "Native read-only investigation",
+        "Telemetry": "Available account records, release history, organization administration and IdP logs",
+        "Fields or native evidence": "Use actual local field names for event time, asset/account, action, outcome and relevant provenance; schema unverified",
+        "Scope and parameters": "Owned Hex organizations and package accounts",
+        "Lookback / baseline": "23–28 Nov 2026 UTC, extend as justified; compare with 24 Oct–22 Nov UTC non-overlapping baseline if retained",
+        "Procedure or query": "Compare release and ownership changes to authorized CI and change tickets; check identity events around unexplained changes; confirm vendor notification via known channel.",
+        "Logic / threshold": "Unapproved release or ownership change requires independent corroboration; unavailable records remain unknown.",
+        "Expected result and interpretation": "Correlated lead with source and timestamp; absence does not establish safety",
+        "Investigation pivots": "Account alias in restricted case, package, version, release time, owner",
+        "False positives": "Legitimate release or owner transfer",
+        "False negatives": "Unlogged reads; incomplete account history",
+        "Tuning": "Exclude documented approved operations; keep separate baseline",
+        "Positive fixture": "Synthetic unexpected ownership change with missing ticket",
+        "Negative fixture": "Synthetic approved release by known maintainer",
+        "Edge fixture": "Synthetic missing ownership history",
+        "Maturity / validation": "V0 — conceptual; execution NOT EXECUTED",
+        "Prerequisites": "Authorized read-only evidence, owner, UTC timestamps, coverage and retention checks",
+        "Frequency": "Daily for 14 days after recovery decisions, adjusted by owner",
+        "Severity / entities": "High for unapproved release with corroboration; package and owner",
+        "SOC response": "Escalate to package owner and IR; follow vendor account recovery guidance"
+      }
+    },
+    {
+      "id": "H04",
+      "fields": {
+        "ID / title": "H04 — Phishing and downstream identity review",
+        "Objective": "Find suspicious registry-themed requests and unauthorized account recovery",
+        "Hypothesis": "Potentially disclosed account metadata may support social engineering; no observed campaign asserted",
+        "Evidence": "E01",
+        "Scenario": "S04",
+        "IOC/IOA": "I04 (contextual exposure/behavior, not malicious IOC)",
+        "ATT&CK (status)": "Not asserted; no observed ATT&CK mapping from this review",
+        "Platform": "Native read-only investigation",
+        "Telemetry": "Mail security records, user reports, identity and ticket history",
+        "Fields or native evidence": "Use actual local field names for event time, asset/account, action, outcome and relevant provenance; schema unverified",
+        "Scope and parameters": "Owned email and identity environment, known Hex maintainers",
+        "Lookback / baseline": "23–28 Nov 2026 UTC, extend as justified; compare with 24 Oct–22 Nov UTC non-overlapping baseline if retained",
+        "Procedure or query": "Review suspicious Hex-themed messages reported by users; compare sender authentication and request context with verified vendor channel. Correlate unexpected recovery or sign-in events using local identity records.",
+        "Logic / threshold": "Suspicious message plus unexplained identity event is higher-priority lead; no automated block from theme alone.",
+        "Expected result and interpretation": "Correlated lead with source and timestamp; absence does not establish safety",
+        "Investigation pivots": "Message ID, recipient pseudonym, identity event time, support ticket",
+        "False positives": "Legitimate vendor notification or approved recovery",
+        "False negatives": "Unavailable mail telemetry or off-platform social engineering",
+        "Tuning": "Use known sender validation and approved ticket context; do not retain secrets",
+        "Positive fixture": "Synthetic unsolicited reset-themed email and unexpected recovery",
+        "Negative fixture": "Synthetic verified vendor notice and no identity anomaly",
+        "Edge fixture": "Synthetic message without headers",
+        "Maturity / validation": "V0 — conceptual; execution NOT EXECUTED",
+        "Prerequisites": "Authorized read-only evidence, owner, UTC timestamps, coverage and retention checks",
+        "Frequency": "Daily during 14-day monitoring window",
+        "Severity / entities": "Medium initially, high with corroboration; account and message",
+        "SOC response": "Preserve headers in restricted storage; route to identity IR"
+      }
+    }
+  ],
+  "queries": [],
+  "playbook": "# Hex.pm registry security incident — CVE-2026-129514 — generated SOC playbook\n\nResearch draft; no actions executed.\n\n## 18. SOC triage and investigation playbook\n\n1. Identify service owner and classify registry versus consumer exposure.\n2. Preserve approved deployment, CI, package and account records.\n3. Run H01–H04 read-only when authorized; record gaps and scope.\n4. Escalate unexplained integrity or account change to incident response with corroboration.\n5. Track affected builds and owners; avoid organization-wide conclusions from a single missing record.\n\n## 19. Containment, remediation and recovery\n\nOperator recommends account password/2FA reset and using the official package service rather than untrusted mirrors while registry-signing changes were pending [E01](https://hex.pm/blog/security-incident-on-hexpm). Verify latest vendor guidance before owner-approved changes. Self-hosted owners review patched ancestry, plan safe change and rollback. Consumers preserve evidence, independently verify build provenance, quarantine suspicious artifacts through authorized process, then rebuild from approved dependencies if warranted. No actual containment or changes performed.\n\n## 20. Post-remediation threat hunting\n\nFor at least 14 days after owner-approved recovery, review unexpected release/ownership events, package provenance and identity recovery anomalies daily; extend if gaps persist. Record dates, covered assets, source retention and findings. Review trusted registry configuration after upgrades; do not relax signature checks.\n\n## 21. Detection testing and validation\n\n| Gate | Result and basis |\n|---|---|\n| Intelligence | PARTIAL — source-backed CNA and operator facts, full IOC/KEV and latest signing status pending |\n| Detection | PARTIAL — four native V0 procedures; full scenario denominator and Microsoft mappings unverified |\n| Validation | PARTIAL — scoped structural/schema field checks and consistency only; local execution NOT EXECUTED |\n| Documentation | PARTIAL — 24 sections and 27 fields/hunt; full CI and Mermaid render NOT EXECUTED |\n| Operational | PARTIAL — actionable owner workflow, local recovery evidence unavailable |\n\nFixture specifications (positive, negative, edge) are not executed. No parser, tenant, backtest, Mermaid or live tests run. Scoped draft checks use deterministic serialization, schema-contract checks and bounded secret-pattern scan plus manual review; not a full repository QA result. [Validation](../../validation/hex-pm-security-incident-nov-2026/hunt-validation.json) · [Fixtures](../../tests/hex-pm-security-incident-nov-2026/fixtures.json).\n\n## 22. Incident closure\n\nClose a local case only after every scoped registry/build/account owner records disposition, provenance or patch evidence is verified, unexplained findings resolved or formally accepted, monitoring interval completed, and recovery/continuity tested by the owner. No closure asserted in this draft.\n\n",
+  "fixtures": {
+    "status": "NOT EXECUTED",
+    "fixtures": [
+      {
+        "hunt_id": "H01",
+        "positive": "Synthetic pre-fix build in inventory",
+        "negative": "Synthetic verified fixed deployment",
+        "edge": "Synthetic missing running revision",
+        "execution_status": "NOT EXECUTED"
+      },
+      {
+        "hunt_id": "H02",
+        "positive": "Synthetic unexpected mirror and unexplained checksum mismatch",
+        "negative": "Synthetic approved package change with matching provenance",
+        "edge": "Synthetic absent checksum or truncated logs",
+        "execution_status": "NOT EXECUTED"
+      },
+      {
+        "hunt_id": "H03",
+        "positive": "Synthetic unexpected ownership change with missing ticket",
+        "negative": "Synthetic approved release by known maintainer",
+        "edge": "Synthetic missing ownership history",
+        "execution_status": "NOT EXECUTED"
+      },
+      {
+        "hunt_id": "H04",
+        "positive": "Synthetic unsolicited reset-themed email and unexpected recovery",
+        "negative": "Synthetic verified vendor notice and no identity anomaly",
+        "edge": "Synthetic message without headers",
+        "execution_status": "NOT EXECUTED"
+      }
+    ]
+  },
+  "manifest": {
+    "report_id": "hex-pm-security-incident-nov-2026",
+    "report_path": "drafts/reports/Hex_pm_CVE-2026-129514_28 NOV 2026.md",
+    "source_blob_sha": "4f11878d0a67d052a588d9a0014a485e113c920e",
+    "audited_at_ist": "2026-11-28",
+    "research_cutoff": "2026-11-28 UTC (date precision)",
+    "v2_status": "PARTIAL",
+    "publication_status": "RESEARCH DRAFT",
+    "structural_checks": {
+      "sections": 24,
+      "hunts": 4,
+      "fields": [
+        27,
+        27,
+        27,
+        27
+      ],
+      "indicators": 4,
+      "scenarios": 4,
+      "kql": 0,
+      "mermaid": 1,
+      "anchors": 24
+    },
+    "inventory": {
+      "kql_blocks": 0,
+      "mermaid_blocks": 1,
+      "source_indicator_rows": 4,
+      "indicator_count": 4,
+      "scenario_candidates": 4,
+      "verified_scenario_denominator": null
+    },
+    "query_inventory": [],
+    "native_hunts": [
+      {
+        "id": "H01",
+        "validation_status": "V0",
+        "execution": "NOT EXECUTED"
+      },
+      {
+        "id": "H02",
+        "validation_status": "V0",
+        "execution": "NOT EXECUTED"
+      },
+      {
+        "id": "H03",
+        "validation_status": "V0",
+        "execution": "NOT EXECUTED"
+      },
+      {
+        "id": "H04",
+        "validation_status": "V0",
+        "execution": "NOT EXECUTED"
+      }
+    ],
+    "quality_gates": {
+      "intelligence": "PARTIAL",
+      "detection": "PARTIAL",
+      "validation": "PARTIAL",
+      "documentation": "PARTIAL",
+      "operational": "PARTIAL"
+    },
+    "draft_floor": {
+      "status": "PASS",
+      "scope": "Publisher draft-floor review; scoped checks and bounded secret scan; not independent Reviewed certification",
+      "checks": [
+        "prominent banner and metadata",
+        "direct source URLs",
+        "hypotheses and unknowns explicit",
+        "no invented results",
+        "defensive-only, no personal data",
+        "V0 honest",
+        "27 existing bodies searched; registry and queue checked; no matching topic, no executable queries or malicious atomic indicators to duplicate",
+        "24 sections and four 27-field hunts",
+        "canonical draft path, links and registry",
+        "bounded secret-pattern scan and manual content review"
+      ]
+    },
+    "blockers": [
+      "Official CISA feed HTTP 403",
+      "Full public IOC and latest signing status reconciliation pending",
+      "Local schemas, tests, full-tree QA and renderer not executed",
+      "Independent review and approval pending"
+    ]
+  },
+  "hunt_validation": [
+    {
+      "hunt_id": "H01",
+      "maturity": "V0",
+      "checks": [
+        {
+          "check": "Native procedure field completeness and reference checks",
+          "status": "PASS",
+          "evidence": "27 nonempty fields and evidence/scenario links checked by scoped generator",
+          "blocker": null
+        },
+        {
+          "check": "Local schema and log availability",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "No authorized environment or confirmed event schema supplied"
+        },
+        {
+          "check": "Positive/negative/edge fixture execution",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "No authorized environment or confirmed event schema supplied"
+        },
+        {
+          "check": "Authorized environment execution",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "No authorized environment or confirmed event schema supplied"
+        }
+      ],
+      "tested_at": null,
+      "limitations": "Structural check only; V0 not deployment-ready."
+    },
+    {
+      "hunt_id": "H02",
+      "maturity": "V0",
+      "checks": [
+        {
+          "check": "Native procedure field completeness and reference checks",
+          "status": "PASS",
+          "evidence": "27 nonempty fields and evidence/scenario links checked by scoped generator",
+          "blocker": null
+        },
+        {
+          "check": "Local schema and log availability",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "No authorized environment or confirmed event schema supplied"
+        },
+        {
+          "check": "Positive/negative/edge fixture execution",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "No authorized environment or confirmed event schema supplied"
+        },
+        {
+          "check": "Authorized environment execution",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "No authorized environment or confirmed event schema supplied"
+        }
+      ],
+      "tested_at": null,
+      "limitations": "Structural check only; V0 not deployment-ready."
+    },
+    {
+      "hunt_id": "H03",
+      "maturity": "V0",
+      "checks": [
+        {
+          "check": "Native procedure field completeness and reference checks",
+          "status": "PASS",
+          "evidence": "27 nonempty fields and evidence/scenario links checked by scoped generator",
+          "blocker": null
+        },
+        {
+          "check": "Local schema and log availability",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "No authorized environment or confirmed event schema supplied"
+        },
+        {
+          "check": "Positive/negative/edge fixture execution",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "No authorized environment or confirmed event schema supplied"
+        },
+        {
+          "check": "Authorized environment execution",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "No authorized environment or confirmed event schema supplied"
+        }
+      ],
+      "tested_at": null,
+      "limitations": "Structural check only; V0 not deployment-ready."
+    },
+    {
+      "hunt_id": "H04",
+      "maturity": "V0",
+      "checks": [
+        {
+          "check": "Native procedure field completeness and reference checks",
+          "status": "PASS",
+          "evidence": "27 nonempty fields and evidence/scenario links checked by scoped generator",
+          "blocker": null
+        },
+        {
+          "check": "Local schema and log availability",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "No authorized environment or confirmed event schema supplied"
+        },
+        {
+          "check": "Positive/negative/edge fixture execution",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "No authorized environment or confirmed event schema supplied"
+        },
+        {
+          "check": "Authorized environment execution",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "No authorized environment or confirmed event schema supplied"
+        }
+      ],
+      "tested_at": null,
+      "limitations": "Structural check only; V0 not deployment-ready."
+    }
+  ]
+}

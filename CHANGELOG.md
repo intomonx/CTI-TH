@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28 (IST) — Hex.pm new research draft
+
+- Published hex-pm-security-incident-nov-2026 (CVE-2026-129514) as Research Draft, with 24 sections, 4 native V0 hunts, source/indicator/coverage/validation exports, playbook and unexecuted fixtures. Draft Floor publisher review passed; independent review, full-tree QA and environment testing remain pending. No status upgrade or existing report modification.
+
 ## 2026-11-28 (IST) — publication-first execution priority (user-approved)
 
 - User requested new publication take priority. Replaced the 80% remediation-first allocation with 50% new publication (including QA and read-back), 40% existing-report remediation and 10% maintenance. Aim to complete and publish the first eligible candidate early, then continue up to ten; actively use the two draft tiers when their full floor is satisfied. No guaranteed minimum, padding or gate relaxation.

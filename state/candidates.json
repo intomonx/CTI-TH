@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "census_head": "d24e809e0ba7a3563f09142f5fdc657b713b118f",
+  "census_head": "e2ad5194db5c670302e7c9d23ae37e5de6cdb364",
   "last_checked": "2026-11-28",
   "note": "Manual run discovery checkpoint; ranks are analyst triage, not confirmed exposure or publication eligibility. Source dates are advisory/KEV/update dates, not first-seen timestamps. Direct CISA catalog returned HTTP 403; 18 Nov bulletin retrieval failed; secondary sources are leads only. All 17 report bodies checked for initial candidate CVEs/advisories except newly discovered alias 2026-82384 and 2026-120705, which require follow-up. Full semantic dedup, source/IOC reconciliation, report construction, all release gates and validation remain pending.\n2026-11-28 manual v4.0 run: pinned policy matched main. Initial census 27 registered reports, 0 draft report files, 10 legacy provisional entries under reports/. Existing generator rejects drafts/reports paths; strict v4 draft support, legacy path reconciliation and full QA not executed. CISA catalog and JSON feed HTTP 403. Primary source discovery checkpoint only; no report publication, full body/semantic dedup, tests or approval inferred. Candidate ranks retained; appended leads are not a completed ranking.\n2026-11-28 subsequent manual run: main policy drift (blob a79ca776244b69cf2906c06b912f5c9834b07098); verified original pinned blob 7c75b9a390fda0fedda809bf37a0ccb68a1a123b used. Refreshed three existing P1 candidates from original sources. Direct CISA Nov 27 alert inaccessible. Canonical shape audit: 10 of 11 JSON records lack required renderer keys and section/hunt structure. No full QA or publication. See validation/v4-publication-blockers.md.",
   "candidates": [
@@ -672,19 +672,22 @@
       "source_urls": [
         "https://hex.pm/blog/security-incident-on-hexpm",
         "https://cna.erlef.org/cves/CVE-2026-129514.html",
-        "https://github.com/hexpm/hexpm/security/advisories/GHSA-9pmm-hf4r-27pg"
+        "https://github.com/hexpm/hexpm/security/advisories/GHSA-9pmm-hf4r-27pg",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-129514",
+        "https://hex.hexdocs.pm/Mix.Tasks.Hex.Config.html"
       ],
       "source_date": "2026-11-24",
-      "missing_evidence": "Independent verification of operator findings, current client signing-key rotation status, EPSS/KEV, full IOC reconciliation and all QA pending.",
-      "next_action": "Complete evidence register and separate related CVEs; validate customer package integrity and registry audit scenarios.",
+      "missing_evidence": "Official CISA feed HTTP 403; Full public IOC and latest signing status reconciliation pending; Local schemas, tests, full-tree QA and renderer not executed; Independent review and approval pending",
+      "next_action": "Independent review of published revision 4f11878d0a67d052a588d9a0014a485e113c920e",
       "rank": 28,
       "evidence_hashes": [],
-      "state": "RESEARCHING",
-      "dedup_outcome": "No initial ID/product/alias match in report path, registry or queue; body, semantic, IOC and query dedup pending. Not eligible for publication yet.",
+      "state": "DRAFTED",
+      "dedup_outcome": "No matching incident in 27 report bodies, registry, tree or queue (same candidate reused); no executable query or malicious atomic IOC overlap",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null,
-      "evidence_summary": "CNA and operator reports corroborate incident identity; operator reports compromise on Nov 23, no unexpected package modifications found, database reads not logged. CNA lists CWE-502 and CVSS 4.0 10.0 with active exploitation; fixed commit 379b0a29bcc95164249f38ad7d772a37a8ff9533. Related CVE-2026-124283 and CVE-2026-133555 are distinct issues, not aliases."
+      "publication_reference": "drafts/reports/Hex_pm_CVE-2026-129514_28 NOV 2026.md",
+      "evidence_summary": "CNA and operator reports corroborate incident identity; operator reports compromise on Nov 23, no unexpected package modifications found, database reads not logged. CNA lists CWE-502 and CVSS 4.0 10.0 with active exploitation; fixed commit 379b0a29bcc95164249f38ad7d772a37a8ff9533. Related CVE-2026-124283 and CVE-2026-133555 are distinct issues, not aliases.",
+      "publication_tier": "RESEARCH DRAFT"
     }
   ]
 }

@@ -1,0 +1,214 @@
+{
+  "report_id": "hex-pm-security-incident-nov-2026",
+  "report_path": "drafts/reports/Hex_pm_CVE-2026-129514_28 NOV 2026.md",
+  "source_blob_sha": "4f11878d0a67d052a588d9a0014a485e113c920e",
+  "audited_at_ist": "2026-11-28",
+  "research_cutoff": "2026-11-28 UTC (date precision)",
+  "v2_status": "PARTIAL",
+  "publication_status": "RESEARCH DRAFT",
+  "structural_checks": {
+    "sections": 24,
+    "hunts": 4,
+    "fields": [
+      27,
+      27,
+      27,
+      27
+    ],
+    "indicators": 4,
+    "scenarios": 4,
+    "kql": 0,
+    "mermaid": 1,
+    "anchors": 24
+  },
+  "inventory": {
+    "kql_blocks": 0,
+    "mermaid_blocks": 1,
+    "source_indicator_rows": 4,
+    "indicator_count": 4,
+    "scenario_candidates": 4,
+    "verified_scenario_denominator": null
+  },
+  "query_inventory": [],
+  "native_hunts": [
+    {
+      "id": "H01",
+      "validation_status": "V0",
+      "execution": "NOT EXECUTED"
+    },
+    {
+      "id": "H02",
+      "validation_status": "V0",
+      "execution": "NOT EXECUTED"
+    },
+    {
+      "id": "H03",
+      "validation_status": "V0",
+      "execution": "NOT EXECUTED"
+    },
+    {
+      "id": "H04",
+      "validation_status": "V0",
+      "execution": "NOT EXECUTED"
+    }
+  ],
+  "quality_gates": {
+    "intelligence": "PARTIAL",
+    "detection": "PARTIAL",
+    "validation": "PARTIAL",
+    "documentation": "PARTIAL",
+    "operational": "PARTIAL"
+  },
+  "draft_floor": {
+    "status": "PASS",
+    "scope": "Publisher draft-floor review; scoped checks and bounded secret scan; not independent Reviewed certification",
+    "checks": [
+      "prominent banner and metadata",
+      "direct source URLs",
+      "hypotheses and unknowns explicit",
+      "no invented results",
+      "defensive-only, no personal data",
+      "V0 honest",
+      "27 existing bodies searched; registry and queue checked; no matching topic, no executable queries or malicious atomic indicators to duplicate",
+      "24 sections and four 27-field hunts",
+      "canonical draft path, links and registry",
+      "bounded secret-pattern scan and manual content review"
+    ]
+  },
+  "blockers": [
+    "Official CISA feed HTTP 403",
+    "Full public IOC and latest signing status reconciliation pending",
+    "Local schemas, tests, full-tree QA and renderer not executed",
+    "Independent review and approval pending"
+  ],
+  "per_hunt": [
+    {
+      "id": "H01",
+      "fields": {
+        "ID / title": "H01 — Self-hosted registry integrity",
+        "Objective": "Identify affected or unverified registry deployments",
+        "Hypothesis": "A deployed source revision may predate the fixed build",
+        "Evidence": "E02 E03",
+        "Scenario": "S01",
+        "IOC/IOA": "I01 (contextual exposure/behavior, not malicious IOC)",
+        "ATT&CK (status)": "Not asserted; no observed ATT&CK mapping from this review",
+        "Platform": "Native read-only investigation",
+        "Telemetry": "Release records, build provenance, running revision, service owner",
+        "Fields or native evidence": "Use actual local field names for event time, asset/account, action, outcome and relevant provenance; schema unverified",
+        "Scope and parameters": "Owned registry and deployment inventory",
+        "Lookback / baseline": "23–28 Nov 2026 UTC, extend as justified; compare with 24 Oct–22 Nov UTC non-overlapping baseline if retained",
+        "Procedure or query": "Compare running revision to approved fixed ancestry using existing release records; mark unverified ancestry unknown. Review registry errors and approved deployments with service owner.",
+        "Logic / threshold": "Affected or unknown ancestry requires investigation; error alone is not compromise.",
+        "Expected result and interpretation": "Correlated lead with source and timestamp; absence does not establish safety",
+        "Investigation pivots": "Build ID, asset, time, change ticket",
+        "False positives": "Approved backport; different registry implementation",
+        "False negatives": "Incomplete inventory or build provenance",
+        "Tuning": "Only compare vendor-confirmed lineage; no live probing",
+        "Positive fixture": "Synthetic pre-fix build in inventory",
+        "Negative fixture": "Synthetic verified fixed deployment",
+        "Edge fixture": "Synthetic missing running revision",
+        "Maturity / validation": "V0 — conceptual; execution NOT EXECUTED",
+        "Prerequisites": "Authorized read-only evidence, owner, UTC timestamps, coverage and retention checks",
+        "Frequency": "Daily until exposure disposition",
+        "Severity / entities": "High for affected exposed owned server; service and owner",
+        "SOC response": "Escalate to registry owner for patch decision and forensic review"
+      }
+    },
+    {
+      "id": "H02",
+      "fields": {
+        "ID / title": "H02 — Package provenance and build integrity",
+        "Objective": "Identify untrusted dependency acquisition or unexplained integrity changes",
+        "Hypothesis": "A consumer could have downloaded from an untrusted mirror or used weakened integrity controls; not observed in incident",
+        "Evidence": "E01 E05",
+        "Scenario": "S02",
+        "IOC/IOA": "I02 (contextual exposure/behavior, not malicious IOC)",
+        "ATT&CK (status)": "Not asserted; no observed ATT&CK mapping from this review",
+        "Platform": "Native read-only investigation",
+        "Telemetry": "CI artifact metadata, dependency lock history, approved repository configuration, preserved logs",
+        "Fields or native evidence": "Use actual local field names for event time, asset/account, action, outcome and relevant provenance; schema unverified",
+        "Scope and parameters": "Owned Hex consumer CI projects",
+        "Lookback / baseline": "23–28 Nov 2026 UTC, extend as justified; compare with 24 Oct–22 Nov UTC non-overlapping baseline if retained",
+        "Procedure or query": "Compare dependency source, lockfile and approved repository/signature configuration to prior trusted build. Investigate integrity mismatch with release owner; do not fetch suspicious artifacts.",
+        "Logic / threshold": "Unapproved source or unexplained integrity mismatch is a lead; corroborate before declaring compromise.",
+        "Expected result and interpretation": "Correlated lead with source and timestamp; absence does not establish safety",
+        "Investigation pivots": "Project, package version, build ID, source, approval",
+        "False positives": "Approved dependency update or authorized internal repository",
+        "False negatives": "Missing logs or compromised baseline",
+        "Tuning": "Require independent trusted reference; distinguish public registry from private internal repositories",
+        "Positive fixture": "Synthetic unexpected mirror and unexplained checksum mismatch",
+        "Negative fixture": "Synthetic approved package change with matching provenance",
+        "Edge fixture": "Synthetic absent checksum or truncated logs",
+        "Maturity / validation": "V0 — conceptual; execution NOT EXECUTED",
+        "Prerequisites": "Authorized read-only evidence, owner, UTC timestamps, coverage and retention checks",
+        "Frequency": "Per build review and daily during triage",
+        "Severity / entities": "High for confirmed mismatch; project and build",
+        "SOC response": "Quarantine affected build artifacts through authorized owner and preserve records"
+      }
+    },
+    {
+      "id": "H03",
+      "fields": {
+        "ID / title": "H03 — Registry account and publishing activity",
+        "Objective": "Review account and package-management anomalies after potential data exposure",
+        "Hypothesis": "Credential or session misuse may manifest in unusual package ownership or releases; hypothetical",
+        "Evidence": "E01",
+        "Scenario": "S03",
+        "IOC/IOA": "I03 (contextual exposure/behavior, not malicious IOC)",
+        "ATT&CK (status)": "Not asserted; no observed ATT&CK mapping from this review",
+        "Platform": "Native read-only investigation",
+        "Telemetry": "Available account records, release history, organization administration and IdP logs",
+        "Fields or native evidence": "Use actual local field names for event time, asset/account, action, outcome and relevant provenance; schema unverified",
+        "Scope and parameters": "Owned Hex organizations and package accounts",
+        "Lookback / baseline": "23–28 Nov 2026 UTC, extend as justified; compare with 24 Oct–22 Nov UTC non-overlapping baseline if retained",
+        "Procedure or query": "Compare release and ownership changes to authorized CI and change tickets; check identity events around unexplained changes; confirm vendor notification via known channel.",
+        "Logic / threshold": "Unapproved release or ownership change requires independent corroboration; unavailable records remain unknown.",
+        "Expected result and interpretation": "Correlated lead with source and timestamp; absence does not establish safety",
+        "Investigation pivots": "Account alias in restricted case, package, version, release time, owner",
+        "False positives": "Legitimate release or owner transfer",
+        "False negatives": "Unlogged reads; incomplete account history",
+        "Tuning": "Exclude documented approved operations; keep separate baseline",
+        "Positive fixture": "Synthetic unexpected ownership change with missing ticket",
+        "Negative fixture": "Synthetic approved release by known maintainer",
+        "Edge fixture": "Synthetic missing ownership history",
+        "Maturity / validation": "V0 — conceptual; execution NOT EXECUTED",
+        "Prerequisites": "Authorized read-only evidence, owner, UTC timestamps, coverage and retention checks",
+        "Frequency": "Daily for 14 days after recovery decisions, adjusted by owner",
+        "Severity / entities": "High for unapproved release with corroboration; package and owner",
+        "SOC response": "Escalate to package owner and IR; follow vendor account recovery guidance"
+      }
+    },
+    {
+      "id": "H04",
+      "fields": {
+        "ID / title": "H04 — Phishing and downstream identity review",
+        "Objective": "Find suspicious registry-themed requests and unauthorized account recovery",
+        "Hypothesis": "Potentially disclosed account metadata may support social engineering; no observed campaign asserted",
+        "Evidence": "E01",
+        "Scenario": "S04",
+        "IOC/IOA": "I04 (contextual exposure/behavior, not malicious IOC)",
+        "ATT&CK (status)": "Not asserted; no observed ATT&CK mapping from this review",
+        "Platform": "Native read-only investigation",
+        "Telemetry": "Mail security records, user reports, identity and ticket history",
+        "Fields or native evidence": "Use actual local field names for event time, asset/account, action, outcome and relevant provenance; schema unverified",
+        "Scope and parameters": "Owned email and identity environment, known Hex maintainers",
+        "Lookback / baseline": "23–28 Nov 2026 UTC, extend as justified; compare with 24 Oct–22 Nov UTC non-overlapping baseline if retained",
+        "Procedure or query": "Review suspicious Hex-themed messages reported by users; compare sender authentication and request context with verified vendor channel. Correlate unexpected recovery or sign-in events using local identity records.",
+        "Logic / threshold": "Suspicious message plus unexplained identity event is higher-priority lead; no automated block from theme alone.",
+        "Expected result and interpretation": "Correlated lead with source and timestamp; absence does not establish safety",
+        "Investigation pivots": "Message ID, recipient pseudonym, identity event time, support ticket",
+        "False positives": "Legitimate vendor notification or approved recovery",
+        "False negatives": "Unavailable mail telemetry or off-platform social engineering",
+        "Tuning": "Use known sender validation and approved ticket context; do not retain secrets",
+        "Positive fixture": "Synthetic unsolicited reset-themed email and unexpected recovery",
+        "Negative fixture": "Synthetic verified vendor notice and no identity anomaly",
+        "Edge fixture": "Synthetic message without headers",
+        "Maturity / validation": "V0 — conceptual; execution NOT EXECUTED",
+        "Prerequisites": "Authorized read-only evidence, owner, UTC timestamps, coverage and retention checks",
+        "Frequency": "Daily during 14-day monitoring window",
+        "Severity / entities": "Medium initially, high with corroboration; account and message",
+        "SOC response": "Preserve headers in restricted storage; route to identity IR"
+      }
+    }
+  ]
+}

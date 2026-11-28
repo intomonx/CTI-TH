@@ -1,0 +1,33 @@
+{
+  "status": "NOT EXECUTED",
+  "fixtures": [
+    {
+      "hunt_id": "H01",
+      "positive": "Synthetic pre-fix build in inventory",
+      "negative": "Synthetic verified fixed deployment",
+      "edge": "Synthetic missing running revision",
+      "execution_status": "NOT EXECUTED"
+    },
+    {
+      "hunt_id": "H02",
+      "positive": "Synthetic unexpected mirror and unexplained checksum mismatch",
+      "negative": "Synthetic approved package change with matching provenance",
+      "edge": "Synthetic absent checksum or truncated logs",
+      "execution_status": "NOT EXECUTED"
+    },
+    {
+      "hunt_id": "H03",
+      "positive": "Synthetic unexpected ownership change with missing ticket",
+      "negative": "Synthetic approved release by known maintainer",
+      "edge": "Synthetic missing ownership history",
+      "execution_status": "NOT EXECUTED"
+    },
+    {
+      "hunt_id": "H04",
+      "positive": "Synthetic unsolicited reset-themed email and unexpected recovery",
+      "negative": "Synthetic verified vendor notice and no identity anomaly",
+      "edge": "Synthetic message without headers",
+      "execution_status": "NOT EXECUTED"
+    }
+  ]
+}

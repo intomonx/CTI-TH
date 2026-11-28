@@ -1,0 +1,5 @@
+"scenario_id","evidence_id","scenario","investigation_id","hunt_id","coverage","limitation"
+"S01","E02","Self-hosted registry integrity","H01","","partial","Conceptual V0 investigation; local telemetry and actual scenario validation pending. Operator incident observed; local exposure hypothetical."
+"S02","E01","Package provenance and build integrity","H02","","partial","Conceptual V0 investigation; local telemetry and actual scenario validation pending. Downstream hypothesis, not confirmed incident outcome."
+"S03","E01","Registry account and publishing activity","H03","","partial","Conceptual V0 investigation; local telemetry and actual scenario validation pending. Downstream hypothesis, not confirmed incident outcome."
+"S04","E01","Phishing and downstream identity review","H04","","partial","Conceptual V0 investigation; local telemetry and actual scenario validation pending. Downstream hypothesis, not confirmed incident outcome."

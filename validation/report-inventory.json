@@ -1,9 +1,9 @@
 {
   "snapshot_ist": "2026-11-28",
   "status": "MIXED_LEGACY_REVIEW_AND_PROVISIONAL_PUBLICATIONS",
-  "report_count": 27,
+  "report_count": 28,
   "kql_blocks": 117,
-  "source_rows": 143,
+  "source_rows": 180,
   "report_inventory": [
     {
       "id": "azure-apim-classic-mzk9-gh0",
@@ -358,6 +358,19 @@
       "scenario_candidates": 2,
       "scenario_candidate_mappings": 2,
       "status": "PROVISIONAL"
+    },
+    {
+      "id": "hex-pm-security-incident-nov-2026",
+      "path": "drafts/reports/Hex_pm_CVE-2026-129514_28 NOV 2026.md",
+      "blob": "4f11878d0a67d052a588d9a0014a485e113c920e",
+      "prior_blob": null,
+      "queries": 0,
+      "diagrams": 1,
+      "rows": 4,
+      "sections": 24,
+      "scenario_candidates": 4,
+      "scenario_candidate_mappings": 4,
+      "status": "RESEARCH DRAFT"
     }
   ]
 }

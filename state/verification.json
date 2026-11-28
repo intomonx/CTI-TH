@@ -692,6 +692,37 @@
       "blockers": [],
       "attempts": 0,
       "next_action": "VERIFY (queued; prior Reviewed status retained until evidence-based decision)"
+    },
+    {
+      "report_id": "hex-pm-security-incident-nov-2026",
+      "path": "drafts/reports/Hex_pm_CVE-2026-129514_28 NOV 2026.md",
+      "status_at_queue": "RESEARCH DRAFT",
+      "revision_hash_verified": null,
+      "current_blob": "4f11878d0a67d052a588d9a0014a485e113c920e",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "PARTIAL",
+        "detection": "PARTIAL",
+        "validation": "PARTIAL",
+        "documentation": "PARTIAL",
+        "operational": "PARTIAL",
+        "draft_floor": "PASS (publisher floor only)"
+      },
+      "open_gaps": [
+        "Official CISA feed HTTP 403",
+        "Full public IOC and latest signing status reconciliation pending",
+        "Local schemas, tests, full-tree QA and renderer not executed",
+        "Independent review and approval pending"
+      ],
+      "fixes_applied": [],
+      "blockers": [
+        "Official CISA feed HTTP 403",
+        "Full public IOC and latest signing status reconciliation pending",
+        "Local schemas, tests, full-tree QA and renderer not executed",
+        "Independent review and approval pending"
+      ],
+      "attempts": 0,
+      "next_action": "Independently verify exact rev 1 and resolve remaining gaps; no promotion approval inferred"
     }
   ]
 }

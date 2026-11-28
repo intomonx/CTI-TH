@@ -276,6 +276,20 @@
       "status": "PROVISIONAL",
       "aliases": [],
       "alias_review": "Registry exact ID/CVE and prior checkpoint; full semantic/body reconciliation pending"
+    },
+    {
+      "id": "hex-pm-security-incident-nov-2026",
+      "path": "drafts/reports/Hex_pm_CVE-2026-129514_28 NOV 2026.md",
+      "reserved_report_path": "reports/Hex_pm_CVE-2026-129514_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-129514"
+      ],
+      "aliases": [
+        "GHSA-9pmm-hf4r-27pg",
+        "Hex.pm registry security incident"
+      ],
+      "status": "RESEARCH DRAFT",
+      "alias_review": "27 report bodies and registry/queue checked; no matching incident identity; related CVEs separate"
     }
   ]
 }

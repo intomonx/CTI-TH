@@ -49,3 +49,7 @@
 
 ### 2026-11-28 — retire redundant query copies
 - Nine duplicate files retired; all 117 report query occurrences and existing review statuses preserved via two canonical variants and unchanged unique queries. Historical compatibility mapping retained. No new report quota credit or validation promotion.
+
+## 28 November 2026 — new draft publication
+
+- [hex-pm-security-incident-nov-2026](../drafts/reports/Hex_pm_CVE-2026-129514_28%20NOV%202026.md) — RESEARCH DRAFT; 24 sections, 4 native V0 hunts, 4 contextual/behavioral rows, 4 candidate scenarios, 0 malicious atomic IOCs asserted. Publisher Draft Floor PASS; all five higher-tier gates PARTIAL; independent review pending.

@@ -1,0 +1,52 @@
+[
+  {
+    "evidence_id": "E01",
+    "claim": "Operator reports exploitation on Nov 23, patched service, credential rotation, no unexpected package writes found; unlogged reads leave confidentiality unresolved. Registry signing transition was pending in the disclosure.",
+    "source_url": "https://hex.pm/blog/security-incident-on-hexpm",
+    "published_at": "2026-11-24",
+    "accessed_at": "2026-11-28",
+    "classification": "source_reported",
+    "confidence": "high",
+    "limitations": "First-party incident findings; not customer telemetry."
+  },
+  {
+    "evidence_id": "E02",
+    "claim": "CVE-2026-129514, CWE-502, CVSS 4.0 10.0; actively exploited against the hosted registry; affected source range and fix identified.",
+    "source_url": "https://cna.erlef.org/cves/CVE-2026-129514.html",
+    "published_at": "2026-11-24",
+    "accessed_at": "2026-11-28",
+    "classification": "source_reported",
+    "confidence": "high",
+    "limitations": "Source repository version range is not the Hex client version."
+  },
+  {
+    "evidence_id": "E03",
+    "claim": "GHSA-9pmm-hf4r-27pg confirms patched hosted service date and fixed source commit.",
+    "source_url": "https://github.com/hexpm/hexpm/security/advisories/GHSA-9pmm-hf4r-27pg",
+    "published_at": "2026-11-24",
+    "accessed_at": "2026-11-28",
+    "classification": "source_reported",
+    "confidence": "high",
+    "limitations": "Same project disclosure; not independent forensic verification."
+  },
+  {
+    "evidence_id": "E04",
+    "claim": "2026-11-27 score 0.031620000; percentile 0.887520000.",
+    "source_url": "https://api.first.org/data/v1/epss?cve=CVE-2026-129514",
+    "published_at": null,
+    "accessed_at": "2026-11-28",
+    "classification": "source_reported",
+    "confidence": "high",
+    "limitations": "Predictive score does not negate confirmed exploitation."
+  },
+  {
+    "evidence_id": "E05",
+    "claim": "Client supports registry signature verification; review local configuration for disabled verification.",
+    "source_url": "https://hex.hexdocs.pm/Mix.Tasks.Hex.Config.html",
+    "published_at": null,
+    "accessed_at": "2026-11-28",
+    "classification": "source_reported",
+    "confidence": "high",
+    "limitations": "Current public documentation; local version and settings not assessed."
+  }
+]
