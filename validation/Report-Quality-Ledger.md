@@ -63,3 +63,11 @@
 - [apache-axis-cve-2026-90436](../drafts/reports/Apache_Axis_1.x_CVE-2026-90436_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](apache-axis-cve-2026-90436/manifest.json). Independent review pending.
 
 - [puppet-cve-2026-115731](../drafts/reports/Puppet_Enterprise_CVE-2026-115731_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](puppet-cve-2026-115731/manifest.json). Independent review pending.
+
+- [unrealircd-cve-2026-114713](../drafts/reports/UnrealIRCd_CVE-2026-114713_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](unrealircd-cve-2026-114713/manifest.json). Independent review pending.
+
+- [openwave-cve-2026-111793](../drafts/reports/Openwave_Webtop_Media_Transcoder_CVE-2026-111793_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](openwave-cve-2026-111793/manifest.json). Independent review pending.
+
+- [cisco-broadworks-cve-2026-20320](../drafts/reports/Cisco_BroadWorks_CVE-2026-20320_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](cisco-broadworks-cve-2026-20320/manifest.json). Independent review pending.
+
+- [chromium-cve-2026-125350](../drafts/reports/Google_Chrome_desktop_CVE-2026-125350_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](chromium-cve-2026-125350/manifest.json). Independent review pending.

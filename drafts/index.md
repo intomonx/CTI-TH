@@ -15,3 +15,11 @@ Research drafts and provisional reports are not independently certified. This in
 - [Apache Axis 1.x — CVE-2026-90436](reports/Apache_Axis_1.x_CVE-2026-90436_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
 
 - [Puppet Enterprise — CVE-2026-115731](reports/Puppet_Enterprise_CVE-2026-115731_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [UnrealIRCd — CVE-2026-114713](reports/UnrealIRCd_CVE-2026-114713_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Openwave Webtop Media Transcoder — CVE-2026-111793](reports/Openwave_Webtop_Media_Transcoder_CVE-2026-111793_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Cisco BroadWorks — CVE-2026-20320](reports/Cisco_BroadWorks_CVE-2026-20320_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Google Chrome desktop — CVE-2026-125350](reports/Google_Chrome_desktop_CVE-2026-125350_28%20NOV%202026.md) — Research Draft, two native V0 investigations.

@@ -314,26 +314,34 @@
     },
     {
       "id": "cisco-broadworks-cve-2026-20320",
-      "product": "Cisco BroadWorks",
+      "product": "BroadWorks",
       "cves": [
         "CVE-2026-20320"
       ],
       "aliases": [],
-      "priority": "P2",
+      "priority": "P1",
       "rank": 13,
       "source_urls": [
         "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4325e4d",
-        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-bworks-xxe-uwUd7CEt.html"
+        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-bworks-xxe-uwUd7CEt.html",
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/20xxx/CVE-2026-20320.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-20320"
       ],
       "source_date": "2026-11-10",
-      "evidence_hashes": [],
-      "state": "DISCOVERED",
-      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Verify affected components and supported remediation; distinguish from existing Expressway report.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/20xxx/CVE-2026-20320.json",
+          "sha256": "06b07572a2ad5c810586623017d82d269c171078f74150712e85c43c54d28b60"
+        }
+      ],
+      "state": "DRAFTED",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 4c20097587e37727d22a9656102248b73cf46bc3",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "drafts/reports/Cisco_BroadWorks_CVE-2026-20320_28 NOV 2026.md"
     },
     {
       "id": "sonicwall-cve-2026-19868",
@@ -463,43 +471,61 @@
         "CVE-2026-125350"
       ],
       "aliases": [],
-      "priority": "P2",
+      "priority": "P1",
       "rank": 18,
       "source_urls": [
-        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4325e4d"
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4325e4d",
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/125xxx/CVE-2026-125350.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-125350",
+        "https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_018223192.html"
       ],
       "source_date": "2026-11-10",
-      "evidence_hashes": [],
-      "state": "DISCOVERED",
-      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Find original Chrome release notice; map downstream browsers and evidence limitations.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/125xxx/CVE-2026-125350.json",
+          "sha256": "d3d205eae07a7a1abdf8e885626fd3406b2bb95168b286a155ca36ae106d9b60"
+        }
+      ],
+      "state": "DRAFTED",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 38963c53bd10944f59c1c0c539064879232723d8",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "drafts/reports/Google_Chrome_desktop_CVE-2026-125350_28 NOV 2026.md"
     },
     {
       "id": "openwave-cve-2026-111793",
-      "product": "Openwave Webtop Media Transcoder",
+      "product": "Webtop Media Transcoder",
       "cves": [
         "CVE-2026-111793"
       ],
       "aliases": [],
-      "priority": "P2",
+      "priority": "P1",
       "rank": 19,
       "source_urls": [
         "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4325e4d",
-        "https://strikecyber.com/radar/month/2026-11/"
+        "https://strikecyber.com/radar/month/2026-11/",
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/111xxx/CVE-2026-111793.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-111793",
+        "https://jvn.jp/en/vu/JVNVU93403064/"
       ],
       "source_date": "2026-11-10",
-      "evidence_hashes": [],
-      "state": "DISCOVERED",
-      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Verify original bulletin row and vendor mitigation, media processing scope and native audit.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/111xxx/CVE-2026-111793.json",
+          "sha256": "a57067e9b8eac7381c35ac5db18e84c2f96638d65dc443cf7e96db13a5e7bd8a"
+        }
+      ],
+      "state": "DRAFTED",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 733b45151e45d258069f498b15592665c9ff1072",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "drafts/reports/Openwave_Webtop_Media_Transcoder_CVE-2026-111793_28 NOV 2026.md"
     },
     {
       "id": "unrealircd-cve-2026-114713",
@@ -508,20 +534,29 @@
         "CVE-2026-114713"
       ],
       "aliases": [],
-      "priority": "P2",
+      "priority": "P1",
       "rank": 20,
       "source_urls": [
-        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/432b09e"
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/432b09e",
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/114xxx/CVE-2026-114713.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-114713",
+        "https://forums.unrealircd.org/viewtopic.php?t=9487"
       ],
       "source_date": "2026-11-13",
-      "evidence_hashes": [],
-      "state": "DISCOVERED",
-      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Find vendor release, affected versions, native logging and incident evidence.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/114xxx/CVE-2026-114713.json",
+          "sha256": "6390399d637051e6d3a36a3dde7e54f8edfe54071e12c1186e7917a384c87075"
+        }
+      ],
+      "state": "DRAFTED",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 08c87eba0314277ea6cd716d16af723522928127",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "drafts/reports/UnrealIRCd_CVE-2026-114713_28 NOV 2026.md"
     },
     {
       "id": "wordpress-cve-2026-119977",

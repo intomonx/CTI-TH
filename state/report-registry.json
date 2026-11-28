@@ -354,6 +354,58 @@
       "status": "RESEARCH DRAFT",
       "reserved_path": "reports/Puppet_Enterprise_CVE-2026-115731_28 NOV 2026.md",
       "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "unrealircd-cve-2026-114713",
+      "path": "drafts/reports/UnrealIRCd_CVE-2026-114713_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-114713"
+      ],
+      "aliases": [
+        "UnrealIRCd"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/UnrealIRCd_CVE-2026-114713_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "openwave-cve-2026-111793",
+      "path": "drafts/reports/Openwave_Webtop_Media_Transcoder_CVE-2026-111793_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-111793"
+      ],
+      "aliases": [
+        "Webtop Media Transcoder"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Openwave_Webtop_Media_Transcoder_CVE-2026-111793_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "cisco-broadworks-cve-2026-20320",
+      "path": "drafts/reports/Cisco_BroadWorks_CVE-2026-20320_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-20320"
+      ],
+      "aliases": [
+        "BroadWorks"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Cisco_BroadWorks_CVE-2026-20320_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "chromium-cve-2026-125350",
+      "path": "drafts/reports/Google_Chrome_desktop_CVE-2026-125350_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-125350"
+      ],
+      "aliases": [
+        "Chromium"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Google_Chrome_desktop_CVE-2026-125350_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
     }
   ]
 }

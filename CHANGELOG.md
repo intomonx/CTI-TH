@@ -2,6 +2,13 @@
 
 ## 2026-11-28 (IST) — Defensive research drafts
 
+- [UnrealIRCd — CVE-2026-114713](drafts/reports/UnrealIRCd_CVE-2026-114713_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Openwave Webtop Media Transcoder — CVE-2026-111793](drafts/reports/Openwave_Webtop_Media_Transcoder_CVE-2026-111793_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Cisco BroadWorks — CVE-2026-20320](drafts/reports/Cisco_BroadWorks_CVE-2026-20320_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Google Chrome desktop — CVE-2026-125350](drafts/reports/Google_Chrome_desktop_CVE-2026-125350_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+
+## 2026-11-28 (IST) — Defensive research drafts
+
 - [REDCap — CVE-2026-90817](drafts/reports/REDCap_CVE-2026-90817_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Apache Axis 1.x — CVE-2026-90436](drafts/reports/Apache_Axis_1.x_CVE-2026-90436_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Puppet Enterprise — CVE-2026-115731](drafts/reports/Puppet_Enterprise_CVE-2026-115731_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
