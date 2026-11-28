@@ -107,3 +107,13 @@
 - [beyondtrust-remote-support-cve-2026-102764](../drafts/reports/BeyondTrust_Remote_Support_CVE-2026-102764_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](beyondtrust-remote-support-cve-2026-102764/manifest.json). Independent review pending.
 
 - [fortinet-appliance-file-access-cve-2025-61624](../drafts/reports/Fortinet_appliance_file_access_CVE-2025-61624_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](fortinet-appliance-file-access-cve-2025-61624/manifest.json). Independent review pending.
+
+- [atlassian-data-center-file-exposure-cve-2026-21589](../drafts/reports/Atlassian_Data_Center_file_exposure_CVE-2026-21589_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](atlassian-data-center-file-exposure-cve-2026-21589/manifest.json). Independent review pending.
+
+- [cisco-secure-email-gateway-cve-2026-76519](../drafts/reports/Cisco_Secure_Email_Gateway_CVE-2026-76519_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](cisco-secure-email-gateway-cve-2026-76519/manifest.json). Independent review pending.
+
+- [palo-alto-networks-pan-os-management-cve-2026-0322](../drafts/reports/Palo_Alto_Networks_PAN-OS_management_CVE-2026-0322_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](palo-alto-networks-pan-os-management-cve-2026-0322/manifest.json). Independent review pending.
+
+- [isc-bind-availability-cve-2015-5477](../drafts/reports/ISC_BIND_availability_CVE-2015-5477_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](isc-bind-availability-cve-2015-5477/manifest.json). Independent review pending.
+
+- [apache-struts-legacy-action-processing-cve-2016-3081](../drafts/reports/Apache_Struts_legacy_action_processing_CVE-2016-3081_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](apache-struts-legacy-action-processing-cve-2016-3081/manifest.json). Independent review pending.

@@ -2,6 +2,14 @@
 
 ## 2026-11-28 (IST) — Defensive research drafts
 
+- [Atlassian Data Center file exposure — CVE-2026-21589](drafts/reports/Atlassian_Data_Center_file_exposure_CVE-2026-21589_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Cisco Secure Email Gateway — CVE-2026-76519](drafts/reports/Cisco_Secure_Email_Gateway_CVE-2026-76519_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Palo Alto Networks PAN-OS management — CVE-2026-0322](drafts/reports/Palo_Alto_Networks_PAN-OS_management_CVE-2026-0322_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [ISC BIND availability — CVE-2015-5477](drafts/reports/ISC_BIND_availability_CVE-2015-5477_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Apache Struts legacy action processing — CVE-2016-3081](drafts/reports/Apache_Struts_legacy_action_processing_CVE-2016-3081_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+
+## 2026-11-28 (IST) — Defensive research drafts
+
 - [SiteGuard Server Edition — CVE-2026-106931](drafts/reports/SiteGuard_Server_Edition_CVE-2026-106931_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Plex Media Server — CVE-2026-96656](drafts/reports/Plex_Media_Server_CVE-2026-96656_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Siemens Software Center — CVE-2026-110936](drafts/reports/Siemens_Software_Center_CVE-2026-110936_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.

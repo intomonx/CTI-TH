@@ -1204,6 +1204,145 @@
       "next_action": "Independently verify 84b4a5b53a536cc0e62c2c8052245b47f633b34f",
       "retry_status": "PENDING",
       "publication_reference": "drafts/reports/Fortinet_appliance_file_access_CVE-2025-61624_28 NOV 2026.md"
+    },
+    {
+      "id": "atlassian-data-center-file-exposure-cve-2026-21589",
+      "product": "Multiple Products",
+      "cves": [
+        "CVE-2026-21589"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/21xxx/CVE-2026-21589.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-21589",
+        "https://jira.atlassian.com/browse/BAM-26567"
+      ],
+      "source_date": "2026-10-15",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/21xxx/CVE-2026-21589.json",
+          "sha256": "100dd90ba5e58f1346f22eb18cf6446ed50e01dec355385acb3699802e9d96d3"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify cf52b94ec52cfa1933fc057600b16a14480cd324",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Atlassian_Data_Center_file_exposure_CVE-2026-21589_28 NOV 2026.md"
+    },
+    {
+      "id": "cisco-secure-email-gateway-cve-2026-76519",
+      "product": "Secure Email Gateway",
+      "cves": [
+        "CVE-2026-76519"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/76xxx/CVE-2026-76519.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-76519"
+      ],
+      "source_date": "2026-10-14",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/76xxx/CVE-2026-76519.json",
+          "sha256": "25fbde051e4d05c51174400df7dfa8b3cf00893baf463aceeff63d3d3d7aab89"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 2e799279d0e72695c974c6a74b3bd64fea9cb83a",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Cisco_Secure_Email_Gateway_CVE-2026-76519_28 NOV 2026.md"
+    },
+    {
+      "id": "palo-alto-networks-pan-os-management-cve-2026-0322",
+      "product": "PAN-OS",
+      "cves": [
+        "CVE-2026-0322"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/0xxx/CVE-2026-0322.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-0322",
+        "https://security.paloaltonetworks.com/CVE-2026-0322"
+      ],
+      "source_date": "2026-10-14",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/0xxx/CVE-2026-0322.json",
+          "sha256": "76cb93864cea874e9ed33b8e0656a3579379abcb62176b6a8656dbb1b6e60f9a"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 4fcfe039d2d7fb21eecb3d11e2c50b412e669539",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Palo_Alto_Networks_PAN-OS_management_CVE-2026-0322_28 NOV 2026.md"
+    },
+    {
+      "id": "isc-bind-availability-cve-2015-5477",
+      "product": "BIND",
+      "cves": [
+        "CVE-2015-5477"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2015/5xxx/CVE-2015-5477.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2015-5477",
+        "https://support.apple.com/kb/HT205032"
+      ],
+      "source_date": "2026-10-08",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2015/5xxx/CVE-2015-5477.json",
+          "sha256": "4489d8386052c34e1c4856b2dea5ae67480e46b52849e9c19ad6aa48967dfe4f"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 3358d6fba7ca3b902c6bdeeed65a3e11a8020658",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/ISC_BIND_availability_CVE-2015-5477_28 NOV 2026.md"
+    },
+    {
+      "id": "apache-struts-legacy-action-processing-cve-2016-3081",
+      "product": "Struts",
+      "cves": [
+        "CVE-2016-3081"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2016/3xxx/CVE-2016-3081.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2016-3081",
+        "https://cwiki.apache.org/confluence/display/WW/S2-032"
+      ],
+      "source_date": "2026-10-08",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2016/3xxx/CVE-2016-3081.json",
+          "sha256": "8ee1250a5cf31f4e3ae16e6e9ee0c0c45b49fb9b3b5fa9f398a82f9295787a86"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 738c0f6908d146871928f94a4d69a65cdced8e80",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Apache_Struts_legacy_action_processing_CVE-2016-3081_28 NOV 2026.md"
     }
   ]
 }

@@ -59,3 +59,13 @@ Research drafts and provisional reports are not independently certified. This in
 - [BeyondTrust Remote Support — CVE-2026-102764](reports/BeyondTrust_Remote_Support_CVE-2026-102764_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
 
 - [Fortinet appliance file access — CVE-2025-61624](reports/Fortinet_appliance_file_access_CVE-2025-61624_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Atlassian Data Center file exposure — CVE-2026-21589](reports/Atlassian_Data_Center_file_exposure_CVE-2026-21589_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Cisco Secure Email Gateway — CVE-2026-76519](reports/Cisco_Secure_Email_Gateway_CVE-2026-76519_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Palo Alto Networks PAN-OS management — CVE-2026-0322](reports/Palo_Alto_Networks_PAN-OS_management_CVE-2026-0322_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [ISC BIND availability — CVE-2015-5477](reports/ISC_BIND_availability_CVE-2015-5477_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Apache Struts legacy action processing — CVE-2016-3081](reports/Apache_Struts_legacy_action_processing_CVE-2016-3081_28%20NOV%202026.md) — Research Draft, two native V0 investigations.

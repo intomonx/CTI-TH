@@ -640,6 +640,71 @@
       "status": "RESEARCH DRAFT",
       "reserved_path": "reports/Fortinet_appliance_file_access_CVE-2025-61624_28 NOV 2026.md",
       "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "atlassian-data-center-file-exposure-cve-2026-21589",
+      "path": "drafts/reports/Atlassian_Data_Center_file_exposure_CVE-2026-21589_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-21589"
+      ],
+      "aliases": [
+        "Multiple Products"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Atlassian_Data_Center_file_exposure_CVE-2026-21589_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "cisco-secure-email-gateway-cve-2026-76519",
+      "path": "drafts/reports/Cisco_Secure_Email_Gateway_CVE-2026-76519_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-76519"
+      ],
+      "aliases": [
+        "Secure Email Gateway"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Cisco_Secure_Email_Gateway_CVE-2026-76519_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "palo-alto-networks-pan-os-management-cve-2026-0322",
+      "path": "drafts/reports/Palo_Alto_Networks_PAN-OS_management_CVE-2026-0322_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-0322"
+      ],
+      "aliases": [
+        "PAN-OS"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Palo_Alto_Networks_PAN-OS_management_CVE-2026-0322_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "isc-bind-availability-cve-2015-5477",
+      "path": "drafts/reports/ISC_BIND_availability_CVE-2015-5477_28 NOV 2026.md",
+      "cves": [
+        "CVE-2015-5477"
+      ],
+      "aliases": [
+        "BIND"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/ISC_BIND_availability_CVE-2015-5477_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "apache-struts-legacy-action-processing-cve-2016-3081",
+      "path": "drafts/reports/Apache_Struts_legacy_action_processing_CVE-2016-3081_28 NOV 2026.md",
+      "cves": [
+        "CVE-2016-3081"
+      ],
+      "aliases": [
+        "Struts"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Apache_Struts_legacy_action_processing_CVE-2016-3081_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
     }
   ]
 }
