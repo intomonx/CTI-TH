@@ -169,3 +169,5 @@ Research drafts and provisional reports are not independently certified. This in
 - [Adobe ColdFusion file boundaries — CVE-2026-48282](reports/Adobe_ColdFusion_file_boundaries_CVE-2026-48282_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
 
 - [SimpleHelp OIDC session identity — CVE-2026-48558](reports/SimpleHelp_OIDC_session_identity_CVE-2026-48558_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Java SE and OpenJDK — CVE-2026-114938 (Java4Shell)](reports/Java_OpenJDK_CVE-2026-114938_28%20NOV%202026.md) — Research Draft; three V0 native investigations, independent verification pending.

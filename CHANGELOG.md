@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28 (IST) — Java runtime research draft
+
+- [Java SE and OpenJDK — CVE-2026-114938 (Java4Shell)](drafts/reports/Java_OpenJDK_CVE-2026-114938_28%20NOV%202026.md) — source-backed exposure and native evidence procedures; independent verification pending.
+
 ## 2026-11-28 (IST) — Defensive research drafts
 
 - [Active Directory Federation Services privilege scope — CVE-2026-56155](drafts/reports/Active_Directory_Federation_Services_privilege_scope_CVE-2026-56155_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.

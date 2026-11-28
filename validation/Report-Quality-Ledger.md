@@ -217,3 +217,5 @@
 - [adobe-coldfusion-file-boundaries-cve-2026-48282](../drafts/reports/Adobe_ColdFusion_file_boundaries_CVE-2026-48282_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](adobe-coldfusion-file-boundaries-cve-2026-48282/manifest.json). Independent review pending.
 
 - [simplehelp-oidc-session-identity-cve-2026-48558](../drafts/reports/SimpleHelp_OIDC_session_identity_CVE-2026-48558_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](simplehelp-oidc-session-identity-cve-2026-48558/manifest.json). Independent review pending.
+
+- [java-cve-2026-114938](../drafts/reports/Java_OpenJDK_CVE-2026-114938_28%20NOV%202026.md) — Research Draft; 24 sections, three partial scenarios, three V0 native investigations. [Publisher manifest](java-cve-2026-114938/manifest.json). Independent review pending.

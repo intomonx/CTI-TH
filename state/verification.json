@@ -3269,6 +3269,37 @@
       ],
       "attempts": 0,
       "next_action": "Independent evidence and gate review for exact draft blob aa37af2e2c404533ce2eac573dba71e7dee7162f"
+    },
+    {
+      "report_id": "java-cve-2026-114938",
+      "path": "drafts/reports/Java_OpenJDK_CVE-2026-114938_28 NOV 2026.md",
+      "status_at_queue": "RESEARCH DRAFT",
+      "revision_hash_verified": null,
+      "current_blob": "5e49e93fbcf9a4a1086605fb739992db308d1f73",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "PARTIAL",
+        "detection": "PARTIAL",
+        "validation": "NOT EXECUTED",
+        "documentation": "PARTIAL",
+        "operational": "PARTIAL",
+        "draft_floor": "PASS (publisher floor only)"
+      },
+      "open_gaps": [
+        "Independent source, current branch-specific build, EPSS and KEV reconciliation pending; no local compromise or campaign attribution established.",
+        "Dedicated indicator-category research remains incomplete; no verified malicious atomic values exported.",
+        "Current ATT&CK mapping, Microsoft schema, local telemetry, native procedure tests and Mermaid rendering not executed.",
+        "Owner continuity testing and observation window remain unapproved; separate independent revision review required."
+      ],
+      "fixes_applied": [],
+      "blockers": [
+        "Independent source, current branch-specific build, EPSS and KEV reconciliation pending; no local compromise or campaign attribution established.",
+        "Dedicated indicator-category research remains incomplete; no verified malicious atomic values exported.",
+        "Current ATT&CK mapping, Microsoft schema, local telemetry, native procedure tests and Mermaid rendering not executed.",
+        "Owner continuity testing and observation window remain unapproved; separate independent revision review required."
+      ],
+      "attempts": 0,
+      "next_action": "Independent evidence and gate review for exact draft blob 5e49e93fbcf9a4a1086605fb739992db308d1f73"
     }
   ]
 }

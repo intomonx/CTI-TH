@@ -1355,6 +1355,21 @@
       "status": "RESEARCH DRAFT",
       "reserved_path": "reports/SimpleHelp_OIDC_session_identity_CVE-2026-48558_28 NOV 2026.md",
       "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "java-cve-2026-114938",
+      "path": "drafts/reports/Java_OpenJDK_CVE-2026-114938_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-114938"
+      ],
+      "aliases": [
+        "Java4Shell",
+        "OpenJDK",
+        "Oracle Java SE"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Java_OpenJDK_CVE-2026-114938_28 NOV 2026.md",
+      "alias_review": "Targeted CVE, alias and product searches plus registry, paths and candidate queue; full semantic comparison pending."
     }
   ]
 }

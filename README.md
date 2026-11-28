@@ -29,3 +29,5 @@ The v3 migration is incremental. Existing report and query URLs are retained. Ex
 [Changelog](CHANGELOG.md)
 
 Latest research drafts are listed in the [draft index](drafts/index.md), together with their validation status.
+
+Latest addition: [Java SE and OpenJDK — CVE-2026-114938 (Java4Shell)](drafts/reports/Java_OpenJDK_CVE-2026-114938_28%20NOV%202026.md) — Research Draft, independent review pending.
