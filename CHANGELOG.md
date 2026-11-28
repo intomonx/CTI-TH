@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-28 — all-report verification check (user request)
+
+- Checked all 111 reports against CISA KEV 2026.11.27, NVD, FIRST EPSS, cited-URL status and repository QA ([register](validation/All-Report-Verification-2026-11-28.md), [CSV](validation/All-Report-Verification-2026-11-28.csv)). Result: 0 reports verified; 13 blockers, 5 fact errors, 40 gaps.
+- Migrated 8 legacy-shape intelligence records to v3 losslessly so `tools/check_repository.py` passes again; report Markdown unchanged.
+- Recorded a current-revision review, errata and next action for every report in `state/verification.json`; earlier assessments kept in `assessment_history`. No approval, promotion or PASS gate recorded; KQL parser, schema and fixture tests NOT EXECUTED.
+
 ## 2026-11-28 — v4.2 full verification directive
 
 - User requires full verification and applicable KQL coverage for existing and new reports; no new incomplete main publications. Preserve existing report IDs and independent review.
