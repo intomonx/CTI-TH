@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "census_head": "6a3a7c0cc788c67b68b55b481b67d78ab1428cc7",
+  "census_head": "d24e809e0ba7a3563f09142f5fdc657b713b118f",
   "last_checked": "2026-11-28",
   "note": "Manual run discovery checkpoint; ranks are analyst triage, not confirmed exposure or publication eligibility. Source dates are advisory/KEV/update dates, not first-seen timestamps. Direct CISA catalog returned HTTP 403; 18 Nov bulletin retrieval failed; secondary sources are leads only. All 17 report bodies checked for initial candidate CVEs/advisories except newly discovered alias 2026-82384 and 2026-120705, which require follow-up. Full semantic dedup, source/IOC reconciliation, report construction, all release gates and validation remain pending.\n2026-11-28 manual v4.0 run: pinned policy matched main. Initial census 27 registered reports, 0 draft report files, 10 legacy provisional entries under reports/. Existing generator rejects drafts/reports paths; strict v4 draft support, legacy path reconciliation and full QA not executed. CISA catalog and JSON feed HTTP 403. Primary source discovery checkpoint only; no report publication, full body/semantic dedup, tests or approval inferred. Candidate ranks retained; appended leads are not a completed ranking.\n2026-11-28 subsequent manual run: main policy drift (blob a79ca776244b69cf2906c06b912f5c9834b07098); verified original pinned blob 7c75b9a390fda0fedda809bf37a0ccb68a1a123b used. Refreshed three existing P1 candidates from original sources. Direct CISA Nov 27 alert inaccessible. Canonical shape audit: 10 of 11 JSON records lack required renderer keys and section/hunt structure. No full QA or publication. See validation/v4-publication-blockers.md.",
   "candidates": [
@@ -87,8 +87,8 @@
       "evidence_hashes": [],
       "state": "PUBLISHED",
       "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Vendor fixed builds per product; NVD vs CNA WAF/WSG boundary conflict; no published atomic IOCs; log schema; companion artifacts",
-      "next_action": "RE-VERIFY rev 2 (verifier-authored) in a later run",
+      "missing_evidence": "Vendor fixed builds, NVD/CNA boundaries, full IOC and local telemetry reconciliation; integration, independent review and draft floor pending",
+      "next_action": "Re-verify rev 3 b19d3d508aeacebf65f175136625335c38decad0 and compare generated artifacts",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
       "publication_reference": "reports/Barracuda_CVE-2026-116606_28 NOV 2026.md"

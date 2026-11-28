@@ -381,7 +381,7 @@
       "path": "reports/Barracuda_CVE-2026-116606_28 NOV 2026.md",
       "status_at_queue": "PROVISIONAL",
       "revision_hash_verified": "6b0970dbb6ef1a89e9c6139954357d1695288491 (rev 1, assessed 2026-11-28T01:45Z)",
-      "current_blob": "cccf108255a606d20626718679ca70592dc78835 (rev 2, verifier-authored)",
+      "current_blob": "b19d3d508aeacebf65f175136625335c38decad0",
       "last_verified_utc": "2026-11-28T01:45:02Z (primary-source observation time; assessment of rev 1)",
       "gates": {
         "intelligence": "FAIL (rev 1: CVE-2026-111560 version boundaries stated as exclusive, CNA says inclusive; no CVSS/CWE/EPSS/KEV due date; CNA research not cited)",
@@ -396,21 +396,31 @@
         "NVD vs CNA WAF/WSG/ESG(111560) boundary conflict",
         "No published atomic IOCs",
         "Appliance log schema unverified",
-        "Companion artifacts absent"
+        "Full integration and Python generator execution pending",
+        "Legacy provisional path and Draft Floor Gate pending",
+        "Rev 2 Mermaid status discrepancy"
       ],
       "fixes_applied": [
         {
           "rev": 2,
           "summary": "Corrected affected-version boundaries; added CNA MNDT-2026-0041/0042, NVD, KEV feed, EPSS, CSA, SecurityWeek sources; CVSS/CWE reconciliation; chronology; scenarios S3-S4; hunt H2; refined H1",
           "commit": "365bd9c8b860a9483942874482ca5a0ccdf6a1e3"
+        },
+        {
+          "rev": 3,
+          "summary": "Converted canonical record; added two 27-field hunt tables and generated companion artifacts. No source recertification or maturity upgrade.",
+          "revision_hash": "b19d3d508aeacebf65f175136625335c38decad0"
         }
       ],
       "blockers": [
-        "Canonical record not v3 schema (tools/check_repository.py error); provisional tier stored in reports/ not drafts/reports/ (§3.1)"
+        "Full Python regeneration and integration not executed; legacy provisional placement remains",
+        "Independent re-review of rev 3 required"
       ],
       "attempts": 1,
-      "next_action": "RE-VERIFY rev 2 in a later run (same-run rule)",
-      "read_back": "GitHub-confirmed: all 7 changed blobs on main match intended content (2026-11-28 UTC)"
+      "next_action": "Independently review rev 3 at b19d3d508aeacebf65f175136625335c38decad0; run full regeneration and verify source claims, version boundaries, IOA completeness and Draft Floor Gate",
+      "read_back": "GitHub-confirmed: all 7 changed blobs on main match intended content (2026-11-28 UTC)",
+      "current_revision": 3,
+      "current_revision_review": "PENDING INDEPENDENT REVIEW"
     },
     {
       "report_id": "openssh-cve-2026-123158",

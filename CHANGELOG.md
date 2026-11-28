@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-28 (IST) — Barracuda canonical migration pilot
+
+- Retained original paths and evidence; converted Barracuda rev 2 canonical record to renderer format with legacy snapshot, complete 27-field native hunts and generated companion artifacts. Rev 3 remains PROVISIONAL, V0, independent review pending. No source recertification, environment test or promotion occurred.
+- Structural checks in migration: 24 ordered sections and anchors, 2 complete 27-field hunts, exact Markdown reconstruction, no KQL blocks, 4 scenario rows, 3 behavioral/exposure rows; full Python regeneration and CI not executed. Historical provisional-review manifest retained without altering rev 2 findings.
+
 ## 2026-11-28 (IST) — all-report remediation priority and v4 path foundation (user-approved)
 
 - User requested repository and scheduled-task updates to bring all reports to genuine PASS. Expanded verifier coverage and added §20.1: remediation-first allocation, revision-specific independent review, measurable backlog, no artificial PASS or relaxed gates.

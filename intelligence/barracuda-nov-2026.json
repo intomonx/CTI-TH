@@ -1,261 +1,785 @@
 {
-  "id": "barracuda-nov-2026",
-  "title": "Barracuda ESG and appliances",
-  "cves": [
-    "CVE-2026-116606",
-    "CVE-2026-111560"
-  ],
-  "publication": "PROVISIONAL — EXTERNAL VERIFICATION PENDING",
-  "date": "2026-11-28",
-  "evidence": [
+  "schema_version": "3.0",
+  "report_id": "barracuda-nov-2026",
+  "report_path": "reports/Barracuda_CVE-2026-116606_28 NOV 2026.md",
+  "migration_status": "STRUCTURAL_PILOT_INDEPENDENT_REVIEW_PENDING",
+  "preamble": "# Barracuda ESG and appliances — CVE-2026-116606 / CVE-2026-111560\n\n> [!IMPORTANT]\n> PROVISIONAL — EXTERNAL VERIFICATION PENDING. Not deployment-ready.\n\n## Navigation\n\n- [00. Report metadata](#section-00)\n- [01. Executive briefing](#section-01)\n- [02. Incident chronology and intelligence confidence](#section-02)\n- [03. Vulnerability intelligence](#section-03)\n- [04. Threat actor and campaign intelligence](#section-04)\n- [05. Technical vulnerability analysis](#section-05)\n- [06. Technical architecture and trust boundaries](#section-06)\n- [07. Exposure assessment and asset inventory](#section-07)\n- [08. Attack scenarios and attack lifecycle](#section-08)\n- [09. Business impact and blast radius](#section-09)\n- [10. Dedicated IOC and IOA intelligence register](#section-10)\n- [11. Telemetry and forensic visibility](#section-11)\n- [12. Indicator-based threat hunting](#section-12)\n- [13. Behavior-based threat hunting](#section-13)\n- [14. Anomaly-based threat hunting](#section-14)\n- [15. Identity and downstream resource hunting](#section-15)\n- [16. Product-native forensic investigation](#section-16)\n- [17. Detection engineering](#section-17)\n- [18. SOC triage and investigation playbook](#section-18)\n- [19. Containment, remediation and recovery](#section-19)\n- [20. Post-remediation threat hunting](#section-20)\n- [21. Detection testing and validation](#section-21)\n- [22. Incident closure criteria](#section-22)\n- [23. References and unresolved intelligence gaps](#section-23)\n\n",
+  "sections": [
     {
-      "id": "E1",
-      "url": "https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection",
-      "claim": "Vendor advisory (published 2026-11-02; banners updated 2026-11-05 and 2026-11-09): CVE-2026-116606 pre-authentication authorization bypass, ESG only, vendor CVSS 9.3, 'No (Administrative UI Access Required)'; CVE-2026-111560 command injection, ESG/ADC/BMA/WCC/WAF/WSG, vendor CVSS 8.6, administrative access required; patch IDs per product; exploitation 'observed affecting a small number of organizations' (2026-11-09 banner); restrict administrative interfaces to trusted internal networks."
+      "number": "00",
+      "markdown": "<a name=\"section-00\"></a>\n\n## 00. Report metadata\n\n| Field | Value |\n|---|---|\n| Report ID | barracuda-nov-2026 |\n| Title | Barracuda ESG and appliances — CVE-2026-116606 / CVE-2026-111560 |\n| Tier | PROVISIONAL — EXTERNAL VERIFICATION PENDING |\n| Original publication | 2026-11-28 IST (rev 1) |\n| Current revision | rev 3, 2026-11-28 IST, structural migration and companion exports; independent review pending |\n| Priority | Active exploitation; CISA KEV (added 2026-11-10, due 2026-11-13) |\n| Gates (rev 3, pending fresh verification) | Intelligence PARTIAL; Detection PARTIAL; Validation NOT EXECUTED; Documentation PARTIAL; Operational PARTIAL |\n| Hunt maturity | barracuda-nov-2026-H1 V0; barracuda-nov-2026-H2 V0; tests NOT EXECUTED |\n| Location note | Provisional-tier report currently stored in `reports/`; policy §3.1 places this tier in `drafts/reports/` (repository blocker, see §23) |\n\n**Revision history**\n\n- rev 1 (2026-11-28 IST): initial provisional publication.\n- rev 2 (2026-11-28 IST, verifier): corrected CVE-2026-111560 affected-version boundaries (CNA lists listed versions as affected, inclusive); added CNA original research, NVD, KEV, EPSS and CSA sources with observation dates; added CVSS/CWE reconciliation, exploitation status, scenarios S3–S4, hunt H2 and KEV forensic-triage flag; removed tracking parameter from vendor URL.\n- rev 3 (2026-11-28 IST, publisher): retained rev 2 evidence and findings; added complete structured hunt fields, companion exports and renderer-format record. No gate or maturity upgraded.\n\n"
     },
     {
-      "id": "E2",
-      "url": "https://www.cyber.gc.ca/en/alerts-advisories/barracuda-networks-security-advisory-av26-1112",
-      "claim": "Canadian Centre for Cyber Security AV26-1112 (2026-11-02, updated 2026-11-10): lists versions with 'Prior to' wording; Update 1 open-source reporting of in-the-wild exploitation of CVE-2026-116606; Update 2 CISA KEV addition of both CVEs on 2026-11-10."
+      "number": "01",
+      "markdown": "<a name=\"section-01\"></a>\n\n## 01. Executive briefing\n\nTwo Barracuda vulnerabilities, disclosed 2026-11-02, are being exploited and are in CISA KEV (added 2026-11-10, due 2026-11-13) [E7]. CVE-2026-116606 lets an unauthenticated attacker who can reach the ESG administrative interface invoke a configuration-import function and restore a crafted backup, modifying the appliance's global configuration [E3][E1]. CVE-2026-111560 is a root OS command injection through the timezone configuration field, requiring administrator access, in ESG, Load Balancer ADC, WAF, WSG, BMA and WCC [E4]. The vendor states that in combination they could allow an attacker to bypass authorization controls and obtain root on the device, and on 2026-11-09 reported exploitation affecting a small number of organizations [E1]. EPSS on 2026-11-27 was 0.138 and 0.108, both above the 96th percentile [E8].\n\n**Actions:** confirm every ESG and listed appliance, apply the product-specific patch IDs, remove internet exposure of administrative interfaces, and for appliances whose administrative interface was reachable from untrusted networks, perform compromise assessment before returning to trust; KEV flags forensic triage for these entries [E7]. Vulnerability or exposure is not proof of compromise.\n\n"
     },
     {
-      "id": "E3",
-      "url": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0042.md",
-      "claim": "CNA original research MNDT-2026-0042 (Mandiant): CVE-2026-116606, CWE-288, CAPEC-115, ESG < 9.4.0.030, unauthenticated invocation of a configuration-import function to restore a crafted compatible backup archive and modify global configuration; CVSS:4.0 9.3; reported 2026-10-22, published 2026-11-02."
+      "number": "02",
+      "markdown": "<a name=\"section-02\"></a>\n\n## 02. Incident chronology and intelligence confidence\n\n| Date (UTC unless stated) | Event | Source |\n|---|---|---|\n| 2026-10-15 | CVE-2026-111560 reported by Barracuda to CNA | [E4] |\n| 2026-10-22 | CVE-2026-116606 reported by Barracuda to CNA | [E3] |\n| 2026-11-02 | Advisory, CVE records and Mandiant disclosures published | [E1][E3][E4] |\n| 2026-11-05 14:30 EST | Vendor changes CVE-2026-116606 'Authentication Required' to 'No (Administrative UI Access Required)' | [E1] |\n| 2026-11-09 21:00 EST | Vendor reports exploitation affecting a small number of organizations | [E1] |\n| 2026-11-09 to 11-11 | Third party reports 17 attempts against CVE-2026-116606 from 15 IPs (secondary, unverified) | [E10] |\n| 2026-11-10 | CISA adds both CVEs to KEV; due 2026-11-13 | [E7][E2] |\n| 2026-11-16 | CSA Singapore alert; states public PoC exists | [E9] |\n\nConfidence: exploitation **high** (vendor, CISA KEV and two national CERTs agree). Scope, actor and victimology **low** (no source discloses them). Source chronology is not an observed attack timeline.\n\n"
     },
     {
-      "id": "E4",
-      "url": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0041.md",
-      "claim": "CNA original research MNDT-2026-0041 (Mandiant): CVE-2026-111560, CWE-78, CAPEC-88, shell-metacharacter injection in the timezone configuration field executing as root; authenticated administrator required; affected ESG <= 9.4.0.27, ADC <= 6.4.0, WAF <= 11.0.1, WSG <= 16.1.100.100, BMA <= 5.5.4.0, WCC <= 2.2.1; CVSS:4.0 8.6; reported 2026-10-15, published 2026-11-02."
+      "number": "03",
+      "markdown": "<a name=\"section-03\"></a>\n\n## 03. Vulnerability intelligence\n\n| CVE | Type / CWE | CNA CVSS 4.0 [E3][E4] | NVD CVSS 3.1 [E5][E6] | Vendor | KEV [E7] | EPSS 2026-11-27 [E8] |\n|---|---|---|---|---|---|---|\n| CVE-2026-116606 | Authentication bypass, CWE-288 | 9.3 `AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N` | 9.8 `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H` | High, 9.3 | 2026-11-10 / due 2026-11-13; ransomware Unknown | 0.13801 (p 0.97184) |\n| CVE-2026-111560 | OS command injection, CWE-78 | 8.6 `AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N` | 7.2 `AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H` | High, 8.6 | 2026-11-10 / due 2026-11-13; ransomware Unknown | 0.10795 (p 0.96573) |\n\nCSA's 9.8 / 7.2 [E9] are the NVD CVSS 3.1 scores; vendor and news 9.3 / 8.6 are the CNA CVSS 4.0 scores. They are different scoring versions, not a contradiction. All metrics observed 2026-11-28 UTC.\n\n**Affected products and patches (vendor [E1])**\n\n| Product | CVE-2026-116606 | CVE-2026-111560 | Patch |\n|---|---|---|---|\n| Email Security Gateway (ESG) | Yes | Yes | BNSF-40425 (9.4.017+), BNSF-40430 (<9.4.017) |\n| Load Balancer ADC | No | Yes | BNADC-16586 |\n| Web Application Firewall (WAF) | No | Yes | BNADC-16586 |\n| Message Archiver (BMA) | No | Yes | BNMA-32468 |\n| WAF Control Center (WCC) | No | Yes | BNWF-60060 |\n| Web Security Gateway (WSG) | No | Yes | BNYF-24789 |\n\n**Affected-version boundaries — sources disagree.** Rev 1 stated the listed versions were affected only *below* them; that is not what the CNA says.\n\n| Product | CNA MNDT-2026-0041/0042 [E3][E4] | Cyber Centre [E2] | NVD CPE (versionEndExcluding) [E5][E6] |\n|---|---|---|---|\n| ESG (116606) | < 9.4.0.030 | prior to 9.4.0.030 | < 9.4.0.030 |\n| ESG (111560) | <= 9.4.0.27 | prior to 9.4.0.030 | < 9.4.0.029 |\n| Load Balancer ADC | <= 6.4.0 | prior to 6.4.0 | < 6.4 |\n| WAF | <= 11.0.1 | prior to 11.0.1 | < 12.3.1.002 |\n| WSG | <= 16.1.100.100 | prior to 16.1.100.100 | < 15.0.0.009 |\n| BMA | <= 5.5.4.0 | prior to 5.5.4.0 | < 5.5.4.002 |\n| WCC | <= 2.2.1 | prior to 2.2.1 | not listed |\n\nTreat the listed versions themselves as affected (CNA). The vendor page gives patch IDs, not fixed build numbers, so confirm the patch is applied rather than relying on a version comparison. The NVD WAF/WSG boundaries are inconsistent with the CNA and remain an open question.\n\n"
     },
     {
-      "id": "E5",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116606",
-      "claim": "NVD (observed 2026-11-28 UTC; lastModified 2026-11-16, Analyzed): NVD CVSS 3.1 9.8 AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H; CNA CVSS 4.0 9.3; CWE-288; CPE ESG 300-900 firmware versionEndExcluding 9.4.0.030."
+      "number": "04",
+      "markdown": "<a name=\"section-04\"></a>\n\n## 04. Threat actor and campaign intelligence\n\nNo source attributes the exploitation to an actor, campaign, sector or geography [E1][E2][E7][E9]. 2023 ESG exploitation by UNC4841 (CVE-2023-2868, CVE-2023-7102) is historical context only; no source links it to these CVEs, and none is asserted. KEV known ransomware campaign use: Unknown [E7]. Do not infer local targeting.\n\n"
     },
     {
-      "id": "E6",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111560",
-      "claim": "NVD (observed 2026-11-28 UTC; lastModified 2026-11-12, Analyzed): NVD CVSS 3.1 7.2 AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H; CNA CVSS 4.0 8.6; CWE-78; CPE versionEndExcluding ESG 9.4.0.029, WAF 12.3.1.002, WSG 15.0.0.009, ADC 6.4, BMA 5.5.4.002; WCC not in NVD configuration."
+      "number": "05",
+      "markdown": "<a name=\"section-05\"></a>\n\n## 05. Technical vulnerability analysis\n\n- **CVE-2026-116606** (CWE-288, CAPEC-115): an alternate path lets an unauthenticated remote attacker invoke an ESG configuration-import function and restore a crafted, compatible backup archive, modifying global configuration [E3]. Network access to the administrative UI is required; credentials are not [E1].\n- **CVE-2026-111560** (CWE-78, CAPEC-88): shell metacharacters in the timezone configuration field are not neutralized; the injected command runs as root when the value is later processed. Shared Barracuda code explains the multi-product scope [E4]. Administrator access is required.\n- **Chain** (ESG): the bypass gives configuration control without credentials, and the injection turns configuration control into root execution [E1][E7].\n\nPublic PoC is reported [E9]; it was not retrieved, examined or executed. No exploit detail is reproduced here.\n\n"
     },
     {
-      "id": "E7",
-      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-      "claim": "CISA KEV JSON feed catalogVersion 2026.11.27 (observed 2026-11-28 UTC): both CVEs dateAdded 2026-11-10, dueDate 2026-11-13, knownRansomwareCampaignUse Unknown, forensicTriage Yes; CVE-2026-116606 CWE-288, CVE-2026-111560 CWE-78; 'can be chained'."
+      "number": "06",
+      "markdown": "<a name=\"section-06\"></a>\n\n## 06. Technical architecture and trust boundaries\n\nConceptual architecture from sources [E1][E3][E4] (not validated locally):\n\n```mermaid\nflowchart LR\n  node_untrusted[\"Untrusted network\"] -->|\"admin UI reachable\"| node_ui[\"ESG administrative interface\"]\n  node_ui -->|\"CVE-2026-116606 config import\"| node_cfg[\"Global configuration\"]\n  node_cfg -->|\"timezone field, CVE-2026-111560\"| node_root[\"Root command execution\"]\n  node_admin[\"Administrator account\"] -->|\"CVE-2026-111560 on ADC/WAF/WSG/BMA/WCC\"| node_root\n  node_root --> node_mail[\"Mail flow, relay, directory and archive\"]\n  node_ui --> node_logs[\"Appliance audit and web logs\"]\n```\n\nTrust boundaries: management network versus untrusted networks; appliance versus downstream mail, directory (LDAP) and archive stores.\n\n"
     },
     {
-      "id": "E8",
-      "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-116606,CVE-2026-111560",
-      "claim": "FIRST EPSS API (observed 2026-11-28 UTC), score date 2026-11-27: CVE-2026-116606 0.13801 (percentile 0.97184); CVE-2026-111560 0.10795 (percentile 0.96573)."
+      "number": "07",
+      "markdown": "<a name=\"section-07\"></a>\n\n## 07. Exposure assessment and asset inventory\n\nInventory every ESG (physical and virtual), Load Balancer ADC, WAF, WSG, BMA and WCC instance. For each record: owner, model, firmware build, whether the relevant patch ID is applied [E1], and whether the administrative interface was reachable from the internet or other untrusted networks at any time since at least 2026-11-02 (earlier if configuration history allows). Classify as affected-unpatched, patched (with evidence), not affected, or unknown. Prioritize: ESG with exposed admin UI (unauthenticated chain), then other products with exposed admin UI, then internal-only.\n\n"
     },
     {
-      "id": "E9",
-      "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-162/",
-      "claim": "CSA Singapore AL-2026-162 (2026-11-16, last updated 2026-11-27): reported active exploitation; states a proof-of-concept is publicly available (not retrieved or examined here); quotes CVSS v3.1 9.8 and 7.2 (matching NVD)."
+      "number": "08",
+      "markdown": "<a name=\"section-08\"></a>\n\n## 08. Attack scenarios and attack lifecycle\n\n| Scenario | Evidence | Behavior | ATT&CK (contextual) | Telemetry | Hunt | Coverage | Validation |\n|---|---|---|---|---|---|---|---|\n| S1 | E1/E3/E7 | Unauthenticated configuration import/restore on ESG through exposed admin UI | T1190 | Admin UI access logs, configuration history | H1 | Partial | V0 |\n| S2 | E1/E4/E7 | Chained root command execution through timezone setting on ESG | T1190, T1059.004 | Configuration history, system/audit logs, outbound network | H2 | Partial | V0 |\n| S3 | E4 | Administrator (legitimate or stolen) abuses timezone injection on ADC/WAF/WSG/BMA/WCC | T1078, T1059.004 | Admin login and config audit | H2 | Partial | V0 |\n| S4 | Hypothesis | Post-compromise mail relay, rule or account changes after root | Not mapped (unobserved) | Config diff, mail logs | H1 (partial) | Gap — no source describes post-exploitation | V0 |\n\n4 scenarios: 0 fully covered, 3 partial, 1 documented gap. ATT&CK mappings follow the vulnerability class; no source reports observed techniques.\n\n"
     },
     {
-      "id": "E10",
-      "url": "https://www.securityweek.com/recently-patched-barracuda-vulnerabilities-exploited-in-attacks/",
-      "claim": "SecurityWeek 2026-11-11 (secondary): reports a third party (Previdian) observed 17 attempts targeting CVE-2026-116606 from 15 IP addresses in three countries, 2026-11-09 to 2026-11-11; no addresses published in the article; no actor attribution."
+      "number": "09",
+      "markdown": "<a name=\"section-09\"></a>\n\n## 09. Business impact and blast radius\n\nESG sits inline on mail flow and holds relay, policy and directory-integration configuration; root compromise could expose or alter mail in transit and integration credentials. ADC/WAF/WSG sit inline on web traffic; BMA holds archived mail. Record per asset: dependent services, identities and secrets stored on the appliance, data classes and recovery objectives. Blast radius is potential, not observed.\n\n"
+    },
+    {
+      "number": "10",
+      "markdown": "<a name=\"section-10\"></a>\n\n## 10. Dedicated IOC and IOA intelligence register\n\n| Type | Value | Classification | Source | Note |\n|---|---|---|---|---|\n| IOA | Configuration import or backup restore on ESG not matched to an approved change | Behavioral, source-derived | E3 | Based on vulnerable function; not an observed attacker artifact |\n| IOA | Timezone configuration value containing characters outside a normal time-zone identifier | Behavioral, source-derived | E4 | Based on vulnerable field |\n| IOA | Admin UI access from outside the management allowlist | Exposure/behavioral | E1 | Vendor mitigation guidance |\n\n**No atomic IOCs** (IPs, domains, hashes, files) are published by the vendor, CNA, CISA, Cyber Centre or CSA [E1]–[E9]. The 15 IPs reported by a third party [E10] are not published in the source and are not included. This is not a claim that none exist. Never block on IOAs alone.\n\n"
+    },
+    {
+      "number": "11",
+      "markdown": "<a name=\"section-11\"></a>\n\n## 11. Telemetry and forensic visibility\n\nNeeded: appliance administrative web/audit logs (source IP, account, action), configuration change and backup/restore history, firmware/patch history, system logs available through vendor support, and network flow or firewall logs for management-interface access and appliance-initiated outbound connections. Verify retention back to at least 2026-11-02 and UTC normalization. Root compromise can alter on-box logs, so prefer off-box copies (syslog/SIEM) and vendor-assisted collection. Exact log field names are not documented in the sources and must be verified locally.\n\n"
+    },
+    {
+      "number": "12",
+      "markdown": "<a name=\"section-12\"></a>\n\n## 12. Indicator-based threat hunting\n\nNo published atomic IOCs are available (§10), so no indicator query is provided. Use exact model/build/patch inventory for exposure only; an empty-list IOC query would not be a detection.\n\n"
+    },
+    {
+      "number": "13",
+      "markdown": "<a name=\"section-13\"></a>\n\n## 13. Behavior-based threat hunting\n\n- **H1** (S1, S4): review ESG configuration import/backup restore events and compare current global configuration against a known-good backup taken before 2026-11-02.\n- **H2** (S2, S3): review timezone configuration values and their change history on all listed products, and correlate with admin sessions and outbound connections from the appliance.\n\nFull specifications are in §16 and the canonical record. Findings are leads requiring corroboration.\n\n"
+    },
+    {
+      "number": "14",
+      "markdown": "<a name=\"section-14\"></a>\n\n## 14. Anomaly-based threat hunting\n\nCompare management-interface access sources and configuration-change frequency for 2026-11-02 onward against a prior non-overlapping 30-day baseline where retained. Separate approved maintenance, patching and backup jobs. Missing logs are a visibility gap, not evidence of safety.\n\n"
+    },
+    {
+      "number": "15",
+      "markdown": "<a name=\"section-15\"></a>\n\n## 15. Identity and downstream resource hunting\n\nReview appliance administrator accounts (new, changed, or unexpected logins), and identities and secrets configured on the appliance: LDAP bind accounts, relay/smart-host credentials, API tokens and archive connectors. If compromise is suspected, rotate these after evidence preservation and review their downstream use. Do not infer credential compromise without evidence.\n\n"
+    },
+    {
+      "number": "16",
+      "markdown": "<a name=\"section-16\"></a>\n\n## 16. Product-native forensic investigation\n\n**barracuda-nov-2026-H1 — ESG unauthorized configuration import/restore (V0).** Through vendor-supported read-only means, export configuration history and backup/restore records; list every import/restore since 2026-11-02 with time, source IP and account; match each to an approved change; diff current configuration against a pre-2026-11-02 known-good backup (relay, policy, admin accounts, network settings). Unmatched imports or diffs are leads.\n\n**barracuda-nov-2026-H2 — Timezone configuration injection review (V0).** For each ESG/ADC/WAF/WSG/BMA/WCC, record the current timezone value and its change history; flag values that are not a plain time-zone identifier or that changed without an approved ticket; correlate with the admin session and any appliance-initiated outbound connection around that time.\n\nNeither hunt has a verified log schema; local field verification is required. Engage vendor support for on-box forensics, consistent with KEV forensic-triage flag [E7] and CISA guidance (BOD 26-04 guidance, §23).\n\n### barracuda-nov-2026-H1 — complete specification (V0)\n\n| Field | Value |\n|---|---|\n| ID / title | barracuda-nov-2026-H1 — ESG unauthorized configuration import/restore |\n| Objective | Find configuration imports/restores and configuration drift on ESG consistent with CVE-2026-116606 abuse |\n| Hypothesis | If CVE-2026-116606 was exploited, configuration history shows an import/restore not matched to an approved change, and the configuration differs from a known-good backup (source-derived from E3; not an observed IOC) |\n| Evidence | E1 E3 E7 |\n| Scenario | S1 S4 |\n| IOC/IOA | I01 I03 (behavior/exposure hypotheses; no atomic IOC) |\n| ATT&CK (status) | T1190 (contextual, vulnerability class) |\n| Platform | Native |\n| Telemetry | ESG administrative audit/web logs, configuration and backup/restore history, firewall/flow logs for admin UI |\n| Fields or native evidence | Local field names unverified; collect time (UTC), source IP, account, action (import/restore), outcome, configuration diff |\n| Scope and parameters | Authorized ESG inventory only |\n| Lookback / baseline | From 2026-11-02 (or earliest retained) to present; baseline prior 30 days non-overlapping |\n| Procedure or query | Export configuration and backup/restore history via vendor-supported read-only means; list imports/restores with time, source and account; match to approved changes; diff current configuration against pre-2026-11-02 known-good backup. |\n| Logic / threshold | Unmatched import/restore OR unexplained configuration diff OR admin UI access from outside management allowlist |\n| Expected result and interpretation | Asset-specific leads with timestamp, source and account; absence is not proof of safety |\n| Investigation pivots | Change tickets, source IP, admin account, firewall logs, outbound connections from appliance |\n| False positives | Approved restores, migrations, vendor support actions |\n| False negatives | On-box log tampering after root, short retention, missing backup history |\n| Tuning | Exclude only documented approved changes |\n| Positive fixture | Benign synthetic restore event without matching ticket, not executed |\n| Negative fixture | Benign synthetic restore with matching approved ticket, not executed |\n| Edge fixture | Restore event with missing source IP field, not executed |\n| Maturity / validation | V0 conceptual; tests NOT EXECUTED |\n| Prerequisites | Read-only access, scoped assets, local field verification, UTC normalization, off-box log copy |\n| Frequency | Analyst-run daily during triage |\n| Severity / entities | High if unmatched import on exposed ESG; entities: appliance, source IP, account |\n| SOC response | Preserve evidence, treat appliance as potentially compromised, escalate to incident response and vendor support |\n\n### barracuda-nov-2026-H2 — complete specification (V0)\n\n| Field | Value |\n|---|---|\n| ID / title | barracuda-nov-2026-H2 — Timezone configuration injection review |\n| Objective | Find timezone configuration values or changes consistent with CVE-2026-111560 abuse |\n| Hypothesis | If CVE-2026-111560 was exploited, the timezone setting holds or held a value that is not a plain time-zone identifier, changed without approval (source-derived from E4; not an observed IOC) |\n| Evidence | E1 E4 E7 |\n| Scenario | S2 S3 |\n| IOC/IOA | I02 I03 (behavior/exposure hypotheses; no atomic IOC) |\n| ATT&CK (status) | T1059.004, T1078 (contextual) |\n| Platform | Native |\n| Telemetry | Administrative audit logs, configuration history, firewall/flow logs for appliance outbound traffic |\n| Fields or native evidence | Local field names unverified; collect time (UTC), account, source IP, setting name, old/new value |\n| Scope and parameters | Authorized ESG, Load Balancer ADC, WAF, WSG, BMA and WCC inventory |\n| Lookback / baseline | From 2026-11-02 (or earliest retained) to present; baseline prior 30 days non-overlapping |\n| Procedure or query | Record the current timezone value and change history on each listed appliance; flag non-identifier values or unapproved changes; correlate with the admin session and appliance-initiated outbound connections in the same window. |\n| Logic / threshold | Timezone value not matching a plain time-zone identifier OR unapproved timezone change, correlated with admin session |\n| Expected result and interpretation | Asset-specific leads with timestamp, source and account; absence is not proof of safety |\n| Investigation pivots | Admin account history, source IP, outbound connections, configuration diff |\n| False positives | Legitimate timezone changes during maintenance |\n| False negatives | Value reverted after execution, log tampering, short retention |\n| Tuning | Exclude only documented approved changes |\n| Positive fixture | Benign synthetic timezone change containing non-identifier characters without ticket, not executed |\n| Negative fixture | Benign synthetic change between two valid identifiers with ticket, not executed |\n| Edge fixture | Change record missing old value, not executed |\n| Maturity / validation | V0 conceptual; tests NOT EXECUTED |\n| Prerequisites | Read-only access, scoped assets, local field verification, UTC normalization, off-box log copy |\n| Frequency | Analyst-run daily during triage |\n| Severity / entities | High if unexplained non-identifier value; entities: appliance, account, source IP |\n| SOC response | Preserve evidence, treat appliance as potentially compromised, escalate to incident response and vendor support |\n\n"
+    },
+    {
+      "number": "17",
+      "markdown": "<a name=\"section-17\"></a>\n\n## 17. Detection engineering\n\nTwo V0 native hunts (H1, H2) with 27-field specifications in §16 and the [canonical record](../intelligence/barracuda-nov-2026.json). No KQL: no source documents a Microsoft Sentinel/Defender connector schema for these appliance logs, and none is asserted. Not deployment-ready; local field verification and tests outstanding.\n\n"
+    },
+    {
+      "number": "18",
+      "markdown": "<a name=\"section-18\"></a>\n\n## 18. SOC triage and investigation playbook\n\n1. Confirm asset, model, build and patch ID; confirm admin UI exposure history.\n2. Preserve off-box logs and request vendor-assisted evidence collection before changes where feasible.\n3. Run H1 (ESG) and H2 (all listed products).\n4. Unmatched configuration import, unexplained timezone value or unexpected admin activity → escalate to incident response; treat the appliance as potentially root-compromised.\n5. Record per-asset disposition.\n\n"
+    },
+    {
+      "number": "19",
+      "markdown": "<a name=\"section-19\"></a>\n\n## 19. Containment, remediation and recovery\n\nRestrict administrative interfaces to trusted internal networks with network access controls [E1][E9]; apply the product patch IDs [E1] (devices several versions behind may need multiple updates, per vendor statement reported in news); verify the patch is reported as applied. For appliances with suspected compromise, follow vendor support guidance on rebuild or replacement, restore configuration only from a verified pre-incident backup, and rotate appliance-stored secrets (§15). Apply only through authorized change control; no live actions performed by this task.\n\n"
+    },
+    {
+      "number": "20",
+      "markdown": "<a name=\"section-20\"></a>\n\n## 20. Post-remediation threat hunting\n\nAfter remediation: confirm patch state and admin UI restriction; re-run H1/H2 daily for at least seven days (adjust for retention and risk); monitor for configuration imports, timezone changes and new admin accounts; review use of rotated secrets.\n\n"
+    },
+    {
+      "number": "21",
+      "markdown": "<a name=\"section-21\"></a>\n\n## 21. Detection testing and validation\n\nHunt maturity: H1 V0, H2 V0. Parser, schema, synthetic, backtest and Mermaid rendering NOT EXECUTED for this revision. No KQL exists to parse.\n\nGate status, rev 3 (publisher structural repair; independent verification pending): Intelligence PARTIAL (vendor fixed builds and NVD WAF/WSG boundaries unresolved); Detection PARTIAL (native V0 only; no verified log schema); Validation NOT EXECUTED; Documentation PARTIAL (companion artifacts generated; full integration and source reconciliation pending); Operational PARTIAL. Historical rev 2 review reports a Mermaid render PASS, while the rev 2 report says NOT EXECUTED. This discrepancy is not resolved here; rev 3 rendering was not executed.\n\nBlockers: no environment or appliance log samples; vendor patch notes for fixed build numbers not retrieved; CISA web pages returned errors to the fetcher (KEV checked via the official JSON feed instead).\n\n"
+    },
+    {
+      "number": "22",
+      "markdown": "<a name=\"section-22\"></a>\n\n## 22. Incident closure criteria\n\nClose per asset only when: patch ID applied and verified; admin UI not reachable from untrusted networks; H1/H2 reviewed with no unexplained findings (or findings resolved through incident response); appliance-stored secrets rotated where compromise was possible; post-remediation monitoring period complete; residual risk accepted by the owner. No local closure asserted.\n\n"
+    },
+    {
+      "number": "23",
+      "markdown": "<a name=\"section-23\"></a>\n\n## 23. References and unresolved intelligence gaps\n\n**References** (all accessed or observed 2026-11-28 UTC)\n\n- E1: https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection\n- E2: https://www.cyber.gc.ca/en/alerts-advisories/barracuda-networks-security-advisory-av26-1112\n- E3: https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0042.md\n- E4: https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0041.md\n- E5: https://nvd.nist.gov/vuln/detail/CVE-2026-116606\n- E6: https://nvd.nist.gov/vuln/detail/CVE-2026-111560\n- E7: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json\n- E8: https://api.first.org/data/v1/epss?cve=CVE-2026-116606,CVE-2026-111560\n- E9: https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-162/\n- E10: https://www.securityweek.com/recently-patched-barracuda-vulnerabilities-exploited-in-attacks/\n- CISA BOD 26-04 forensic triage guidance (cited in KEV notes [E7]): https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk\n\n**Unresolved gaps**\n\n- Vendor fixed build numbers per product (vendor lists patch IDs only).\n- NVD CPE boundaries for WAF (< 12.3.1.002) and WSG (< 15.0.0.009) conflict with CNA (<= 11.0.1, <= 16.1.100.100); ESG boundary for CVE-2026-111560 differs across CNA (<= 9.4.0.27), NVD (< 9.4.0.029) and Cyber Centre (prior to 9.4.0.030).\n- No published atomic IOCs; third-party exploitation IPs [E10] unavailable.\n- No actor attribution or post-exploitation behavior published.\n- Appliance log field names unverified; no Microsoft connector schema verified.\n- Companion artifacts now generated from the canonical record: [indicator JSON](../indicators/barracuda-nov-2026/indicators.json), [indicator CSV](../indicators/barracuda-nov-2026/indicators.csv), [source evidence](../validation/barracuda-nov-2026/source-evidence.csv), [coverage matrix](../validation/barracuda-nov-2026/scenario-coverage.csv), [manifest](../validation/barracuda-nov-2026/manifest.json), [hunt validation](../validation/barracuda-nov-2026/hunt-validation.json), [playbook](../playbooks/barracuda-nov-2026.md), [fixture specifications](../tests/barracuda-nov-2026/fixtures.json). Three contextual/behavioral rows, zero malicious atomic IOCs asserted. Full integration and independent source verification remain pending.\n- Repository: historical provisional path retained pending validated migration and Draft Floor Gate review. Canonical record converted to existing renderer format; full Python generator/CI execution remains pending.\n\n[Review manifest](../validation/barracuda-nov-2026/provisional-review.json).\n"
     }
   ],
-  "source_dates": "2026-10-15 to 2026-11-27",
-  "fix": "Apply vendor patches per product (E1): ESG BNSF-40425 (9.4.017+) or BNSF-40430 (<9.4.017); Load Balancer ADC and WAF BNADC-16586; BMA BNMA-32468; WCC BNWF-60060; WSG BNYF-24789; then upgrade to latest firmware. Affected-version boundaries differ by source and must be reconciled with the vendor (see §03).",
-  "architecture": "Management network, security appliance, mail relay and directory",
-  "indicators": [],
-  "hunts": [
+  "evidence": {
+    "header": [
+      "evidence_id",
+      "source",
+      "url",
+      "publication",
+      "finding_and_limitation"
+    ],
+    "rows": [
+      {
+        "evidence_id": "E1",
+        "source": "trust.barracuda.com",
+        "url": "https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection",
+        "publication": "See dated original claim; no new date inferred",
+        "finding_and_limitation": "Vendor advisory (published 2026-11-02; banners updated 2026-11-05 and 2026-11-09): CVE-2026-116606 pre-authentication authorization bypass, ESG only, vendor CVSS 9.3, 'No (Administrative UI Access Required)'; CVE-2026-111560 command injection, ESG/ADC/BMA/WCC/WAF/WSG, vendor CVSS 8.6, administrative access required; patch IDs per product; exploitation 'observed affecting a small number of organizations' (2026-11-09 banner); restrict administrative interfaces to trusted internal networks. [Historical rev 2 claim; not independently recertified in this migration.]"
+      },
+      {
+        "evidence_id": "E2",
+        "source": "www.cyber.gc.ca",
+        "url": "https://www.cyber.gc.ca/en/alerts-advisories/barracuda-networks-security-advisory-av26-1112",
+        "publication": "See dated original claim; no new date inferred",
+        "finding_and_limitation": "Canadian Centre for Cyber Security AV26-1112 (2026-11-02, updated 2026-11-10): lists versions with 'Prior to' wording; Update 1 open-source reporting of in-the-wild exploitation of CVE-2026-116606; Update 2 CISA KEV addition of both CVEs on 2026-11-10. [Historical rev 2 claim; not independently recertified in this migration.]"
+      },
+      {
+        "evidence_id": "E3",
+        "source": "github.com",
+        "url": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0042.md",
+        "publication": "See dated original claim; no new date inferred",
+        "finding_and_limitation": "CNA original research MNDT-2026-0042 (Mandiant): CVE-2026-116606, CWE-288, CAPEC-115, ESG < 9.4.0.030, unauthenticated invocation of a configuration-import function to restore a crafted compatible backup archive and modify global configuration; CVSS:4.0 9.3; reported 2026-10-22, published 2026-11-02. [Historical rev 2 claim; not independently recertified in this migration.]"
+      },
+      {
+        "evidence_id": "E4",
+        "source": "github.com",
+        "url": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0041.md",
+        "publication": "See dated original claim; no new date inferred",
+        "finding_and_limitation": "CNA original research MNDT-2026-0041 (Mandiant): CVE-2026-111560, CWE-78, CAPEC-88, shell-metacharacter injection in the timezone configuration field executing as root; authenticated administrator required; affected ESG <= 9.4.0.27, ADC <= 6.4.0, WAF <= 11.0.1, WSG <= 16.1.100.100, BMA <= 5.5.4.0, WCC <= 2.2.1; CVSS:4.0 8.6; reported 2026-10-15, published 2026-11-02. [Historical rev 2 claim; not independently recertified in this migration.]"
+      },
+      {
+        "evidence_id": "E5",
+        "source": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116606",
+        "publication": "See dated original claim; no new date inferred",
+        "finding_and_limitation": "NVD (observed 2026-11-28 UTC; lastModified 2026-11-16, Analyzed): NVD CVSS 3.1 9.8 AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H; CNA CVSS 4.0 9.3; CWE-288; CPE ESG 300-900 firmware versionEndExcluding 9.4.0.030. [Historical rev 2 claim; not independently recertified in this migration.]"
+      },
+      {
+        "evidence_id": "E6",
+        "source": "nvd.nist.gov",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111560",
+        "publication": "See dated original claim; no new date inferred",
+        "finding_and_limitation": "NVD (observed 2026-11-28 UTC; lastModified 2026-11-12, Analyzed): NVD CVSS 3.1 7.2 AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H; CNA CVSS 4.0 8.6; CWE-78; CPE versionEndExcluding ESG 9.4.0.029, WAF 12.3.1.002, WSG 15.0.0.009, ADC 6.4, BMA 5.5.4.002; WCC not in NVD configuration. [Historical rev 2 claim; not independently recertified in this migration.]"
+      },
+      {
+        "evidence_id": "E7",
+        "source": "www.cisa.gov",
+        "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+        "publication": "See dated original claim; no new date inferred",
+        "finding_and_limitation": "CISA KEV JSON feed catalogVersion 2026.11.27 (observed 2026-11-28 UTC): both CVEs dateAdded 2026-11-10, dueDate 2026-11-13, knownRansomwareCampaignUse Unknown, forensicTriage Yes; CVE-2026-116606 CWE-288, CVE-2026-111560 CWE-78; 'can be chained'. [Historical rev 2 claim; not independently recertified in this migration.]"
+      },
+      {
+        "evidence_id": "E8",
+        "source": "api.first.org",
+        "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-116606,CVE-2026-111560",
+        "publication": "See dated original claim; no new date inferred",
+        "finding_and_limitation": "FIRST EPSS API (observed 2026-11-28 UTC), score date 2026-11-27: CVE-2026-116606 0.13801 (percentile 0.97184); CVE-2026-111560 0.10795 (percentile 0.96573). [Historical rev 2 claim; not independently recertified in this migration.]"
+      },
+      {
+        "evidence_id": "E9",
+        "source": "www.csa.gov.sg",
+        "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-162/",
+        "publication": "See dated original claim; no new date inferred",
+        "finding_and_limitation": "CSA Singapore AL-2026-162 (2026-11-16, last updated 2026-11-27): reported active exploitation; states a proof-of-concept is publicly available (not retrieved or examined here); quotes CVSS v3.1 9.8 and 7.2 (matching NVD). [Historical rev 2 claim; not independently recertified in this migration.]"
+      },
+      {
+        "evidence_id": "E10",
+        "source": "www.securityweek.com",
+        "url": "https://www.securityweek.com/recently-patched-barracuda-vulnerabilities-exploited-in-attacks/",
+        "publication": "See dated original claim; no new date inferred",
+        "finding_and_limitation": "SecurityWeek 2026-11-11 (secondary): reports a third party (Previdian) observed 17 attempts targeting CVE-2026-116606 from 15 IP addresses in three countries, 2026-11-09 to 2026-11-11; no addresses published in the article; no actor attribution. [Historical rev 2 claim; not independently recertified in this migration.]"
+      }
+    ]
+  },
+  "scenarios": {
+    "header": [
+      "scenario_id",
+      "evidence_id",
+      "scenario",
+      "investigation_id",
+      "hunt_id",
+      "coverage",
+      "limitation"
+    ],
+    "rows": [
+      {
+        "scenario_id": "S1",
+        "evidence_id": "E3",
+        "scenario": "Unapproved ESG configuration import/restore",
+        "investigation_id": "barracuda-nov-2026-H1",
+        "hunt_id": "",
+        "coverage": "partial",
+        "limitation": "E1/E3/E7; V0; no local confirmation"
+      },
+      {
+        "scenario_id": "S2",
+        "evidence_id": "E4",
+        "scenario": "Unexplained timezone configuration change on ESG",
+        "investigation_id": "barracuda-nov-2026-H2",
+        "hunt_id": "",
+        "coverage": "partial",
+        "limitation": "E1/E4/E7; V0; no local confirmation"
+      },
+      {
+        "scenario_id": "S3",
+        "evidence_id": "E4",
+        "scenario": "Unapproved administrative timezone change on other listed appliances",
+        "investigation_id": "barracuda-nov-2026-H2",
+        "hunt_id": "",
+        "coverage": "partial",
+        "limitation": "E4; V0; no local confirmation"
+      },
+      {
+        "scenario_id": "S4",
+        "evidence_id": "E3",
+        "scenario": "Hypothesized downstream mail relay, rule or account changes",
+        "investigation_id": "barracuda-nov-2026-H1",
+        "hunt_id": "",
+        "coverage": "gap",
+        "limitation": "E3 context only; no observed downstream behavior asserted; V0"
+      }
+    ]
+  },
+  "indicators": [
     {
-      "id": "barracuda-nov-2026-H1",
-      "title": "ESG unauthorized configuration import/restore",
-      "objective": "Find configuration imports/restores and configuration drift on ESG consistent with CVE-2026-116606 abuse",
-      "hypothesis": "If CVE-2026-116606 was exploited, configuration history shows an import/restore not matched to an approved change, and the configuration differs from a known-good backup (source-derived from E3; not an observed IOC)",
+      "indicator_id": "I01",
+      "type": "behavior",
+      "value": "Configuration import or backup restore on ESG not matched to an approved change",
+      "classification": "behavioral_ioa",
       "evidence_ids": [
-        "E1",
-        "E3",
-        "E7"
+        "E3"
       ],
+      "source_urls": [
+        "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0042.md"
+      ],
+      "first_seen": null,
+      "last_seen": null,
+      "confidence": "unknown",
+      "campaign": null,
       "scenario_ids": [
         "S1",
         "S4"
       ],
-      "indicator_ids": [],
-      "attack_mapping": "T1190 (contextual, vulnerability class)",
-      "platform": "Native",
-      "telemetry": "ESG administrative audit/web logs, configuration and backup/restore history, firewall/flow logs for admin UI",
-      "fields": "Local field names unverified; collect time (UTC), source IP, account, action (import/restore), outcome, configuration diff",
-      "asset_scope": "Authorized ESG inventory only",
-      "lookback": "From 2026-11-02 (or earliest retained) to present; baseline prior 30 days non-overlapping",
-      "procedure": "Export configuration and backup/restore history via vendor-supported read-only means; list imports/restores with time, source and account; match to approved changes; diff current configuration against pre-2026-11-02 known-good backup.",
-      "logic": "Unmatched import/restore OR unexplained configuration diff OR admin UI access from outside management allowlist",
-      "expected": "Asset-specific leads with timestamp, source and account; absence is not proof of safety",
-      "pivots": "Change tickets, source IP, admin account, firewall logs, outbound connections from appliance",
-      "false_positives": "Approved restores, migrations, vendor support actions",
-      "false_negatives": "On-box log tampering after root, short retention, missing backup history",
-      "tuning": "Exclude only documented approved changes",
-      "positive_fixture": "Benign synthetic restore event without matching ticket, not executed",
-      "negative_fixture": "Benign synthetic restore with matching approved ticket, not executed",
-      "edge_fixture": "Restore event with missing source IP field, not executed",
-      "maturity": "V0 conceptual; tests NOT EXECUTED",
-      "deployment_prerequisites": "Read-only access, scoped assets, local field verification, UTC normalization, off-box log copy",
-      "frequency": "Analyst-run daily during triage",
-      "severity_entities": "High if unmatched import on exposed ESG; entities: appliance, source IP, account",
-      "soc_response": "Preserve evidence, treat appliance as potentially compromised, escalate to incident response and vendor support"
+      "hunt_ids": [
+        "barracuda-nov-2026-H1"
+      ],
+      "handling": "hunt",
+      "limitations": "Source-derived hypothesis; approved maintenance may match; not an observed attacker artifact."
     },
     {
-      "id": "barracuda-nov-2026-H2",
-      "title": "Timezone configuration injection review",
-      "objective": "Find timezone configuration values or changes consistent with CVE-2026-111560 abuse",
-      "hypothesis": "If CVE-2026-111560 was exploited, the timezone setting holds or held a value that is not a plain time-zone identifier, changed without approval (source-derived from E4; not an observed IOC)",
+      "indicator_id": "I02",
+      "type": "behavior",
+      "value": "Timezone configuration value containing characters outside a normal time-zone identifier",
+      "classification": "behavioral_ioa",
       "evidence_ids": [
-        "E1",
-        "E4",
-        "E7"
+        "E4"
       ],
+      "source_urls": [
+        "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0041.md"
+      ],
+      "first_seen": null,
+      "last_seen": null,
+      "confidence": "unknown",
+      "campaign": null,
       "scenario_ids": [
         "S2",
         "S3"
       ],
-      "indicator_ids": [],
-      "attack_mapping": "T1059.004, T1078 (contextual)",
-      "platform": "Native",
-      "telemetry": "Administrative audit logs, configuration history, firewall/flow logs for appliance outbound traffic",
-      "fields": "Local field names unverified; collect time (UTC), account, source IP, setting name, old/new value",
-      "asset_scope": "Authorized ESG, Load Balancer ADC, WAF, WSG, BMA and WCC inventory",
-      "lookback": "From 2026-11-02 (or earliest retained) to present; baseline prior 30 days non-overlapping",
-      "procedure": "Record the current timezone value and change history on each listed appliance; flag non-identifier values or unapproved changes; correlate with the admin session and appliance-initiated outbound connections in the same window.",
-      "logic": "Timezone value not matching a plain time-zone identifier OR unapproved timezone change, correlated with admin session",
-      "expected": "Asset-specific leads with timestamp, source and account; absence is not proof of safety",
-      "pivots": "Admin account history, source IP, outbound connections, configuration diff",
-      "false_positives": "Legitimate timezone changes during maintenance",
-      "false_negatives": "Value reverted after execution, log tampering, short retention",
-      "tuning": "Exclude only documented approved changes",
-      "positive_fixture": "Benign synthetic timezone change containing non-identifier characters without ticket, not executed",
-      "negative_fixture": "Benign synthetic change between two valid identifiers with ticket, not executed",
-      "edge_fixture": "Change record missing old value, not executed",
-      "maturity": "V0 conceptual; tests NOT EXECUTED",
-      "deployment_prerequisites": "Read-only access, scoped assets, local field verification, UTC normalization, off-box log copy",
-      "frequency": "Analyst-run daily during triage",
-      "severity_entities": "High if unexplained non-identifier value; entities: appliance, account, source IP",
-      "soc_response": "Preserve evidence, treat appliance as potentially compromised, escalate to incident response and vendor support"
+      "hunt_ids": [
+        "barracuda-nov-2026-H2"
+      ],
+      "handling": "hunt",
+      "limitations": "Source-derived hypothesis, not an observed attacker artifact; verify legitimate configuration."
+    },
+    {
+      "indicator_id": "I03",
+      "type": "behavior",
+      "value": "Admin UI access from outside the management allowlist",
+      "classification": "exposure",
+      "evidence_ids": [
+        "E1"
+      ],
+      "source_urls": [
+        "https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection"
+      ],
+      "first_seen": null,
+      "last_seen": null,
+      "confidence": "unknown",
+      "campaign": null,
+      "scenario_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "hunt_ids": [
+        "barracuda-nov-2026-H1",
+        "barracuda-nov-2026-H2"
+      ],
+      "handling": "enrich",
+      "limitations": "Exposure context only; not evidence of compromise or a malicious IOC."
     }
   ],
-  "gates": {
-    "intelligence": "PARTIAL",
-    "detection": "PARTIAL",
-    "validation": "NOT EXECUTED",
-    "documentation": "PARTIAL",
-    "operational": "PARTIAL"
+  "hunts": [
+    {
+      "id": "barracuda-nov-2026-H1",
+      "fields": {
+        "ID / title": "barracuda-nov-2026-H1 — ESG unauthorized configuration import/restore",
+        "Objective": "Find configuration imports/restores and configuration drift on ESG consistent with CVE-2026-116606 abuse",
+        "Hypothesis": "If CVE-2026-116606 was exploited, configuration history shows an import/restore not matched to an approved change, and the configuration differs from a known-good backup (source-derived from E3; not an observed IOC)",
+        "Evidence": "E1 E3 E7",
+        "Scenario": "S1 S4",
+        "IOC/IOA": "I01 I03 (behavior/exposure hypotheses; no atomic IOC)",
+        "ATT&CK (status)": "T1190 (contextual, vulnerability class)",
+        "Platform": "Native",
+        "Telemetry": "ESG administrative audit/web logs, configuration and backup/restore history, firewall/flow logs for admin UI",
+        "Fields or native evidence": "Local field names unverified; collect time (UTC), source IP, account, action (import/restore), outcome, configuration diff",
+        "Scope and parameters": "Authorized ESG inventory only",
+        "Lookback / baseline": "From 2026-11-02 (or earliest retained) to present; baseline prior 30 days non-overlapping",
+        "Procedure or query": "Export configuration and backup/restore history via vendor-supported read-only means; list imports/restores with time, source and account; match to approved changes; diff current configuration against pre-2026-11-02 known-good backup.",
+        "Logic / threshold": "Unmatched import/restore OR unexplained configuration diff OR admin UI access from outside management allowlist",
+        "Expected result and interpretation": "Asset-specific leads with timestamp, source and account; absence is not proof of safety",
+        "Investigation pivots": "Change tickets, source IP, admin account, firewall logs, outbound connections from appliance",
+        "False positives": "Approved restores, migrations, vendor support actions",
+        "False negatives": "On-box log tampering after root, short retention, missing backup history",
+        "Tuning": "Exclude only documented approved changes",
+        "Positive fixture": "Benign synthetic restore event without matching ticket, not executed",
+        "Negative fixture": "Benign synthetic restore with matching approved ticket, not executed",
+        "Edge fixture": "Restore event with missing source IP field, not executed",
+        "Maturity / validation": "V0 conceptual; tests NOT EXECUTED",
+        "Prerequisites": "Read-only access, scoped assets, local field verification, UTC normalization, off-box log copy",
+        "Frequency": "Analyst-run daily during triage",
+        "Severity / entities": "High if unmatched import on exposed ESG; entities: appliance, source IP, account",
+        "SOC response": "Preserve evidence, treat appliance as potentially compromised, escalate to incident response and vendor support"
+      }
+    },
+    {
+      "id": "barracuda-nov-2026-H2",
+      "fields": {
+        "ID / title": "barracuda-nov-2026-H2 — Timezone configuration injection review",
+        "Objective": "Find timezone configuration values or changes consistent with CVE-2026-111560 abuse",
+        "Hypothesis": "If CVE-2026-111560 was exploited, the timezone setting holds or held a value that is not a plain time-zone identifier, changed without approval (source-derived from E4; not an observed IOC)",
+        "Evidence": "E1 E4 E7",
+        "Scenario": "S2 S3",
+        "IOC/IOA": "I02 I03 (behavior/exposure hypotheses; no atomic IOC)",
+        "ATT&CK (status)": "T1059.004, T1078 (contextual)",
+        "Platform": "Native",
+        "Telemetry": "Administrative audit logs, configuration history, firewall/flow logs for appliance outbound traffic",
+        "Fields or native evidence": "Local field names unverified; collect time (UTC), account, source IP, setting name, old/new value",
+        "Scope and parameters": "Authorized ESG, Load Balancer ADC, WAF, WSG, BMA and WCC inventory",
+        "Lookback / baseline": "From 2026-11-02 (or earliest retained) to present; baseline prior 30 days non-overlapping",
+        "Procedure or query": "Record the current timezone value and change history on each listed appliance; flag non-identifier values or unapproved changes; correlate with the admin session and appliance-initiated outbound connections in the same window.",
+        "Logic / threshold": "Timezone value not matching a plain time-zone identifier OR unapproved timezone change, correlated with admin session",
+        "Expected result and interpretation": "Asset-specific leads with timestamp, source and account; absence is not proof of safety",
+        "Investigation pivots": "Admin account history, source IP, outbound connections, configuration diff",
+        "False positives": "Legitimate timezone changes during maintenance",
+        "False negatives": "Value reverted after execution, log tampering, short retention",
+        "Tuning": "Exclude only documented approved changes",
+        "Positive fixture": "Benign synthetic timezone change containing non-identifier characters without ticket, not executed",
+        "Negative fixture": "Benign synthetic change between two valid identifiers with ticket, not executed",
+        "Edge fixture": "Change record missing old value, not executed",
+        "Maturity / validation": "V0 conceptual; tests NOT EXECUTED",
+        "Prerequisites": "Read-only access, scoped assets, local field verification, UTC normalization, off-box log copy",
+        "Frequency": "Analyst-run daily during triage",
+        "Severity / entities": "High if unexplained non-identifier value; entities: appliance, account, source IP",
+        "SOC response": "Preserve evidence, treat appliance as potentially compromised, escalate to incident response and vendor support"
+      }
+    }
+  ],
+  "queries": [],
+  "playbook": "# Barracuda — SOC investigation and recovery (generated from report rev 3)\n\nProvisional; no local actions performed. Native V0 procedures; not deployment-ready.\n\n## 18. SOC triage and investigation playbook\n\n1. Confirm asset, model, build and patch ID; confirm admin UI exposure history.\n2. Preserve off-box logs and request vendor-assisted evidence collection before changes where feasible.\n3. Run H1 (ESG) and H2 (all listed products).\n4. Unmatched configuration import, unexplained timezone value or unexpected admin activity → escalate to incident response; treat the appliance as potentially root-compromised.\n5. Record per-asset disposition.\n\n## 19. Containment, remediation and recovery\n\nRestrict administrative interfaces to trusted internal networks with network access controls [E1][E9]; apply the product patch IDs [E1] (devices several versions behind may need multiple updates, per vendor statement reported in news); verify the patch is reported as applied. For appliances with suspected compromise, follow vendor support guidance on rebuild or replacement, restore configuration only from a verified pre-incident backup, and rotate appliance-stored secrets (§15). Apply only through authorized change control; no live actions performed by this task.\n\n## 20. Post-remediation threat hunting\n\nAfter remediation: confirm patch state and admin UI restriction; re-run H1/H2 daily for at least seven days (adjust for retention and risk); monitor for configuration imports, timezone changes and new admin accounts; review use of rotated secrets.\n\n## 21. Detection testing and validation\n\nHunt maturity: H1 V0, H2 V0. Parser, schema, synthetic, backtest and Mermaid rendering NOT EXECUTED for this revision. No KQL exists to parse.\n\nGate status, rev 3 (publisher structural repair; independent verification pending): Intelligence PARTIAL (vendor fixed builds and NVD WAF/WSG boundaries unresolved); Detection PARTIAL (native V0 only; no verified log schema); Validation NOT EXECUTED; Documentation PARTIAL (companion artifacts generated; full integration and source reconciliation pending); Operational PARTIAL. Historical rev 2 review reports a Mermaid render PASS, while the rev 2 report says NOT EXECUTED. This discrepancy is not resolved here; rev 3 rendering was not executed.\n\nBlockers: no environment or appliance log samples; vendor patch notes for fixed build numbers not retrieved; CISA web pages returned errors to the fetcher (KEV checked via the official JSON feed instead).\n\n## 22. Incident closure criteria\n\nClose per asset only when: patch ID applied and verified; admin UI not reachable from untrusted networks; H1/H2 reviewed with no unexplained findings (or findings resolved through incident response); appliance-stored secrets rotated where compromise was possible; post-remediation monitoring period complete; residual risk accepted by the owner. No local closure asserted.\n\n",
+  "fixtures": {
+    "status": "NOT EXECUTED",
+    "fixtures": [
+      {
+        "hunt_id": "barracuda-nov-2026-H1",
+        "positive": "Benign synthetic restore event without matching ticket, not executed",
+        "negative": "Benign synthetic restore with matching approved ticket, not executed",
+        "edge": "Restore event with missing source IP field, not executed",
+        "execution_status": "NOT EXECUTED"
+      },
+      {
+        "hunt_id": "barracuda-nov-2026-H2",
+        "positive": "Benign synthetic timezone change containing non-identifier characters without ticket, not executed",
+        "negative": "Benign synthetic change between two valid identifiers with ticket, not executed",
+        "edge": "Change record missing old value, not executed",
+        "execution_status": "NOT EXECUTED"
+      }
+    ]
   },
-  "sections": [
+  "manifest": {
+    "report_id": "barracuda-nov-2026",
+    "report_path": "reports/Barracuda_CVE-2026-116606_28 NOV 2026.md",
+    "source_blob_sha": "b19d3d508aeacebf65f175136625335c38decad0",
+    "audited_at_ist": "2026-11-28",
+    "research_cutoff": null,
+    "v2_status": "PARTIAL",
+    "publication_status": "PROVISIONAL",
+    "structural_checks": {
+      "sections": 24,
+      "hunts": 2,
+      "fields": [
+        27,
+        27
+      ],
+      "indicators": 3,
+      "scenarios": 4,
+      "kql": 0,
+      "mermaid": 1,
+      "anchors": 24
+    },
+    "inventory": {
+      "kql_blocks": 0,
+      "mermaid_blocks": 1,
+      "source_indicator_rows": 3,
+      "indicator_count": 3,
+      "scenario_candidates": 4,
+      "verified_scenario_denominator": null
+    },
+    "query_inventory": [],
+    "native_hunts": [
+      {
+        "id": "barracuda-nov-2026-H1",
+        "validation_status": "V0",
+        "execution": "NOT EXECUTED"
+      },
+      {
+        "id": "barracuda-nov-2026-H2",
+        "validation_status": "V0",
+        "execution": "NOT EXECUTED"
+      }
+    ],
+    "quality_gates": {
+      "intelligence": "PARTIAL",
+      "detection": "PARTIAL",
+      "validation": "NOT EXECUTED",
+      "documentation": "PARTIAL",
+      "operational": "PARTIAL"
+    },
+    "blockers": [
+      "Independent re-review and source reconciliation pending",
+      "Vendor build boundary discrepancies",
+      "Local schema, test and renderer/CI execution pending",
+      "Legacy provisional placement; Draft Floor Gate not certified",
+      "Rev 2 Mermaid status discrepancy"
+    ]
+  },
+  "hunt_validation": [
     {
-      "heading": "Report metadata",
-      "text": "| Field | Value |\n|---|---|\n| Report ID | barracuda-nov-2026 |\n| Title | Barracuda ESG and appliances — CVE-2026-116606 / CVE-2026-111560 |\n| Tier | PROVISIONAL — EXTERNAL VERIFICATION PENDING |\n| Original publication | 2026-11-28 IST (rev 1) |\n| Current revision | rev 2, 2026-11-28 IST, CTI-TH Verifier corrections; not yet verified (same-run rule, §3.4) |\n| Priority | Active exploitation; CISA KEV (added 2026-11-10, due 2026-11-13) |\n| Gates (rev 2, pending fresh verification) | Intelligence PARTIAL; Detection PARTIAL; Validation NOT EXECUTED; Documentation PARTIAL; Operational PARTIAL |\n| Hunt maturity | barracuda-nov-2026-H1 V0; barracuda-nov-2026-H2 V0; tests NOT EXECUTED |\n| Location note | Provisional-tier report currently stored in `reports/`; policy §3.1 places this tier in `drafts/reports/` (repository blocker, see §23) |\n\n**Revision history**\n\n- rev 1 (2026-11-28 IST): initial provisional publication.\n- rev 2 (2026-11-28 IST, verifier): corrected CVE-2026-111560 affected-version boundaries (CNA lists listed versions as affected, inclusive); added CNA original research, NVD, KEV, EPSS and CSA sources with observation dates; added CVSS/CWE reconciliation, exploitation status, scenarios S3–S4, hunt H2 and KEV forensic-triage flag; removed tracking parameter from vendor URL."
+      "hunt_id": "barracuda-nov-2026-H1",
+      "maturity": "V0",
+      "checks": [
+        {
+          "check": "manual independent logic review",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "Not performed in this structural migration"
+        },
+        {
+          "check": "local schema verification",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "Not performed in this structural migration"
+        },
+        {
+          "check": "synthetic fixture execution",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "Not performed in this structural migration"
+        },
+        {
+          "check": "authorized environment backtest",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "Not performed in this structural migration"
+        }
+      ],
+      "tested_at": null,
+      "limitations": "V0 retained; no deployment readiness asserted."
     },
     {
-      "heading": "Executive briefing",
-      "text": "Two Barracuda vulnerabilities, disclosed 2026-11-02, are being exploited and are in CISA KEV (added 2026-11-10, due 2026-11-13) [E7]. CVE-2026-116606 lets an unauthenticated attacker who can reach the ESG administrative interface invoke a configuration-import function and restore a crafted backup, modifying the appliance's global configuration [E3][E1]. CVE-2026-111560 is a root OS command injection through the timezone configuration field, requiring administrator access, in ESG, Load Balancer ADC, WAF, WSG, BMA and WCC [E4]. The vendor states that in combination they could allow an attacker to bypass authorization controls and obtain root on the device, and on 2026-11-09 reported exploitation affecting a small number of organizations [E1]. EPSS on 2026-11-27 was 0.138 and 0.108, both above the 96th percentile [E8].\n\n**Actions:** confirm every ESG and listed appliance, apply the product-specific patch IDs, remove internet exposure of administrative interfaces, and for appliances whose administrative interface was reachable from untrusted networks, perform compromise assessment before returning to trust; KEV flags forensic triage for these entries [E7]. Vulnerability or exposure is not proof of compromise."
-    },
-    {
-      "heading": "Incident chronology and intelligence confidence",
-      "text": "| Date (UTC unless stated) | Event | Source |\n|---|---|---|\n| 2026-10-15 | CVE-2026-111560 reported by Barracuda to CNA | [E4] |\n| 2026-10-22 | CVE-2026-116606 reported by Barracuda to CNA | [E3] |\n| 2026-11-02 | Advisory, CVE records and Mandiant disclosures published | [E1][E3][E4] |\n| 2026-11-05 14:30 EST | Vendor changes CVE-2026-116606 'Authentication Required' to 'No (Administrative UI Access Required)' | [E1] |\n| 2026-11-09 21:00 EST | Vendor reports exploitation affecting a small number of organizations | [E1] |\n| 2026-11-09 to 11-11 | Third party reports 17 attempts against CVE-2026-116606 from 15 IPs (secondary, unverified) | [E10] |\n| 2026-11-10 | CISA adds both CVEs to KEV; due 2026-11-13 | [E7][E2] |\n| 2026-11-16 | CSA Singapore alert; states public PoC exists | [E9] |\n\nConfidence: exploitation **high** (vendor, CISA KEV and two national CERTs agree). Scope, actor and victimology **low** (no source discloses them). Source chronology is not an observed attack timeline."
-    },
-    {
-      "heading": "Vulnerability intelligence",
-      "text": "| CVE | Type / CWE | CNA CVSS 4.0 [E3][E4] | NVD CVSS 3.1 [E5][E6] | Vendor | KEV [E7] | EPSS 2026-11-27 [E8] |\n|---|---|---|---|---|---|---|\n| CVE-2026-116606 | Authentication bypass, CWE-288 | 9.3 `AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N` | 9.8 `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H` | High, 9.3 | 2026-11-10 / due 2026-11-13; ransomware Unknown | 0.13801 (p 0.97184) |\n| CVE-2026-111560 | OS command injection, CWE-78 | 8.6 `AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N` | 7.2 `AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H` | High, 8.6 | 2026-11-10 / due 2026-11-13; ransomware Unknown | 0.10795 (p 0.96573) |\n\nCSA's 9.8 / 7.2 [E9] are the NVD CVSS 3.1 scores; vendor and news 9.3 / 8.6 are the CNA CVSS 4.0 scores. They are different scoring versions, not a contradiction. All metrics observed 2026-11-28 UTC.\n\n**Affected products and patches (vendor [E1])**\n\n| Product | CVE-2026-116606 | CVE-2026-111560 | Patch |\n|---|---|---|---|\n| Email Security Gateway (ESG) | Yes | Yes | BNSF-40425 (9.4.017+), BNSF-40430 (<9.4.017) |\n| Load Balancer ADC | No | Yes | BNADC-16586 |\n| Web Application Firewall (WAF) | No | Yes | BNADC-16586 |\n| Message Archiver (BMA) | No | Yes | BNMA-32468 |\n| WAF Control Center (WCC) | No | Yes | BNWF-60060 |\n| Web Security Gateway (WSG) | No | Yes | BNYF-24789 |\n\n**Affected-version boundaries — sources disagree.** Rev 1 stated the listed versions were affected only *below* them; that is not what the CNA says.\n\n| Product | CNA MNDT-2026-0041/0042 [E3][E4] | Cyber Centre [E2] | NVD CPE (versionEndExcluding) [E5][E6] |\n|---|---|---|---|\n| ESG (116606) | < 9.4.0.030 | prior to 9.4.0.030 | < 9.4.0.030 |\n| ESG (111560) | <= 9.4.0.27 | prior to 9.4.0.030 | < 9.4.0.029 |\n| Load Balancer ADC | <= 6.4.0 | prior to 6.4.0 | < 6.4 |\n| WAF | <= 11.0.1 | prior to 11.0.1 | < 12.3.1.002 |\n| WSG | <= 16.1.100.100 | prior to 16.1.100.100 | < 15.0.0.009 |\n| BMA | <= 5.5.4.0 | prior to 5.5.4.0 | < 5.5.4.002 |\n| WCC | <= 2.2.1 | prior to 2.2.1 | not listed |\n\nTreat the listed versions themselves as affected (CNA). The vendor page gives patch IDs, not fixed build numbers, so confirm the patch is applied rather than relying on a version comparison. The NVD WAF/WSG boundaries are inconsistent with the CNA and remain an open question."
-    },
-    {
-      "heading": "Threat actor and campaign intelligence",
-      "text": "No source attributes the exploitation to an actor, campaign, sector or geography [E1][E2][E7][E9]. 2023 ESG exploitation by UNC4841 (CVE-2023-2868, CVE-2023-7102) is historical context only; no source links it to these CVEs, and none is asserted. KEV known ransomware campaign use: Unknown [E7]. Do not infer local targeting."
-    },
-    {
-      "heading": "Technical vulnerability analysis",
-      "text": "- **CVE-2026-116606** (CWE-288, CAPEC-115): an alternate path lets an unauthenticated remote attacker invoke an ESG configuration-import function and restore a crafted, compatible backup archive, modifying global configuration [E3]. Network access to the administrative UI is required; credentials are not [E1].\n- **CVE-2026-111560** (CWE-78, CAPEC-88): shell metacharacters in the timezone configuration field are not neutralized; the injected command runs as root when the value is later processed. Shared Barracuda code explains the multi-product scope [E4]. Administrator access is required.\n- **Chain** (ESG): the bypass gives configuration control without credentials, and the injection turns configuration control into root execution [E1][E7].\n\nPublic PoC is reported [E9]; it was not retrieved, examined or executed. No exploit detail is reproduced here."
-    },
-    {
-      "heading": "Technical architecture and trust boundaries",
-      "text": "Conceptual architecture from sources [E1][E3][E4] (not validated locally):\n\n```mermaid\nflowchart LR\n  node_untrusted[\"Untrusted network\"] -->|\"admin UI reachable\"| node_ui[\"ESG administrative interface\"]\n  node_ui -->|\"CVE-2026-116606 config import\"| node_cfg[\"Global configuration\"]\n  node_cfg -->|\"timezone field, CVE-2026-111560\"| node_root[\"Root command execution\"]\n  node_admin[\"Administrator account\"] -->|\"CVE-2026-111560 on ADC/WAF/WSG/BMA/WCC\"| node_root\n  node_root --> node_mail[\"Mail flow, relay, directory and archive\"]\n  node_ui --> node_logs[\"Appliance audit and web logs\"]\n```\n\nTrust boundaries: management network versus untrusted networks; appliance versus downstream mail, directory (LDAP) and archive stores."
-    },
-    {
-      "heading": "Exposure assessment and asset inventory",
-      "text": "Inventory every ESG (physical and virtual), Load Balancer ADC, WAF, WSG, BMA and WCC instance. For each record: owner, model, firmware build, whether the relevant patch ID is applied [E1], and whether the administrative interface was reachable from the internet or other untrusted networks at any time since at least 2026-11-02 (earlier if configuration history allows). Classify as affected-unpatched, patched (with evidence), not affected, or unknown. Prioritize: ESG with exposed admin UI (unauthenticated chain), then other products with exposed admin UI, then internal-only."
-    },
-    {
-      "heading": "Attack scenarios and attack lifecycle",
-      "text": "| Scenario | Evidence | Behavior | ATT&CK (contextual) | Telemetry | Hunt | Coverage | Validation |\n|---|---|---|---|---|---|---|---|\n| S1 | E1/E3/E7 | Unauthenticated configuration import/restore on ESG through exposed admin UI | T1190 | Admin UI access logs, configuration history | H1 | Partial | V0 |\n| S2 | E1/E4/E7 | Chained root command execution through timezone setting on ESG | T1190, T1059.004 | Configuration history, system/audit logs, outbound network | H2 | Partial | V0 |\n| S3 | E4 | Administrator (legitimate or stolen) abuses timezone injection on ADC/WAF/WSG/BMA/WCC | T1078, T1059.004 | Admin login and config audit | H2 | Partial | V0 |\n| S4 | Hypothesis | Post-compromise mail relay, rule or account changes after root | Not mapped (unobserved) | Config diff, mail logs | H1 (partial) | Gap — no source describes post-exploitation | V0 |\n\n4 scenarios: 0 fully covered, 3 partial, 1 documented gap. ATT&CK mappings follow the vulnerability class; no source reports observed techniques."
-    },
-    {
-      "heading": "Business impact and blast radius",
-      "text": "ESG sits inline on mail flow and holds relay, policy and directory-integration configuration; root compromise could expose or alter mail in transit and integration credentials. ADC/WAF/WSG sit inline on web traffic; BMA holds archived mail. Record per asset: dependent services, identities and secrets stored on the appliance, data classes and recovery objectives. Blast radius is potential, not observed."
-    },
-    {
-      "heading": "Dedicated IOC and IOA intelligence register",
-      "text": "| Type | Value | Classification | Source | Note |\n|---|---|---|---|---|\n| IOA | Configuration import or backup restore on ESG not matched to an approved change | Behavioral, source-derived | E3 | Based on vulnerable function; not an observed attacker artifact |\n| IOA | Timezone configuration value containing characters outside a normal time-zone identifier | Behavioral, source-derived | E4 | Based on vulnerable field |\n| IOA | Admin UI access from outside the management allowlist | Exposure/behavioral | E1 | Vendor mitigation guidance |\n\n**No atomic IOCs** (IPs, domains, hashes, files) are published by the vendor, CNA, CISA, Cyber Centre or CSA [E1]–[E9]. The 15 IPs reported by a third party [E10] are not published in the source and are not included. This is not a claim that none exist. Never block on IOAs alone."
-    },
-    {
-      "heading": "Telemetry and forensic visibility",
-      "text": "Needed: appliance administrative web/audit logs (source IP, account, action), configuration change and backup/restore history, firmware/patch history, system logs available through vendor support, and network flow or firewall logs for management-interface access and appliance-initiated outbound connections. Verify retention back to at least 2026-11-02 and UTC normalization. Root compromise can alter on-box logs, so prefer off-box copies (syslog/SIEM) and vendor-assisted collection. Exact log field names are not documented in the sources and must be verified locally."
-    },
-    {
-      "heading": "Indicator-based threat hunting",
-      "text": "No published atomic IOCs are available (§10), so no indicator query is provided. Use exact model/build/patch inventory for exposure only; an empty-list IOC query would not be a detection."
-    },
-    {
-      "heading": "Behavior-based threat hunting",
-      "text": "- **H1** (S1, S4): review ESG configuration import/backup restore events and compare current global configuration against a known-good backup taken before 2026-11-02.\n- **H2** (S2, S3): review timezone configuration values and their change history on all listed products, and correlate with admin sessions and outbound connections from the appliance.\n\nFull specifications are in §16 and the canonical record. Findings are leads requiring corroboration."
-    },
-    {
-      "heading": "Anomaly-based threat hunting",
-      "text": "Compare management-interface access sources and configuration-change frequency for 2026-11-02 onward against a prior non-overlapping 30-day baseline where retained. Separate approved maintenance, patching and backup jobs. Missing logs are a visibility gap, not evidence of safety."
-    },
-    {
-      "heading": "Identity and downstream resource hunting",
-      "text": "Review appliance administrator accounts (new, changed, or unexpected logins), and identities and secrets configured on the appliance: LDAP bind accounts, relay/smart-host credentials, API tokens and archive connectors. If compromise is suspected, rotate these after evidence preservation and review their downstream use. Do not infer credential compromise without evidence."
-    },
-    {
-      "heading": "Product-native forensic investigation",
-      "text": "**barracuda-nov-2026-H1 — ESG unauthorized configuration import/restore (V0).** Through vendor-supported read-only means, export configuration history and backup/restore records; list every import/restore since 2026-11-02 with time, source IP and account; match each to an approved change; diff current configuration against a pre-2026-11-02 known-good backup (relay, policy, admin accounts, network settings). Unmatched imports or diffs are leads.\n\n**barracuda-nov-2026-H2 — Timezone configuration injection review (V0).** For each ESG/ADC/WAF/WSG/BMA/WCC, record the current timezone value and its change history; flag values that are not a plain time-zone identifier or that changed without an approved ticket; correlate with the admin session and any appliance-initiated outbound connection around that time.\n\nNeither hunt has a verified log schema; local field verification is required. Engage vendor support for on-box forensics, consistent with KEV forensic-triage flag [E7] and CISA guidance (BOD 26-04 guidance, §23)."
-    },
-    {
-      "heading": "Detection engineering",
-      "text": "Two V0 native hunts (H1, H2) with 27-field specifications in the [canonical record](../intelligence/barracuda-nov-2026.json). No KQL: no source documents a Microsoft Sentinel/Defender connector schema for these appliance logs, and none is asserted. Not deployment-ready; local field verification and tests outstanding."
-    },
-    {
-      "heading": "SOC triage and investigation playbook",
-      "text": "1. Confirm asset, model, build and patch ID; confirm admin UI exposure history.\n2. Preserve off-box logs and request vendor-assisted evidence collection before changes where feasible.\n3. Run H1 (ESG) and H2 (all listed products).\n4. Unmatched configuration import, unexplained timezone value or unexpected admin activity → escalate to incident response; treat the appliance as potentially root-compromised.\n5. Record per-asset disposition."
-    },
-    {
-      "heading": "Containment, remediation and recovery",
-      "text": "Restrict administrative interfaces to trusted internal networks with network access controls [E1][E9]; apply the product patch IDs [E1] (devices several versions behind may need multiple updates, per vendor statement reported in news); verify the patch is reported as applied. For appliances with suspected compromise, follow vendor support guidance on rebuild or replacement, restore configuration only from a verified pre-incident backup, and rotate appliance-stored secrets (§15). Apply only through authorized change control; no live actions performed by this task."
-    },
-    {
-      "heading": "Post-remediation threat hunting",
-      "text": "After remediation: confirm patch state and admin UI restriction; re-run H1/H2 daily for at least seven days (adjust for retention and risk); monitor for configuration imports, timezone changes and new admin accounts; review use of rotated secrets."
-    },
-    {
-      "heading": "Detection testing and validation",
-      "text": "Hunt maturity: H1 V0, H2 V0. Parser, schema, synthetic, backtest and Mermaid rendering NOT EXECUTED for this revision. No KQL exists to parse.\n\nGate status, rev 2 (author: verifier; fresh verification pending in a later run per §3.4): Intelligence PARTIAL (primary metrics reconciled; vendor fixed builds and NVD WAF/WSG boundaries unresolved); Detection PARTIAL (native V0 only; no verified log schema); Validation NOT EXECUTED; Documentation PARTIAL (companion IOC CSV/JSON, playbook and v3 schema record absent); Operational PARTIAL.\n\nBlockers: no environment or appliance log samples; vendor patch notes for fixed build numbers not retrieved; CISA web pages returned errors to the fetcher (KEV checked via the official JSON feed instead)."
-    },
-    {
-      "heading": "Incident closure criteria",
-      "text": "Close per asset only when: patch ID applied and verified; admin UI not reachable from untrusted networks; H1/H2 reviewed with no unexplained findings (or findings resolved through incident response); appliance-stored secrets rotated where compromise was possible; post-remediation monitoring period complete; residual risk accepted by the owner. No local closure asserted."
-    },
-    {
-      "heading": "References and unresolved intelligence gaps",
-      "text": "**References** (all accessed or observed 2026-11-28 UTC)\n\n- E1: https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection\n- E2: https://www.cyber.gc.ca/en/alerts-advisories/barracuda-networks-security-advisory-av26-1112\n- E3: https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0042.md\n- E4: https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0041.md\n- E5: https://nvd.nist.gov/vuln/detail/CVE-2026-116606\n- E6: https://nvd.nist.gov/vuln/detail/CVE-2026-111560\n- E7: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json\n- E8: https://api.first.org/data/v1/epss?cve=CVE-2026-116606,CVE-2026-111560\n- E9: https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-162/\n- E10: https://www.securityweek.com/recently-patched-barracuda-vulnerabilities-exploited-in-attacks/\n- CISA BOD 26-04 forensic triage guidance (cited in KEV notes [E7]): https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk\n\n**Unresolved gaps**\n\n- Vendor fixed build numbers per product (vendor lists patch IDs only).\n- NVD CPE boundaries for WAF (< 12.3.1.002) and WSG (< 15.0.0.009) conflict with CNA (<= 11.0.1, <= 16.1.100.100); ESG boundary for CVE-2026-111560 differs across CNA (<= 9.4.0.27), NVD (< 9.4.0.029) and Cyber Centre (prior to 9.4.0.030).\n- No published atomic IOCs; third-party exploitation IPs [E10] unavailable.\n- No actor attribution or post-exploitation behavior published.\n- Appliance log field names unverified; no Microsoft connector schema verified.\n- Companion artifacts (indicator CSV/JSON, playbook, fixtures, v3 schema record) absent.\n- Repository: provisional report sits in `reports/` rather than `drafts/reports/` (§3.1); canonical record does not use the v3 schema, so `tools/check_repository.py` reports it as an error.\n\n[Review manifest](../validation/barracuda-nov-2026/provisional-review.json)."
+      "hunt_id": "barracuda-nov-2026-H2",
+      "maturity": "V0",
+      "checks": [
+        {
+          "check": "manual independent logic review",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "Not performed in this structural migration"
+        },
+        {
+          "check": "local schema verification",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "Not performed in this structural migration"
+        },
+        {
+          "check": "synthetic fixture execution",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "Not performed in this structural migration"
+        },
+        {
+          "check": "authorized environment backtest",
+          "status": "NOT EXECUTED",
+          "evidence": null,
+          "blocker": "Not performed in this structural migration"
+        }
+      ],
+      "tested_at": null,
+      "limitations": "V0 retained; no deployment readiness asserted."
     }
   ],
-  "revision": 2,
-  "revision_history": [
-    {
-      "rev": 1,
-      "date": "2026-11-28",
-      "note": "Initial provisional publication"
+  "legacy_snapshot": {
+    "id": "barracuda-nov-2026",
+    "title": "Barracuda ESG and appliances",
+    "cves": [
+      "CVE-2026-116606",
+      "CVE-2026-111560"
+    ],
+    "publication": "PROVISIONAL — EXTERNAL VERIFICATION PENDING",
+    "date": "2026-11-28",
+    "evidence": [
+      {
+        "id": "E1",
+        "url": "https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection",
+        "claim": "Vendor advisory (published 2026-11-02; banners updated 2026-11-05 and 2026-11-09): CVE-2026-116606 pre-authentication authorization bypass, ESG only, vendor CVSS 9.3, 'No (Administrative UI Access Required)'; CVE-2026-111560 command injection, ESG/ADC/BMA/WCC/WAF/WSG, vendor CVSS 8.6, administrative access required; patch IDs per product; exploitation 'observed affecting a small number of organizations' (2026-11-09 banner); restrict administrative interfaces to trusted internal networks."
+      },
+      {
+        "id": "E2",
+        "url": "https://www.cyber.gc.ca/en/alerts-advisories/barracuda-networks-security-advisory-av26-1112",
+        "claim": "Canadian Centre for Cyber Security AV26-1112 (2026-11-02, updated 2026-11-10): lists versions with 'Prior to' wording; Update 1 open-source reporting of in-the-wild exploitation of CVE-2026-116606; Update 2 CISA KEV addition of both CVEs on 2026-11-10."
+      },
+      {
+        "id": "E3",
+        "url": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0042.md",
+        "claim": "CNA original research MNDT-2026-0042 (Mandiant): CVE-2026-116606, CWE-288, CAPEC-115, ESG < 9.4.0.030, unauthenticated invocation of a configuration-import function to restore a crafted compatible backup archive and modify global configuration; CVSS:4.0 9.3; reported 2026-10-22, published 2026-11-02."
+      },
+      {
+        "id": "E4",
+        "url": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0041.md",
+        "claim": "CNA original research MNDT-2026-0041 (Mandiant): CVE-2026-111560, CWE-78, CAPEC-88, shell-metacharacter injection in the timezone configuration field executing as root; authenticated administrator required; affected ESG <= 9.4.0.27, ADC <= 6.4.0, WAF <= 11.0.1, WSG <= 16.1.100.100, BMA <= 5.5.4.0, WCC <= 2.2.1; CVSS:4.0 8.6; reported 2026-10-15, published 2026-11-02."
+      },
+      {
+        "id": "E5",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116606",
+        "claim": "NVD (observed 2026-11-28 UTC; lastModified 2026-11-16, Analyzed): NVD CVSS 3.1 9.8 AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H; CNA CVSS 4.0 9.3; CWE-288; CPE ESG 300-900 firmware versionEndExcluding 9.4.0.030."
+      },
+      {
+        "id": "E6",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111560",
+        "claim": "NVD (observed 2026-11-28 UTC; lastModified 2026-11-12, Analyzed): NVD CVSS 3.1 7.2 AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H; CNA CVSS 4.0 8.6; CWE-78; CPE versionEndExcluding ESG 9.4.0.029, WAF 12.3.1.002, WSG 15.0.0.009, ADC 6.4, BMA 5.5.4.002; WCC not in NVD configuration."
+      },
+      {
+        "id": "E7",
+        "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+        "claim": "CISA KEV JSON feed catalogVersion 2026.11.27 (observed 2026-11-28 UTC): both CVEs dateAdded 2026-11-10, dueDate 2026-11-13, knownRansomwareCampaignUse Unknown, forensicTriage Yes; CVE-2026-116606 CWE-288, CVE-2026-111560 CWE-78; 'can be chained'."
+      },
+      {
+        "id": "E8",
+        "url": "https://api.first.org/data/v1/epss?cve=CVE-2026-116606,CVE-2026-111560",
+        "claim": "FIRST EPSS API (observed 2026-11-28 UTC), score date 2026-11-27: CVE-2026-116606 0.13801 (percentile 0.97184); CVE-2026-111560 0.10795 (percentile 0.96573)."
+      },
+      {
+        "id": "E9",
+        "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-162/",
+        "claim": "CSA Singapore AL-2026-162 (2026-11-16, last updated 2026-11-27): reported active exploitation; states a proof-of-concept is publicly available (not retrieved or examined here); quotes CVSS v3.1 9.8 and 7.2 (matching NVD)."
+      },
+      {
+        "id": "E10",
+        "url": "https://www.securityweek.com/recently-patched-barracuda-vulnerabilities-exploited-in-attacks/",
+        "claim": "SecurityWeek 2026-11-11 (secondary): reports a third party (Previdian) observed 17 attempts targeting CVE-2026-116606 from 15 IP addresses in three countries, 2026-11-09 to 2026-11-11; no addresses published in the article; no actor attribution."
+      }
+    ],
+    "source_dates": "2026-10-15 to 2026-11-27",
+    "fix": "Apply vendor patches per product (E1): ESG BNSF-40425 (9.4.017+) or BNSF-40430 (<9.4.017); Load Balancer ADC and WAF BNADC-16586; BMA BNMA-32468; WCC BNWF-60060; WSG BNYF-24789; then upgrade to latest firmware. Affected-version boundaries differ by source and must be reconciled with the vendor (see §03).",
+    "architecture": "Management network, security appliance, mail relay and directory",
+    "indicators": [],
+    "hunts": [
+      {
+        "id": "barracuda-nov-2026-H1",
+        "title": "ESG unauthorized configuration import/restore",
+        "objective": "Find configuration imports/restores and configuration drift on ESG consistent with CVE-2026-116606 abuse",
+        "hypothesis": "If CVE-2026-116606 was exploited, configuration history shows an import/restore not matched to an approved change, and the configuration differs from a known-good backup (source-derived from E3; not an observed IOC)",
+        "evidence_ids": [
+          "E1",
+          "E3",
+          "E7"
+        ],
+        "scenario_ids": [
+          "S1",
+          "S4"
+        ],
+        "indicator_ids": [],
+        "attack_mapping": "T1190 (contextual, vulnerability class)",
+        "platform": "Native",
+        "telemetry": "ESG administrative audit/web logs, configuration and backup/restore history, firewall/flow logs for admin UI",
+        "fields": "Local field names unverified; collect time (UTC), source IP, account, action (import/restore), outcome, configuration diff",
+        "asset_scope": "Authorized ESG inventory only",
+        "lookback": "From 2026-11-02 (or earliest retained) to present; baseline prior 30 days non-overlapping",
+        "procedure": "Export configuration and backup/restore history via vendor-supported read-only means; list imports/restores with time, source and account; match to approved changes; diff current configuration against pre-2026-11-02 known-good backup.",
+        "logic": "Unmatched import/restore OR unexplained configuration diff OR admin UI access from outside management allowlist",
+        "expected": "Asset-specific leads with timestamp, source and account; absence is not proof of safety",
+        "pivots": "Change tickets, source IP, admin account, firewall logs, outbound connections from appliance",
+        "false_positives": "Approved restores, migrations, vendor support actions",
+        "false_negatives": "On-box log tampering after root, short retention, missing backup history",
+        "tuning": "Exclude only documented approved changes",
+        "positive_fixture": "Benign synthetic restore event without matching ticket, not executed",
+        "negative_fixture": "Benign synthetic restore with matching approved ticket, not executed",
+        "edge_fixture": "Restore event with missing source IP field, not executed",
+        "maturity": "V0 conceptual; tests NOT EXECUTED",
+        "deployment_prerequisites": "Read-only access, scoped assets, local field verification, UTC normalization, off-box log copy",
+        "frequency": "Analyst-run daily during triage",
+        "severity_entities": "High if unmatched import on exposed ESG; entities: appliance, source IP, account",
+        "soc_response": "Preserve evidence, treat appliance as potentially compromised, escalate to incident response and vendor support"
+      },
+      {
+        "id": "barracuda-nov-2026-H2",
+        "title": "Timezone configuration injection review",
+        "objective": "Find timezone configuration values or changes consistent with CVE-2026-111560 abuse",
+        "hypothesis": "If CVE-2026-111560 was exploited, the timezone setting holds or held a value that is not a plain time-zone identifier, changed without approval (source-derived from E4; not an observed IOC)",
+        "evidence_ids": [
+          "E1",
+          "E4",
+          "E7"
+        ],
+        "scenario_ids": [
+          "S2",
+          "S3"
+        ],
+        "indicator_ids": [],
+        "attack_mapping": "T1059.004, T1078 (contextual)",
+        "platform": "Native",
+        "telemetry": "Administrative audit logs, configuration history, firewall/flow logs for appliance outbound traffic",
+        "fields": "Local field names unverified; collect time (UTC), account, source IP, setting name, old/new value",
+        "asset_scope": "Authorized ESG, Load Balancer ADC, WAF, WSG, BMA and WCC inventory",
+        "lookback": "From 2026-11-02 (or earliest retained) to present; baseline prior 30 days non-overlapping",
+        "procedure": "Record the current timezone value and change history on each listed appliance; flag non-identifier values or unapproved changes; correlate with the admin session and appliance-initiated outbound connections in the same window.",
+        "logic": "Timezone value not matching a plain time-zone identifier OR unapproved timezone change, correlated with admin session",
+        "expected": "Asset-specific leads with timestamp, source and account; absence is not proof of safety",
+        "pivots": "Admin account history, source IP, outbound connections, configuration diff",
+        "false_positives": "Legitimate timezone changes during maintenance",
+        "false_negatives": "Value reverted after execution, log tampering, short retention",
+        "tuning": "Exclude only documented approved changes",
+        "positive_fixture": "Benign synthetic timezone change containing non-identifier characters without ticket, not executed",
+        "negative_fixture": "Benign synthetic change between two valid identifiers with ticket, not executed",
+        "edge_fixture": "Change record missing old value, not executed",
+        "maturity": "V0 conceptual; tests NOT EXECUTED",
+        "deployment_prerequisites": "Read-only access, scoped assets, local field verification, UTC normalization, off-box log copy",
+        "frequency": "Analyst-run daily during triage",
+        "severity_entities": "High if unexplained non-identifier value; entities: appliance, account, source IP",
+        "soc_response": "Preserve evidence, treat appliance as potentially compromised, escalate to incident response and vendor support"
+      }
+    ],
+    "gates": {
+      "intelligence": "PARTIAL",
+      "detection": "PARTIAL",
+      "validation": "NOT EXECUTED",
+      "documentation": "PARTIAL",
+      "operational": "PARTIAL"
     },
-    {
-      "rev": 2,
-      "date": "2026-11-28",
-      "author": "CTI-TH Verifier",
-      "note": "Sourced corrections; pending fresh verification"
-    }
-  ]
+    "sections": [
+      {
+        "heading": "Report metadata",
+        "text": "| Field | Value |\n|---|---|\n| Report ID | barracuda-nov-2026 |\n| Title | Barracuda ESG and appliances — CVE-2026-116606 / CVE-2026-111560 |\n| Tier | PROVISIONAL — EXTERNAL VERIFICATION PENDING |\n| Original publication | 2026-11-28 IST (rev 1) |\n| Current revision | rev 2, 2026-11-28 IST, CTI-TH Verifier corrections; not yet verified (same-run rule, §3.4) |\n| Priority | Active exploitation; CISA KEV (added 2026-11-10, due 2026-11-13) |\n| Gates (rev 2, pending fresh verification) | Intelligence PARTIAL; Detection PARTIAL; Validation NOT EXECUTED; Documentation PARTIAL; Operational PARTIAL |\n| Hunt maturity | barracuda-nov-2026-H1 V0; barracuda-nov-2026-H2 V0; tests NOT EXECUTED |\n| Location note | Provisional-tier report currently stored in `reports/`; policy §3.1 places this tier in `drafts/reports/` (repository blocker, see §23) |\n\n**Revision history**\n\n- rev 1 (2026-11-28 IST): initial provisional publication.\n- rev 2 (2026-11-28 IST, verifier): corrected CVE-2026-111560 affected-version boundaries (CNA lists listed versions as affected, inclusive); added CNA original research, NVD, KEV, EPSS and CSA sources with observation dates; added CVSS/CWE reconciliation, exploitation status, scenarios S3–S4, hunt H2 and KEV forensic-triage flag; removed tracking parameter from vendor URL."
+      },
+      {
+        "heading": "Executive briefing",
+        "text": "Two Barracuda vulnerabilities, disclosed 2026-11-02, are being exploited and are in CISA KEV (added 2026-11-10, due 2026-11-13) [E7]. CVE-2026-116606 lets an unauthenticated attacker who can reach the ESG administrative interface invoke a configuration-import function and restore a crafted backup, modifying the appliance's global configuration [E3][E1]. CVE-2026-111560 is a root OS command injection through the timezone configuration field, requiring administrator access, in ESG, Load Balancer ADC, WAF, WSG, BMA and WCC [E4]. The vendor states that in combination they could allow an attacker to bypass authorization controls and obtain root on the device, and on 2026-11-09 reported exploitation affecting a small number of organizations [E1]. EPSS on 2026-11-27 was 0.138 and 0.108, both above the 96th percentile [E8].\n\n**Actions:** confirm every ESG and listed appliance, apply the product-specific patch IDs, remove internet exposure of administrative interfaces, and for appliances whose administrative interface was reachable from untrusted networks, perform compromise assessment before returning to trust; KEV flags forensic triage for these entries [E7]. Vulnerability or exposure is not proof of compromise."
+      },
+      {
+        "heading": "Incident chronology and intelligence confidence",
+        "text": "| Date (UTC unless stated) | Event | Source |\n|---|---|---|\n| 2026-10-15 | CVE-2026-111560 reported by Barracuda to CNA | [E4] |\n| 2026-10-22 | CVE-2026-116606 reported by Barracuda to CNA | [E3] |\n| 2026-11-02 | Advisory, CVE records and Mandiant disclosures published | [E1][E3][E4] |\n| 2026-11-05 14:30 EST | Vendor changes CVE-2026-116606 'Authentication Required' to 'No (Administrative UI Access Required)' | [E1] |\n| 2026-11-09 21:00 EST | Vendor reports exploitation affecting a small number of organizations | [E1] |\n| 2026-11-09 to 11-11 | Third party reports 17 attempts against CVE-2026-116606 from 15 IPs (secondary, unverified) | [E10] |\n| 2026-11-10 | CISA adds both CVEs to KEV; due 2026-11-13 | [E7][E2] |\n| 2026-11-16 | CSA Singapore alert; states public PoC exists | [E9] |\n\nConfidence: exploitation **high** (vendor, CISA KEV and two national CERTs agree). Scope, actor and victimology **low** (no source discloses them). Source chronology is not an observed attack timeline."
+      },
+      {
+        "heading": "Vulnerability intelligence",
+        "text": "| CVE | Type / CWE | CNA CVSS 4.0 [E3][E4] | NVD CVSS 3.1 [E5][E6] | Vendor | KEV [E7] | EPSS 2026-11-27 [E8] |\n|---|---|---|---|---|---|---|\n| CVE-2026-116606 | Authentication bypass, CWE-288 | 9.3 `AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N` | 9.8 `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H` | High, 9.3 | 2026-11-10 / due 2026-11-13; ransomware Unknown | 0.13801 (p 0.97184) |\n| CVE-2026-111560 | OS command injection, CWE-78 | 8.6 `AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N` | 7.2 `AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H` | High, 8.6 | 2026-11-10 / due 2026-11-13; ransomware Unknown | 0.10795 (p 0.96573) |\n\nCSA's 9.8 / 7.2 [E9] are the NVD CVSS 3.1 scores; vendor and news 9.3 / 8.6 are the CNA CVSS 4.0 scores. They are different scoring versions, not a contradiction. All metrics observed 2026-11-28 UTC.\n\n**Affected products and patches (vendor [E1])**\n\n| Product | CVE-2026-116606 | CVE-2026-111560 | Patch |\n|---|---|---|---|\n| Email Security Gateway (ESG) | Yes | Yes | BNSF-40425 (9.4.017+), BNSF-40430 (<9.4.017) |\n| Load Balancer ADC | No | Yes | BNADC-16586 |\n| Web Application Firewall (WAF) | No | Yes | BNADC-16586 |\n| Message Archiver (BMA) | No | Yes | BNMA-32468 |\n| WAF Control Center (WCC) | No | Yes | BNWF-60060 |\n| Web Security Gateway (WSG) | No | Yes | BNYF-24789 |\n\n**Affected-version boundaries — sources disagree.** Rev 1 stated the listed versions were affected only *below* them; that is not what the CNA says.\n\n| Product | CNA MNDT-2026-0041/0042 [E3][E4] | Cyber Centre [E2] | NVD CPE (versionEndExcluding) [E5][E6] |\n|---|---|---|---|\n| ESG (116606) | < 9.4.0.030 | prior to 9.4.0.030 | < 9.4.0.030 |\n| ESG (111560) | <= 9.4.0.27 | prior to 9.4.0.030 | < 9.4.0.029 |\n| Load Balancer ADC | <= 6.4.0 | prior to 6.4.0 | < 6.4 |\n| WAF | <= 11.0.1 | prior to 11.0.1 | < 12.3.1.002 |\n| WSG | <= 16.1.100.100 | prior to 16.1.100.100 | < 15.0.0.009 |\n| BMA | <= 5.5.4.0 | prior to 5.5.4.0 | < 5.5.4.002 |\n| WCC | <= 2.2.1 | prior to 2.2.1 | not listed |\n\nTreat the listed versions themselves as affected (CNA). The vendor page gives patch IDs, not fixed build numbers, so confirm the patch is applied rather than relying on a version comparison. The NVD WAF/WSG boundaries are inconsistent with the CNA and remain an open question."
+      },
+      {
+        "heading": "Threat actor and campaign intelligence",
+        "text": "No source attributes the exploitation to an actor, campaign, sector or geography [E1][E2][E7][E9]. 2023 ESG exploitation by UNC4841 (CVE-2023-2868, CVE-2023-7102) is historical context only; no source links it to these CVEs, and none is asserted. KEV known ransomware campaign use: Unknown [E7]. Do not infer local targeting."
+      },
+      {
+        "heading": "Technical vulnerability analysis",
+        "text": "- **CVE-2026-116606** (CWE-288, CAPEC-115): an alternate path lets an unauthenticated remote attacker invoke an ESG configuration-import function and restore a crafted, compatible backup archive, modifying global configuration [E3]. Network access to the administrative UI is required; credentials are not [E1].\n- **CVE-2026-111560** (CWE-78, CAPEC-88): shell metacharacters in the timezone configuration field are not neutralized; the injected command runs as root when the value is later processed. Shared Barracuda code explains the multi-product scope [E4]. Administrator access is required.\n- **Chain** (ESG): the bypass gives configuration control without credentials, and the injection turns configuration control into root execution [E1][E7].\n\nPublic PoC is reported [E9]; it was not retrieved, examined or executed. No exploit detail is reproduced here."
+      },
+      {
+        "heading": "Technical architecture and trust boundaries",
+        "text": "Conceptual architecture from sources [E1][E3][E4] (not validated locally):\n\n```mermaid\nflowchart LR\n  node_untrusted[\"Untrusted network\"] -->|\"admin UI reachable\"| node_ui[\"ESG administrative interface\"]\n  node_ui -->|\"CVE-2026-116606 config import\"| node_cfg[\"Global configuration\"]\n  node_cfg -->|\"timezone field, CVE-2026-111560\"| node_root[\"Root command execution\"]\n  node_admin[\"Administrator account\"] -->|\"CVE-2026-111560 on ADC/WAF/WSG/BMA/WCC\"| node_root\n  node_root --> node_mail[\"Mail flow, relay, directory and archive\"]\n  node_ui --> node_logs[\"Appliance audit and web logs\"]\n```\n\nTrust boundaries: management network versus untrusted networks; appliance versus downstream mail, directory (LDAP) and archive stores."
+      },
+      {
+        "heading": "Exposure assessment and asset inventory",
+        "text": "Inventory every ESG (physical and virtual), Load Balancer ADC, WAF, WSG, BMA and WCC instance. For each record: owner, model, firmware build, whether the relevant patch ID is applied [E1], and whether the administrative interface was reachable from the internet or other untrusted networks at any time since at least 2026-11-02 (earlier if configuration history allows). Classify as affected-unpatched, patched (with evidence), not affected, or unknown. Prioritize: ESG with exposed admin UI (unauthenticated chain), then other products with exposed admin UI, then internal-only."
+      },
+      {
+        "heading": "Attack scenarios and attack lifecycle",
+        "text": "| Scenario | Evidence | Behavior | ATT&CK (contextual) | Telemetry | Hunt | Coverage | Validation |\n|---|---|---|---|---|---|---|---|\n| S1 | E1/E3/E7 | Unauthenticated configuration import/restore on ESG through exposed admin UI | T1190 | Admin UI access logs, configuration history | H1 | Partial | V0 |\n| S2 | E1/E4/E7 | Chained root command execution through timezone setting on ESG | T1190, T1059.004 | Configuration history, system/audit logs, outbound network | H2 | Partial | V0 |\n| S3 | E4 | Administrator (legitimate or stolen) abuses timezone injection on ADC/WAF/WSG/BMA/WCC | T1078, T1059.004 | Admin login and config audit | H2 | Partial | V0 |\n| S4 | Hypothesis | Post-compromise mail relay, rule or account changes after root | Not mapped (unobserved) | Config diff, mail logs | H1 (partial) | Gap — no source describes post-exploitation | V0 |\n\n4 scenarios: 0 fully covered, 3 partial, 1 documented gap. ATT&CK mappings follow the vulnerability class; no source reports observed techniques."
+      },
+      {
+        "heading": "Business impact and blast radius",
+        "text": "ESG sits inline on mail flow and holds relay, policy and directory-integration configuration; root compromise could expose or alter mail in transit and integration credentials. ADC/WAF/WSG sit inline on web traffic; BMA holds archived mail. Record per asset: dependent services, identities and secrets stored on the appliance, data classes and recovery objectives. Blast radius is potential, not observed."
+      },
+      {
+        "heading": "Dedicated IOC and IOA intelligence register",
+        "text": "| Type | Value | Classification | Source | Note |\n|---|---|---|---|---|\n| IOA | Configuration import or backup restore on ESG not matched to an approved change | Behavioral, source-derived | E3 | Based on vulnerable function; not an observed attacker artifact |\n| IOA | Timezone configuration value containing characters outside a normal time-zone identifier | Behavioral, source-derived | E4 | Based on vulnerable field |\n| IOA | Admin UI access from outside the management allowlist | Exposure/behavioral | E1 | Vendor mitigation guidance |\n\n**No atomic IOCs** (IPs, domains, hashes, files) are published by the vendor, CNA, CISA, Cyber Centre or CSA [E1]–[E9]. The 15 IPs reported by a third party [E10] are not published in the source and are not included. This is not a claim that none exist. Never block on IOAs alone."
+      },
+      {
+        "heading": "Telemetry and forensic visibility",
+        "text": "Needed: appliance administrative web/audit logs (source IP, account, action), configuration change and backup/restore history, firmware/patch history, system logs available through vendor support, and network flow or firewall logs for management-interface access and appliance-initiated outbound connections. Verify retention back to at least 2026-11-02 and UTC normalization. Root compromise can alter on-box logs, so prefer off-box copies (syslog/SIEM) and vendor-assisted collection. Exact log field names are not documented in the sources and must be verified locally."
+      },
+      {
+        "heading": "Indicator-based threat hunting",
+        "text": "No published atomic IOCs are available (§10), so no indicator query is provided. Use exact model/build/patch inventory for exposure only; an empty-list IOC query would not be a detection."
+      },
+      {
+        "heading": "Behavior-based threat hunting",
+        "text": "- **H1** (S1, S4): review ESG configuration import/backup restore events and compare current global configuration against a known-good backup taken before 2026-11-02.\n- **H2** (S2, S3): review timezone configuration values and their change history on all listed products, and correlate with admin sessions and outbound connections from the appliance.\n\nFull specifications are in §16 and the canonical record. Findings are leads requiring corroboration."
+      },
+      {
+        "heading": "Anomaly-based threat hunting",
+        "text": "Compare management-interface access sources and configuration-change frequency for 2026-11-02 onward against a prior non-overlapping 30-day baseline where retained. Separate approved maintenance, patching and backup jobs. Missing logs are a visibility gap, not evidence of safety."
+      },
+      {
+        "heading": "Identity and downstream resource hunting",
+        "text": "Review appliance administrator accounts (new, changed, or unexpected logins), and identities and secrets configured on the appliance: LDAP bind accounts, relay/smart-host credentials, API tokens and archive connectors. If compromise is suspected, rotate these after evidence preservation and review their downstream use. Do not infer credential compromise without evidence."
+      },
+      {
+        "heading": "Product-native forensic investigation",
+        "text": "**barracuda-nov-2026-H1 — ESG unauthorized configuration import/restore (V0).** Through vendor-supported read-only means, export configuration history and backup/restore records; list every import/restore since 2026-11-02 with time, source IP and account; match each to an approved change; diff current configuration against a pre-2026-11-02 known-good backup (relay, policy, admin accounts, network settings). Unmatched imports or diffs are leads.\n\n**barracuda-nov-2026-H2 — Timezone configuration injection review (V0).** For each ESG/ADC/WAF/WSG/BMA/WCC, record the current timezone value and its change history; flag values that are not a plain time-zone identifier or that changed without an approved ticket; correlate with the admin session and any appliance-initiated outbound connection around that time.\n\nNeither hunt has a verified log schema; local field verification is required. Engage vendor support for on-box forensics, consistent with KEV forensic-triage flag [E7] and CISA guidance (BOD 26-04 guidance, §23)."
+      },
+      {
+        "heading": "Detection engineering",
+        "text": "Two V0 native hunts (H1, H2) with 27-field specifications in the [canonical record](../intelligence/barracuda-nov-2026.json). No KQL: no source documents a Microsoft Sentinel/Defender connector schema for these appliance logs, and none is asserted. Not deployment-ready; local field verification and tests outstanding."
+      },
+      {
+        "heading": "SOC triage and investigation playbook",
+        "text": "1. Confirm asset, model, build and patch ID; confirm admin UI exposure history.\n2. Preserve off-box logs and request vendor-assisted evidence collection before changes where feasible.\n3. Run H1 (ESG) and H2 (all listed products).\n4. Unmatched configuration import, unexplained timezone value or unexpected admin activity → escalate to incident response; treat the appliance as potentially root-compromised.\n5. Record per-asset disposition."
+      },
+      {
+        "heading": "Containment, remediation and recovery",
+        "text": "Restrict administrative interfaces to trusted internal networks with network access controls [E1][E9]; apply the product patch IDs [E1] (devices several versions behind may need multiple updates, per vendor statement reported in news); verify the patch is reported as applied. For appliances with suspected compromise, follow vendor support guidance on rebuild or replacement, restore configuration only from a verified pre-incident backup, and rotate appliance-stored secrets (§15). Apply only through authorized change control; no live actions performed by this task."
+      },
+      {
+        "heading": "Post-remediation threat hunting",
+        "text": "After remediation: confirm patch state and admin UI restriction; re-run H1/H2 daily for at least seven days (adjust for retention and risk); monitor for configuration imports, timezone changes and new admin accounts; review use of rotated secrets."
+      },
+      {
+        "heading": "Detection testing and validation",
+        "text": "Hunt maturity: H1 V0, H2 V0. Parser, schema, synthetic, backtest and Mermaid rendering NOT EXECUTED for this revision. No KQL exists to parse.\n\nGate status, rev 2 (author: verifier; fresh verification pending in a later run per §3.4): Intelligence PARTIAL (primary metrics reconciled; vendor fixed builds and NVD WAF/WSG boundaries unresolved); Detection PARTIAL (native V0 only; no verified log schema); Validation NOT EXECUTED; Documentation PARTIAL (companion IOC CSV/JSON, playbook and v3 schema record absent); Operational PARTIAL.\n\nBlockers: no environment or appliance log samples; vendor patch notes for fixed build numbers not retrieved; CISA web pages returned errors to the fetcher (KEV checked via the official JSON feed instead)."
+      },
+      {
+        "heading": "Incident closure criteria",
+        "text": "Close per asset only when: patch ID applied and verified; admin UI not reachable from untrusted networks; H1/H2 reviewed with no unexplained findings (or findings resolved through incident response); appliance-stored secrets rotated where compromise was possible; post-remediation monitoring period complete; residual risk accepted by the owner. No local closure asserted."
+      },
+      {
+        "heading": "References and unresolved intelligence gaps",
+        "text": "**References** (all accessed or observed 2026-11-28 UTC)\n\n- E1: https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection\n- E2: https://www.cyber.gc.ca/en/alerts-advisories/barracuda-networks-security-advisory-av26-1112\n- E3: https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0042.md\n- E4: https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0041.md\n- E5: https://nvd.nist.gov/vuln/detail/CVE-2026-116606\n- E6: https://nvd.nist.gov/vuln/detail/CVE-2026-111560\n- E7: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json\n- E8: https://api.first.org/data/v1/epss?cve=CVE-2026-116606,CVE-2026-111560\n- E9: https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-162/\n- E10: https://www.securityweek.com/recently-patched-barracuda-vulnerabilities-exploited-in-attacks/\n- CISA BOD 26-04 forensic triage guidance (cited in KEV notes [E7]): https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk\n\n**Unresolved gaps**\n\n- Vendor fixed build numbers per product (vendor lists patch IDs only).\n- NVD CPE boundaries for WAF (< 12.3.1.002) and WSG (< 15.0.0.009) conflict with CNA (<= 11.0.1, <= 16.1.100.100); ESG boundary for CVE-2026-111560 differs across CNA (<= 9.4.0.27), NVD (< 9.4.0.029) and Cyber Centre (prior to 9.4.0.030).\n- No published atomic IOCs; third-party exploitation IPs [E10] unavailable.\n- No actor attribution or post-exploitation behavior published.\n- Appliance log field names unverified; no Microsoft connector schema verified.\n- Companion artifacts (indicator CSV/JSON, playbook, fixtures, v3 schema record) absent.\n- Repository: provisional report sits in `reports/` rather than `drafts/reports/` (§3.1); canonical record does not use the v3 schema, so `tools/check_repository.py` reports it as an error.\n\n[Review manifest](../validation/barracuda-nov-2026/provisional-review.json)."
+      }
+    ],
+    "revision": 2,
+    "revision_history": [
+      {
+        "rev": 1,
+        "date": "2026-11-28",
+        "note": "Initial provisional publication"
+      },
+      {
+        "rev": 2,
+        "date": "2026-11-28",
+        "author": "CTI-TH Verifier",
+        "note": "Sourced corrections; pending fresh verification"
+      }
+    ]
+  }
 }

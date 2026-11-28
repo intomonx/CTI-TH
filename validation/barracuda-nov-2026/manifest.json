@@ -1,0 +1,123 @@
+{
+  "report_id": "barracuda-nov-2026",
+  "report_path": "reports/Barracuda_CVE-2026-116606_28 NOV 2026.md",
+  "source_blob_sha": "b19d3d508aeacebf65f175136625335c38decad0",
+  "audited_at_ist": "2026-11-28",
+  "research_cutoff": null,
+  "v2_status": "PARTIAL",
+  "publication_status": "PROVISIONAL",
+  "structural_checks": {
+    "sections": 24,
+    "hunts": 2,
+    "fields": [
+      27,
+      27
+    ],
+    "indicators": 3,
+    "scenarios": 4,
+    "kql": 0,
+    "mermaid": 1,
+    "anchors": 24
+  },
+  "inventory": {
+    "kql_blocks": 0,
+    "mermaid_blocks": 1,
+    "source_indicator_rows": 3,
+    "indicator_count": 3,
+    "scenario_candidates": 4,
+    "verified_scenario_denominator": null
+  },
+  "query_inventory": [],
+  "native_hunts": [
+    {
+      "id": "barracuda-nov-2026-H1",
+      "validation_status": "V0",
+      "execution": "NOT EXECUTED"
+    },
+    {
+      "id": "barracuda-nov-2026-H2",
+      "validation_status": "V0",
+      "execution": "NOT EXECUTED"
+    }
+  ],
+  "quality_gates": {
+    "intelligence": "PARTIAL",
+    "detection": "PARTIAL",
+    "validation": "NOT EXECUTED",
+    "documentation": "PARTIAL",
+    "operational": "PARTIAL"
+  },
+  "blockers": [
+    "Independent re-review and source reconciliation pending",
+    "Vendor build boundary discrepancies",
+    "Local schema, test and renderer/CI execution pending",
+    "Legacy provisional placement; Draft Floor Gate not certified",
+    "Rev 2 Mermaid status discrepancy"
+  ],
+  "per_hunt": [
+    {
+      "id": "barracuda-nov-2026-H1",
+      "fields": {
+        "ID / title": "barracuda-nov-2026-H1 — ESG unauthorized configuration import/restore",
+        "Objective": "Find configuration imports/restores and configuration drift on ESG consistent with CVE-2026-116606 abuse",
+        "Hypothesis": "If CVE-2026-116606 was exploited, configuration history shows an import/restore not matched to an approved change, and the configuration differs from a known-good backup (source-derived from E3; not an observed IOC)",
+        "Evidence": "E1 E3 E7",
+        "Scenario": "S1 S4",
+        "IOC/IOA": "I01 I03 (behavior/exposure hypotheses; no atomic IOC)",
+        "ATT&CK (status)": "T1190 (contextual, vulnerability class)",
+        "Platform": "Native",
+        "Telemetry": "ESG administrative audit/web logs, configuration and backup/restore history, firewall/flow logs for admin UI",
+        "Fields or native evidence": "Local field names unverified; collect time (UTC), source IP, account, action (import/restore), outcome, configuration diff",
+        "Scope and parameters": "Authorized ESG inventory only",
+        "Lookback / baseline": "From 2026-11-02 (or earliest retained) to present; baseline prior 30 days non-overlapping",
+        "Procedure or query": "Export configuration and backup/restore history via vendor-supported read-only means; list imports/restores with time, source and account; match to approved changes; diff current configuration against pre-2026-11-02 known-good backup.",
+        "Logic / threshold": "Unmatched import/restore OR unexplained configuration diff OR admin UI access from outside management allowlist",
+        "Expected result and interpretation": "Asset-specific leads with timestamp, source and account; absence is not proof of safety",
+        "Investigation pivots": "Change tickets, source IP, admin account, firewall logs, outbound connections from appliance",
+        "False positives": "Approved restores, migrations, vendor support actions",
+        "False negatives": "On-box log tampering after root, short retention, missing backup history",
+        "Tuning": "Exclude only documented approved changes",
+        "Positive fixture": "Benign synthetic restore event without matching ticket, not executed",
+        "Negative fixture": "Benign synthetic restore with matching approved ticket, not executed",
+        "Edge fixture": "Restore event with missing source IP field, not executed",
+        "Maturity / validation": "V0 conceptual; tests NOT EXECUTED",
+        "Prerequisites": "Read-only access, scoped assets, local field verification, UTC normalization, off-box log copy",
+        "Frequency": "Analyst-run daily during triage",
+        "Severity / entities": "High if unmatched import on exposed ESG; entities: appliance, source IP, account",
+        "SOC response": "Preserve evidence, treat appliance as potentially compromised, escalate to incident response and vendor support"
+      }
+    },
+    {
+      "id": "barracuda-nov-2026-H2",
+      "fields": {
+        "ID / title": "barracuda-nov-2026-H2 — Timezone configuration injection review",
+        "Objective": "Find timezone configuration values or changes consistent with CVE-2026-111560 abuse",
+        "Hypothesis": "If CVE-2026-111560 was exploited, the timezone setting holds or held a value that is not a plain time-zone identifier, changed without approval (source-derived from E4; not an observed IOC)",
+        "Evidence": "E1 E4 E7",
+        "Scenario": "S2 S3",
+        "IOC/IOA": "I02 I03 (behavior/exposure hypotheses; no atomic IOC)",
+        "ATT&CK (status)": "T1059.004, T1078 (contextual)",
+        "Platform": "Native",
+        "Telemetry": "Administrative audit logs, configuration history, firewall/flow logs for appliance outbound traffic",
+        "Fields or native evidence": "Local field names unverified; collect time (UTC), account, source IP, setting name, old/new value",
+        "Scope and parameters": "Authorized ESG, Load Balancer ADC, WAF, WSG, BMA and WCC inventory",
+        "Lookback / baseline": "From 2026-11-02 (or earliest retained) to present; baseline prior 30 days non-overlapping",
+        "Procedure or query": "Record the current timezone value and change history on each listed appliance; flag non-identifier values or unapproved changes; correlate with the admin session and appliance-initiated outbound connections in the same window.",
+        "Logic / threshold": "Timezone value not matching a plain time-zone identifier OR unapproved timezone change, correlated with admin session",
+        "Expected result and interpretation": "Asset-specific leads with timestamp, source and account; absence is not proof of safety",
+        "Investigation pivots": "Admin account history, source IP, outbound connections, configuration diff",
+        "False positives": "Legitimate timezone changes during maintenance",
+        "False negatives": "Value reverted after execution, log tampering, short retention",
+        "Tuning": "Exclude only documented approved changes",
+        "Positive fixture": "Benign synthetic timezone change containing non-identifier characters without ticket, not executed",
+        "Negative fixture": "Benign synthetic change between two valid identifiers with ticket, not executed",
+        "Edge fixture": "Change record missing old value, not executed",
+        "Maturity / validation": "V0 conceptual; tests NOT EXECUTED",
+        "Prerequisites": "Read-only access, scoped assets, local field verification, UTC normalization, off-box log copy",
+        "Frequency": "Analyst-run daily during triage",
+        "Severity / entities": "High if unexplained non-identifier value; entities: appliance, account, source IP",
+        "SOC response": "Preserve evidence, treat appliance as potentially compromised, escalate to incident response and vendor support"
+      }
+    }
+  ]
+}

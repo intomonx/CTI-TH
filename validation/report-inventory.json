@@ -255,15 +255,18 @@
     {
       "id": "barracuda-nov-2026",
       "path": "reports/Barracuda_CVE-2026-116606_28 NOV 2026.md",
-      "blob": "cccf108255a606d20626718679ca70592dc78835",
-      "prior_blob": "6b0970dbb6ef1a89e9c6139954357d1695288491",
+      "blob": "b19d3d508aeacebf65f175136625335c38decad0",
+      "prior_blob": "cccf108255a606d20626718679ca70592dc78835",
       "queries": 0,
       "diagrams": 1,
       "rows": 0,
       "sections": 24,
       "scenario_candidates": 4,
       "scenario_candidate_mappings": 4,
-      "status": "PROVISIONAL"
+      "status": "PROVISIONAL",
+      "reviewed_indicator_count": 0,
+      "behavioral_exposure_rows": 3,
+      "current_revision": 3
     },
     {
       "id": "openssh-cve-2026-123158",

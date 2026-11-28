@@ -1,0 +1,19 @@
+{
+  "status": "NOT EXECUTED",
+  "fixtures": [
+    {
+      "hunt_id": "barracuda-nov-2026-H1",
+      "positive": "Benign synthetic restore event without matching ticket, not executed",
+      "negative": "Benign synthetic restore with matching approved ticket, not executed",
+      "edge": "Restore event with missing source IP field, not executed",
+      "execution_status": "NOT EXECUTED"
+    },
+    {
+      "hunt_id": "barracuda-nov-2026-H2",
+      "positive": "Benign synthetic timezone change containing non-identifier characters without ticket, not executed",
+      "negative": "Benign synthetic change between two valid identifiers with ticket, not executed",
+      "edge": "Change record missing old value, not executed",
+      "execution_status": "NOT EXECUTED"
+    }
+  ]
+}
