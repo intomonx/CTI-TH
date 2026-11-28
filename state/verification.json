@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "policy": "templates/CTI-TH-Master-Policy.md v4.0",
-  "updated_utc": "2026-11-28T01:59:00Z",
+  "updated_utc": "2026-11-28T01:49:33Z",
   "notes": "Maintained by CTI-TH Verifier (delegated by user). Gates for unassessed reports are NOT ASSESSED, not FAIL.",
   "entries": [
     {
@@ -382,7 +382,7 @@
       "status_at_queue": "PROVISIONAL",
       "revision_hash_verified": "6b0970dbb6ef1a89e9c6139954357d1695288491 (rev 1, assessed 2026-11-28T01:45Z)",
       "current_blob": "cccf108255a606d20626718679ca70592dc78835 (rev 2, verifier-authored)",
-      "last_verified_utc": "2026-11-28T01:55:00Z",
+      "last_verified_utc": "2026-11-28T01:45:02Z (primary-source observation time; assessment of rev 1)",
       "gates": {
         "intelligence": "FAIL (rev 1: CVE-2026-111560 version boundaries stated as exclusive, CNA says inclusive; no CVSS/CWE/EPSS/KEV due date; CNA research not cited)",
         "detection": "PARTIAL (one generic V0 native hunt)",
