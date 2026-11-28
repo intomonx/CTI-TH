@@ -770,6 +770,71 @@
       "status": "RESEARCH DRAFT",
       "reserved_path": "reports/Zammad_package_privilege_boundary_CVE-2026-102490_28 NOV 2026.md",
       "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "fortimail-appliance-file-handling-cve-2026-104286",
+      "path": "drafts/reports/FortiMail_appliance_file_handling_CVE-2026-104286_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-104286"
+      ],
+      "aliases": [
+        "FortiMail"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/FortiMail_appliance_file_handling_CVE-2026-104286_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "cisco-catalyst-sd-wan-manager-session-trust-cve-2026-76504",
+      "path": "drafts/reports/Cisco_Catalyst_SD-WAN_Manager_session_trust_CVE-2026-76504_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-76504"
+      ],
+      "aliases": [
+        "Catalyst SD-WAN Manager"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Cisco_Catalyst_SD-WAN_Manager_session_trust_CVE-2026-76504_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "mikrotik-routeros-ssh-authorization-cve-2026-67279",
+      "path": "drafts/reports/MikroTik_RouterOS_SSH_authorization_CVE-2026-67279_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-67279"
+      ],
+      "aliases": [
+        "RouterOS"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/MikroTik_RouterOS_SSH_authorization_CVE-2026-67279_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "microsoft-sharepoint-application-integrity-cve-2026-65660",
+      "path": "drafts/reports/Microsoft_SharePoint_application_integrity_CVE-2026-65660_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-65660"
+      ],
+      "aliases": [
+        "SharePoint"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Microsoft_SharePoint_application_integrity_CVE-2026-65660_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "f5-big-ip-apm-oauth-policy-cve-2026-94127",
+      "path": "drafts/reports/F5_BIG-IP_APM_OAuth_policy_CVE-2026-94127_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-94127"
+      ],
+      "aliases": [
+        "BIG-IP APM"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/F5_BIG-IP_APM_OAuth_policy_CVE-2026-94127_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
     }
   ]
 }

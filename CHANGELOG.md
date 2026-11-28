@@ -2,6 +2,14 @@
 
 ## 2026-11-28 (IST) — Defensive research drafts
 
+- [FortiMail appliance file handling — CVE-2026-104286](drafts/reports/FortiMail_appliance_file_handling_CVE-2026-104286_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Cisco Catalyst SD-WAN Manager session trust — CVE-2026-76504](drafts/reports/Cisco_Catalyst_SD-WAN_Manager_session_trust_CVE-2026-76504_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [MikroTik RouterOS SSH authorization — CVE-2026-67279](drafts/reports/MikroTik_RouterOS_SSH_authorization_CVE-2026-67279_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Microsoft SharePoint application integrity — CVE-2026-65660](drafts/reports/Microsoft_SharePoint_application_integrity_CVE-2026-65660_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [F5 BIG-IP APM OAuth policy — CVE-2026-94127](drafts/reports/F5_BIG-IP_APM_OAuth_policy_CVE-2026-94127_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+
+## 2026-11-28 (IST) — Defensive research drafts
+
 - [Strapi user-data exposure — CVE-2023-22894](drafts/reports/Strapi_user-data_exposure_CVE-2023-22894_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [ONLYOFFICE Document Server — CVE-2021-3199](drafts/reports/ONLYOFFICE_Document_Server_CVE-2021-3199_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [ProFTPD copy-module access — CVE-2015-3306](drafts/reports/ProFTPD_copy-module_access_CVE-2015-3306_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.

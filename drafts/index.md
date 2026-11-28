@@ -79,3 +79,13 @@ Research drafts and provisional reports are not independently certified. This in
 - [NetScaler ADC and Gateway memory safety — CVE-2026-88779](reports/NetScaler_ADC_and_Gateway_memory_safety_CVE-2026-88779_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
 
 - [Zammad package privilege boundary — CVE-2026-102490](reports/Zammad_package_privilege_boundary_CVE-2026-102490_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [FortiMail appliance file handling — CVE-2026-104286](reports/FortiMail_appliance_file_handling_CVE-2026-104286_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Cisco Catalyst SD-WAN Manager session trust — CVE-2026-76504](reports/Cisco_Catalyst_SD-WAN_Manager_session_trust_CVE-2026-76504_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [MikroTik RouterOS SSH authorization — CVE-2026-67279](reports/MikroTik_RouterOS_SSH_authorization_CVE-2026-67279_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Microsoft SharePoint application integrity — CVE-2026-65660](reports/Microsoft_SharePoint_application_integrity_CVE-2026-65660_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [F5 BIG-IP APM OAuth policy — CVE-2026-94127](reports/F5_BIG-IP_APM_OAuth_policy_CVE-2026-94127_28%20NOV%202026.md) — Research Draft, two native V0 investigations.

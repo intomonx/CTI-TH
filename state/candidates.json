@@ -1481,6 +1481,143 @@
       "next_action": "Independently verify b788150cea4de8d3a33eb50939025340871b7b40",
       "retry_status": "PENDING",
       "publication_reference": "drafts/reports/Zammad_package_privilege_boundary_CVE-2026-102490_28 NOV 2026.md"
+    },
+    {
+      "id": "fortimail-appliance-file-handling-cve-2026-104286",
+      "product": "FortiMail",
+      "cves": [
+        "CVE-2026-104286"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/104xxx/CVE-2026-104286.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-104286",
+        "https://fortiguard.fortinet.com/psirt/FG-IR-26-175"
+      ],
+      "source_date": "2026-10-01",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/104xxx/CVE-2026-104286.json",
+          "sha256": "895029e0a62f6cc1dbcde0b8ba5e795a8766a3b0566acc0b03f573417274fd74"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify ed5c3a567bb158551f8683af5cd93409e59f8139",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/FortiMail_appliance_file_handling_CVE-2026-104286_28 NOV 2026.md"
+    },
+    {
+      "id": "cisco-catalyst-sd-wan-manager-session-trust-cve-2026-76504",
+      "product": "Catalyst SD-WAN Manager",
+      "cves": [
+        "CVE-2026-76504"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/76xxx/CVE-2026-76504.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-76504"
+      ],
+      "source_date": "2026-09-30",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/76xxx/CVE-2026-76504.json",
+          "sha256": "7f06c7a3ad2cc859b5432278bf9d7921750a68dda02271d4b2606d4e8717e7ac"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify ba0457d8819bb073cef71629df356660a341b34e",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Cisco_Catalyst_SD-WAN_Manager_session_trust_CVE-2026-76504_28 NOV 2026.md"
+    },
+    {
+      "id": "mikrotik-routeros-ssh-authorization-cve-2026-67279",
+      "product": "RouterOS",
+      "cves": [
+        "CVE-2026-67279"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/67xxx/CVE-2026-67279.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-67279",
+        "https://mikrotik.com/supportsec/september-2026-vulnerability"
+      ],
+      "source_date": "2026-09-25",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/67xxx/CVE-2026-67279.json",
+          "sha256": "c420df0eaa5cee2a00e7c77f71df54d2637c7d2749283b7be1366c8df57b6716"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify c1fc2d2c44c12a0a8aee051ab231f3df15515181",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/MikroTik_RouterOS_SSH_authorization_CVE-2026-67279_28 NOV 2026.md"
+    },
+    {
+      "id": "microsoft-sharepoint-application-integrity-cve-2026-65660",
+      "product": "SharePoint",
+      "cves": [
+        "CVE-2026-65660"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/65xxx/CVE-2026-65660.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-65660"
+      ],
+      "source_date": "2026-09-25",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/65xxx/CVE-2026-65660.json",
+          "sha256": "73babc03eb1b59c5535c3fcb4d40f34a948182891301f55b28b76009d529b97b"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 7caf320ec983dd632dee3a45f72716a033d10b66",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Microsoft_SharePoint_application_integrity_CVE-2026-65660_28 NOV 2026.md"
+    },
+    {
+      "id": "f5-big-ip-apm-oauth-policy-cve-2026-94127",
+      "product": "BIG-IP APM",
+      "cves": [
+        "CVE-2026-94127"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/94xxx/CVE-2026-94127.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-94127"
+      ],
+      "source_date": "2026-09-22",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/94xxx/CVE-2026-94127.json",
+          "sha256": "e0a078a9d18b9df3872f3d22acf68e2c3c737c4d656993ebf5197606e73f2ab3"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify abec651b47f38e98d43cdd931dca95a7cf5ab378",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/F5_BIG-IP_APM_OAuth_policy_CVE-2026-94127_28 NOV 2026.md"
     }
   ]
 }

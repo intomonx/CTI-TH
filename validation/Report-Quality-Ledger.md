@@ -127,3 +127,13 @@
 - [netscaler-adc-and-gateway-memory-safety-cve-2026-88779](../drafts/reports/NetScaler_ADC_and_Gateway_memory_safety_CVE-2026-88779_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](netscaler-adc-and-gateway-memory-safety-cve-2026-88779/manifest.json). Independent review pending.
 
 - [zammad-package-privilege-boundary-cve-2026-102490](../drafts/reports/Zammad_package_privilege_boundary_CVE-2026-102490_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](zammad-package-privilege-boundary-cve-2026-102490/manifest.json). Independent review pending.
+
+- [fortimail-appliance-file-handling-cve-2026-104286](../drafts/reports/FortiMail_appliance_file_handling_CVE-2026-104286_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](fortimail-appliance-file-handling-cve-2026-104286/manifest.json). Independent review pending.
+
+- [cisco-catalyst-sd-wan-manager-session-trust-cve-2026-76504](../drafts/reports/Cisco_Catalyst_SD-WAN_Manager_session_trust_CVE-2026-76504_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](cisco-catalyst-sd-wan-manager-session-trust-cve-2026-76504/manifest.json). Independent review pending.
+
+- [mikrotik-routeros-ssh-authorization-cve-2026-67279](../drafts/reports/MikroTik_RouterOS_SSH_authorization_CVE-2026-67279_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](mikrotik-routeros-ssh-authorization-cve-2026-67279/manifest.json). Independent review pending.
+
+- [microsoft-sharepoint-application-integrity-cve-2026-65660](../drafts/reports/Microsoft_SharePoint_application_integrity_CVE-2026-65660_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](microsoft-sharepoint-application-integrity-cve-2026-65660/manifest.json). Independent review pending.
+
+- [f5-big-ip-apm-oauth-policy-cve-2026-94127](../drafts/reports/F5_BIG-IP_APM_OAuth_policy_CVE-2026-94127_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](f5-big-ip-apm-oauth-policy-cve-2026-94127/manifest.json). Independent review pending.
