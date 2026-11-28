@@ -1,8 +1,8 @@
 {
   "schema_version": "3.0",
-  "census_head": "083bcc47265a8eaf7fb3dcfc898d365e843e9a1a",
+  "census_head": "cbdac7db28e3466e717caad84811bfd0cde9c345",
   "last_checked": "2026-11-28",
-  "note": "Manual run discovery checkpoint; ranks are analyst triage, not confirmed exposure or publication eligibility. Source dates are advisory/KEV/update dates, not first-seen timestamps. Direct CISA catalog returned HTTP 403; 18 Nov bulletin retrieval failed; secondary sources are leads only. All 17 report bodies checked for initial candidate CVEs/advisories except newly discovered alias 2026-82384 and 2026-120705, which require follow-up. Full semantic dedup, source/IOC reconciliation, report construction, all release gates and validation remain pending.",
+  "note": "Manual run discovery checkpoint; ranks are analyst triage, not confirmed exposure or publication eligibility. Source dates are advisory/KEV/update dates, not first-seen timestamps. Direct CISA catalog returned HTTP 403; 18 Nov bulletin retrieval failed; secondary sources are leads only. All 17 report bodies checked for initial candidate CVEs/advisories except newly discovered alias 2026-82384 and 2026-120705, which require follow-up. Full semantic dedup, source/IOC reconciliation, report construction, all release gates and validation remain pending.\n2026-11-28 manual v4.0 run: pinned policy matched main. Initial census 27 registered reports, 0 draft report files, 10 legacy provisional entries under reports/. Existing generator rejects drafts/reports paths; strict v4 draft support, legacy path reconciliation and full QA not executed. CISA catalog and JSON feed HTTP 403. Primary source discovery checkpoint only; no report publication, full body/semantic dedup, tests or approval inferred. Candidate ranks retained; appended leads are not a completed ranking.",
   "candidates": [
     {
       "id": "geoserver-nov-2026",
@@ -524,8 +524,8 @@
       "evidence_hashes": [],
       "state": "RESEARCHING",
       "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Vendor lists internal IDs; secondary CVE claims unverified. Reconcile assignment, supported hotfixes and native evidence; no assumed exploitation.",
+      "missing_evidence": "Vendor confirms critical flaws; advisory still says CVEs requested; secondary CVE assignments not independently reconciled; exploitation status, fixed-build matrix and IOC research pending.",
+      "next_action": "Reconcile CVE assignments against CNA and advisory before report; validate native logging and exposure guidance.",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
       "publication_reference": null
@@ -571,8 +571,8 @@
       "evidence_hashes": [],
       "state": "RESEARCHING",
       "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Reconcile deployment-specific exposure with research claims; vendor scope and severity take precedence unless corroborated.",
+      "missing_evidence": "Oracle advisory and Linux errata retrieved; distribution-specific fixed versions, score differences, exploitation and IOC evidence, complete scenario coverage and semantic dedup pending.",
+      "next_action": "Reconcile Oracle and affected distribution advisories and researcher evidence; map actual affected runtime builds and application exposure.",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
       "publication_reference": null
@@ -598,6 +598,77 @@
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
       "publication_reference": "reports/Drupal_Core_CVE-2026-136716_28 NOV 2026.md"
+    },
+    {
+      "id": "softwareok-qdir-desktopok-supply-chain-nov-2026",
+      "product": "SoftwareOK Q-Dir / DesktopOK",
+      "cves": [],
+      "aliases": [
+        "SoftwareOK",
+        "Q-Dir",
+        "DesktopOK"
+      ],
+      "priority": "P1",
+      "source_urls": [
+        "https://asec.ahnlab.com/ko/96826/",
+        "https://softwareok.com/?seite=News"
+      ],
+      "source_date": "2026-11-27",
+      "missing_evidence": "ASEC reports installer tampering; complete source indicator reconciliation, vendor response, exact exposure interval, semantic dedup and defensive telemetry validation pending.",
+      "next_action": "Reconcile original normal and malicious hash tables, vendor release history, and build scenario-specific endpoint hunts; keep legitimate hashes separate.",
+      "rank": 26,
+      "evidence_hashes": [],
+      "state": "RESEARCHING",
+      "dedup_outcome": "No initial ID/product/alias match in report path, registry or queue; body, semantic, IOC and query dedup pending. Not eligible for publication yet.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "1password-backend-incident-nov-2026",
+      "product": "1Password backend and CI/CD",
+      "cves": [],
+      "aliases": [
+        "1Password"
+      ],
+      "priority": "P1",
+      "source_urls": [
+        "https://1password.com/blog/update-on-nov-2026-security-incident"
+      ],
+      "source_date": "2026-11-25",
+      "missing_evidence": "Vendor reports backend compromise and limited account metadata exposure, not vault compromise; independent corroboration and root cause report pending; complete semantic dedup and IOC review outstanding.",
+      "next_action": "Review vendor updates and authorized defensive GitHub/CI audit and phishing triage guidance; do not include customer data.",
+      "rank": 27,
+      "evidence_hashes": [],
+      "state": "RESEARCHING",
+      "dedup_outcome": "No initial ID/product/alias match in report path, registry or queue; body, semantic, IOC and query dedup pending. Not eligible for publication yet.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "hex-pm-security-incident-nov-2026",
+      "product": "Hex.pm package registry",
+      "cves": [],
+      "aliases": [
+        "Hex.pm",
+        "Erlang",
+        "Elixir"
+      ],
+      "priority": "P1",
+      "source_urls": [
+        "https://hex.pm/blog/security-incident-on-hexpm"
+      ],
+      "source_date": "2026-11-24",
+      "missing_evidence": "Operator reports November 23 server compromise; package-write audit reported no unexpected writes but certain private reads cannot be ruled out. Independent evidence and full indicator pass pending.",
+      "next_action": "Review operator incident updates, package integrity and authorized registry audit procedures; distinguish verified compromise from downstream hypothetical exposure.",
+      "rank": 28,
+      "evidence_hashes": [],
+      "state": "RESEARCHING",
+      "dedup_outcome": "No initial ID/product/alias match in report path, registry or queue; body, semantic, IOC and query dedup pending. Not eligible for publication yet.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
     }
   ]
 }
