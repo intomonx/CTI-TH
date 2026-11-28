@@ -157,3 +157,13 @@
 - [starlette-request-url-integrity-cve-2026-48710](../drafts/reports/Starlette_request_URL_integrity_CVE-2026-48710_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](starlette-request-url-integrity-cve-2026-48710/manifest.json). Independent review pending.
 
 - [kestra-oss-workflow-authorization-cve-2026-49869](../drafts/reports/Kestra_OSS_workflow_authorization_CVE-2026-49869_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](kestra-oss-workflow-authorization-cve-2026-49869/manifest.json). Independent review pending.
+
+- [sangoma-switchvox-smb-cve-2026-9586](../drafts/reports/Sangoma_Switchvox_SMB_CVE-2026-9586_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](sangoma-switchvox-smb-cve-2026-9586/manifest.json). Independent review pending.
+
+- [sonicwall-sma1000-appliance-requests-cve-2026-83548](../drafts/reports/SonicWall_SMA1000_appliance_requests_CVE-2026-83548_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](sonicwall-sma1000-appliance-requests-cve-2026-83548/manifest.json). Independent review pending.
+
+- [papercut-database-connection-utilities-cve-2026-82078](../drafts/reports/PaperCut_database_connection_utilities_CVE-2026-82078_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](papercut-database-connection-utilities-cve-2026-82078/manifest.json). Independent review pending.
+
+- [owncloud-file-access-authorization-cve-2023-49105](../drafts/reports/ownCloud_file-access_authorization_CVE-2023-49105_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](owncloud-file-access-authorization-cve-2023-49105/manifest.json). Independent review pending.
+
+- [ajax-net-professional-application-services-cve-2021-23758](../drafts/reports/Ajax.NET_Professional_application_services_CVE-2021-23758_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](ajax-net-professional-application-services-cve-2021-23758/manifest.json). Independent review pending.

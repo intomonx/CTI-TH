@@ -109,3 +109,13 @@ Research drafts and provisional reports are not independently certified. This in
 - [Starlette request URL integrity — CVE-2026-48710](reports/Starlette_request_URL_integrity_CVE-2026-48710_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
 
 - [Kestra OSS workflow authorization — CVE-2026-49869](reports/Kestra_OSS_workflow_authorization_CVE-2026-49869_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Sangoma Switchvox SMB — CVE-2026-9586](reports/Sangoma_Switchvox_SMB_CVE-2026-9586_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [SonicWall SMA1000 appliance requests — CVE-2026-83548](reports/SonicWall_SMA1000_appliance_requests_CVE-2026-83548_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [PaperCut database connection utilities — CVE-2026-82078](reports/PaperCut_database_connection_utilities_CVE-2026-82078_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [ownCloud file-access authorization — CVE-2023-49105](reports/ownCloud_file-access_authorization_CVE-2023-49105_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Ajax.NET Professional application services — CVE-2021-23758](reports/Ajax.NET_Professional_application_services_CVE-2021-23758_28%20NOV%202026.md) — Research Draft, two native V0 investigations.

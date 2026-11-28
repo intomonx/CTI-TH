@@ -2,6 +2,14 @@
 
 ## 2026-11-28 (IST) — Defensive research drafts
 
+- [Sangoma Switchvox SMB — CVE-2026-9586](drafts/reports/Sangoma_Switchvox_SMB_CVE-2026-9586_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [SonicWall SMA1000 appliance requests — CVE-2026-83548](drafts/reports/SonicWall_SMA1000_appliance_requests_CVE-2026-83548_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [PaperCut database connection utilities — CVE-2026-82078](drafts/reports/PaperCut_database_connection_utilities_CVE-2026-82078_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [ownCloud file-access authorization — CVE-2023-49105](drafts/reports/ownCloud_file-access_authorization_CVE-2023-49105_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Ajax.NET Professional application services — CVE-2021-23758](drafts/reports/Ajax.NET_Professional_application_services_CVE-2021-23758_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+
+## 2026-11-28 (IST) — Defensive research drafts
+
 - [JFrog Artifactory token scope — CVE-2026-42016](drafts/reports/JFrog_Artifactory_token_scope_CVE-2026-42016_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Cisco Secure Firewall Management Center web trust — CVE-2026-20079](drafts/reports/Cisco_Secure_Firewall_Management_Center_web_trust_CVE-2026-20079_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [N-able N-central management service — CVE-2026-86218](drafts/reports/N-able_N-central_management_service_CVE-2026-86218_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
