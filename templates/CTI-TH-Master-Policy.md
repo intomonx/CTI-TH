@@ -1,7 +1,7 @@
-# CTI-TH Master Policy v4.0 — consolidated scheduled intelligence engineering and publication contract
+# CTI-TH Master Policy v4.1 — consolidated scheduled intelligence engineering and publication contract
 
 > [!IMPORTANT]
-> v4.0 replaces both v3.0 and the v3.1 publication-first override. It merges them into one contract with no requirement dropped. Where the two conflicted, §23 records how the conflict was resolved and where each original clause now lives. Intended repository path: `templates/CTI-TH-Master-Policy.md`.
+> v4.1, approved by the user on 2026-11-28 IST, makes ten independently confirmed new reports the mandatory run success target. All evidence, safety, draft-floor and release requirements remain unchanged. v4.0 replaces both v3.0 and the v3.1 publication-first override. It merges them into one contract with no requirement dropped. Where the two conflicted, §23 records how the conflict was resolved and where each original clause now lives. Intended repository path: `templates/CTI-TH-Master-Policy.md`.
 
 ---
 
@@ -65,12 +65,12 @@ These principles override every throughput target.
 
 ## 2. Run output target and counting rules
 
-This section resolves the v3.0 / v3.1 conflict.
+This section supersedes the v4.0 throughput and status rules while preserving all quality and counting requirements.
 
-1. **Target and ceiling.** Each run aims to produce **up to TEN (10)** genuinely distinct, new, substantive defensive CTI reports on `main`. Ten is a **ceiling, not a floor**.
-   - **New publication is the primary objective of the publishing task.** Publish every candidate that meets its tier's bar (§3), up to 10. Both substantive eligible draft tiers count; do not defer a draft merely because it cannot yet be independently certified as Reviewed.
+1. **Mandatory success target and ceiling.** Each run must pursue exactly **TEN (10)** genuinely distinct, new, substantive defensive CTI reports on `main`, independently confirmed by read-back. Fewer than ten is NOT MET, never a successful completion. Ten remains the maximum; evidence integrity takes precedence over throughput.
+   - **New publication is the primary objective of the publishing task.** Publish eligible candidates that meet their tier's bar (§3) until ten are independently confirmed, without exceeding the ceiling including unconfirmed writes. Both substantive eligible draft tiers count; do not defer a draft merely because it cannot yet be independently certified as Reviewed.
    - Keep working while capacity and eligible candidates remain. Do not stop after the first success.
-2. **Zero is valid.** If there is no material new intelligence, say so honestly and publish no new report. Use the remaining capacity for, in order:
+2. **Shortfall and fallback.** If the initial window is insufficient, expand it as in §1 and §4, check older unresolved high-value topics, and pivot to distinct evidence-backed draft candidates. If fewer than ten can honestly pass their tier, publish the eligible reports and report NOT MET with actual causes and attempted alternatives. Only after the target is met or all reasonable alternatives are exhausted or materially blocked, use remaining capacity for, in order:
    1. updates to existing reports
    2. preparing drafts for promotion
    3. backlog remediation
@@ -104,8 +104,7 @@ This section resolves the v3.0 / v3.1 conflict.
    - material updates
 7. **Target status.**
    - Mark **TARGET MET — 10/10** only when exactly 10 distinct new reports were written and independently read back from `main`.
-   - Mark **COMPLETE — X/10** when fewer than 10 were written and read back, all eligible candidates have been processed, and no material execution or verification blocker remains. Zero is valid; state `NO MATERIAL NEW INTELLIGENCE` or `ALL ELIGIBLE CANDIDATES PROCESSED`, as applicable.
-   - Mark **NOT MET — X/10** when a material blocker prevents completion or verification: `CAPACITY`, `SOURCE ACCESS`, `QUALITY GATE`, `REPOSITORY/PERMISSION BLOCKER` or `POLICY ACCESS`; specify the actual shortfall and checkpoint. Ordinary evidence-based deferral or a quiet intelligence window is not failure.
+   - Mark **NOT MET — X/10** for every shortfall, including zero. Specify actual causes: `CAPACITY`, `SOURCE ACCESS`, `QUALITY GATE`, `REPOSITORY/PERMISSION BLOCKER`, `POLICY ACCESS`, `NO MATERIAL NEW INTELLIGENCE` or `ALL ELIGIBLE CANDIDATES PROCESSED`; include attempted alternatives, checkpoint and remaining work. A quiet intelligence window is a legitimate cause but not target achievement.
    - X is the independently confirmed new-report count across both locations; disclose acknowledged but unconfirmed writes separately. Never exceed 10 new reports including acknowledged writes.
    - Never promise future completion.
 8. **Hourly cadence.** At an hourly cadence, cross-run deduplication against `reports/`, `drafts/reports/` and the candidate queue is mandatory before any authoring (§4.4).
@@ -322,7 +321,7 @@ Run parser, Mermaid, synthetic and backtest validation only where it is supporte
 
 ### 4.8 Atomic grouped publication
 
-**Budget.** Apply the publication-first allocation in §20.1 across the entire publishing run: approximately 50% new-report research, construction, applicable QA, publication and read-back; 40% existing-report remediation and independent re-review; 10% shared repository maintenance. Within the new-report workstream, use a compact census and selection, substantial evidence and construction, and reserve enough capacity for QA, commit, independent read-back and digest. Adapt to candidate readiness without sacrificing evidence or verification.
+**Budget.** Apply the publication-first allocation in §20.1 across the entire publishing run: prioritize new-report research, construction, applicable QA, publication and read-back with all available capacity until ten are confirmed or reasonable alternatives are exhausted or materially blocked; then use remaining capacity for existing-report remediation and shared maintenance. Current-candidate integrity fixes remain part of publication work. Within the new-report workstream, use a compact census and selection, substantial evidence and construction, and reserve enough capacity for QA, commit, independent read-back and digest. Adapt to candidate readiness without sacrificing evidence or verification.
 
 **Tooling.** Use the shared deterministic generator, validator and Git helper, with scoped operations, bounded outputs and supported tool-call batches. If a legacy record unrelated to a new candidate prevents a full-tree generation or check, use scoped deterministic generation and validation for the new candidate, including shared identity, navigation, inventory, security and cross-artifact checks. Record the actual full-tree failure and scoped results separately; do not suppress failures, change CI to ignore errors, or bypass branch protections. A defect that affects the new report, its release tier or repository integrity still blocks that write until resolved. Research several candidates' evidence packs together, but finish each one's full individual review before including it.
 
@@ -1046,7 +1045,7 @@ Every run reports the following.
 - confirmation of no unintended changes
 - measured throughput, actual call counts where available, managed and unmanaged duplicate counts, schema pass/fail, generated-artifact drift, backlog size and validated report counts. Never present design projections as measured savings.
 
-**Target line:** `TARGET MET — 10/10`, `COMPLETE — X/10` or `NOT MET — X/10`, using the confirmed count and reason from §2.7 and every count from §2.6. Unconfirmed writes are reported separately.
+**Target line:** `TARGET MET — 10/10` or `NOT MET — X/10`, using the confirmed count and reason from §2.7 and every count from §2.6. Unconfirmed writes are reported separately.
 
 **Numbered publication register 1–N.** For each new report:
 - URL and tier
@@ -1086,7 +1085,7 @@ Review against the benchmark originals and this policy before publication. Recor
 
 - The operational objective is to bring every registered report to independently evidenced INTELLIGENCE REVIEWED or higher, meeting all five §17 release gates (PASS or justified genuinely inapplicable gate). Never change a label to manufacture PASS; record per-test execution and maturity separately. Existing Reviewed labels do not constitute a fresh v4 certification.
 - Maintain `state/verification.json` for every current report ID and revision. Keep historical assessments; when content or linked evidence changes, mark the current revision pending independent review, preserve prior results and reverify. A report materially repaired in a run is queued for independent review on a later run, with the exact revision hash. Record every actual gate, evidence links, specific unresolved gaps, attempts and next action. Track all-report coverage and current-revision pass counts in every digest.
-- **Publication first (user-approved):** reserve approximately 50% of available publishing-run capacity for distinct new-report discovery, primary-source evidence, construction, applicable QA, actual commit and read-back; 40% for repairing and independently re-reviewing existing reports; 10% for shared tooling, schemas and repository maintenance. These are planning allocations, not quality quotas. Start with a bounded census, then take the highest-priority unreported candidate through to actual publication before optional legacy repair. Aim for a first eligible publication early, then continue while capacity and eligible candidates remain, up to ten. Do not spend the entire run on research queues, audits or optional migration. If no candidate meets Reviewed gates, actively complete and publish evidence-backed Research Draft or Provisional candidates that pass every Draft Floor requirement; pivot promptly to alternatives when a candidate cannot meet the floor. Unused remediation/maintenance capacity goes to eligible new reports; if the new-report queue is genuinely exhausted or materially blocked after reasonable alternatives, redirect unused capacity to remediation and explain why. Existing-report improvements continue without starvation; the separate verifier retains its existing role. Never fabricate a report, claim a minimum guaranteed count or weaken a gate.
+- **Ten-report execution first (user-approved):** dedicate available publishing capacity to new-report discovery, primary-source evidence, construction, applicable QA, actual commits and read-back until ten are confirmed or reasonable alternatives are exhausted or materially blocked. Start with a bounded census and deduplication, prepare ranked candidates and fallbacks, batch source feasibility and deterministic artifact generation where supported, commit eligible reports early in small atomic groups, read back each group, and continue toward ten. Reserve capacity for QA, commits, read-back and digest. Expand research windows under §1 and §4, and promptly pivot to distinct evidence-backed Research Draft or Provisional reports when Reviewed cannot be justified; every Draft Floor requirement still applies. Fix current-candidate or shared integrity blockers promptly; defer optional legacy audits, migration and maintenance until the target is met or reasonable alternatives are exhausted or materially blocked. Use remaining capacity for the all-report remediation objective and maintenance; the separate verifier retains its role. Never fabricate, pad, promise a guaranteed result or weaken a gate. Record actual attempted candidates, precise blockers and checkpoints for every shortfall.
 - Repair shared generator, schemas and structural checks incrementally in scoped, benign regression-tested work. Address defects that genuinely block the current candidate promptly; unrelated legacy defects are not prerequisites for an otherwise eligible new publication (§4.7–4.8). Preserve historical paths and sources, exact logic and original dates; do not migrate or promote a legacy report until its draft floor or reviewed tier, all linked artifacts and regression results support the intended operation. Retain explicit blockers where required source or execution access is absent. No bulk status upgrades, no gate weakening and no target credit for repairs, migrations or promotions.
 
 ---
@@ -1118,7 +1117,7 @@ These are historical checkpoints, not assumptions about the current state. **Rev
 Preserve compatibility, or obtain specific authorization for any breaking change.
 
 **Stabilize first:**
-- Synchronize this v4.0 policy into `templates/CTI-TH-Master-Policy.md` non-destructively, with every requirement intact. Keep the previous policy in Git history and reference it in the CHANGELOG.
+- Synchronize this v4.1 policy into `templates/CTI-TH-Master-Policy.md` non-destructively, with every requirement intact. Keep the previous policy in Git history and reference it in the CHANGELOG.
 - Fix stale generated counts and conflicting schemas by mapping losslessly to the canonical fields, including:
   - source URLs
   - all evidence, scenario and hunt IDs
@@ -1167,7 +1166,7 @@ Require explicit regression results before moving more reports.
 
 ## 22. Policy synchronization and the short scheduled prompt
 
-1. **Authoritative copy.** Once `templates/CTI-TH-Master-Policy.md` holds v4.0 and is verified on `main`, it is authoritative. Use it, and the validated generator once one exists, rather than restating the specification each run.
+1. **Authoritative copy.** Once `templates/CTI-TH-Master-Policy.md` holds v4.1 and is verified on `main`, it is authoritative. Use it, and the validated generator once one exists, rather than restating the specification each run.
 2. **Pinning.** The scheduled prompt pins a policy commit SHA. Each run:
    - compares the head copy's version header and hash against the pinned version
    - if the head copy is missing, stale, inaccessible or different, loads the pinned version from Git history, follows it, and reports the drift; an approved CHANGELOG entry documents a change but does not by itself change the scheduler pin
@@ -1191,5 +1190,7 @@ Require explicit regression results before moving more reports.
 | Read-back | Verify every file from main | If unavailable, label "acknowledged, not independently confirmed" | Both | §18 |
 | Policy sync | Sync stale repository policy; short prompt only with parity and approval | Sync the override non-destructively | Full policy in repository plus a pinned-SHA short prompt | §21, §22 |
 | Schedule | Hourly, Asia/Kolkata | Preserve | Unchanged | §0 |
+
+**v4.1 amendment:** The historical v4.0 resolution above is retained for traceability; §2 and §20.1 now supersede its throughput and budget rules. Exactly ten confirmed new reports are required for TARGET MET; fewer are NOT MET, with all safety and quality gates unchanged.
 
 Every other v3.0 clause (§§1–18 and §0 A–D) is carried forward, either verbatim or with only structural rewording. The additions are drafts locations, banners, the new queue states and duplicate checks across `drafts/`.

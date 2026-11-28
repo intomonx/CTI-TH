@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-28 (IST) — v4.1 ten-report execution target (user-approved)
+
+- User requested ten new reports every run and alignment of the scheduler and repository after any shortfall. Exactly ten distinct eligible reports independently confirmed on main is the success target and ceiling; every shortfall is NOT MET with actual attempted alternatives, blockers and checkpoints. Replaced the fixed 50/40/10 allocation with new-publication-first capacity until the target is met or reasonable alternatives are exhausted or materially blocked, followed by remediation and maintenance.
+- Preserved all evidence, deduplication, draft-floor, release, independent approval, maturity and read-back requirements; no padding, fabricated reports, guaranteed results or gate relaxation. Aligned policy §§2, 4, 19, 20.1, 21–23 and README. No report content, approvals, workflow or permissions changed. Scheduler must pin this approved revision before use.
+
 ## 2026-11-28 (IST) — IBM Aspera Faspex research draft
 
 - Published ibm-aspera-cve-2026-123218 as Research Draft: 24 sections, five V0 native investigations, one exposure and four behavioral hypotheses, five partially mapped scenarios, generated evidence, indicator, validation, playbook and fixture views. Scoped deterministic and bounded secret checks only; independent review, full integration, fixture execution and environment validation pending. No existing report content or approval modified.
