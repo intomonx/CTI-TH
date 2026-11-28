@@ -1,9 +1,9 @@
 {
   "snapshot_ist": "2026-11-28",
   "status": "LEGACY_REVIEW_PARTIAL_WITH_NEW_INTELLIGENCE_REVIEWED_REPORT",
-  "report_count": 16,
-  "kql_blocks": 115,
-  "source_rows": 133,
+  "report_count": 17,
+  "kql_blocks": 117,
+  "source_rows": 143,
   "report_inventory": [
     {
       "id": "azure-apim-classic-mzk9-gh0",
@@ -211,6 +211,19 @@
       "sections": 24,
       "scenario_candidates": 5,
       "scenario_candidate_mappings": 5,
+      "status": "INTELLIGENCE REVIEWED"
+    },
+    {
+      "id": "apache-http-server-cve-2026-119618",
+      "path": "reports/Apache_HTTP_Server_CVE-2026-119618_28 NOV 2026.md",
+      "blob": "5ea00d701c784413823d2a7e219b43b3c6f8429d",
+      "prior_blob": null,
+      "queries": 2,
+      "diagrams": 3,
+      "rows": 10,
+      "sections": 24,
+      "scenario_candidates": 6,
+      "scenario_candidate_mappings": 6,
       "status": "INTELLIGENCE REVIEWED"
     }
   ]

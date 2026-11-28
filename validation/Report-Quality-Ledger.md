@@ -40,3 +40,6 @@
 ## 28 Nov 2026 IST — Traefik new report
 
 [Report](../reports/Traefik_CVE-2026-137481_28%20NOV%202026.md) · [Review](traefik-cve-2026-137481/README.md). Scoped candidate selected over Mitel OpenScape 4000 (multiple CVEs), Java4Shell (broader runtime and exploitation evidence), and Apache HTTP Server (earlier draft still needs reconciliation); not duplicate in tree, inventory or code search. 24 sections; 2 Sentinel KQL, 6 native, 3 Mermaid; 4 exposure, 2 contextual, 4 behavioral records; no verified campaign IOC recovered. Five mapped pathways: two partial query-assisted, three native; none executed. Original CNA retrieved via GitHub; official KEV 403 and EPSS unavailable. Legacy 14-report backlog remains partial; no legacy report changed. Publication quota requires main verification.
+
+### 2026-11-28 — Apache HTTP Server CVE-2026-119618
+- [Report](../reports/Apache_HTTP_Server_CVE-2026-119618_28%20NOV%202026.md); Intelligence Reviewed, 24 sections, six 27-field investigations (2 KQL / 4 native), V1 only. 10 contextual/exposure/behavioral records; no verified malicious literal IOC. CSA-reported exploitation; current KEV not verified. Six scenarios mapped, all partial; parser, Mermaid renderer, fixture and tenant checks not executed. Artifact integrity verification follows publication.

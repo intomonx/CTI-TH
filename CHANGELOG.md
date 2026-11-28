@@ -43,3 +43,6 @@
 ## 2026-11-28 (IST) — Traefik CVE-2026-137481
 
 - Added a 24-section intelligence-reviewed report, 8 V1 investigation designs, two Sentinel query exports, six native investigations, 10 structured exposure/contextual/behavioral records, evidence and scenario coverage, benign fixture expectations and SOC playbook. No verified malicious campaign IOC recovered. No deployment readiness or execution claim.
+
+### 2026-11-28 — Apache HTTP Server
+- Added apache-http-server-cve-2026-119618, with evidence, indicator register, scoped hunts, fixture specifications, validation manifest and playbook. V1 manual review; no executed detections or production readiness.

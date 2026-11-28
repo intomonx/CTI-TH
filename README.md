@@ -1,6 +1,6 @@
 # CTI & Threat Hunting
 
-Evidence-backed defensive intelligence, SOC hunting, DFIR and detection engineering. [Master instructions v2.1](templates/Master-Scheduled-Task-Instructions.md) govern this repository. All 16 reports now follow the 24-section v2.0 structure under the dedicated `reports/` directory. Content assurance is tracked separately.
+Evidence-backed defensive intelligence, SOC hunting, DFIR and detection engineering. [Master instructions v2.1](templates/Master-Scheduled-Task-Instructions.md) govern this repository. All 17 reports now follow the 24-section v2.0 structure under the dedicated `reports/` directory. Content assurance is tracked separately.
 
 ## Report index
 
@@ -25,6 +25,7 @@ Evidence-backed defensive intelligence, SOC hunting, DFIR and detection engineer
 
 | [WP Rocket CVE-2026-125812](reports/WP_Rocket_CVE-2026-125812_28%20NOV%202026.md) | INTELLIGENCE REVIEWED; V1, not deployment-ready |
 | [Traefik CVE-2026-137481](reports/Traefik_CVE-2026-137481_28%20NOV%202026.md) | INTELLIGENCE REVIEWED; V1, not deployment-ready |
+| [Apache HTTP Server CVE-2026-119618](reports/Apache_HTTP_Server_CVE-2026-119618_28%20NOV%202026.md) | Intelligence Reviewed — V1 |
 
 ## Repository navigation
 
@@ -38,7 +39,7 @@ Only repository-level documentation and configuration belong in the root. Report
 
 ## Quality status
 
-All 16 reports have the 24 canonical v2.0 sections, direct navigation, preserved original anchors, source references and original code blocks. See the [report quality ledger](validation/Report-Quality-Ledger.md) and [machine-readable inventory](validation/report-inventory.json).
+All 17 reports have the 24 canonical v2.0 sections, direct navigation, preserved original anchors, source references and original code blocks. See the [report quality ledger](validation/Report-Quality-Ledger.md) and [machine-readable inventory](validation/report-inventory.json).
 
 The 108 legacy KQL blocks and 55 legacy Mermaid blocks were preserved. WP Rocket adds five KQL blocks and three Mermaid diagrams. Traefik adds two KQL blocks and three Mermaid diagrams. The 133 source-table rows are staging evidence, not a count of unique verified indicators. Each report now has a candidate scenario matrix, evidence candidate register, per-report SOC playbook and review manifest. These link existing investigations to 44 candidate scenarios; the full source-supported scenario denominator is not certified.
 
