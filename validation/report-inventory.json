@@ -2,7 +2,7 @@
   "snapshot_ist": "2026-11-28",
   "status": "MIXED_LEGACY_REVIEW_AND_PROVISIONAL_PUBLICATIONS",
   "report_count": 111,
-  "kql_blocks": 133,
+  "kql_blocks": 135,
   "source_rows": 279,
   "report_inventory": [
     {
@@ -297,15 +297,16 @@
     {
       "id": "synology-cve-2024-10441",
       "path": "reports/Synology_CVE-2024-10441_28 NOV 2026.md",
-      "blob": "ac0db262e63b653cad658df80947fe09a07b275b",
-      "prior_blob": null,
-      "queries": 0,
+      "blob": "fd2f8469d31201bad67b777ef3e674ee41f1dde6",
+      "prior_blob": "ac0db262e63b653cad658df80947fe09a07b275b",
+      "queries": 2,
       "diagrams": 1,
       "rows": 0,
       "sections": 24,
-      "scenario_candidates": 2,
-      "scenario_candidate_mappings": 2,
-      "status": "PROVISIONAL"
+      "scenario_candidates": 4,
+      "scenario_candidate_mappings": 4,
+      "status": "PROVISIONAL",
+      "current_revision": 2
     },
     {
       "id": "apache-roller-cve-2026-129448",
