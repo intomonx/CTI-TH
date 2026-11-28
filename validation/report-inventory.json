@@ -1,9 +1,9 @@
 {
   "snapshot_ist": "2026-11-28",
   "status": "MIXED_LEGACY_REVIEW_AND_PROVISIONAL_PUBLICATIONS",
-  "report_count": 37,
+  "report_count": 40,
   "kql_blocks": 118,
-  "source_rows": 195,
+  "source_rows": 198,
   "report_inventory": [
     {
       "id": "azure-apim-classic-mzk9-gh0",
@@ -480,6 +480,45 @@
       "id": "chromium-cve-2026-125350",
       "path": "drafts/reports/Google_Chrome_desktop_CVE-2026-125350_28 NOV 2026.md",
       "blob": "38963c53bd10944f59c1c0c539064879232723d8",
+      "prior_blob": null,
+      "queries": 0,
+      "diagrams": 1,
+      "rows": 1,
+      "sections": 24,
+      "scenario_candidates": 2,
+      "scenario_candidate_mappings": 2,
+      "status": "RESEARCH DRAFT"
+    },
+    {
+      "id": "freeswitch-cve-2026-116779",
+      "path": "drafts/reports/FreeSWITCH_CVE-2026-116779_28 NOV 2026.md",
+      "blob": "f16ba719a736272ffa6315519943837ce5caf261",
+      "prior_blob": null,
+      "queries": 0,
+      "diagrams": 1,
+      "rows": 1,
+      "sections": 24,
+      "scenario_candidates": 2,
+      "scenario_candidate_mappings": 2,
+      "status": "RESEARCH DRAFT"
+    },
+    {
+      "id": "sonicwall-cve-2026-19868",
+      "path": "drafts/reports/SonicWall_SonicOS_SSLVPN_CVE-2026-19868_28 NOV 2026.md",
+      "blob": "a481d810b5faea3f25dc16d0ee47928e7ca5ab90",
+      "prior_blob": null,
+      "queries": 0,
+      "diagrams": 1,
+      "rows": 1,
+      "sections": 24,
+      "scenario_candidates": 2,
+      "scenario_candidate_mappings": 2,
+      "status": "RESEARCH DRAFT"
+    },
+    {
+      "id": "apple-platform-pointer-authentication-cve-2024-27834",
+      "path": "drafts/reports/Apple_platform_pointer_authentication_CVE-2024-27834_28 NOV 2026.md",
+      "blob": "eff9a57963007dfe990aa3f80ebb5506b8bed096",
       "prior_blob": null,
       "queries": 0,
       "diagrams": 1,

@@ -406,6 +406,45 @@
       "status": "RESEARCH DRAFT",
       "reserved_path": "reports/Google_Chrome_desktop_CVE-2026-125350_28 NOV 2026.md",
       "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "freeswitch-cve-2026-116779",
+      "path": "drafts/reports/FreeSWITCH_CVE-2026-116779_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-116779"
+      ],
+      "aliases": [
+        "FreeSwitch"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/FreeSWITCH_CVE-2026-116779_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "sonicwall-cve-2026-19868",
+      "path": "drafts/reports/SonicWall_SonicOS_SSLVPN_CVE-2026-19868_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-19868"
+      ],
+      "aliases": [
+        "SonicOS SSLVPN"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/SonicWall_SonicOS_SSLVPN_CVE-2026-19868_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "apple-platform-pointer-authentication-cve-2024-27834",
+      "path": "drafts/reports/Apple_platform_pointer_authentication_CVE-2024-27834_28 NOV 2026.md",
+      "cves": [
+        "CVE-2024-27834"
+      ],
+      "aliases": [
+        "Multiple Products"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Apple_platform_pointer_authentication_CVE-2024-27834_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
     }
   ]
 }

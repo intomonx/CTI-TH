@@ -23,3 +23,9 @@ Research drafts and provisional reports are not independently certified. This in
 - [Cisco BroadWorks — CVE-2026-20320](reports/Cisco_BroadWorks_CVE-2026-20320_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
 
 - [Google Chrome desktop — CVE-2026-125350](reports/Google_Chrome_desktop_CVE-2026-125350_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [FreeSWITCH — CVE-2026-116779](reports/FreeSWITCH_CVE-2026-116779_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [SonicWall SonicOS SSLVPN — CVE-2026-19868](reports/SonicWall_SonicOS_SSLVPN_CVE-2026-19868_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Apple platform pointer authentication — CVE-2024-27834](reports/Apple_platform_pointer_authentication_CVE-2024-27834_28%20NOV%202026.md) — Research Draft, two native V0 investigations.

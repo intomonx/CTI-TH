@@ -2,6 +2,12 @@
 
 ## 2026-11-28 (IST) — Defensive research drafts
 
+- [FreeSWITCH — CVE-2026-116779](drafts/reports/FreeSWITCH_CVE-2026-116779_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [SonicWall SonicOS SSLVPN — CVE-2026-19868](drafts/reports/SonicWall_SonicOS_SSLVPN_CVE-2026-19868_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Apple platform pointer authentication — CVE-2024-27834](drafts/reports/Apple_platform_pointer_authentication_CVE-2024-27834_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+
+## 2026-11-28 (IST) — Defensive research drafts
+
 - [UnrealIRCd — CVE-2026-114713](drafts/reports/UnrealIRCd_CVE-2026-114713_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Openwave Webtop Media Transcoder — CVE-2026-111793](drafts/reports/Openwave_Webtop_Media_Transcoder_CVE-2026-111793_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Cisco BroadWorks — CVE-2026-20320](drafts/reports/Cisco_BroadWorks_CVE-2026-20320_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.

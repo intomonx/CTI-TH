@@ -292,25 +292,34 @@
     },
     {
       "id": "freeswitch-cve-2026-116779",
-      "product": "SignalWire FreeSwitch",
+      "product": "FreeSwitch",
       "cves": [
         "CVE-2026-116779"
       ],
       "aliases": [],
-      "priority": "P2",
+      "priority": "P1",
       "rank": 12,
       "source_urls": [
-        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4323900"
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4323900",
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/116xxx/CVE-2026-116779.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-116779",
+        "https://github.com/signalwire/freeswitch/security/advisories/GHSA-mg63-h38w-8p9p"
       ],
       "source_date": "2026-11-09",
-      "evidence_hashes": [],
-      "state": "DISCOVERED",
-      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Find original vendor advisory and fix, product-native telephony logs and IOC research.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/116xxx/CVE-2026-116779.json",
+          "sha256": "49796b9c4c6ebf43d8b6a0ded8145a47a55d6c5c9b4449fa7ce78247cc4e4351"
+        }
+      ],
+      "state": "DRAFTED",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify f16ba719a736272ffa6315519943837ce5caf261",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "drafts/reports/FreeSWITCH_CVE-2026-116779_28 NOV 2026.md"
     },
     {
       "id": "cisco-broadworks-cve-2026-20320",
@@ -345,26 +354,34 @@
     },
     {
       "id": "sonicwall-cve-2026-19868",
-      "product": "SonicWall SSLVPN",
+      "product": "SonicOS SSLVPN",
       "cves": [
         "CVE-2026-19868"
       ],
       "aliases": [],
-      "priority": "P2",
+      "priority": "P1",
       "rank": 14,
       "source_urls": [
         "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/431f873",
-        "https://strikecyber.com/radar/month/2026-11/"
+        "https://strikecyber.com/radar/month/2026-11/",
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/19xxx/CVE-2026-19868.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-19868"
       ],
       "source_date": "2026-11-06",
-      "evidence_hashes": [],
-      "state": "DISCOVERED",
-      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Find vendor advisory and clarify authentication configuration versus software fix.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/19xxx/CVE-2026-19868.json",
+          "sha256": "a4550291698d0c80a15f369804b36041a6d1257ce45f342a4f5510829d628040"
+        }
+      ],
+      "state": "DRAFTED",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify a481d810b5faea3f25dc16d0ee47928e7ca5ab90",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "drafts/reports/SonicWall_SonicOS_SSLVPN_CVE-2026-19868_28 NOV 2026.md"
     },
     {
       "id": "redcap-cve-2026-90817",
@@ -762,6 +779,34 @@
       "publication_reference": "drafts/reports/Hex_pm_CVE-2026-129514_28 NOV 2026.md",
       "evidence_summary": "CNA and operator reports corroborate incident identity; operator reports compromise on Nov 23, no unexpected package modifications found, database reads not logged. CNA lists CWE-502 and CVSS 4.0 10.0 with active exploitation; fixed commit 379b0a29bcc95164249f38ad7d772a37a8ff9533. Related CVE-2026-124283 and CVE-2026-133555 are distinct issues, not aliases.",
       "publication_tier": "RESEARCH DRAFT"
+    },
+    {
+      "id": "apple-platform-pointer-authentication-cve-2024-27834",
+      "product": "Multiple Products",
+      "cves": [
+        "CVE-2024-27834"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2024/27xxx/CVE-2024-27834.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2024-27834",
+        "https://support.apple.com/en-us/120896"
+      ],
+      "source_date": "2026-11-04",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2024/27xxx/CVE-2024-27834.json",
+          "sha256": "fdb0ac341f2c704eab3ffafc095a8d5fafefb255ef9ebe15ee02a27676262d08"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify eff9a57963007dfe990aa3f80ebb5506b8bed096",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Apple_platform_pointer_authentication_CVE-2024-27834_28 NOV 2026.md"
     }
   ]
 }

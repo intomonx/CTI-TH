@@ -71,3 +71,9 @@
 - [cisco-broadworks-cve-2026-20320](../drafts/reports/Cisco_BroadWorks_CVE-2026-20320_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](cisco-broadworks-cve-2026-20320/manifest.json). Independent review pending.
 
 - [chromium-cve-2026-125350](../drafts/reports/Google_Chrome_desktop_CVE-2026-125350_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](chromium-cve-2026-125350/manifest.json). Independent review pending.
+
+- [freeswitch-cve-2026-116779](../drafts/reports/FreeSWITCH_CVE-2026-116779_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](freeswitch-cve-2026-116779/manifest.json). Independent review pending.
+
+- [sonicwall-cve-2026-19868](../drafts/reports/SonicWall_SonicOS_SSLVPN_CVE-2026-19868_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](sonicwall-cve-2026-19868/manifest.json). Independent review pending.
+
+- [apple-platform-pointer-authentication-cve-2024-27834](../drafts/reports/Apple_platform_pointer_authentication_CVE-2024-27834_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](apple-platform-pointer-authentication-cve-2024-27834/manifest.json). Independent review pending.
