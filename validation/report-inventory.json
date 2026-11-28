@@ -896,7 +896,7 @@
     {
       "id": "microsoft-sharepoint-application-integrity-cve-2026-65660",
       "path": "drafts/reports/Microsoft_SharePoint_application_integrity_CVE-2026-65660_28 NOV 2026.md",
-      "blob": "4c45e6bb8f32a81f9ecb2398d5e485ff023d8f72",
+      "blob": "81a20d8a58fcdaec9f7741f738a13229427ac5c9",
       "prior_blob": "7caf320ec983dd632dee3a45f72716a033d10b66",
       "queries": 5,
       "diagrams": 1,
@@ -1144,7 +1144,7 @@
     {
       "id": "microsoft-sql-server-internal-processing-cve-2019-1068",
       "path": "drafts/reports/Microsoft_SQL_Server_internal_processing_CVE-2019-1068_28 NOV 2026.md",
-      "blob": "ca79ac7c70de19cce85247aca33e68c1e64b3fc3",
+      "blob": "f9cae6d899e5c8f131544d8d5dd68f19466d22c4",
       "prior_blob": "8a43619202f7952bd64e1b152e09946891c1eb05",
       "queries": 5,
       "diagrams": 1,

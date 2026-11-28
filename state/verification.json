@@ -1979,7 +1979,7 @@
       "path": "drafts/reports/Microsoft_SharePoint_application_integrity_CVE-2026-65660_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "4c45e6bb8f32a81f9ecb2398d5e485ff023d8f72",
+      "current_blob": "81a20d8a58fcdaec9f7741f738a13229427ac5c9",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL",
@@ -1999,7 +1999,7 @@
       "fixes_applied": [
         {
           "rev": "2",
-          "summary": "Five documented-schema KQL investigations, three mapped scenarios, contextual indicators and synchronized artifacts; no certification."
+          "summary": "Five documented-schema KQL investigations, three mapped scenarios, contextual indicators and synchronized artifacts; no certification.; corrected TVM Sentinel ingestion limitation"
         }
       ],
       "blockers": [
@@ -2574,7 +2574,7 @@
       "path": "drafts/reports/Microsoft_SQL_Server_internal_processing_CVE-2019-1068_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "ca79ac7c70de19cce85247aca33e68c1e64b3fc3",
+      "current_blob": "f9cae6d899e5c8f131544d8d5dd68f19466d22c4",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL",
@@ -2594,7 +2594,7 @@
       "fixes_applied": [
         {
           "rev": "2",
-          "summary": "Five documented-schema KQL investigations, three mapped scenarios, contextual indicators and synchronized artifacts; no certification."
+          "summary": "Five documented-schema KQL investigations, three mapped scenarios, contextual indicators and synchronized artifacts; no certification.; corrected TVM Sentinel ingestion limitation"
         }
       ],
       "blockers": [
