@@ -8,17 +8,18 @@
       "report_path": "reports/Synology_CVE-2024-10441_28 NOV 2026.md",
       "base_report_blob": "ac0db262e63b653cad658df80947fe09a07b275b",
       "branch": "review/synology-cve-2024-10441-remediation",
-      "checkpoint_commit": "901711663d34e3c8be2a679c110cf7ebfbd4a159",
-      "checkpoint_path": "validation/synology-cve-2024-10441/staged-remediation-2026-11-28.md",
-      "checkpoint_blob": "7a16d5bbf6ea5aa22d3252660135fe80e772ab50",
+      "checkpoint_commit": "17cdb1efbd2ce34fcaddd81055ea2114e858e7a5",
+      "checkpoint_path": "intelligence/synology-cve-2024-10441.json",
+      "checkpoint_blob": "ea46059ced5eeacea0b992d1c94fe58f4f05c84a",
       "status": "AUTHORING",
       "next_actor": "publisher",
       "blockers": [
-        "Incomplete scenario coverage and synchronized report/export integration",
-        "KQL parser, schema and positive/negative/edge execution evidence absent",
-        "Independent review not completed"
+        "S2–S4 applicable Sentinel/Defender XDR coverage remains unresolved; full scenario denominator and IOC reconciliation pending",
+        "Actual parser, semantic schema, benign positive/negative/edge and native fixture execution absent",
+        "Independent reviewer approval absent"
       ],
-      "next_action": "Resume the existing branch; complete the coherent canonical revision and exports, record actual test evidence, then hand off exact revision for independent review. Do not duplicate or count checkpoint as publication."
+      "next_action": "Continue staged rev 2; CISA KEV addition confirmed via official 2026-11-18 bulletin; reconcile current KEV fields/NVD/CWE/EPSS. Complete S2–S4 coverage, execute real test engines, then hand off exact revision to verifier.",
+      "staged_report_blob": "fd2f8469d31201bad67b777ef3e674ee41f1dde6"
     }
   ]
 }
