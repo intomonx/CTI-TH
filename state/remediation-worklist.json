@@ -6,8 +6,8 @@
   "counts": {
     "reports": 111,
     "zero_kql": 90,
-    "missing_coverage_assessment": 108,
-    "missing_companions": 16,
+    "missing_coverage_assessment": 106,
+    "missing_companions": 14,
     "priority_one": 9
   },
   "items": [
@@ -1695,18 +1695,18 @@
       "kql_count": 2,
       "priority": 3,
       "priority_basis": "Remaining coverage and verification",
-      "missing_companions": [
-        "intelligence/traefik-cve-2026-137481.json",
-        "validation/traefik-cve-2026-137481/hunt-validation.json"
-      ],
-      "coverage_assessment": null,
+      "missing_companions": [],
+      "coverage_assessment": {
+        "path": "validation/traefik-cve-2026-137481/coverage-assessment.json",
+        "blob": "dfc5499189cccb5692be727d12d5fbc828d1011e"
+      },
       "ledger_open_gaps": [
         "section 00 lacks all five gate results (found: intelligence,validation)",
         "27-field hunt spec incomplete per automated label heuristic (manual check needed) (8 hunts; fields under-represented: 4,6,10,14)",
         "classified INTELLIGENCE REVIEWED but its own release gate records validation PARTIAL (policy §17: PARTIAL blocks Reviewed)",
         "Prior reviewed classification is not a fresh v4.0 assessment; re-verify exact current revision."
       ],
-      "next_action": "REMEDIATE then RE-VERIFY: relabel PROVISIONAL or record evidence that all five gates PASS; full independent source re-read, Sentinel and Defender XDR coverage assessment, executed parser/schema/fixture tests"
+      "next_action": "Canonical artifacts migrated without report changes. Per-platform legacy mapping saved; resolve open applicability, corroborate sources and execute available no-cost tests before independent certification."
     },
     {
       "report_id": "cisco-expressway-cve-2026-76466",
@@ -1924,18 +1924,18 @@
       "kql_count": 5,
       "priority": 3,
       "priority_basis": "Remaining coverage and verification",
-      "missing_companions": [
-        "intelligence/wp-rocket-cve-2026-125812.json",
-        "validation/wp-rocket-cve-2026-125812/hunt-validation.json"
-      ],
-      "coverage_assessment": null,
+      "missing_companions": [],
+      "coverage_assessment": {
+        "path": "validation/wp-rocket-cve-2026-125812/coverage-assessment.json",
+        "blob": "302a0cbdb3db28c4011f588fadc2bb2f8a31e93d"
+      },
       "ledger_open_gaps": [
         "section 00 lacks all five gate results (found: intelligence,detection,validation)",
         "27-field hunt layout not machine-detectable (manual check needed)",
         "classified INTELLIGENCE REVIEWED but no five-gate result recorded in §00 or §21",
         "Prior reviewed classification is not a fresh v4.0 assessment; re-verify exact current revision."
       ],
-      "next_action": "REMEDIATE then RE-VERIFY: relabel PROVISIONAL or record evidence that all five gates PASS; full independent source re-read, Sentinel and Defender XDR coverage assessment, executed parser/schema/fixture tests"
+      "next_action": "Canonical artifacts migrated without report changes. Per-platform legacy mapping saved; resolve open applicability, corroborate sources and execute available no-cost tests before independent certification."
     },
     {
       "report_id": "drupal-core-cve-2026-136716",
@@ -2106,5 +2106,6 @@
       ],
       "next_action": "REMEDIATE then RE-VERIFY: full independent source re-read, Sentinel and Defender XDR coverage assessment, executed parser/schema/fixture tests"
     }
-  ]
+  ],
+  "last_incremental_refresh_base": "cb306e0e5c7bd8aea06d9211f877efd449fcfacf"
 }
