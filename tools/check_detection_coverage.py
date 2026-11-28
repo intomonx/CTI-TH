@@ -30,7 +30,7 @@ def links(values, microsoft=False):
         if not isinstance(value, str):
             return False
         url = urlparse(value)
-        if url.scheme != "https" or not url.hostname:
+        if url.scheme != "https" or not url.hostname or url.hostname.endswith(".invalid") or "replace-with-" in value:
             return False
         if microsoft and url.hostname != "learn.microsoft.com":
             return False
@@ -40,7 +40,8 @@ def audit(root):
     inv = load(root, "validation/report-inventory.json")["report_inventory"]
     baseline = load(root, "validation/detection-remediation-baseline.json")["entries"]
     old = {r["id"]: r for r in baseline}
-    errors, backlog = [], []
+    ver = {x["report_id"]: x for x in load(root, "state/verification.json")["entries"]}
+    errors, backlog, pending_review = [], [], []
     for r in inv:
         rid = r["id"]
         try:
@@ -78,6 +79,8 @@ def audit(root):
             if len(qmap) != r["queries"]:
                 raise ValueError("query inventory count mismatch")
             content = report.read_text(encoding="utf-8")
+            if re.findall(r"^## (\d{2})\. ", content, re.M) != [f"{n:02d}" for n in range(24)]:
+                raise ValueError("report must contain all 24 ordered sections")
             from collections import Counter
             blocks = Counter(re.findall(r"^```(?:kql|kusto)[ \t]*\r?\n([\s\S]*?)^```[ \t]*$", content, re.M | re.I))
             exports = Counter((root / q["path"]).read_text(encoding="utf-8") for q in qmap.values())
@@ -110,21 +113,32 @@ def audit(root):
                         raise ValueError("executed status lacks evidence reference")
             if mapped != set(qmap):
                 raise ValueError("unmapped KQL exports")
-        except (ValueError, KeyError, TypeError, OSError) as exc:
+            # Content-design acceptance does not close independent remediation.
+            v = ver.get(rid, {})
+            verified = str(v.get("revision_hash_verified") or "").split(" ", 1)[0]
+            required = ("intelligence", "detection", "documentation", "operational")
+            def passed(name):
+                value = str(v.get("gates", {}).get(name, ""))
+                return value == "PASS" or value.startswith("PASS (")
+            if verified != r["blob"] or not v.get("last_verified_utc") or not all(passed(k) for k in required):
+                pending_review.append(rid)
+        except (ValueError, KeyError, TypeError, AttributeError, OSError) as exc:
             errors.append(f"{rid}: {exc}")
-    return errors, backlog
+    return errors, backlog, pending_review
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--require-backlog-clear", action="store_true")
     args = parser.parse_args()
-    errors, backlog = audit(ROOT)
+    errors, backlog, pending_review = audit(ROOT)
     for rid in backlog:
         print("OPEN LEGACY COVERAGE:", rid)
+    for rid in pending_review:
+        print("OPEN INDEPENDENT REVIEW:", rid)
     for error in errors:
         print("FAIL:", error)
-    print(f"Coverage metadata: {len(backlog)} unchanged legacy findings; {len(errors)} gate errors. No intelligence, parser or environment certification.")
-    return int(bool(errors or (args.require_backlog_clear and backlog)))
+    print(f"Coverage metadata: {len(backlog)} unchanged legacy findings; {len(pending_review)} awaiting independent review; {len(errors)} gate errors. No intelligence, parser or environment certification.")
+    return int(bool(errors or (args.require_backlog_clear and (backlog or pending_review))))
 
 if __name__ == "__main__":
     raise SystemExit(main())
