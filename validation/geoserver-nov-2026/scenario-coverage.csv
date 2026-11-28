@@ -1,0 +1,3 @@
+"scenario_id","evidence_id","attack_behavior","attack_mapping","telemetry","hunt_id","coverage","validation"
+"S1","E1","Unauthorized product or downstream activity may be visible in local records; not an observed IOC","Pending; no observed mapping asserted","GIS gateway, GeoServer JVM, spatial data stores","geoserver-nov-2026-H1","UNASSESSED","V0; NOT EXECUTED (migrated record)"
+"S2","E1","Unauthorized product or downstream activity may be visible in local records; not an observed IOC","Pending; no observed mapping asserted","GIS gateway, GeoServer JVM, spatial data stores","geoserver-nov-2026-H1","UNASSESSED","V0; NOT EXECUTED (migrated record)"
