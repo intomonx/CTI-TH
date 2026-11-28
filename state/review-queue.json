@@ -8,7 +8,7 @@
       "report_path": "reports/Synology_CVE-2024-10441_28 NOV 2026.md",
       "base_report_blob": "ac0db262e63b653cad658df80947fe09a07b275b",
       "branch": "review/synology-cve-2024-10441-remediation",
-      "checkpoint_commit": "17cdb1efbd2ce34fcaddd81055ea2114e858e7a5",
+      "checkpoint_commit": "90a1452ecc5aa74e7d1870bed83f04e6e27559c6",
       "checkpoint_path": "intelligence/synology-cve-2024-10441.json",
       "checkpoint_blob": "ea46059ced5eeacea0b992d1c94fe58f4f05c84a",
       "status": "AUTHORING",
@@ -18,9 +18,15 @@
         "Actual parser, semantic schema, benign positive/negative/edge and native fixture execution absent",
         "Independent reviewer approval absent"
       ],
-      "next_action": "Continue staged rev 2; CISA KEV addition confirmed via official 2026-11-18 bulletin; reconcile current KEV fields/NVD/CWE/EPSS. Complete S2–S4 coverage, execute real test engines, then hand off exact revision to verifier. Read scoped static checkpoint; it does not substitute for original QA or independent verification. PR #2 is retained for offline code review only; GitHub Actions and emulator prerequisites disabled. Use authorized available no-cost non-Actions/non-emulator execution only; otherwise keep runtime checks NOT EXECUTED.",
+      "next_action": "Resume current staged revision. Resolve S2–S4 via scenario-specific documented platform and native designs; reconcile source evidence, complete artifacts, run available no-cost local checks only. Retain open runtime evidence requirements; do not request Actions or emulator. Then obtain separate independent review.",
       "staged_report_blob": "fd2f8469d31201bad67b777ef3e674ee41f1dde6",
-      "static_checkpoint": "validation/synology-cve-2024-10441/staged-static-checkpoint.json"
+      "static_checkpoint": "validation/synology-cve-2024-10441/staged-static-checkpoint.json",
+      "retired_fixture_harness": {
+        "path": "tests/synology-cve-2024-10441/kusto-fixture-runner.mjs",
+        "blob": "52759b07bc37bd85b13b18bf6285a6d419b484b6",
+        "note": "Historical optional harness; emulator disabled; no execution claim"
+      }
     }
-  ]
+  ],
+  "backlog_worklist": "state/remediation-worklist.json"
 }
