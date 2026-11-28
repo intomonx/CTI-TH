@@ -34,6 +34,24 @@
         "head": "874fdfbe24edfac35ca9c58d10780b99743005a9",
         "disposition": "User-directed closure of incomplete PR; preserve branch for authoring; do not reopen until eligible for review."
       }
+    },
+    {
+      "report_id": "apple-platform-pointer-authentication-cve-2024-27834",
+      "kind": "DRAFT_PROMOTION",
+      "report_path": "drafts/reports/Apple_platform_pointer_authentication_CVE-2024-27834_28 NOV 2026.md",
+      "base_report_blob": "eff9a57963007dfe990aa3f80ebb5506b8bed096",
+      "branch": "main",
+      "checkpoint_commit": "f50613774d18b0b3648f825c1f8bf370c178c388",
+      "checkpoint_path": "validation/apple-platform-pointer-authentication-cve-2024-27834/native-decision-fixture-pilot.json",
+      "status": "AUTHORING",
+      "next_actor": "publisher",
+      "blockers": [
+        "Native synthetic decision logic 7/7 passed; collection and full native procedure test not executed",
+        "Full independent primary source and IOC reconciliation pending; Apple source fetch HTTP 429",
+        "Assess Defender TVM exposure inventory and Sentinel/Defender scenario applicability, document actual ingestion and complete exports/tests wherever applicable",
+        "Independent current-blob approval absent"
+      ],
+      "next_action": "Read pilot evidence and exact report blob. Complete platform-specific scenario design, source evidence and canonical companion records; execute applicable real fixtures and request independent review only after all required evidence passes. Do not repeat the pilot unless report logic changes. No paid services, Actions, emulator or automatic promotion."
     }
   ],
   "backlog_worklist": "state/remediation-worklist.json",
