@@ -8,24 +8,25 @@
       "report_path": "reports/Synology_CVE-2024-10441_28 NOV 2026.md",
       "base_report_blob": "ac0db262e63b653cad658df80947fe09a07b275b",
       "branch": "review/synology-cve-2024-10441-remediation",
-      "checkpoint_commit": "90a1452ecc5aa74e7d1870bed83f04e6e27559c6",
+      "checkpoint_commit": "874fdfbe24edfac35ca9c58d10780b99743005a9",
       "checkpoint_path": "intelligence/synology-cve-2024-10441.json",
-      "checkpoint_blob": "ea46059ced5eeacea0b992d1c94fe58f4f05c84a",
+      "checkpoint_blob": "0c98ee030ec48d657d635ed73cc6fd7337c86a63",
       "status": "AUTHORING",
       "next_actor": "publisher",
       "blockers": [
-        "S2–S4 applicable Sentinel/Defender XDR coverage remains unresolved; full scenario denominator and IOC reconciliation pending",
-        "Actual parser, semantic schema, benign positive/negative/edge and native fixture execution absent",
+        "S2 Defender XDR, S3 Sentinel, S4 both platforms and full sub-behavior/native coverage unresolved",
+        "Current catalog metrics and IOC reconciliation, complete scenario denominator and source corroboration pending",
+        "Actual parser, semantic schema, positive/negative/edge and native fixture execution absent; no-cost policy disables Actions and emulator",
         "Independent reviewer approval absent"
       ],
-      "next_action": "Resume current staged revision. Resolve S2–S4 via scenario-specific documented platform and native designs; reconcile source evidence, complete artifacts, run available no-cost local checks only. Retain open runtime evidence requirements; do not request Actions or emulator. Then obtain separate independent review.",
-      "staged_report_blob": "fd2f8469d31201bad67b777ef3e674ee41f1dde6",
-      "static_checkpoint": "validation/synology-cve-2024-10441/staged-static-checkpoint.json",
+      "next_action": "Resume rev 3, not rev 2. Four KQL exports including Q003 Syslog and Q004 downstream DeviceFileEvents are synchronized and read back. Complete remaining applicable scenario design, canonical artifacts, available no-cost QA and independent review. Do not treat rev 2 static checks or retired emulator harness as rev 3 test evidence. Use state/remediation-worklist.json for next report when a bounded item is blocked; never request paid infrastructure, GitHub Actions or emulator.",
+      "staged_report_blob": "a0ce9202fb6349003c0770a1073abf7a554d96c2",
       "retired_fixture_harness": {
         "path": "tests/synology-cve-2024-10441/kusto-fixture-runner.mjs",
         "blob": "52759b07bc37bd85b13b18bf6285a6d419b484b6",
         "note": "Historical optional harness; emulator disabled; no execution claim"
-      }
+      },
+      "historical_static_checkpoint": "validation/synology-cve-2024-10441/staged-static-checkpoint.json"
     }
   ],
   "backlog_worklist": "state/remediation-worklist.json"
