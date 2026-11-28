@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-28 (IST) — v4.0 consolidated operating policy (user-approved)
+
+- Added `templates/CTI-TH-Master-Policy.md` as the consolidated v3.0/v3.1 successor. Retained the previous policy at `templates/Master-Scheduled-Task-Instructions.md` and in Git history.
+- Preserved the hourly Asia/Kolkata cadence, 0–10 new-report ceiling, separate draft/reviewed locations, approval-gated promotions, 24 report sections, 27 hunt fields, five quality gates, and V0–V5 maturity.
+- Clarified COMPLETE versus actual blockers, gate-level release decisions versus executed validation checks, and fail-closed policy retrieval with a verified commit pin. Policy approval: user instruction to fix and activate v4.0.
+- Updated the README policy pointer. No report content, validation results, workflow, permissions or approval records changed.
+
 ## 2026-11-28 (IST) — v2.1 execution priority
 
 - Synchronized the user-approved scheduled-task instructions: one evidence-complete new nonduplicate report on `main` per run is the operating target, subject to unchanged release gates.

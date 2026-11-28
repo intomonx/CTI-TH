@@ -1,8 +1,8 @@
-# CTI & Threat Hunting — v3.0
+# CTI & Threat Hunting — v4.0
 
 Evidence-backed defensive intelligence, SOC investigations, DFIR and detection engineering.
 
-**Start here:** [Report catalog](reports/index.md) · [Master operating policy v3.0](templates/Master-Scheduled-Task-Instructions.md) · [Quality inventory](validation/report-inventory.json) · [Review ledger](validation/Report-Quality-Ledger.md)
+**Start here:** [Report catalog](reports/index.md) · [Master operating policy v4.0](templates/CTI-TH-Master-Policy.md) · [Quality inventory](validation/report-inventory.json) · [Review ledger](validation/Report-Quality-Ledger.md)
 
 ## Repository organization
 
