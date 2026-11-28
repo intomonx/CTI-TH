@@ -604,7 +604,7 @@
       "path": "reports/Microsoft_Outlook_CVE-2026-124194_28 NOV 2026.md",
       "status_at_queue": "PROVISIONAL",
       "revision_hash_verified": null,
-      "current_blob": "995eb274c3d18c0735ba178a94aa9b72fc387984",
+      "current_blob": "aa3ae29ab3703db9aea61922b1c4e97ab5de7a66",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "NOT ASSESSED",
@@ -615,14 +615,20 @@
         "draft_floor": "NOT ASSESSED"
       },
       "open_gaps": [
-        "Not yet independently verified by CTI-TH Verifier"
+        "Not yet independently verified by CTI-TH Verifier",
+        "Rev 2: independent re-verification of conditional KQL, intelligence and full scenario denominator pending"
       ],
-      "fixes_applied": [],
+      "fixes_applied": [
+        {
+          "rev": "2",
+          "summary": "Canonical v3 conversion, 5 conditional KQL, 27-field hunts, scenario/indicator/fixture/playbook artifacts; independent review pending"
+        }
+      ],
       "blockers": [
-        "Canonical record not v3 schema (tools/check_repository.py error); provisional tier stored in reports/ not drafts/reports/ (§3.1)"
+        "Generator/CI/parser/fixtures/tenant tests not executed; legacy provisional location retained"
       ],
       "attempts": 0,
-      "next_action": "VERIFY (queued; capacity)"
+      "next_action": "RE-VERIFY revision 2 independently; no promotion"
     },
     {
       "report_id": "wp-rocket-cve-2026-125812",

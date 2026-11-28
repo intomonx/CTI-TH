@@ -2,8 +2,8 @@
   "snapshot_ist": "2026-11-28",
   "status": "MIXED_LEGACY_REVIEW_AND_PROVISIONAL_PUBLICATIONS",
   "report_count": 111,
-  "kql_blocks": 118,
-  "source_rows": 271,
+  "kql_blocks": 123,
+  "source_rows": 273,
   "report_inventory": [
     {
       "id": "azure-apim-classic-mzk9-gh0",
@@ -349,15 +349,16 @@
     {
       "id": "outlook-cve-2026-124194",
       "path": "reports/Microsoft_Outlook_CVE-2026-124194_28 NOV 2026.md",
-      "blob": "995eb274c3d18c0735ba178a94aa9b72fc387984",
-      "prior_blob": null,
-      "queries": 0,
+      "blob": "aa3ae29ab3703db9aea61922b1c4e97ab5de7a66",
+      "prior_blob": "995eb274c3d18c0735ba178a94aa9b72fc387984",
+      "queries": 5,
       "diagrams": 1,
-      "rows": 0,
+      "rows": 2,
       "sections": 24,
-      "scenario_candidates": 2,
-      "scenario_candidate_mappings": 2,
-      "status": "PROVISIONAL"
+      "scenario_candidates": 4,
+      "scenario_candidate_mappings": 4,
+      "status": "PROVISIONAL",
+      "current_revision": 2
     },
     {
       "id": "hex-pm-security-incident-nov-2026",
