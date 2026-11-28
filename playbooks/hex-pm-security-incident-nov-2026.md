@@ -28,7 +28,7 @@ For at least 14 days after owner-approved recovery, review unexpected release/ow
 | Documentation | PARTIAL — 24 sections and 27 fields/hunt; full CI and Mermaid render NOT EXECUTED |
 | Operational | PARTIAL — actionable owner workflow, local recovery evidence unavailable |
 
-Fixture specifications (positive, negative, edge) are not executed. No parser, tenant, backtest, Mermaid or live tests run. Scoped draft checks use deterministic serialization, schema-contract checks and bounded secret-pattern scan plus manual review; not a full repository QA result. [Validation](../../validation/hex-pm-security-incident-nov-2026/hunt-validation.json) · [Fixtures](../../tests/hex-pm-security-incident-nov-2026/fixtures.json).
+Fixture specifications (positive, negative, edge) are not executed. No parser, tenant, backtest, Mermaid or live tests run. Scoped draft checks use deterministic serialization, schema-contract checks and bounded secret-pattern scan plus manual review; not a full repository QA result. [Validation](../validation/hex-pm-security-incident-nov-2026/hunt-validation.json) · [Fixtures](../tests/hex-pm-security-incident-nov-2026/fixtures.json).
 
 ## 22. Incident closure
 

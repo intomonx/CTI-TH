@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-11-28 (IST) — Hex.pm generated playbook link normalization: corrected relative links for its own directory; canonical input and generated playbook synchronized, report content, tier and maturity unchanged.
+
 ## 2026-11-28 (IST) — 1Password backend incident research draft
 
 - Published 1password-backend-incident-nov-2026 as Research Draft with 24 sections, three native investigations and one scope-disabled Sentinel visibility query, all V0; 3 behavioral hypotheses, 4 scenarios, generated evidence, indicator, validation, playbook and fixture artifacts. Draft Floor publisher review passed; independent review, parser, full-tree QA and environment testing pending. No existing report modified.
