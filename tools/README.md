@@ -11,3 +11,7 @@ Canonical layout checks reject unexpected root Markdown, noncanonical manifest/s
 ## v3 canonical generation
 
 Run `python3 tools/generate_reports.py` to compare all canonical views byte-for-byte. `--write` regenerates only registered report artifacts. Run `python3 tools/check_repository.py` for legacy structural and v3 data checks. The v3 checker implements the currently used schema keyword subset, checks reviewed indicator CSV/JSON and references, pilot hunt validation, canonical generation and shared-query equivalence. It is not a general JSON Schema implementation, parser, detection test, source review or environment validation. Legacy staging records are not certified. No live execution.
+
+## Retired duplicate exports
+
+Nine standalone copies are no longer tracked; manifests reference canonical files directly. `python3 tools/export_legacy_queries.py --output /path/outside/repository` recreates historical copies on demand, verifying source blob hashes and refusing different-content overwrites. QA rejects retired files and exact duplicate KQL across the detection tree. Query IDs and scenario associations remain intact.

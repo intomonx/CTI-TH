@@ -46,3 +46,6 @@
 
 ### 2026-11-28 — v3.0 foundation migration
 - Two exact duplicate query groups mapped to shared definitions; existing report and query bytes retained. Policy synchronized and navigation simplified. No new report quota credit or intelligence/detection maturity upgrade. See [migration status](v3-migration.md).
+
+### 2026-11-28 — retire redundant query copies
+- Nine duplicate files retired; all 117 report query occurrences and existing review statuses preserved via two canonical variants and unchanged unique queries. Historical compatibility mapping retained. No new report quota credit or validation promotion.

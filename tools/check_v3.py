@@ -98,16 +98,28 @@ def main():
         if not p.is_file() or blob(p.read_text(encoding="utf-8")) != group["git_blob_sha"]:
             errors.append(f"Canonical query drift: {p}")
             continue
-        for name in group["compatibility_exports"]:
-            if name in managed or not (ROOT / name).is_file() or (ROOT / name).read_bytes() != p.read_bytes():
-                errors.append(f"Invalid shared query export: {name}")
+        for name in group["retired_exports"]:
+            if name in managed or (ROOT / name).exists():
+                errors.append(f"Retired duplicate restored or mapped twice: {name}")
             managed.add(name)
+            rid = Path(name).parent.name
+            manifest = read(f"validation/{rid}/manifest.json")
+            matches = [q for q in manifest["query_inventory"] if q.get("historical_export_path") == name]
+            if len(matches) != 1 or matches[0]["path"] != group["canonical_path"] or matches[0].get("shared_hunt_id") != group["id"] or matches[0].get("shared_hunt_version") != group["version"]:
+                errors.append(f"Missing or incorrect shared hunt reference: {name}")
+    hashes = {}
+    for path in sorted((ROOT / "detections").rglob("*.kql")):
+        key = blob(path.read_text(encoding="utf-8"))
+        if key in hashes:
+            errors.append(f"Duplicate KQL: {path.relative_to(ROOT)} and {hashes[key]}")
+        else:
+            hashes[key] = path.relative_to(ROOT)
     inv = read("validation/report-inventory.json")
     registry = read("state/report-registry.json")
     pairs = [(x["id"], x["path"]) for x in registry["reports"]]
     if len(pairs) != len(set(x[0] for x in pairs)) or set(pairs) != {(x["id"], x["path"]) for x in inv["report_inventory"]}:
         errors.append("Report identity registry differs from inventory")
-    print(f"v3 data QA: {len(managed)} managed compatibility query exports")
+    print(f"v3 data QA: {len(managed)} retired duplicate query references")
     for error in errors:
         print("FAIL:", error)
     print(f"{len(errors)} v3 data error(s); no live or parser validation performed")

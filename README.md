@@ -23,6 +23,6 @@ Evidence-backed defensive intelligence, SOC investigations, DFIR and detection e
 
 The machine-readable [inventory](validation/report-inventory.json) is the authority for counts and report status; the report catalog provides navigation. Do not independently maintain a second report list in this README. Ten genuinely new individually eligible and main-verified reports per run is the target, never an excuse to weaken evidence or safety. All 24 sections and 27 hunt fields remain required. Legacy partial reviews are not certified; intelligence review is not production readiness.
 
-The v3 migration is incremental. Existing report and query URLs are retained. Compatibility exports must match canonical definitions; shared hunts are not product-specific evidence. See [migration status](validation/v3-migration.md). Run python3 tools/check_repository.py for offline structural checks; actual CI results and executed validation evidence must be reviewed independently. Do not probe targets or expose private telemetry.
+The v3 migration is incremental. Existing report and query URLs are retained. Exact duplicate standalone exports are retired; manifests link to canonical definitions, and historical copies can be exported on demand. Shared hunts are not product-specific evidence. See [migration status](validation/v3-migration.md). Run python3 tools/check_repository.py for offline structural checks; actual CI results and executed validation evidence must be reviewed independently. Do not probe targets or expose private telemetry.
 
 [Changelog](CHANGELOG.md)
