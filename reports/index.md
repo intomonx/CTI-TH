@@ -17,3 +17,4 @@ All reports are now under this directory; filenames and report IDs remain unchan
 - [vmware-vcenter-cve-2026-123890](VMware_vCenter_CVE-2026-123890_28%20NOV%202026.md) — [review](../validation/vmware-vcenter-cve-2026-123890/README.md)
 - [xen-orchestra-cve-2026-133469](Xen_Orchestra_CVE-2026-133469_28%20NOV%202026.md) — [review](../validation/xen-orchestra-cve-2026-133469/README.md)
 - [wp-rocket-cve-2026-125812](WP_Rocket_CVE-2026-125812_28%20NOV%202026.md) — [review](../validation/wp-rocket-cve-2026-125812/README.md)
+- [traefik-cve-2026-137481](Traefik_CVE-2026-137481_28%20NOV%202026.md) — [review](../validation/traefik-cve-2026-137481/README.md)

@@ -39,3 +39,7 @@
 ## 2026-11-28 (IST) — WP Rocket CVE-2026-125812
 
 - Added a 24-section intelligence-reviewed report, 10 suspicious historical source IPs and 13 contextual/behavior/exposure records, five KQL and five native hunts, coverage, evidence, fixtures and playbook. V1 review only; direct KEV check unavailable; no production readiness.
+
+## 2026-11-28 (IST) — Traefik CVE-2026-137481
+
+- Added a 24-section intelligence-reviewed report, 8 V1 investigation designs, two Sentinel query exports, six native investigations, 10 structured exposure/contextual/behavioral records, evidence and scenario coverage, benign fixture expectations and SOC playbook. No verified malicious campaign IOC recovered. No deployment readiness or execution claim.

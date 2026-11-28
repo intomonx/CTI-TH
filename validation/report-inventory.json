@@ -1,8 +1,8 @@
 {
   "snapshot_ist": "2026-11-28",
   "status": "LEGACY_REVIEW_PARTIAL_WITH_NEW_INTELLIGENCE_REVIEWED_REPORT",
-  "report_count": 15,
-  "kql_blocks": 113,
+  "report_count": 16,
+  "kql_blocks": 115,
   "source_rows": 133,
   "report_inventory": [
     {
@@ -195,6 +195,19 @@
       "queries": 5,
       "diagrams": 3,
       "rows": 23,
+      "sections": 24,
+      "scenario_candidates": 5,
+      "scenario_candidate_mappings": 5,
+      "status": "INTELLIGENCE REVIEWED"
+    },
+    {
+      "id": "traefik-cve-2026-137481",
+      "path": "reports/Traefik_CVE-2026-137481_28 NOV 2026.md",
+      "blob": "b32a4e385b4594cc0ccc951f1db4747c0b01aa2f",
+      "prior_blob": null,
+      "queries": 2,
+      "diagrams": 3,
+      "rows": 10,
       "sections": 24,
       "scenario_candidates": 5,
       "scenario_candidate_mappings": 5,

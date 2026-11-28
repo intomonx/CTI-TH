@@ -36,3 +36,7 @@
 ## 28 Nov 2026 IST — WP Rocket new report
 
 [Report](../reports/WP_Rocket_CVE-2026-125812_28%20NOV%202026.md) · [Review](wp-rocket-cve-2026-125812/README.md). 24 sections; 5 KQL, 5 native, 3 Mermaid; 10 suspicious IPs, 13 other indicator records; 5 scenario pathways, zero execution-validated. Legacy 14-report backlog remains PARTIAL. WP Rocket selected over Barracuda ESG and Traefik for evidence readiness and recent observed targeting. KEV official check blocked. Quota depends on verification on main.
+
+## 28 Nov 2026 IST — Traefik new report
+
+[Report](../reports/Traefik_CVE-2026-137481_28%20NOV%202026.md) · [Review](traefik-cve-2026-137481/README.md). Scoped candidate selected over Mitel OpenScape 4000 (multiple CVEs), Java4Shell (broader runtime and exploitation evidence), and Apache HTTP Server (earlier draft still needs reconciliation); not duplicate in tree, inventory or code search. 24 sections; 2 Sentinel KQL, 6 native, 3 Mermaid; 4 exposure, 2 contextual, 4 behavioral records; no verified campaign IOC recovered. Five mapped pathways: two partial query-assisted, three native; none executed. Original CNA retrieved via GitHub; official KEV 403 and EPSS unavailable. Legacy 14-report backlog remains partial; no legacy report changed. Publication quota requires main verification.
