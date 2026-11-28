@@ -2,6 +2,14 @@
 
 ## 2026-11-28 (IST) — Defensive research drafts
 
+- [Linux libuser account database integrity — CVE-2015-3246](drafts/reports/Linux_libuser_account_database_integrity_CVE-2015-3246_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Red Hat ABRT privileged crash handling — CVE-2015-5287](drafts/reports/Red_Hat_ABRT_privileged_crash_handling_CVE-2015-5287_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Microsoft SQL Server internal processing — CVE-2019-1068](drafts/reports/Microsoft_SQL_Server_internal_processing_CVE-2019-1068_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Gitea repository hook integrity — CVE-2026-60004](drafts/reports/Gitea_repository_hook_integrity_CVE-2026-60004_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Oracle HTTP and WebLogic proxy integration — CVE-2026-21962](drafts/reports/Oracle_HTTP_and_WebLogic_proxy_integration_CVE-2026-21962_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+
+## 2026-11-28 (IST) — Defensive research drafts
+
 - [Sangoma Switchvox SMB — CVE-2026-9586](drafts/reports/Sangoma_Switchvox_SMB_CVE-2026-9586_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [SonicWall SMA1000 appliance requests — CVE-2026-83548](drafts/reports/SonicWall_SMA1000_appliance_requests_CVE-2026-83548_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [PaperCut database connection utilities — CVE-2026-82078](drafts/reports/PaperCut_database_connection_utilities_CVE-2026-82078_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.

@@ -167,3 +167,13 @@
 - [owncloud-file-access-authorization-cve-2023-49105](../drafts/reports/ownCloud_file-access_authorization_CVE-2023-49105_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](owncloud-file-access-authorization-cve-2023-49105/manifest.json). Independent review pending.
 
 - [ajax-net-professional-application-services-cve-2021-23758](../drafts/reports/Ajax.NET_Professional_application_services_CVE-2021-23758_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](ajax-net-professional-application-services-cve-2021-23758/manifest.json). Independent review pending.
+
+- [linux-libuser-account-database-integrity-cve-2015-3246](../drafts/reports/Linux_libuser_account_database_integrity_CVE-2015-3246_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](linux-libuser-account-database-integrity-cve-2015-3246/manifest.json). Independent review pending.
+
+- [red-hat-abrt-privileged-crash-handling-cve-2015-5287](../drafts/reports/Red_Hat_ABRT_privileged_crash_handling_CVE-2015-5287_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](red-hat-abrt-privileged-crash-handling-cve-2015-5287/manifest.json). Independent review pending.
+
+- [microsoft-sql-server-internal-processing-cve-2019-1068](../drafts/reports/Microsoft_SQL_Server_internal_processing_CVE-2019-1068_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](microsoft-sql-server-internal-processing-cve-2019-1068/manifest.json). Independent review pending.
+
+- [gitea-repository-hook-integrity-cve-2026-60004](../drafts/reports/Gitea_repository_hook_integrity_CVE-2026-60004_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](gitea-repository-hook-integrity-cve-2026-60004/manifest.json). Independent review pending.
+
+- [oracle-http-and-weblogic-proxy-integration-cve-2026-21962](../drafts/reports/Oracle_HTTP_and_WebLogic_proxy_integration_CVE-2026-21962_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](oracle-http-and-weblogic-proxy-integration-cve-2026-21962/manifest.json). Independent review pending.

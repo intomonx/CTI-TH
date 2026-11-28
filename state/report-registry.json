@@ -1030,6 +1030,71 @@
       "status": "RESEARCH DRAFT",
       "reserved_path": "reports/Ajax.NET_Professional_application_services_CVE-2021-23758_28 NOV 2026.md",
       "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "linux-libuser-account-database-integrity-cve-2015-3246",
+      "path": "drafts/reports/Linux_libuser_account_database_integrity_CVE-2015-3246_28 NOV 2026.md",
+      "cves": [
+        "CVE-2015-3246"
+      ],
+      "aliases": [
+        "Libuser"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Linux_libuser_account_database_integrity_CVE-2015-3246_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "red-hat-abrt-privileged-crash-handling-cve-2015-5287",
+      "path": "drafts/reports/Red_Hat_ABRT_privileged_crash_handling_CVE-2015-5287_28 NOV 2026.md",
+      "cves": [
+        "CVE-2015-5287"
+      ],
+      "aliases": [
+        "Automatic Bug Reporting Tool"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Red_Hat_ABRT_privileged_crash_handling_CVE-2015-5287_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "microsoft-sql-server-internal-processing-cve-2019-1068",
+      "path": "drafts/reports/Microsoft_SQL_Server_internal_processing_CVE-2019-1068_28 NOV 2026.md",
+      "cves": [
+        "CVE-2019-1068"
+      ],
+      "aliases": [
+        "SQL Server"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Microsoft_SQL_Server_internal_processing_CVE-2019-1068_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "gitea-repository-hook-integrity-cve-2026-60004",
+      "path": "drafts/reports/Gitea_repository_hook_integrity_CVE-2026-60004_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-60004"
+      ],
+      "aliases": [
+        "Gitea"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Gitea_repository_hook_integrity_CVE-2026-60004_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "oracle-http-and-weblogic-proxy-integration-cve-2026-21962",
+      "path": "drafts/reports/Oracle_HTTP_and_WebLogic_proxy_integration_CVE-2026-21962_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-21962"
+      ],
+      "aliases": [
+        "HTTP Server and Oracle Weblogic Server Proxy Plug-in"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Oracle_HTTP_and_WebLogic_proxy_integration_CVE-2026-21962_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
     }
   ]
 }

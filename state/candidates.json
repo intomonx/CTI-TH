@@ -2030,6 +2030,142 @@
       "next_action": "Independently verify 427c61c8921e11d5db1d514c6dc8982c6e277dc8",
       "retry_status": "PENDING",
       "publication_reference": "drafts/reports/Ajax.NET_Professional_application_services_CVE-2021-23758_28 NOV 2026.md"
+    },
+    {
+      "id": "linux-libuser-account-database-integrity-cve-2015-3246",
+      "product": "Libuser",
+      "cves": [
+        "CVE-2015-3246"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2015/3xxx/CVE-2015-3246.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2015-3246"
+      ],
+      "source_date": "2026-08-26",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2015/3xxx/CVE-2015-3246.json",
+          "sha256": "491208a850b4484ecee206c3298ee48f71b8d56588a1d7fffa023757b82257f2"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify cb6f6983c43922bb98852cdff0be76afba604b1b",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Linux_libuser_account_database_integrity_CVE-2015-3246_28 NOV 2026.md"
+    },
+    {
+      "id": "red-hat-abrt-privileged-crash-handling-cve-2015-5287",
+      "product": "Automatic Bug Reporting Tool",
+      "cves": [
+        "CVE-2015-5287"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2015/5xxx/CVE-2015-5287.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2015-5287"
+      ],
+      "source_date": "2026-08-26",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2015/5xxx/CVE-2015-5287.json",
+          "sha256": "f57d6ba2cea093cc732384f66759b9b292d97c5739b5f3c870b6c08a01755b3e"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify abfa9b5042a8d4d666f616a8ce391aeec8b3712f",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Red_Hat_ABRT_privileged_crash_handling_CVE-2015-5287_28 NOV 2026.md"
+    },
+    {
+      "id": "microsoft-sql-server-internal-processing-cve-2019-1068",
+      "product": "SQL Server",
+      "cves": [
+        "CVE-2019-1068"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2019/1xxx/CVE-2019-1068.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2019-1068"
+      ],
+      "source_date": "2026-08-26",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2019/1xxx/CVE-2019-1068.json",
+          "sha256": "e214a520fed7908ee2032f70310f3b3b419a622a58427565a57e1f6b8632abe3"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 8a43619202f7952bd64e1b152e09946891c1eb05",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Microsoft_SQL_Server_internal_processing_CVE-2019-1068_28 NOV 2026.md"
+    },
+    {
+      "id": "gitea-repository-hook-integrity-cve-2026-60004",
+      "product": "Gitea",
+      "cves": [
+        "CVE-2026-60004"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/60xxx/CVE-2026-60004.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-60004",
+        "https://github.com/go-gitea/gitea/security/advisories/GHSA-rcr6-4jqh-j84m"
+      ],
+      "source_date": "2026-08-25",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/60xxx/CVE-2026-60004.json",
+          "sha256": "9401e1850ca93c1a1c83e8223256bdaabace5625120c86f0c5adc2279a6dd660"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 6fa4cd394b2ad0eb1e51fbc4e0b4d49263d83090",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Gitea_repository_hook_integrity_CVE-2026-60004_28 NOV 2026.md"
+    },
+    {
+      "id": "oracle-http-and-weblogic-proxy-integration-cve-2026-21962",
+      "product": "HTTP Server and Oracle Weblogic Server Proxy Plug-in",
+      "cves": [
+        "CVE-2026-21962"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/21xxx/CVE-2026-21962.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-21962"
+      ],
+      "source_date": "2026-08-24",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/21xxx/CVE-2026-21962.json",
+          "sha256": "347362f61b7492c896b1e922cd66d2f2250f1775917d7733b249ac5e9620c6d6"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify ad6d2108f9d45c05cea3d4b0fb1238846bca36d9",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Oracle_HTTP_and_WebLogic_proxy_integration_CVE-2026-21962_28 NOV 2026.md"
     }
   ]
 }

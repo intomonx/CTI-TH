@@ -119,3 +119,13 @@ Research drafts and provisional reports are not independently certified. This in
 - [ownCloud file-access authorization — CVE-2023-49105](reports/ownCloud_file-access_authorization_CVE-2023-49105_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
 
 - [Ajax.NET Professional application services — CVE-2021-23758](reports/Ajax.NET_Professional_application_services_CVE-2021-23758_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Linux libuser account database integrity — CVE-2015-3246](reports/Linux_libuser_account_database_integrity_CVE-2015-3246_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Red Hat ABRT privileged crash handling — CVE-2015-5287](reports/Red_Hat_ABRT_privileged_crash_handling_CVE-2015-5287_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Microsoft SQL Server internal processing — CVE-2019-1068](reports/Microsoft_SQL_Server_internal_processing_CVE-2019-1068_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Gitea repository hook integrity — CVE-2026-60004](reports/Gitea_repository_hook_integrity_CVE-2026-60004_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Oracle HTTP and WebLogic proxy integration — CVE-2026-21962](reports/Oracle_HTTP_and_WebLogic_proxy_integration_CVE-2026-21962_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
