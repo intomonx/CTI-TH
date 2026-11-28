@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-28 (IST) — publication-first execution priority (user-approved)
+
+- User requested new publication take priority. Replaced the 80% remediation-first allocation with 50% new publication (including QA and read-back), 40% existing-report remediation and 10% maintenance. Aim to complete and publish the first eligible candidate early, then continue up to ten; actively use the two draft tiers when their full floor is satisfied. No guaranteed minimum, padding or gate relaxation.
+- Clarified scoped deterministic generation and per-candidate validation when unrelated legacy defects prevent full-tree checks; disclose full-tree failures, preserve branch protections, and block any actual candidate or shared integrity defect. Existing-report all-PASS objective and separate delegated verification remain intact.
+- Aligned §§2, 4.8, 19, 20.1, 21 and README. No report, approval, validation result, workflow or permission changed. Publisher must pin this approved revision before use.
+
 ## 2026-11-28 (IST) — Verifier: Barracuda rev 2 assessed (not promoted); Mitel §03 metrics added
 
 - CTI-TH Verifier (delegated, policy §3.4) independently re-verified `barracuda-nov-2026` rev 2 against freshly fetched CVE 5 CNA records, NVD API, CISA KEV JSON, FIRST EPSS, MNDT-2026-0041/0042, the vendor advisory and Cyber Centre AV26-1112. No factual error found. Gates: Intelligence PASS; Detection PARTIAL; Validation PARTIAL; Documentation FAIL for Reviewed tier; Operational PARTIAL. Not promoted. The publisher's rev 3 (b9ebc24) landed during the run, so rev 3 is queued for fresh verification and no Barracuda report bytes were changed by the verifier.

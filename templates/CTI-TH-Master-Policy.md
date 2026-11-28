@@ -68,7 +68,7 @@ These principles override every throughput target.
 This section resolves the v3.0 / v3.1 conflict.
 
 1. **Target and ceiling.** Each run aims to produce **up to TEN (10)** genuinely distinct, new, substantive defensive CTI reports on `main`. Ten is a **ceiling, not a floor**.
-   - Publish every candidate that meets its tier's bar (§3), up to 10.
+   - **New publication is the primary objective of the publishing task.** Publish every candidate that meets its tier's bar (§3), up to 10. Both substantive eligible draft tiers count; do not defer a draft merely because it cannot yet be independently certified as Reviewed.
    - Keep working while capacity and eligible candidates remain. Do not stop after the first success.
 2. **Zero is valid.** If there is no material new intelligence, say so honestly and publish no new report. Use the remaining capacity for, in order:
    1. updates to existing reports
@@ -322,9 +322,9 @@ Run parser, Mermaid, synthetic and backtest validation only where it is supporte
 
 ### 4.8 Atomic grouped publication
 
-**Budget.** Roughly 10% census and selection, 60% evidence and construction, 20% QA and commit, 10% verification and digest. Adapt to tool capacity and candidate readiness.
+**Budget.** Apply the publication-first allocation in §20.1 across the entire publishing run: approximately 50% new-report research, construction, applicable QA, publication and read-back; 40% existing-report remediation and independent re-review; 10% shared repository maintenance. Within the new-report workstream, use a compact census and selection, substantial evidence and construction, and reserve enough capacity for QA, commit, independent read-back and digest. Adapt to candidate readiness without sacrificing evidence or verification.
 
-**Tooling.** Use the shared deterministic generator, validator and Git helper, with scoped operations, bounded outputs and supported tool-call batches. Research several candidates' evidence packs together, but finish each one's full individual review before including it.
+**Tooling.** Use the shared deterministic generator, validator and Git helper, with scoped operations, bounded outputs and supported tool-call batches. If a legacy record unrelated to a new candidate prevents a full-tree generation or check, use scoped deterministic generation and validation for the new candidate, including shared identity, navigation, inventory, security and cross-artifact checks. Record the actual full-tree failure and scoped results separately; do not suppress failures, change CI to ignore errors, or bypass branch protections. A defect that affects the new report, its release tier or repository integrity still blocks that write until resolved. Research several candidates' evidence packs together, but finish each one's full individual review before including it.
 
 **Groups.** Publish in atomic groups of 2–5 eligible reports. A group may be one report if only one is ready, or up to 10 if safely within tool and repository limits. A group may mix tiers, with each report going to its tier's location. For every group:
 1. Refresh the head and the affected inventory and IDs.
@@ -1021,6 +1021,7 @@ Every run reports the following.
 - duplicates avoided
 - unchanged and deferred items, with reasons
 - the attempted alternatives, by name
+- new-publication candidates actually completed, committed and read back; if zero, show specific attempted candidates, blocking gate or tool error, and why no alternative met the draft floor. Separate genuine new publications from repairs and checkpoints.
 
 **Per-report details:**
 - indicator counts by type and class (actual, never invented)
@@ -1085,8 +1086,8 @@ Review against the benchmark originals and this policy before publication. Recor
 
 - The operational objective is to bring every registered report to independently evidenced INTELLIGENCE REVIEWED or higher, meeting all five §17 release gates (PASS or justified genuinely inapplicable gate). Never change a label to manufacture PASS; record per-test execution and maturity separately. Existing Reviewed labels do not constitute a fresh v4 certification.
 - Maintain `state/verification.json` for every current report ID and revision. Keep historical assessments; when content or linked evidence changes, mark the current revision pending independent review, preserve prior results and reverify. A report materially repaired in a run is queued for independent review on a later run, with the exact revision hash. Record every actual gate, evidence links, specific unresolved gaps, attempts and next action. Track all-report coverage and current-revision pass counts in every digest.
-- Remediation first: reserve approximately 80% of available run capacity for blocking tooling, schema/IOC/artifact defects and existing-report repairs or re-review; use the remaining capacity for fresh discovery, urgent eligible publication and verification. This is a planning allocation, not a quota. Work on the highest-risk unresolved report and rotate through the backlog without starvation. Fix a concrete gap when possible; do not repeatedly write unchanged checkpoints. Resume normal §4.8 allocation after the backlog has met the objective. Genuine critical new threats remain eligible only under the unchanged publication bars.
-- Repair shared generator, schemas and structural checks first in a scoped, benign regression-tested pilot. Preserve historical paths and sources, exact logic and original dates; do not migrate or promote a legacy report until its draft floor or reviewed tier, all linked artifacts and regression results support the intended operation. Retain explicit blockers where required source or execution access is absent. No bulk status upgrades, no gate weakening and no target credit for repairs, migrations or promotions.
+- **Publication first (user-approved):** reserve approximately 50% of available publishing-run capacity for distinct new-report discovery, primary-source evidence, construction, applicable QA, actual commit and read-back; 40% for repairing and independently re-reviewing existing reports; 10% for shared tooling, schemas and repository maintenance. These are planning allocations, not quality quotas. Start with a bounded census, then take the highest-priority unreported candidate through to actual publication before optional legacy repair. Aim for a first eligible publication early, then continue while capacity and eligible candidates remain, up to ten. Do not spend the entire run on research queues, audits or optional migration. If no candidate meets Reviewed gates, actively complete and publish evidence-backed Research Draft or Provisional candidates that pass every Draft Floor requirement; pivot promptly to alternatives when a candidate cannot meet the floor. Unused remediation/maintenance capacity goes to eligible new reports; if the new-report queue is genuinely exhausted or materially blocked after reasonable alternatives, redirect unused capacity to remediation and explain why. Existing-report improvements continue without starvation; the separate verifier retains its existing role. Never fabricate a report, claim a minimum guaranteed count or weaken a gate.
+- Repair shared generator, schemas and structural checks incrementally in scoped, benign regression-tested work. Address defects that genuinely block the current candidate promptly; unrelated legacy defects are not prerequisites for an otherwise eligible new publication (§4.7–4.8). Preserve historical paths and sources, exact logic and original dates; do not migrate or promote a legacy report until its draft floor or reviewed tier, all linked artifacts and regression results support the intended operation. Retain explicit blockers where required source or execution access is absent. No bulk status upgrades, no gate weakening and no target credit for repairs, migrations or promotions.
 
 ---
 
@@ -1160,7 +1161,7 @@ Require explicit regression results before moving more reports.
 - Share canonical logic only when it preserves the exact investigation functionality.
 - Migrate the remaining legacy reports incrementally, with before/after equivalence, known gaps and revision history.
 - Migration earns no target credit.
-- Do not let optional refactoring consume all publication capacity. Release-blocking issues come first, then the highest-value backlog.
+- Do not let optional refactoring or legacy backlog consume the new-publication workstream. Resolve current-candidate release blockers or pivot to an eligible alternative; prioritize remaining legacy defects within the §20.1 remediation and maintenance allocations.
 
 ---
 
