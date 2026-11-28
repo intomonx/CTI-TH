@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "policy_blob": "96595adf46a14d7e98386fd61d036bf478dbaf8e",
+  "items": [
+    {
+      "report_id": "synology-cve-2024-10441",
+      "kind": "EXISTING_REMEDIATION",
+      "report_path": "reports/Synology_CVE-2024-10441_28 NOV 2026.md",
+      "base_report_blob": "ac0db262e63b653cad658df80947fe09a07b275b",
+      "branch": "review/synology-cve-2024-10441-remediation",
+      "checkpoint_commit": "901711663d34e3c8be2a679c110cf7ebfbd4a159",
+      "checkpoint_path": "validation/synology-cve-2024-10441/staged-remediation-2026-11-28.md",
+      "checkpoint_blob": "7a16d5bbf6ea5aa22d3252660135fe80e772ab50",
+      "status": "AUTHORING",
+      "next_actor": "publisher",
+      "blockers": [
+        "Incomplete scenario coverage and synchronized report/export integration",
+        "KQL parser, schema and positive/negative/edge execution evidence absent",
+        "Independent review not completed"
+      ],
+      "next_action": "Resume the existing branch; complete the coherent canonical revision and exports, record actual test evidence, then hand off exact revision for independent review. Do not duplicate or count checkpoint as publication."
+    }
+  ]
+}
