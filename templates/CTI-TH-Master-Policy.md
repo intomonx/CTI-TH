@@ -1,4 +1,4 @@
-# CTI-TH Master Policy v4.1 — consolidated scheduled intelligence engineering and publication contract
+# CTI-TH Master Policy v4.2 — consolidated scheduled intelligence engineering and publication contract
 
 > [!IMPORTANT]
 > v4.1, approved by the user on 2026-11-28 IST, makes ten independently confirmed new reports the mandatory run success target. All evidence, safety, draft-floor and release requirements remain unchanged. v4.0 replaces both v3.0 and the v3.1 publication-first override. It merges them into one contract with no requirement dropped. Where the two conflicted, §23 records how the conflict was resolved and where each original clause now lives. Intended repository path: `templates/CTI-TH-Master-Policy.md`.
@@ -21,6 +21,18 @@
 
    Read-only investigation or backtesting is allowed only where it is actually authorized and available. Otherwise use benign synthetic fixtures.
 5. **Permissions.** Never bypass permissions or branch protections. Never force-push or rewrite history. Never edit unrelated settings, workflows or permissions without the applicable authority. Where more approval is needed, document the proposed change instead.
+
+---
+
+## 0.1 Full-verification publication and remediation directive — 28 Nov 2026
+
+This user quality directive takes precedence over the draft-publication allowances and throughput ordering elsewhere in v4.1. Ten distinct new reports remains the target and ceiling, never a reason to release incomplete content.
+
+- All existing report IDs remain in the remediation queue until the exact current report revision passes independent evidence-based review and has complete applicable Sentinel and Defender XDR detection coverage. Work on existing deficiencies first when capacity or test access limits quality. Preserve original report IDs and historical claims; repair in coherent revisions and disclose actual gaps. A report with only some KQL or with untested investigations is not fully verified.
+- New topics may be researched and staged in the candidate queue or a separate review branch, but do not add a new report to main until independent current-revision verification, all applicable content and detection requirements, and real offline parser/schema/benign positive, negative and edge fixture tests pass. A genuinely independent reviewer must inspect the revision and its evidence before main publication; the author must not attest to its own work. If access or capacity prevents this, report the exact blocker and shortfall, even zero. This supersedes the earlier permission to publish incomplete research drafts on main. Existing legacy or remediated-but-pending reports may remain visible, explicitly labelled, without certification.
+- A scenario counts as fully covered only when each applicable platform has a source-supported complete query, matching export, documented telemetry, tested hunt, and independently reviewed evidence; a true non-applicability determination with verified alternative evidence is allowed. An unresolved telemetry, connector, scenario, source, test or native-only gap is not complete coverage. No artificial IOCs, fake tests or generic KQL padding. Verify table ingestion separately from schema visibility (notably Defender TVM tables are not natively ingested in Sentinel).
+- Run the strict coverage gate `python3 tools/check_detection_coverage.py --require-backlog-clear` and original repository QA. Use the revision-bound per-hunt test evidence format in validation/detection-remediation.md. Do not certify closure from metadata alone. Environment validation/production readiness require separate authorized tenant testing; never perform live probing, exploitation or rule deployment.
+- For each run, report current revision independently verified count, fully KQL-covered count, missing KQL, open scenarios, actual execution tests and blocked platform/tenant sources. No false success; existing unresolved findings remain open. Preserve independent approval and all existing safety constraints.
 
 ---
 

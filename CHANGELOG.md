@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-28 — v4.2 full verification directive
+
+- User requires full verification and applicable KQL coverage for existing and new reports; no new incomplete main publications. Preserve existing report IDs and independent review.
+- Strict closure now requires all five current-blob review gates, full scenario dispositions and revision-bound per-hunt parser/schema/fixture evidence; no claim that these tests have been executed.
+- Remediated SharePoint and SQL Server conditional KQL designs; corrected Outlook, SharePoint and SQL Server TVM ingestion limitation for Sentinel. No promotions or certifications.
+
 ## 2026-11-28 — detection completeness remediation
 
 - Added mandatory per-scenario Microsoft platform applicability and artifact gate for new and changed reports; froze existing revision backlog without certifying it.

@@ -36,6 +36,23 @@ def links(values, microsoft=False):
             return False
     return True
 
+def test_evidence(root, ref, rid, report_blob, hunt_id, check):
+    # Require an actual repository evidence artifact, bound to the tested revision.
+    if not isinstance(ref, str) or not ref.strip():
+        return False
+    path = root / ref
+    if not path.resolve().is_relative_to(root.resolve()) or not path.is_file():
+        return False
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return (data.get("report_id") == rid and data.get("report_blob") == report_blob
+                and data.get("hunt_id") == hunt_id and data.get("check") == check
+                and data.get("status") == "PASS"
+                and all(isinstance(data.get(k), str) and data[k].strip()
+                        for k in ("executed_at_utc", "engine_version", "method", "result")))
+    except (ValueError, OSError, TypeError, AttributeError):
+        return False
+
 def audit(root):
     inv = load(root, "validation/report-inventory.json")["report_inventory"]
     baseline = load(root, "validation/detection-remediation-baseline.json")["entries"]
@@ -65,7 +82,9 @@ def audit(root):
                 raise ValueError("stale manifest")
             import csv
             with (root / f"validation/{rid}/scenario-coverage.csv").open(encoding="utf-8", newline="") as f:
-                scenario_ids = {s["scenario_id"] for s in csv.DictReader(f)}
+                coverage_rows = list(csv.DictReader(f))
+            scenario_ids = {s["scenario_id"] for s in coverage_rows}
+            fully_covered = bool(coverage_rows) and all(str(s.get("coverage", "")).upper() in ("FULL", "COVERED") for s in coverage_rows)
             with (root / f"validation/{rid}/source-evidence.csv").open(encoding="utf-8", newline="") as f:
                 evidence_ids = {s["evidence_id"] for s in csv.DictReader(f)}
             scenarios = a["scenarios"]
@@ -105,10 +124,15 @@ def audit(root):
                     elif p["decision"] == "NATIVE_OR_GAP":
                         if not p["alternative"].strip() or any(hid not in hunts for hid in p["hunt_ids"]):
                             raise ValueError("native/visibility gap lacks alternative or valid hunt")
+                        # An unresolved gap must not count toward complete coverage.
+                        if p.get("disposition") != "NOT_APPLICABLE" or not p["hunt_ids"]:
+                            fully_covered = False
                     else:
                         raise ValueError("unresolved applicability")
                     if p["validation"] not in ("NOT EXECUTED", "MANUAL REVIEW", "EXECUTED PASS", "EXECUTED FAIL"):
                         raise ValueError("invalid validation label")
+                    if p["validation"] != "EXECUTED PASS":
+                        fully_covered = False
                     if p["validation"].startswith("EXECUTED") and not p.get("validation_evidence", "").strip():
                         raise ValueError("executed status lacks evidence reference")
             if mapped != set(qmap):
@@ -116,12 +140,33 @@ def audit(root):
             # Content-design acceptance does not close independent remediation.
             v = ver.get(rid, {})
             verified = str(v.get("revision_hash_verified") or "").split(" ", 1)[0]
-            required = ("intelligence", "detection", "documentation", "operational")
+            required = ("intelligence", "detection", "validation", "documentation", "operational")
             def passed(name):
                 value = str(v.get("gates", {}).get(name, ""))
                 return value == "PASS" or value.startswith("PASS (")
-            if verified != r["blob"] or not v.get("last_verified_utc") or not all(passed(k) for k in required):
+            # Test claims are separate from design metadata and must have revision-bound artifacts.
+            hv = load(root, f"validation/{rid}/hunt-validation.json")
+            by_hunt = {h["hunt_id"]: h for h in hv}
+            if len(by_hunt) != len(hv) or set(by_hunt) != set(hunts):
+                raise ValueError("per-hunt validation inventory differs from hunt specifications")
+            test_pass = True
+            for hid in hunts:
+                required_checks = (("independent logic review", "KQL parser", "schema validation",
+                                    "positive fixture", "negative fixture", "edge fixture")
+                                   if hid in qmap else ("independent logic review", "native procedure fixture"))
+                checks = {x["check"]: x for x in by_hunt[hid]["checks"]}
+                if not all(checks.get(name, {}).get("status") == "PASS"
+                           and test_evidence(root, checks[name].get("evidence"), rid, r["blob"], hid, name)
+                           for name in required_checks):
+                    test_pass = False
+                if hid in qmap and by_hunt[hid].get("maturity") not in ("V2", "V3", "V4", "V5"):
+                    test_pass = False
+            closed = (verified == r["blob"] and bool(v.get("last_verified_utc"))
+                      and all(passed(k) for k in required) and fully_covered and test_pass)
+            if not closed:
                 pending_review.append(rid)
+                if rid not in old:
+                    errors.append(f"{rid}: new report is not fully independently verified and detection-tested; stage outside main")
         except (ValueError, KeyError, TypeError, AttributeError, OSError) as exc:
             errors.append(f"{rid}: {exc}")
     return errors, backlog, pending_review

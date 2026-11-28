@@ -1,8 +1,8 @@
-# CTI & Threat Hunting — v4.1
+# CTI & Threat Hunting — v4.2
 
 Evidence-backed defensive intelligence, SOC investigations, DFIR and detection engineering.
 
-**Start here:** [Report catalog](reports/index.md) · [Master operating policy v4.1](templates/CTI-TH-Master-Policy.md) · [Quality inventory](validation/report-inventory.json) · [Review ledger](validation/Report-Quality-Ledger.md) · [All-report verification](state/verification.json) · [Remediation baseline](validation/v4-remediation.md)
+**Start here:** [Report catalog](reports/index.md) · [Master operating policy v4.2](templates/CTI-TH-Master-Policy.md) · [Quality inventory](validation/report-inventory.json) · [Review ledger](validation/Report-Quality-Ledger.md) · [All-report verification](state/verification.json) · [Remediation baseline](validation/v4-remediation.md)
 
 ## Repository organization
 
@@ -21,6 +21,8 @@ Evidence-backed defensive intelligence, SOC investigations, DFIR and detection e
 | [tests](tests/) | Benign test fixtures |
 
 ## Quality and release policy
+
+**Full verification v4.2:** New report IDs must be fully independently verified, have complete applicable KQL coverage and real parser/schema/fixture evidence before publication on main. Stage unfinished candidates off main. Existing report improvements remain explicitly open until the strict closure gate passes. Quality overrides the ten-report target.
 
 **Mandatory detection completeness:** [coverage gate and remediation](validation/detection-remediation.md) · [frozen existing-report backlog](validation/detection-remediation-baseline.json). Every new or revised report must assess Sentinel and Defender XDR applicability per scenario, provide applicable KQL and exact exports, complete 27-field hunts and companion artifacts, and disclose actual validation. Unchanged legacy revisions remain OPEN, not certified. Run `python3 tools/check_detection_coverage.py --require-backlog-clear` for the all-report completion check.
 
