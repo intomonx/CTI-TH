@@ -167,6 +167,115 @@
       "status": "INTELLIGENCE REVIEWED",
       "aliases": [],
       "alias_review": "PENDING where not explicitly known"
+    },
+    {
+      "id": "geoserver-nov-2026",
+      "path": "reports/GeoServer_CVE-2026-129243_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-129243",
+        "CVE-2026-120705",
+        "CVE-2026-129244",
+        "CVE-2026-129245",
+        "CVE-2026-129242"
+      ],
+      "status": "PROVISIONAL",
+      "aliases": [],
+      "alias_review": "Registry exact ID/CVE and prior checkpoint; full semantic/body reconciliation pending"
+    },
+    {
+      "id": "php2shell",
+      "path": "reports/PHP2Shell_CVE-2026-109618_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-109618",
+        "CVE-2026-109619"
+      ],
+      "status": "PROVISIONAL",
+      "aliases": [
+        "PHP2Shell"
+      ],
+      "alias_review": "Registry exact ID/CVE and prior checkpoint; full semantic/body reconciliation pending"
+    },
+    {
+      "id": "barracuda-nov-2026",
+      "path": "reports/Barracuda_CVE-2026-116606_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-116606",
+        "CVE-2026-111560"
+      ],
+      "status": "PROVISIONAL",
+      "aliases": [],
+      "alias_review": "Registry exact ID/CVE and prior checkpoint; full semantic/body reconciliation pending"
+    },
+    {
+      "id": "openssh-cve-2026-123158",
+      "path": "reports/OpenSSH_CVE-2026-123158_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-123158"
+      ],
+      "status": "PROVISIONAL",
+      "aliases": [],
+      "alias_review": "Registry exact ID/CVE and prior checkpoint; full semantic/body reconciliation pending"
+    },
+    {
+      "id": "checkpoint-cve-2026-123039",
+      "path": "reports/Check_Point_Gaia_CVE-2026-123039_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-123039"
+      ],
+      "status": "PROVISIONAL",
+      "aliases": [],
+      "alias_review": "Registry exact ID/CVE and prior checkpoint; full semantic/body reconciliation pending"
+    },
+    {
+      "id": "synology-cve-2024-10441",
+      "path": "reports/Synology_CVE-2024-10441_28 NOV 2026.md",
+      "cves": [
+        "CVE-2024-10441"
+      ],
+      "status": "PROVISIONAL",
+      "aliases": [],
+      "alias_review": "Registry exact ID/CVE and prior checkpoint; full semantic/body reconciliation pending"
+    },
+    {
+      "id": "apache-roller-cve-2026-129448",
+      "path": "reports/Apache_Roller_CVE-2026-129448_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-129448",
+        "CVE-2026-82384"
+      ],
+      "status": "PROVISIONAL",
+      "aliases": [],
+      "alias_review": "Registry exact ID/CVE and prior checkpoint; full semantic/body reconciliation pending"
+    },
+    {
+      "id": "litellm-cve-2026-40217",
+      "path": "reports/LiteLLM_CVE-2026-40217_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-40217"
+      ],
+      "status": "PROVISIONAL",
+      "aliases": [],
+      "alias_review": "Registry exact ID/CVE and prior checkpoint; full semantic/body reconciliation pending"
+    },
+    {
+      "id": "gpustack-cve-2026-102895",
+      "path": "reports/GPUStack_CVE-2026-102895_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-102895"
+      ],
+      "status": "PROVISIONAL",
+      "aliases": [],
+      "alias_review": "Registry exact ID/CVE and prior checkpoint; full semantic/body reconciliation pending"
+    },
+    {
+      "id": "outlook-cve-2026-124194",
+      "path": "reports/Microsoft_Outlook_CVE-2026-124194_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-124194"
+      ],
+      "status": "PROVISIONAL",
+      "aliases": [],
+      "alias_review": "Registry exact ID/CVE and prior checkpoint; full semantic/body reconciliation pending"
     }
   ]
 }

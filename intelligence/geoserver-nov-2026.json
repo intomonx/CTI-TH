@@ -1,0 +1,172 @@
+{
+  "id": "geoserver-nov-2026",
+  "title": "GeoServer",
+  "cves": [
+    "CVE-2026-129243",
+    "CVE-2026-120705",
+    "CVE-2026-129244",
+    "CVE-2026-129245",
+    "CVE-2026-129242"
+  ],
+  "publication": "PROVISIONAL — EXTERNAL VERIFICATION PENDING",
+  "date": "2026-11-28",
+  "evidence": [
+    {
+      "id": "E1",
+      "url": "https://geoserver.org/vulnerability/2026/11/23/cve-update.html",
+      "claim": "Upstream describes a group of service authorization and input-handling flaws. Canadian Cyber Centre reports KEV additions for the first two on November 27."
+    },
+    {
+      "id": "E2",
+      "url": "https://www.cyber.gc.ca/en/alerts-advisories/geoserver-security-advisory-av26-1207",
+      "claim": "Related advisory; reconciliation pending"
+    }
+  ],
+  "source_dates": "Nov 23–27, 2026",
+  "fix": "Use supported security releases 3.0.2, 2.28.6 or 2.27.7 as applicable; confirm modules and branch-specific fixes.",
+  "architecture": "GIS gateway, GeoServer JVM, spatial data stores",
+  "indicators": [],
+  "hunts": [
+    {
+      "id": "geoserver-nov-2026-H1",
+      "title": "Product-native evidence correlation",
+      "objective": "Determine exposure and investigate suspicious activity",
+      "hypothesis": "Unauthorized product or downstream activity may be visible in local records; not an observed IOC",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "scenario_ids": [
+        "S1",
+        "S2"
+      ],
+      "indicator_ids": [],
+      "attack_mapping": "Pending; no observed mapping asserted",
+      "platform": "Native",
+      "telemetry": "GIS gateway, GeoServer JVM, spatial data stores",
+      "fields": "Local audit field names pending; collect time, asset, actor, action and outcome where present",
+      "asset_scope": "Authorized GeoServer inventory only",
+      "lookback": "Current 7 days vs prior 30 days non-overlapping, extend to plausible exposure window subject to retention",
+      "procedure": "Compare workspace/layer access rules and administrative changes to approved snapshots; correlate service access logs with abnormal restricted-dataset reads and database audit. Review JVM restarts and datastore account permissions.",
+      "logic": "Compare to approved changes and correlate independent observations",
+      "expected": "Asset-specific leads with timestamp and actor where available; absence is not proof of safety",
+      "pivots": "Change ticket, source, account, related service and network records",
+      "false_positives": "Approved maintenance and legitimate service operations",
+      "false_negatives": "Missing audit, short retention, unobserved actions",
+      "tuning": "Exclude only documented expected changes",
+      "positive_fixture": "Benign synthetic unapproved change with corroborating event, not executed",
+      "negative_fixture": "Benign synthetic approved maintenance, not executed",
+      "edge_fixture": "Missing audit field, not executed",
+      "maturity": "V0 conceptual; tests NOT EXECUTED",
+      "deployment_prerequisites": "Read-only access, scoped assets, local field verification, UTC normalization",
+      "frequency": "Analyst-run daily during triage",
+      "severity_entities": "High only if corroborated; asset and actor where known",
+      "soc_response": "Preserve evidence and escalate to service owner and incident response upon corroboration"
+    }
+  ],
+  "gates": {
+    "intelligence": "PARTIAL",
+    "detection": "PARTIAL",
+    "validation": "NOT EXECUTED",
+    "documentation": "PARTIAL",
+    "operational": "PARTIAL"
+  },
+  "sections": [
+    {
+      "heading": "Report metadata",
+      "text": "ID geoserver-nov-2026; GeoServer; CVE-2026-129243, CVE-2026-120705, CVE-2026-129244, CVE-2026-129245, CVE-2026-129242. Publication/revision: 2026-11-28 IST, rev 1. Research date: 2026-11-28 UTC. Provisional; external verification pending."
+    },
+    {
+      "heading": "Executive briefing",
+      "text": "Upstream describes a group of service authorization and input-handling flaws. Canadian Cyber Centre reports KEV additions for the first two on November 27. Prioritize inventory and remediation. Potential impact: Mapping service availability and restricted geospatial data. Vulnerability or exposure is not proof of compromise."
+    },
+    {
+      "heading": "Incident chronology and intelligence confidence",
+      "text": "Advisory dates: Nov 23–27, 2026. Evidence E1: https://geoserver.org/vulnerability/2026/11/23/cve-update.html; E2: https://www.cyber.gc.ca/en/alerts-advisories/geoserver-security-advisory-av26-1207. Source chronology is not an observed attack timeline. Independent source reconciliation pending."
+    },
+    {
+      "heading": "Vulnerability intelligence",
+      "text": "Use supported security releases 3.0.2, 2.28.6 or 2.27.7 as applicable; confirm modules and branch-specific fixes. CVSS, EPSS and KEV not independently verified unless specifically attributed above; no inferred ransomware classification."
+    },
+    {
+      "heading": "Threat actor and campaign intelligence",
+      "text": "Actor, geography and campaign attribution unresolved. Do not infer local targeting from public advisory or exploitation reports."
+    },
+    {
+      "heading": "Technical vulnerability analysis",
+      "text": "Trust boundaries and potential impact: GIS gateway, GeoServer JVM, spatial data stores; Mapping service availability and restricted geospatial data. Validate architecture and privileges locally. No exploit testing or instructions."
+    },
+    {
+      "heading": "Technical architecture and trust boundaries",
+      "text": "Conceptual architecture (not validated):\n\n```mermaid\nflowchart LR\n  node_client[\"Client or administrator\"] --> node_boundary[\"Access boundary\"]\n  node_boundary --> node_app[\"GeoServer\"]\n  node_app --> node_dependencies[\"Dependent systems and identities\"]\n  node_app --> node_logs[\"Audit records\"]\n```"
+    },
+    {
+      "heading": "Exposure assessment and asset inventory",
+      "text": "Inventory owner, actual running build, historical reachability and applicable controls for GeoServer. Document affected, unaffected with evidence, and unknown separately."
+    },
+    {
+      "heading": "Attack scenarios and attack lifecycle",
+      "text": "| Scenario | Evidence | Behavior | ATT&CK | Telemetry | Hunt | Coverage | Validation |\n|---|---|---|---|---|---|---|---|\n| S1 | E1 | Vulnerable configuration or access boundary | Pending | Inventory and audit | geoserver-nov-2026-H1 | Partial | V0 |\n| S2 | E1/E2 | Potential unauthorized activity | Pending | Native correlated evidence | geoserver-nov-2026-H1 | Partial | V0 |\n\n2 scoped scenarios, zero fully covered, 2 partial. Not exhaustive."
+    },
+    {
+      "heading": "Business impact and blast radius",
+      "text": "Mapping service availability and restricted geospatial data. Document affected services, dependencies, identities, data classes and business-owner recovery objectives."
+    },
+    {
+      "heading": "Dedicated IOC and IOA intelligence register",
+      "text": "No verified exact malicious indicators included; this is not a claim none exist. Full IP/domain/URL/hash/file/process/registry/service/DNS/TLS/email/certificate/package/cloud/persistence reconciliation pending. Analyst hypotheses are not source-observed IOCs. Never block on these alone."
+    },
+    {
+      "heading": "Telemetry and forensic visibility",
+      "text": "For GIS gateway, GeoServer JVM, spatial data stores, assess available logs, retention, UTC normalization and native audit coverage. Preserve originals and chain of custody. No environment access."
+    },
+    {
+      "heading": "Indicator-based threat hunting",
+      "text": "Use exact build/CVE inventory for exposure only; no empty malicious IOC queries or unverified indicators presented as detections."
+    },
+    {
+      "heading": "Behavior-based threat hunting",
+      "text": "Compare workspace/layer access rules and administrative changes to approved snapshots; correlate service access logs with abnormal restricted-dataset reads and database audit. Review JVM restarts and datastore account permissions. Treat findings as leads requiring corroboration."
+    },
+    {
+      "heading": "Anomaly-based threat hunting",
+      "text": "Compare current seven days against prior 30-day non-overlapping baseline where available; separate approved maintenance, service accounts and normal workload. Missing logs are a visibility gap."
+    },
+    {
+      "heading": "Identity and downstream resource hunting",
+      "text": "Review identities and dependent resources associated with GIS gateway, GeoServer JVM, spatial data stores; correlate privilege changes and access to sensitive resources with authorized tickets. Do not infer credential compromise without evidence."
+    },
+    {
+      "heading": "Product-native forensic investigation",
+      "text": "Native procedure geoserver-nov-2026-H1: Compare workspace/layer access rules and administrative changes to approved snapshots; correlate service access logs with abnormal restricted-dataset reads and database audit. Review JVM restarts and datastore account permissions. Use supported read-only exports. Collect timestamps, source, asset and actor where available."
+    },
+    {
+      "heading": "Detection engineering",
+      "text": "One V0 native hunt with 27-field structured specification in [canonical record](../intelligence/geoserver-nov-2026.json); no KQL exports or deployment readiness. Local field verification and tests outstanding."
+    },
+    {
+      "heading": "SOC triage and investigation playbook",
+      "text": "SOC confirms asset/build, preserves logs, reviews authorized changes, corroborates suspicious observations with owner, and escalates independently supported compromise."
+    },
+    {
+      "heading": "Containment, remediation and recovery",
+      "text": "Restrict unnecessary public services; preserve configuration and access logs; verify spatial datastore integrity and credentials. Apply only through authorized change control; no live actions performed by this task."
+    },
+    {
+      "heading": "Post-remediation threat hunting",
+      "text": "Verify running build and control state after approved remediation, repeat native hunt daily for at least seven days adjusted for retention and risk, and review service health and old identity activity."
+    },
+    {
+      "heading": "Detection testing and validation",
+      "text": "V0; parser/schema/synthetic/backtest/Mermaid rendering NOT EXECUTED. Gate results: intelligence PARTIAL; detection PARTIAL; validation NOT EXECUTED; documentation PARTIAL; operational PARTIAL. Fixture ideas are not executed tests."
+    },
+    {
+      "heading": "Incident closure criteria",
+      "text": "Close with per-asset exposure disposition, reviewed suspicious activity, approved recovery and service test, residual risk acceptance and documented monitoring period. No local closure asserted."
+    },
+    {
+      "heading": "References and unresolved intelligence gaps",
+      "text": "E1: https://geoserver.org/vulnerability/2026/11/23/cve-update.html\n\nE2: https://www.cyber.gc.ca/en/alerts-advisories/geoserver-security-advisory-av26-1207\n\nAccessed 2026-11-28. Remaining: full source/IOC reconciliation, semantic/body dedup beyond saved checkpoint, further scenarios, ATT&CK mapping, schema and Microsoft hunting, companion exports and independent gate review. [Review manifest](../validation/geoserver-nov-2026/provisional-review.json)."
+    }
+  ]
+}

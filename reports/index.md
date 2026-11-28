@@ -20,3 +20,16 @@ All reports are now under this directory; filenames and report IDs remain unchan
 - [traefik-cve-2026-137481](Traefik_CVE-2026-137481_28%20NOV%202026.md) — [review](../validation/traefik-cve-2026-137481/README.md)
 
 - [Apache HTTP Server — CVE-2026-119618](Apache_HTTP_Server_CVE-2026-119618_28%20NOV%202026.md) — Intelligence Reviewed (V1; not deployment-ready).
+
+## Provisional — external verification pending
+
+- [GeoServer](GeoServer_CVE-2026-129243_28%20NOV%202026.md) — [review](../validation/geoserver-nov-2026/provisional-review.json)
+- [PHP runtime (PHP2Shell)](PHP2Shell_CVE-2026-109618_28%20NOV%202026.md) — [review](../validation/php2shell/provisional-review.json)
+- [Barracuda ESG and appliances](Barracuda_CVE-2026-116606_28%20NOV%202026.md) — [review](../validation/barracuda-nov-2026/provisional-review.json)
+- [OpenSSH on Alpine Linux](OpenSSH_CVE-2026-123158_28%20NOV%202026.md) — [review](../validation/openssh-cve-2026-123158/provisional-review.json)
+- [Check Point Gaia DynamicCLI](Check_Point_Gaia_CVE-2026-123039_28%20NOV%202026.md) — [review](../validation/checkpoint-cve-2026-123039/provisional-review.json)
+- [Synology DSM and BeeStation](Synology_CVE-2024-10441_28%20NOV%202026.md) — [review](../validation/synology-cve-2024-10441/provisional-review.json)
+- [Apache Roller](Apache_Roller_CVE-2026-129448_28%20NOV%202026.md) — [review](../validation/apache-roller-cve-2026-129448/provisional-review.json)
+- [LiteLLM proxy](LiteLLM_CVE-2026-40217_28%20NOV%202026.md) — [review](../validation/litellm-cve-2026-40217/provisional-review.json)
+- [GPUStack](GPUStack_CVE-2026-102895_28%20NOV%202026.md) — [review](../validation/gpustack-cve-2026-102895/provisional-review.json)
+- [Microsoft Outlook](Microsoft_Outlook_CVE-2026-124194_28%20NOV%202026.md) — [review](../validation/outlook-cve-2026-124194/provisional-review.json)

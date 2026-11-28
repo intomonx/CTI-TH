@@ -1,0 +1,28 @@
+{
+  "id": "php2shell",
+  "path": "reports/PHP2Shell_CVE-2026-109618_28 NOV 2026.md",
+  "report_blob": "ac40a1a0a524e211aa7cedf43b5c34e3a30c53cc",
+  "publication": "PROVISIONAL",
+  "gates": {
+    "intelligence": "PARTIAL",
+    "detection": "PARTIAL",
+    "validation": "NOT EXECUTED",
+    "documentation": "PARTIAL",
+    "operational": "PARTIAL"
+  },
+  "hunts": [
+    {
+      "id": "php2shell-H1",
+      "maturity": "V0"
+    }
+  ],
+  "malicious_iocs_included": 0,
+  "scenario_count": 2,
+  "partial_coverage": 2,
+  "tests": "NOT EXECUTED",
+  "artifact_gaps": "Full IOC CSV, separate playbook, KQL, strict schema and CI pending",
+  "sources": [
+    "https://github.com/NCSC-NL/php2shell",
+    "https://unit42.paloaltonetworks.com/cve-2026-109618-cve-2026-109619/?facet=app&mode=light"
+  ]
+}

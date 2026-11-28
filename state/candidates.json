@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "census_head": "416b4a5323216d19f2aacc14e86e14b7bea682c4",
+  "census_head": "083bcc47265a8eaf7fb3dcfc898d365e843e9a1a",
   "last_checked": "2026-11-28",
   "note": "Manual run discovery checkpoint; ranks are analyst triage, not confirmed exposure or publication eligibility. Source dates are advisory/KEV/update dates, not first-seen timestamps. Direct CISA catalog returned HTTP 403; 18 Nov bulletin retrieval failed; secondary sources are leads only. All 17 report bodies checked for initial candidate CVEs/advisories except newly discovered alias 2026-82384 and 2026-120705, which require follow-up. Full semantic dedup, source/IOC reconciliation, report construction, all release gates and validation remain pending.",
   "candidates": [
@@ -9,7 +9,10 @@
       "product": "GeoServer",
       "cves": [
         "CVE-2026-129243",
-        "CVE-2026-120705"
+        "CVE-2026-120705",
+        "CVE-2026-129244",
+        "CVE-2026-129245",
+        "CVE-2026-129242"
       ],
       "aliases": [],
       "priority": "P1",
@@ -21,13 +24,13 @@
       ],
       "source_date": "2026-11-27",
       "evidence_hashes": [],
-      "state": "RESEARCHING",
+      "state": "PUBLISHED",
       "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Group the November advisory and related exploitation evidence; reconcile all applicable CVEs and source-reported attempts; obtain original researcher observations and IOC category audit.",
+      "missing_evidence": "External verification, IOC reconciliation, schema, fixtures, CI and companion exports pending",
+      "next_action": "Independently verify and expand native/Microsoft detections",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "reports/GeoServer_CVE-2026-129243_28 NOV 2026.md"
     },
     {
       "id": "php2shell",
@@ -49,13 +52,13 @@
       ],
       "source_date": "2026-11-19",
       "evidence_hashes": [],
-      "state": "RESEARCHING",
+      "state": "PUBLISHED",
       "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Reconcile original IOC tables and linked datasets, observation windows, attempts versus compromise, and runtime versions.",
+      "missing_evidence": "External verification, IOC reconciliation, schema, fixtures, CI and companion exports pending",
+      "next_action": "Independently verify and expand native/Microsoft detections",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "reports/PHP2Shell_CVE-2026-109618_28 NOV 2026.md"
     },
     {
       "id": "barracuda-nov-2026",
@@ -74,13 +77,13 @@
       ],
       "source_date": "2026-11-10",
       "evidence_hashes": [],
-      "state": "RESEARCHING",
+      "state": "PUBLISHED",
       "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Keep advisory chain together; reconcile product-specific fix versions, original forensic evidence and native collection.",
+      "missing_evidence": "External verification, IOC reconciliation, schema, fixtures, CI and companion exports pending",
+      "next_action": "Independently verify and expand native/Microsoft detections",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "reports/Barracuda_CVE-2026-116606_28 NOV 2026.md"
     },
     {
       "id": "openssh-cve-2026-123158",
@@ -98,13 +101,13 @@
       ],
       "source_date": "2026-11-09",
       "evidence_hashes": [],
-      "state": "RESEARCHING",
+      "state": "PUBLISHED",
       "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Confirm affected libc/PAM/build combinations and original Alpine advisory; separate exposed from unaffected systems.",
+      "missing_evidence": "External verification, IOC reconciliation, schema, fixtures, CI and companion exports pending",
+      "next_action": "Independently verify and expand native/Microsoft detections",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "reports/OpenSSH_CVE-2026-123158_28 NOV 2026.md"
     },
     {
       "id": "checkpoint-cve-2026-123039",
@@ -122,13 +125,13 @@
       ],
       "source_date": "2026-11-13",
       "evidence_hashes": [],
-      "state": "RESEARCHING",
+      "state": "PUBLISHED",
       "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Confirm vendor hotfix and relation to PHP2Shell; cross-reference, not duplicate the runtime report.",
+      "missing_evidence": "External verification, IOC reconciliation, schema, fixtures, CI and companion exports pending",
+      "next_action": "Independently verify and expand native/Microsoft detections",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "reports/Check_Point_Gaia_CVE-2026-123039_28 NOV 2026.md"
     },
     {
       "id": "synology-cve-2024-10441",
@@ -146,13 +149,13 @@
       ],
       "source_date": "2026-11-18",
       "evidence_hashes": [],
-      "state": "DISCOVERED",
+      "state": "PUBLISHED",
       "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "CISA bulletin retrieval failed; corroborate KEV/ransomware classification independently and reconcile appliance versions.",
+      "missing_evidence": "External verification, IOC reconciliation, schema, fixtures, CI and companion exports pending",
+      "next_action": "Independently verify and expand native/Microsoft detections",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "reports/Synology_CVE-2024-10441_28 NOV 2026.md"
     },
     {
       "id": "apache-roller-cve-2026-129448",
@@ -171,13 +174,13 @@
       ],
       "source_date": "2026-11-20",
       "evidence_hashes": [],
-      "state": "RESEARCHING",
+      "state": "PUBLISHED",
       "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Reconcile alias with earlier CVE and upstream versions; do not split aliases; complete IOC research.",
+      "missing_evidence": "External verification, IOC reconciliation, schema, fixtures, CI and companion exports pending",
+      "next_action": "Independently verify and expand native/Microsoft detections",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "reports/Apache_Roller_CVE-2026-129448_28 NOV 2026.md"
     },
     {
       "id": "litellm-cve-2026-40217",
@@ -195,13 +198,13 @@
       ],
       "source_date": "2026-11-18",
       "evidence_hashes": [],
-      "state": "DISCOVERED",
+      "state": "PUBLISHED",
       "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Verify exact advisory, privilege prerequisite, affected versions and KEV via alternate primary source.",
+      "missing_evidence": "External verification, IOC reconciliation, schema, fixtures, CI and companion exports pending",
+      "next_action": "Independently verify and expand native/Microsoft detections",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "reports/LiteLLM_CVE-2026-40217_28 NOV 2026.md"
     },
     {
       "id": "gpustack-cve-2026-102895",
@@ -218,13 +221,13 @@
       ],
       "source_date": "2026-11-09",
       "evidence_hashes": [],
-      "state": "DISCOVERED",
+      "state": "PUBLISHED",
       "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Validate upstream versions, proxy architecture, identity and workload impact, IOC reconciliation.",
+      "missing_evidence": "External verification, IOC reconciliation, schema, fixtures, CI and companion exports pending",
+      "next_action": "Independently verify and expand native/Microsoft detections",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "reports/GPUStack_CVE-2026-102895_28 NOV 2026.md"
     },
     {
       "id": "outlook-cve-2026-124194",
@@ -242,13 +245,13 @@
       ],
       "source_date": "2026-11-10",
       "evidence_hashes": [],
-      "state": "DISCOVERED",
+      "state": "PUBLISHED",
       "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Read MSRC directly; verify spoofing impact rather than assuming RCE; establish investigation telemetry.",
+      "missing_evidence": "External verification, IOC reconciliation, schema, fixtures, CI and companion exports pending",
+      "next_action": "Independently verify and expand native/Microsoft detections",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "reports/Microsoft_Outlook_CVE-2026-124194_28 NOV 2026.md"
     },
     {
       "id": "ibm-aspera-cve-2026-123218",

@@ -54,3 +54,7 @@
 ## 2026-11-28 — remove exact duplicate tracked queries
 
 - Retire nine redundant standalone Sentinel Q001 copies; preserve two exact canonical definitions, report content, IDs, coverage and review status. Update nine manifests and review links. Add external compatibility export and duplicate-prevention QA. Historical paths remain accessible at b5fa09231246f9074b9a55d9649fbce5b57ac89e. No new intelligence or detection validation.
+
+## 2026-11-28 — v3.1 provisional release
+
+- Added 10 provisional source-backed reports, canonical intelligence and review manifests. Native hunts V0; no executed detections, full IOC reconciliation or production readiness. Policy synchronization and full semantic dedup pending.
