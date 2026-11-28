@@ -604,7 +604,7 @@
       "path": "reports/Microsoft_Outlook_CVE-2026-124194_28 NOV 2026.md",
       "status_at_queue": "PROVISIONAL",
       "revision_hash_verified": null,
-      "current_blob": "aa3ae29ab3703db9aea61922b1c4e97ab5de7a66",
+      "current_blob": "02d78242774d1a2b56ad8aa7b69875dfb5705632",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "NOT ASSESSED",
@@ -621,7 +621,7 @@
       "fixes_applied": [
         {
           "rev": "2",
-          "summary": "Canonical v3 conversion, 5 conditional KQL, 27-field hunts, scenario/indicator/fixture/playbook artifacts; independent review pending"
+          "summary": "Canonical v3 conversion, 5 conditional KQL, 27-field hunts, scenario/indicator/fixture/playbook artifacts; independent review pending; corrected scenario/platform mapping in read-back follow-up"
         }
       ],
       "blockers": [
