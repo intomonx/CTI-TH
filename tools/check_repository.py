@@ -143,4 +143,6 @@ print(f"{len(errors)} structural error(s)")
 if errors:
     sys.exit(1)
 import subprocess
+if subprocess.call([sys.executable, str(ROOT / "tools" / "check_detection_coverage.py")]):
+    sys.exit(1)
 sys.exit(subprocess.call([sys.executable, str(ROOT / "tools" / "check_v3.py")]))

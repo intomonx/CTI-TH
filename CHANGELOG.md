@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-28 — detection completeness remediation
+
+- Added mandatory per-scenario Microsoft platform applicability and artifact gate for new and changed reports; froze existing revision backlog without certifying it.
+- Integrated incremental coverage metadata checker with repository QA; separate strict backlog-clear check.
+- No runtime tests or report promotions claimed.
+
 ## 2026-11-28 (IST) — Java runtime research draft
 
 - [Java SE and OpenJDK — CVE-2026-114938 (Java4Shell)](drafts/reports/Java_OpenJDK_CVE-2026-114938_28%20NOV%202026.md) — source-backed exposure and native evidence procedures; independent verification pending.

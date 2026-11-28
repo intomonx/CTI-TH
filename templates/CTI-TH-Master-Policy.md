@@ -144,6 +144,7 @@ A report may go into `drafts/reports/` only if **all** of the following hold:
 8. **Template fill.** The 24-section template (§8) and 27 hunt fields (§12) are completed as far as the evidence allows. Every gap, unexecuted check and pending verification is listed explicitly in §21 and §23 of the report, not padded or invented.
 9. **Structure.** Navigation, anchors and links resolve. It sits in `drafts/reports/`, never in the repository root. Index and registry entries exist.
 10. **Hygiene.** The secret scan passes.
+11. **Detection applicability.** The mandatory scenario/platform coverage gate (§11.1) and companion artifact requirements pass. Runtime maturity remains separate.
 
 A candidate that fails the Draft Floor Gate stays in the candidate queue (state `RESEARCHING` or `DEFERRED`) and is not written to `main`.
 
@@ -715,6 +716,19 @@ Provide alternatives for telemetry gaps.
 - Match historical IOCs exactly and time-scoped.
 - Use conditional scenarios where appropriate.
 - Do not confuse exposure with compromise.
+
+---
+
+### 11.1 Mandatory detection applicability and completeness gate (user remediation directive, 28 Nov 2026)
+
+Applies to every new report and every existing report, including drafts, without exception by product, age or release tier. This is a content-design gate, distinct from runtime validation. The ten-report target never overrides it.
+
+- Enumerate the complete currently known source-supported scenario denominator, including exposure, exploitation, post-exploitation, identity/downstream, and post-fix recurrence as applicable. For each scenario, assess Sentinel and Defender XDR separately and document exact telemetry, official table/column/type documentation, source/evidence IDs, scope, native alternatives and limitations. A public documented schema is sufficient to author a **conditional V0/V1 investigation**; lack of tenant access is not a reason to omit applicable KQL. Do not claim environment availability.
+- For each platform/scenario where documented telemetry supports a meaningful threat-specific hypothesis, provide complete KQL in the report and an exact matching standalone or canonical shared export, with all 27 hunt fields, positive/negative/edge benign fixtures and explicit maturity. Include applicable exposure inventory, process/file/network, email/identity, behavioral correlation and post-remediation hunts; never pad with irrelevant queries or duplicate logic. No empty IOC queries. Native investigations complement applicable KQL; where not applicable, record concrete product/platform-specific technical rationale, documentation and an alternative or explicit visibility gap. An unverified connector is not a blanket exemption: assess documented endpoint/network/identity evidence independently.
+- Before any new report or material revision is published on main, provide `validation/<report-id>/coverage-assessment.json` bound to its actual report blob, with every known scenario represented, both platforms assessed, applicable hunt IDs/export paths, evidence and schema links, and explicit execution results. Use `tools/check_detection_coverage.py` and the format in `validation/detection-remediation.md`. Unresolved applicability is a publication blocker; retain candidates in the queue. Missing telemetry can be an explicitly justified visibility gap, not validated detection coverage.
+- Complete canonical record, synchronized manifest, IOC/IOA CSV and JSON (including honest empty register when warranted), evidence and scenario CSV, native procedures, playbook, fixtures, and per-hunt validation records. Run structural QA and all available benign parser/schema/rendering checks; record NOT EXECUTED where unavailable. Never promote without independent evidence and approval.
+- Remediate every existing registered report in place, prioritizing exploited/KEV, Microsoft/identity, and zero-KQL reports. The frozen legacy baseline in `validation/detection-remediation-baseline.json` permits unchanged pre-directive revisions to remain visible with OPEN findings only; it is not certification or a waiver for a new/changed report. Close only with current-blob assessment and fresh independent verification. Do not expand the baseline or reset earlier evidence. Publish remediation counts and remaining gaps each run; reserve verifier capacity for existing reports even while new publication continues.
+- Structural QA checks presence and traceability only; the independent verifier must assess actual source claims, query applicability, 27-field substance and executed test evidence. No deployment or live probing.
 
 ---
 

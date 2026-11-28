@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Fail closed for new or revised reports; unchanged legacy gaps remain visible.
+Metadata/traceability checks only, never intelligence or runtime certification.
+"""
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+PLATFORMS = ("Sentinel", "Defender XDR")
+COMPANIONS = ("intelligence/{id}.json", "indicators/{id}/indicators.json",
+              "indicators/{id}/indicators.csv", "validation/{id}/source-evidence.csv",
+              "validation/{id}/scenario-coverage.csv", "validation/{id}/manifest.json",
+              "validation/{id}/hunt-validation.json", "playbooks/{id}.md",
+              "tests/{id}/fixtures.json")
+def load(root, name):
+    return json.loads((root / name).read_text(encoding="utf-8"))
+
+def blob(path):
+    data = path.read_bytes()
+    return hashlib.sha1(f"blob {len(data)}\x00".encode() + data).hexdigest()
+
+def links(values, microsoft=False):
+    if not isinstance(values, list) or not values:
+        return False
+    for value in values:
+        if not isinstance(value, str):
+            return False
+        url = urlparse(value)
+        if url.scheme != "https" or not url.hostname:
+            return False
+        if microsoft and url.hostname != "learn.microsoft.com":
+            return False
+    return True
+
+def audit(root):
+    inv = load(root, "validation/report-inventory.json")["report_inventory"]
+    baseline = load(root, "validation/detection-remediation-baseline.json")["entries"]
+    old = {r["id"]: r for r in baseline}
+    errors, backlog = [], []
+    for r in inv:
+        rid = r["id"]
+        try:
+            report = root / r["path"]
+            if blob(report) != r["blob"]:
+                raise ValueError("inventory blob differs from actual report")
+            path = root / f"validation/{rid}/coverage-assessment.json"
+            if not path.exists():
+                if rid in old and (r["path"], r["blob"]) == (old[rid]["path"], old[rid]["blob"]):
+                    backlog.append(rid)
+                    continue
+                raise ValueError("new/revised report has no coverage assessment")
+            a = json.loads(path.read_text(encoding="utf-8"))
+            if a["report_id"] != rid or a["report_blob"] != r["blob"]:
+                raise ValueError("coverage assessment is stale or has wrong identity")
+            for item in COMPANIONS:
+                if not (root / item.format(id=rid)).is_file():
+                    raise ValueError("missing companion: " + item.format(id=rid))
+            manifest = load(root, f"validation/{rid}/manifest.json")
+            if manifest["source_blob_sha"] != r["blob"]:
+                raise ValueError("stale manifest")
+            import csv
+            with (root / f"validation/{rid}/scenario-coverage.csv").open(encoding="utf-8", newline="") as f:
+                scenario_ids = {s["scenario_id"] for s in csv.DictReader(f)}
+            with (root / f"validation/{rid}/source-evidence.csv").open(encoding="utf-8", newline="") as f:
+                evidence_ids = {s["evidence_id"] for s in csv.DictReader(f)}
+            scenarios = a["scenarios"]
+            ids = [s["scenario_id"] for s in scenarios]
+            if not scenario_ids or set(ids) != scenario_ids or len(ids) != len(set(ids)):
+                raise ValueError("scenario assessment does not match coverage matrix")
+            hunts = {h["id"]: h for h in manifest["per_hunt"]}
+            if not hunts or any(len(h["fields"]) != 27 or any(not isinstance(v, str) or not v.strip() for v in h["fields"].values()) for h in hunts.values()):
+                raise ValueError("missing or incomplete 27-field hunt specs")
+            qmap = {q["id"]: q for q in manifest["query_inventory"]}
+            if len(qmap) != r["queries"]:
+                raise ValueError("query inventory count mismatch")
+            content = report.read_text(encoding="utf-8")
+            from collections import Counter
+            blocks = Counter(re.findall(r"^```(?:kql|kusto)[ \t]*\r?\n([\s\S]*?)^```[ \t]*$", content, re.M | re.I))
+            exports = Counter((root / q["path"]).read_text(encoding="utf-8") for q in qmap.values())
+            if blocks != exports:
+                raise ValueError("report/export query mismatch")
+            mapped = set()
+            for s in scenarios:
+                if not s["evidence_ids"] or not set(s["evidence_ids"]) <= evidence_ids:
+                    raise ValueError("scenario has no valid evidence references")
+                if set(s["platforms"]) != set(PLATFORMS):
+                    raise ValueError("both Microsoft platforms must be assessed")
+                for platform, p in s["platforms"].items():
+                    if not p["rationale"].strip() or not p["telemetry"].strip() or not links(p["source_urls"]):
+                        raise ValueError("missing applicability rationale, telemetry or sources")
+                    if p["decision"] == "KQL":
+                        if not links(p["schema_urls"], microsoft=True) or not p["hunt_ids"]:
+                            raise ValueError("applicable KQL lacks Microsoft schema or hunt")
+                        for hid in p["hunt_ids"]:
+                            if hid not in qmap or hid not in hunts or s["scenario_id"] not in qmap[hid].get("scenario_ids", []):
+                                raise ValueError("invalid query/scenario mapping")
+                            mapped.add(hid)
+                    elif p["decision"] == "NATIVE_OR_GAP":
+                        if not p["alternative"].strip() or any(hid not in hunts for hid in p["hunt_ids"]):
+                            raise ValueError("native/visibility gap lacks alternative or valid hunt")
+                    else:
+                        raise ValueError("unresolved applicability")
+                    if p["validation"] not in ("NOT EXECUTED", "MANUAL REVIEW", "EXECUTED PASS", "EXECUTED FAIL"):
+                        raise ValueError("invalid validation label")
+                    if p["validation"].startswith("EXECUTED") and not p.get("validation_evidence", "").strip():
+                        raise ValueError("executed status lacks evidence reference")
+            if mapped != set(qmap):
+                raise ValueError("unmapped KQL exports")
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            errors.append(f"{rid}: {exc}")
+    return errors, backlog
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--require-backlog-clear", action="store_true")
+    args = parser.parse_args()
+    errors, backlog = audit(ROOT)
+    for rid in backlog:
+        print("OPEN LEGACY COVERAGE:", rid)
+    for error in errors:
+        print("FAIL:", error)
+    print(f"Coverage metadata: {len(backlog)} unchanged legacy findings; {len(errors)} gate errors. No intelligence, parser or environment certification.")
+    return int(bool(errors or (args.require_backlog_clear and backlog)))
+
+if __name__ == "__main__":
+    raise SystemExit(main())
