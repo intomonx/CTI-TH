@@ -7,6 +7,7 @@ import io
 import json
 import re
 from pathlib import Path
+from report_paths import report_path_ok, draft_banner_ok
 
 ROOT = Path(__file__).resolve().parents[1]
 INDICATOR_FIELDS = ["indicator_id", "type", "value", "classification", "evidence_ids", "source_urls", "first_seen", "last_seen", "confidence", "campaign", "scenario_ids", "hunt_ids", "handling", "limitations"]
@@ -39,12 +40,14 @@ def render(record):
     if record["schema_version"] != "3.0":
         raise ValueError("Unsupported schema")
     rp = Path(record["report_path"])
-    if rp.parent.as_posix() != "reports" or rp.suffix != ".md":
+    if not report_path_ok(record["report_path"]):
         raise ValueError("Invalid report path")
     sections = record["sections"]
     if [s["number"] for s in sections] != [f"{i:02}" for i in range(24)]:
         raise ValueError("24 ordered sections required")
     report = record["preamble"] + "".join(s["markdown"] for s in sections)
+    if not draft_banner_ok(record["report_path"], report):
+        raise ValueError("Missing prominent draft banner")
     actual = re.findall(r"^## (\d{2})\. ", report, re.M)
     if actual != [f"{i:02}" for i in range(24)]:
         raise ValueError("Rendered headings mismatch")

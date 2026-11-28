@@ -15,3 +15,7 @@ Run `python3 tools/generate_reports.py` to compare all canonical views byte-for-
 ## Retired duplicate exports
 
 Nine standalone copies are no longer tracked; manifests reference canonical files directly. `python3 tools/export_legacy_queries.py --output /path/outside/repository` recreates historical copies on demand, verifying source blob hashes and refusing different-content overwrites. QA rejects retired files and exact duplicate KQL across the detection tree. Query IDs and scenario associations remain intact.
+
+## v4 draft path foundation
+
+`python3 -m unittest discover -s tools -p test_report_paths.py` tests the pure path/banner helper on benign inputs. Both canonical locations are recognized; draft banner and duplicate reserved filename checks are required. This is not a Draft Floor Gate or full integration certification. Ten historical record shapes still require lossless mapping and regression review. Do not treat these tests as source or detection validation.

@@ -169,7 +169,7 @@ The user has delegated verification and promotion approval to a separate hourly 
 
 1. **Scope.** The verifier works on:
    - every report in `drafts/reports/`
-   - every report in `reports/` whose status is PARTIAL, PROVISIONAL or RESEARCH DRAFT, or whose last commit was "acknowledged, not independently confirmed"
+   - every report in `reports/`, including previously reviewed reports on their first v4.0 assessment or after a material revision; prioritize PARTIAL, PROVISIONAL, RESEARCH DRAFT, failed checks and unconfirmed writes
 2. **What it does.** It re-verifies these reports against their primary sources, fixes gaps and errors with sourced content, and records the results in `state/verification.json`.
 3. **Approval.** When a report passes, the verifier writes the approval to `state/approvals.json` with `approver: "CTI-TH Verifier (delegated by user)"`. That entry satisfies the user-approval precondition in §3.3.
 4. **Separation of duties.**
@@ -177,7 +177,7 @@ The user has delegated verification and promotion approval to a separate hourly 
    - The verifier never verifies a revision it authored in the same run.
 5. **No overstated status.** The verifier never assigns a tier or maturity level above what the evidence supports.
 6. **No target credit.** The verifier creates no new reports, and its work earns no target credit.
-7. **Revocable.** The user can revoke the delegation at any time by deleting the scheduled task or by adding a CHANGELOG entry.
+7. **Revocable.** The user can revoke the delegation at any time by deleting the scheduled task or by adding a CHANGELOG entry. The publishing task must never impersonate the separate delegated verifier, infer its approval, or create a delegated approval when that verifier is unavailable. In that case request the user's revision-specific approval.
 
 ---
 
@@ -1080,6 +1080,13 @@ Every run treats these past failures as regression requirements:
 - drafts duplicated across runs
 
 Review against the benchmark originals and this policy before publication. Record and prioritize the residual backlog.
+
+### 20.1 All-report remediation objective (user-approved)
+
+- The operational objective is to bring every registered report to independently evidenced INTELLIGENCE REVIEWED or higher, meeting all five §17 release gates (PASS or justified genuinely inapplicable gate). Never change a label to manufacture PASS; record per-test execution and maturity separately. Existing Reviewed labels do not constitute a fresh v4 certification.
+- Maintain `state/verification.json` for every current report ID and revision. Keep historical assessments; when content or linked evidence changes, mark the current revision pending independent review, preserve prior results and reverify. A report materially repaired in a run is queued for independent review on a later run, with the exact revision hash. Record every actual gate, evidence links, specific unresolved gaps, attempts and next action. Track all-report coverage and current-revision pass counts in every digest.
+- Remediation first: reserve approximately 80% of available run capacity for blocking tooling, schema/IOC/artifact defects and existing-report repairs or re-review; use the remaining capacity for fresh discovery, urgent eligible publication and verification. This is a planning allocation, not a quota. Work on the highest-risk unresolved report and rotate through the backlog without starvation. Fix a concrete gap when possible; do not repeatedly write unchanged checkpoints. Resume normal §4.8 allocation after the backlog has met the objective. Genuine critical new threats remain eligible only under the unchanged publication bars.
+- Repair shared generator, schemas and structural checks first in a scoped, benign regression-tested pilot. Preserve historical paths and sources, exact logic and original dates; do not migrate or promote a legacy report until its draft floor or reviewed tier, all linked artifacts and regression results support the intended operation. Retain explicit blockers where required source or execution access is absent. No bulk status upgrades, no gate weakening and no target credit for repairs, migrations or promotions.
 
 ---
 

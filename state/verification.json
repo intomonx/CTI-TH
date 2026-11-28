@@ -2,7 +2,7 @@
   "version": "1.0",
   "policy": "templates/CTI-TH-Master-Policy.md v4.0",
   "updated_utc": "2026-11-28T01:49:33Z",
-  "notes": "Maintained by CTI-TH Verifier (delegated by user). Gates for unassessed reports are NOT ASSESSED, not FAIL.",
+  "notes": "Maintained by CTI-TH Verifier (delegated by user). Gates for unassessed reports are NOT ASSESSED, not FAIL. Publisher remediation scope expanded to every registered report by explicit user request; no existing assessment or approval overwritten. Initial queue entries are not certification.",
   "entries": [
     {
       "report_id": "azure-apim-classic-mzk9-gh0",
@@ -586,6 +586,75 @@
       ],
       "attempts": 0,
       "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "wp-rocket-cve-2026-125812",
+      "path": "reports/WP_Rocket_CVE-2026-125812_28 NOV 2026.md",
+      "status_at_queue": "INTELLIGENCE REVIEWED",
+      "revision_hash_verified": null,
+      "current_blob": "75c9b6e8b027cdaa2f08398e973c8760fdea50b7",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Prior reviewed classification is not a fresh v4.0 assessment; re-verify exact current revision."
+      ],
+      "fixes_applied": [],
+      "blockers": [],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; prior Reviewed status retained until evidence-based decision)"
+    },
+    {
+      "report_id": "traefik-cve-2026-137481",
+      "path": "reports/Traefik_CVE-2026-137481_28 NOV 2026.md",
+      "status_at_queue": "INTELLIGENCE REVIEWED",
+      "revision_hash_verified": null,
+      "current_blob": "b32a4e385b4594cc0ccc951f1db4747c0b01aa2f",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Prior reviewed classification is not a fresh v4.0 assessment; re-verify exact current revision."
+      ],
+      "fixes_applied": [],
+      "blockers": [],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; prior Reviewed status retained until evidence-based decision)"
+    },
+    {
+      "report_id": "apache-http-server-cve-2026-119618",
+      "path": "reports/Apache_HTTP_Server_CVE-2026-119618_28 NOV 2026.md",
+      "status_at_queue": "INTELLIGENCE REVIEWED",
+      "revision_hash_verified": null,
+      "current_blob": "5ea00d701c784413823d2a7e219b43b3c6f8429d",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Prior reviewed classification is not a fresh v4.0 assessment; re-verify exact current revision."
+      ],
+      "fixes_applied": [],
+      "blockers": [],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; prior Reviewed status retained until evidence-based decision)"
     }
   ]
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-28 (IST) — all-report remediation priority and v4 path foundation (user-approved)
+
+- User requested repository and scheduled-task updates to bring all reports to genuine PASS. Expanded verifier coverage and added §20.1: remediation-first allocation, revision-specific independent review, measurable backlog, no artificial PASS or relaxed gates.
+- Added draft-aware path and banner helper, local benign unit-test suite, and integrated checks into generator and structural inventory checks. The helper's three unit tests passed locally; full repository integration, canonical schema repair and detection validation remain NOT EXECUTED.
+- Added all-report verification coverage (including three previously reviewed reports), draft index and readiness notes. Existing report bytes, historical verifier assessments, maturity, report paths and approvals were preserved. No report was newly certified or promoted.
+
 ## 2026-11-28 (IST) — Verifier: Barracuda rev 2 corrections (not verified; re-verify pending)
 
 - CTI-TH Verifier (delegated, policy §3.4) assessed `barracuda-nov-2026` rev 1 against primary sources: Intelligence gate FAIL. Rev 1 described CVE-2026-111560 versions as affected only below ADC 6.4.0, WAF 11.0.1, WSG 16.1.100.100, BMA 5.5.4.0 and WCC 2.2.1; CNA disclosure MNDT-2026-0041 lists those versions as affected (inclusive).
