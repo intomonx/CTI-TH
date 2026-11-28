@@ -159,3 +159,13 @@ Research drafts and provisional reports are not independently certified. This in
 - [Oracle E-Business Suite Payments transmission — CVE-2026-46817](reports/Oracle_E-Business_Suite_Payments_transmission_CVE-2026-46817_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
 
 - [KNX connection authorization lockout — CVE-2023-4346](reports/KNX_connection_authorization_lockout_CVE-2023-4346_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Active Directory Federation Services privilege scope — CVE-2026-56155](reports/Active_Directory_Federation_Services_privilege_scope_CVE-2026-56155_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Cisco IOS 871 web administration — CVE-2008-4128](reports/Cisco_IOS_871_web_administration_CVE-2008-4128_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Balbooa Forms file integrity — CVE-2026-56291](reports/Balbooa_Forms_file_integrity_CVE-2026-56291_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Adobe ColdFusion file boundaries — CVE-2026-48282](reports/Adobe_ColdFusion_file_boundaries_CVE-2026-48282_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [SimpleHelp OIDC session identity — CVE-2026-48558](reports/SimpleHelp_OIDC_session_identity_CVE-2026-48558_28%20NOV%202026.md) — Research Draft, two native V0 investigations.

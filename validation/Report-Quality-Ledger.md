@@ -207,3 +207,13 @@
 - [oracle-e-business-suite-payments-transmission-cve-2026-46817](../drafts/reports/Oracle_E-Business_Suite_Payments_transmission_CVE-2026-46817_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](oracle-e-business-suite-payments-transmission-cve-2026-46817/manifest.json). Independent review pending.
 
 - [knx-connection-authorization-lockout-cve-2023-4346](../drafts/reports/KNX_connection_authorization_lockout_CVE-2023-4346_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](knx-connection-authorization-lockout-cve-2023-4346/manifest.json). Independent review pending.
+
+- [active-directory-federation-services-privilege-scope-cve-2026-56155](../drafts/reports/Active_Directory_Federation_Services_privilege_scope_CVE-2026-56155_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](active-directory-federation-services-privilege-scope-cve-2026-56155/manifest.json). Independent review pending.
+
+- [cisco-ios-871-web-administration-cve-2008-4128](../drafts/reports/Cisco_IOS_871_web_administration_CVE-2008-4128_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](cisco-ios-871-web-administration-cve-2008-4128/manifest.json). Independent review pending.
+
+- [balbooa-forms-file-integrity-cve-2026-56291](../drafts/reports/Balbooa_Forms_file_integrity_CVE-2026-56291_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](balbooa-forms-file-integrity-cve-2026-56291/manifest.json). Independent review pending.
+
+- [adobe-coldfusion-file-boundaries-cve-2026-48282](../drafts/reports/Adobe_ColdFusion_file_boundaries_CVE-2026-48282_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](adobe-coldfusion-file-boundaries-cve-2026-48282/manifest.json). Independent review pending.
+
+- [simplehelp-oidc-session-identity-cve-2026-48558](../drafts/reports/SimpleHelp_OIDC_session_identity_CVE-2026-48558_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](simplehelp-oidc-session-identity-cve-2026-48558/manifest.json). Independent review pending.

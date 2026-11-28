@@ -2578,6 +2578,142 @@
       "next_action": "Independently verify fc5d059c78aacc6db7def74ae3f6b1d2c54a34eb",
       "retry_status": "PENDING",
       "publication_reference": "drafts/reports/KNX_connection_authorization_lockout_CVE-2023-4346_28 NOV 2026.md"
+    },
+    {
+      "id": "active-directory-federation-services-privilege-scope-cve-2026-56155",
+      "product": "Active Directory Federation Services",
+      "cves": [
+        "CVE-2026-56155"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/56xxx/CVE-2026-56155.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-56155"
+      ],
+      "source_date": "2026-07-14",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/56xxx/CVE-2026-56155.json",
+          "sha256": "ef2d33833c4438f59540ca1912b928957649084a756c68fd8c7559f7f6294a8e"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify d4b0ad744801f6677ddd6d4cbfe3739a1a2a9300",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Active_Directory_Federation_Services_privilege_scope_CVE-2026-56155_28 NOV 2026.md"
+    },
+    {
+      "id": "cisco-ios-871-web-administration-cve-2008-4128",
+      "product": "IOS",
+      "cves": [
+        "CVE-2008-4128"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2008/4xxx/CVE-2008-4128.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2008-4128"
+      ],
+      "source_date": "2026-07-13",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2008/4xxx/CVE-2008-4128.json",
+          "sha256": "d7b0fae10a58711325724e4a7d1bd41c011ca6a5d39dfda95be53483168b9896"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 5ddb626a66a56bf07f60f25436edd8315ec04c9b",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Cisco_IOS_871_web_administration_CVE-2008-4128_28 NOV 2026.md"
+    },
+    {
+      "id": "balbooa-forms-file-integrity-cve-2026-56291",
+      "product": "Forms",
+      "cves": [
+        "CVE-2026-56291"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/56xxx/CVE-2026-56291.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-56291"
+      ],
+      "source_date": "2026-07-10",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/56xxx/CVE-2026-56291.json",
+          "sha256": "600efd8d28bb487dd58e21247816dfa565d8241d165579fe437d0ff6e04b84e1"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 9301768b23f6ec370bb30812f247afa17468d184",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Balbooa_Forms_file_integrity_CVE-2026-56291_28 NOV 2026.md"
+    },
+    {
+      "id": "adobe-coldfusion-file-boundaries-cve-2026-48282",
+      "product": "ColdFusion",
+      "cves": [
+        "CVE-2026-48282"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/48xxx/CVE-2026-48282.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-48282",
+        "https://helpx.adobe.com/security/products/coldfusion/apsb26-68.html"
+      ],
+      "source_date": "2026-07-07",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/48xxx/CVE-2026-48282.json",
+          "sha256": "7b8c3a59647b8d9608817523d9eb7c532b301b25614fb3dfcc71c03617a9231b"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 4909db53d7f6f0707ecf420a12ccd5ceb0609552",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Adobe_ColdFusion_file_boundaries_CVE-2026-48282_28 NOV 2026.md"
+    },
+    {
+      "id": "simplehelp-oidc-session-identity-cve-2026-48558",
+      "product": "SimpleHelp",
+      "cves": [
+        "CVE-2026-48558"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/48xxx/CVE-2026-48558.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-48558"
+      ],
+      "source_date": "2026-06-29",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/48xxx/CVE-2026-48558.json",
+          "sha256": "bf6f07d90e6772901a49521f332ee926692734c20dbc8ba01995774b2a64379b"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify aa37af2e2c404533ce2eac573dba71e7dee7162f",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/SimpleHelp_OIDC_session_identity_CVE-2026-48558_28 NOV 2026.md"
     }
   ]
 }

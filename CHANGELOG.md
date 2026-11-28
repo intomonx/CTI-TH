@@ -2,6 +2,14 @@
 
 ## 2026-11-28 (IST) — Defensive research drafts
 
+- [Active Directory Federation Services privilege scope — CVE-2026-56155](drafts/reports/Active_Directory_Federation_Services_privilege_scope_CVE-2026-56155_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Cisco IOS 871 web administration — CVE-2008-4128](drafts/reports/Cisco_IOS_871_web_administration_CVE-2008-4128_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Balbooa Forms file integrity — CVE-2026-56291](drafts/reports/Balbooa_Forms_file_integrity_CVE-2026-56291_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Adobe ColdFusion file boundaries — CVE-2026-48282](drafts/reports/Adobe_ColdFusion_file_boundaries_CVE-2026-48282_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [SimpleHelp OIDC session identity — CVE-2026-48558](drafts/reports/SimpleHelp_OIDC_session_identity_CVE-2026-48558_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+
+## 2026-11-28 (IST) — Defensive research drafts
+
 - [Check Point SmartConsole authentication — CVE-2026-16232](drafts/reports/Check_Point_SmartConsole_authentication_CVE-2026-16232_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [DD-WRT UPnP service availability — CVE-2021-27137](drafts/reports/DD-WRT_UPnP_service_availability_CVE-2021-27137_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Fortinet FortiSandbox analysis host — CVE-2026-25089](drafts/reports/Fortinet_FortiSandbox_analysis_host_CVE-2026-25089_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
