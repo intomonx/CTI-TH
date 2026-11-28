@@ -1225,6 +1225,71 @@
       "status": "RESEARCH DRAFT",
       "reserved_path": "reports/IBM_Langflow_OSS_administration_CVE-2026-9198_28 NOV 2026.md",
       "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "check-point-smartconsole-authentication-cve-2026-16232",
+      "path": "drafts/reports/Check_Point_SmartConsole_authentication_CVE-2026-16232_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-16232"
+      ],
+      "aliases": [
+        "SmartConsole"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Check_Point_SmartConsole_authentication_CVE-2026-16232_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "dd-wrt-upnp-service-availability-cve-2021-27137",
+      "path": "drafts/reports/DD-WRT_UPnP_service_availability_CVE-2021-27137_28 NOV 2026.md",
+      "cves": [
+        "CVE-2021-27137"
+      ],
+      "aliases": [
+        "DD-WRT"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/DD-WRT_UPnP_service_availability_CVE-2021-27137_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "fortinet-fortisandbox-analysis-host-cve-2026-25089",
+      "path": "drafts/reports/Fortinet_FortiSandbox_analysis_host_CVE-2026-25089_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-25089"
+      ],
+      "aliases": [
+        "FortiSandbox"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Fortinet_FortiSandbox_analysis_host_CVE-2026-25089_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "oracle-e-business-suite-payments-transmission-cve-2026-46817",
+      "path": "drafts/reports/Oracle_E-Business_Suite_Payments_transmission_CVE-2026-46817_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-46817"
+      ],
+      "aliases": [
+        "E-Business Suite"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Oracle_E-Business_Suite_Payments_transmission_CVE-2026-46817_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "knx-connection-authorization-lockout-cve-2023-4346",
+      "path": "drafts/reports/KNX_connection_authorization_lockout_CVE-2023-4346_28 NOV 2026.md",
+      "cves": [
+        "CVE-2023-4346"
+      ],
+      "aliases": [
+        "KNX Protocol Connection Authorization Option 1"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/KNX_connection_authorization_lockout_CVE-2023-4346_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
     }
   ]
 }

@@ -2,6 +2,14 @@
 
 ## 2026-11-28 (IST) — Defensive research drafts
 
+- [Check Point SmartConsole authentication — CVE-2026-16232](drafts/reports/Check_Point_SmartConsole_authentication_CVE-2026-16232_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [DD-WRT UPnP service availability — CVE-2021-27137](drafts/reports/DD-WRT_UPnP_service_availability_CVE-2021-27137_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Fortinet FortiSandbox analysis host — CVE-2026-25089](drafts/reports/Fortinet_FortiSandbox_analysis_host_CVE-2026-25089_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Oracle E-Business Suite Payments transmission — CVE-2026-46817](drafts/reports/Oracle_E-Business_Suite_Payments_transmission_CVE-2026-46817_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [KNX connection authorization lockout — CVE-2023-4346](drafts/reports/KNX_connection_authorization_lockout_CVE-2023-4346_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+
+## 2026-11-28 (IST) — Defensive research drafts
+
 - [Metabase authentication and database access — CVE-2026-72898](drafts/reports/Metabase_authentication_and_database_access_CVE-2026-72898_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Progress LoadMaster ADC management — CVE-2026-8037](drafts/reports/Progress_LoadMaster_ADC_management_CVE-2026-8037_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [JetBrains TeamCity server and agent trust — CVE-2026-63077](drafts/reports/JetBrains_TeamCity_server_and_agent_trust_CVE-2026-63077_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.

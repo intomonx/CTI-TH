@@ -2441,6 +2441,143 @@
       "next_action": "Independently verify 4bc321d16987bcf58a61d64a7025d83cdfe8da9a",
       "retry_status": "PENDING",
       "publication_reference": "drafts/reports/IBM_Langflow_OSS_administration_CVE-2026-9198_28 NOV 2026.md"
+    },
+    {
+      "id": "check-point-smartconsole-authentication-cve-2026-16232",
+      "product": "SmartConsole",
+      "cves": [
+        "CVE-2026-16232"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/16xxx/CVE-2026-16232.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-16232",
+        "https://support.checkpoint.com/results/sk/sk185169/"
+      ],
+      "source_date": "2026-07-22",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/16xxx/CVE-2026-16232.json",
+          "sha256": "0756673edd8eb21c3ee57ecb5e2e9457414e787b1931537e3995f86b1ceb2c87"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 3e38e7a0b65ebf8bca60de602e9914679efe3d2a",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Check_Point_SmartConsole_authentication_CVE-2026-16232_28 NOV 2026.md"
+    },
+    {
+      "id": "dd-wrt-upnp-service-availability-cve-2021-27137",
+      "product": "DD-WRT",
+      "cves": [
+        "CVE-2021-27137"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/27xxx/CVE-2021-27137.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2021-27137"
+      ],
+      "source_date": "2026-07-21",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/27xxx/CVE-2021-27137.json",
+          "sha256": "b59d0a73c787f5f0780c3d39b0f636617afc23b091f8761cbbe2ab833b48c623"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify e9d91c16bcf98a5f79070b133cc2c6511beb589f",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/DD-WRT_UPnP_service_availability_CVE-2021-27137_28 NOV 2026.md"
+    },
+    {
+      "id": "fortinet-fortisandbox-analysis-host-cve-2026-25089",
+      "product": "FortiSandbox",
+      "cves": [
+        "CVE-2026-25089"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/25xxx/CVE-2026-25089.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-25089",
+        "https://fortiguard.fortinet.com/psirt/FG-IR-26-141"
+      ],
+      "source_date": "2026-07-16",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/25xxx/CVE-2026-25089.json",
+          "sha256": "47bb7a92d335bd2916de08428f16bafbd2525edc6e5d947af86aa00279bf7d6c"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 66ec5aacdc2aa24f9acc04fce59602cbad133745",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Fortinet_FortiSandbox_analysis_host_CVE-2026-25089_28 NOV 2026.md"
+    },
+    {
+      "id": "oracle-e-business-suite-payments-transmission-cve-2026-46817",
+      "product": "E-Business Suite",
+      "cves": [
+        "CVE-2026-46817"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/46xxx/CVE-2026-46817.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-46817"
+      ],
+      "source_date": "2026-07-15",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/46xxx/CVE-2026-46817.json",
+          "sha256": "6055ccd73e109e1fdd91b38b698fa165109402550be1e4b8813f26de79c1cee6"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify 3be2289d3b93788baa842c5d97db707fcf8dd7af",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/Oracle_E-Business_Suite_Payments_transmission_CVE-2026-46817_28 NOV 2026.md"
+    },
+    {
+      "id": "knx-connection-authorization-lockout-cve-2023-4346",
+      "product": "KNX Protocol Connection Authorization Option 1",
+      "cves": [
+        "CVE-2023-4346"
+      ],
+      "priority": "P1",
+      "state": "DRAFTED",
+      "source_urls": [
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2023/4xxx/CVE-2023-4346.json",
+        "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+        "https://api.first.org/data/v1/epss?cve=CVE-2023-4346"
+      ],
+      "source_date": "2026-07-15",
+      "last_checked": "2026-11-28",
+      "dedup_outcome": "Distinct draft, existing discovery reconciled with registry and all report bodies. No operational KQL or atomic malicious indicator to duplicate.",
+      "evidence_hashes": [
+        {
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2023/4xxx/CVE-2023-4346.json",
+          "sha256": "3a30e39a4029aac44cb4d5ec8bf225a132fa725da4842a84618ee7e5948c5be0"
+        }
+      ],
+      "missing_evidence": "Independent source and revision review is pending. No affected organization, threat actor or local exposure is established by this record.; Campaign-specific atomic indicators and complete source appendices remain unreconciled; infrastructure, hashes and personal identifiers are omitted.; Local asset history, native log retention, authorization, SIEM mappings, fixture execution, renderer and environment tests are pending.; Business continuity objectives, evidence custody and the final observation period require service-owner agreement.",
+      "next_action": "Independently verify fc5d059c78aacc6db7def74ae3f6b1d2c54a34eb",
+      "retry_status": "PENDING",
+      "publication_reference": "drafts/reports/KNX_connection_authorization_lockout_CVE-2023-4346_28 NOV 2026.md"
     }
   ]
 }

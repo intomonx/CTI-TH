@@ -149,3 +149,13 @@ Research drafts and provisional reports are not independently certified. This in
 - [Apache Tomcat cluster encryption — CVE-2026-34486](reports/Apache_Tomcat_cluster_encryption_CVE-2026-34486_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
 
 - [IBM Langflow OSS administration — CVE-2026-9198](reports/IBM_Langflow_OSS_administration_CVE-2026-9198_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Check Point SmartConsole authentication — CVE-2026-16232](reports/Check_Point_SmartConsole_authentication_CVE-2026-16232_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [DD-WRT UPnP service availability — CVE-2021-27137](reports/DD-WRT_UPnP_service_availability_CVE-2021-27137_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Fortinet FortiSandbox analysis host — CVE-2026-25089](reports/Fortinet_FortiSandbox_analysis_host_CVE-2026-25089_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Oracle E-Business Suite Payments transmission — CVE-2026-46817](reports/Oracle_E-Business_Suite_Payments_transmission_CVE-2026-46817_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [KNX connection authorization lockout — CVE-2023-4346](reports/KNX_connection_authorization_lockout_CVE-2023-4346_28%20NOV%202026.md) — Research Draft, two native V0 investigations.

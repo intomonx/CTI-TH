@@ -197,3 +197,13 @@
 - [apache-tomcat-cluster-encryption-cve-2026-34486](../drafts/reports/Apache_Tomcat_cluster_encryption_CVE-2026-34486_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](apache-tomcat-cluster-encryption-cve-2026-34486/manifest.json). Independent review pending.
 
 - [ibm-langflow-oss-administration-cve-2026-9198](../drafts/reports/IBM_Langflow_OSS_administration_CVE-2026-9198_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](ibm-langflow-oss-administration-cve-2026-9198/manifest.json). Independent review pending.
+
+- [check-point-smartconsole-authentication-cve-2026-16232](../drafts/reports/Check_Point_SmartConsole_authentication_CVE-2026-16232_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](check-point-smartconsole-authentication-cve-2026-16232/manifest.json). Independent review pending.
+
+- [dd-wrt-upnp-service-availability-cve-2021-27137](../drafts/reports/DD-WRT_UPnP_service_availability_CVE-2021-27137_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](dd-wrt-upnp-service-availability-cve-2021-27137/manifest.json). Independent review pending.
+
+- [fortinet-fortisandbox-analysis-host-cve-2026-25089](../drafts/reports/Fortinet_FortiSandbox_analysis_host_CVE-2026-25089_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](fortinet-fortisandbox-analysis-host-cve-2026-25089/manifest.json). Independent review pending.
+
+- [oracle-e-business-suite-payments-transmission-cve-2026-46817](../drafts/reports/Oracle_E-Business_Suite_Payments_transmission_CVE-2026-46817_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](oracle-e-business-suite-payments-transmission-cve-2026-46817/manifest.json). Independent review pending.
+
+- [knx-connection-authorization-lockout-cve-2023-4346](../drafts/reports/KNX_connection_authorization_lockout_CVE-2023-4346_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](knx-connection-authorization-lockout-cve-2023-4346/manifest.json). Independent review pending.
