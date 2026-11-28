@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-28 (IST) — v4.0 §3.4 delegated verifier (user-approved)
+
+- Added §3.4 "Delegated verifier" to `templates/CTI-TH-Master-Policy.md`. The user delegated verification and draft-promotion approval to a separate hourly CTI-TH Verifier scheduled task. Its approvals are recorded in `state/approvals.json` as `CTI-TH Verifier (delegated by user)`, and its results in `state/verification.json`.
+- Separation of duties: a report the verifier materially changes in a run is re-verified in a later run before it can be marked verified. The verifier creates no new reports and earns no target credit. The user can revoke the delegation at any time.
+- All other v4.0 text is unchanged. No report content, validation results, workflows, permissions or approval records changed. Policy approval: user instruction to set up the verifier and commit.
+- Scheduler pin: the publishing task's pinned policy SHA must be updated to this commit before it uses §3.4.
+
 ## 2026-11-28 (IST) — v4.0 consolidated operating policy (user-approved)
 
 - Added `templates/CTI-TH-Master-Policy.md` as the consolidated v3.0/v3.1 successor. Retained the previous policy at `templates/Master-Scheduled-Task-Instructions.md` and in Git history.

@@ -163,6 +163,22 @@ A candidate that fails the Draft Floor Gate stays in the candidate queue (state 
 3. **No quota credit.** Promotion does not count as a new report.
 4. **Improve, don't duplicate.** Keep improving drafts in place across runs. Never create a second draft for the same topic.
 
+### 3.4 Delegated verifier
+
+The user has delegated verification and promotion approval to a separate hourly **CTI-TH Verifier** scheduled task. It runs in its own session, separate from the publishing task.
+
+1. **Scope.** The verifier works on:
+   - every report in `drafts/reports/`
+   - every report in `reports/` whose status is PARTIAL, PROVISIONAL or RESEARCH DRAFT, or whose last commit was "acknowledged, not independently confirmed"
+2. **What it does.** It re-verifies these reports against their primary sources, fixes gaps and errors with sourced content, and records the results in `state/verification.json`.
+3. **Approval.** When a report passes, the verifier writes the approval to `state/approvals.json` with `approver: "CTI-TH Verifier (delegated by user)"`. That entry satisfies the user-approval precondition in §3.3.
+4. **Separation of duties.**
+   - A report whose content the verifier materially changed in a run cannot be marked verified in that same run. It is re-verified fresh in a later run.
+   - The verifier never verifies a revision it authored in the same run.
+5. **No overstated status.** The verifier never assigns a tier or maturity level above what the evidence supports.
+6. **No target credit.** The verifier creates no new reports, and its work earns no target credit.
+7. **Revocable.** The user can revoke the delegation at any time by deleting the scheduled task or by adding a CHANGELOG entry.
+
 ---
 
 ## 4. Operating pipeline
