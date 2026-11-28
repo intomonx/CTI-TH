@@ -255,14 +255,14 @@
     {
       "id": "barracuda-nov-2026",
       "path": "reports/Barracuda_CVE-2026-116606_28 NOV 2026.md",
-      "blob": "6b0970dbb6ef1a89e9c6139954357d1695288491",
-      "prior_blob": null,
+      "blob": "cccf108255a606d20626718679ca70592dc78835",
+      "prior_blob": "6b0970dbb6ef1a89e9c6139954357d1695288491",
       "queries": 0,
       "diagrams": 1,
       "rows": 0,
       "sections": 24,
-      "scenario_candidates": 2,
-      "scenario_candidate_mappings": 2,
+      "scenario_candidates": 4,
+      "scenario_candidate_mappings": 4,
       "status": "PROVISIONAL"
     },
     {

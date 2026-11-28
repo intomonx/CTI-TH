@@ -1,7 +1,7 @@
 {
   "id": "barracuda-nov-2026",
   "path": "reports/Barracuda_CVE-2026-116606_28 NOV 2026.md",
-  "report_blob": "6b0970dbb6ef1a89e9c6139954357d1695288491",
+  "report_blob": "cccf108255a606d20626718679ca70592dc78835",
   "publication": "PROVISIONAL",
   "gates": {
     "intelligence": "PARTIAL",
@@ -14,15 +14,30 @@
     {
       "id": "barracuda-nov-2026-H1",
       "maturity": "V0"
+    },
+    {
+      "id": "barracuda-nov-2026-H2",
+      "maturity": "V0"
     }
   ],
   "malicious_iocs_included": 0,
-  "scenario_count": 2,
-  "partial_coverage": 2,
-  "tests": "NOT EXECUTED",
+  "scenario_count": 4,
+  "partial_coverage": 3,
+  "tests": "NOT EXECUTED (parser/schema/synthetic/backtest); Mermaid render executed with mmdc 2026-11-28 UTC: PASS",
   "artifact_gaps": "Full IOC CSV, separate playbook, KQL, strict schema and CI pending",
   "sources": [
-    "https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection?trk=public_post_comment-text",
-    "https://www.cyber.gc.ca/en/alerts-advisories/barracuda-networks-security-advisory-av26-1112"
-  ]
+    "https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection",
+    "https://www.cyber.gc.ca/en/alerts-advisories/barracuda-networks-security-advisory-av26-1112",
+    "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0042.md",
+    "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0041.md",
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-116606",
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-111560",
+    "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "https://api.first.org/data/v1/epss?cve=CVE-2026-116606,CVE-2026-111560",
+    "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-162/",
+    "https://www.securityweek.com/recently-patched-barracuda-vulnerabilities-exploited-in-attacks/"
+  ],
+  "revision": 2,
+  "documented_gaps": 1,
+  "verifier_note": "rev 2 authored by CTI-TH Verifier; requires fresh verification in a later run (policy §3.4)"
 }

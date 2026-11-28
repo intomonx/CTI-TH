@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-28 (IST) — Verifier: Barracuda rev 2 corrections (not verified; re-verify pending)
+
+- CTI-TH Verifier (delegated, policy §3.4) assessed `barracuda-nov-2026` rev 1 against primary sources: Intelligence gate FAIL. Rev 1 described CVE-2026-111560 versions as affected only below ADC 6.4.0, WAF 11.0.1, WSG 16.1.100.100, BMA 5.5.4.0 and WCC 2.2.1; CNA disclosure MNDT-2026-0041 lists those versions as affected (inclusive).
+- Rev 2 adds CNA original research (MNDT-2026-0041/0042), NVD, CISA KEV feed (added 2026-11-10, due 2026-11-13, forensic triage flagged), FIRST EPSS (2026-11-27), CSA AL-2026-162 and dated chronology; reconciles CNA CVSS 4.0 (9.3/8.6) with NVD CVSS 3.1 (9.8/7.2); records unresolved NVD/CNA version conflicts; adds scenarios S3–S4 and native hunt H2 (V0). No IOCs added (none published). Tier unchanged: PROVISIONAL.
+- Synced review manifest, report inventory blob and candidate state; added `state/verification.json`. Material change, so not marked verified this run. No promotion, no approval recorded.
+
 ## 2026-11-28 (IST) — v4.0 §3.4 delegated verifier (user-approved)
 
 - Added §3.4 "Delegated verifier" to `templates/CTI-TH-Master-Policy.md`. The user delegated verification and draft-promotion approval to a separate hourly CTI-TH Verifier scheduled task. Its approvals are recorded in `state/approvals.json` as `CTI-TH Verifier (delegated by user)`, and its results in `state/verification.json`.

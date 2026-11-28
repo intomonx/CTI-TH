@@ -1,0 +1,590 @@
+{
+  "version": "1.0",
+  "policy": "templates/CTI-TH-Master-Policy.md v4.0",
+  "updated_utc": "2026-11-28T01:59:00Z",
+  "notes": "Maintained by CTI-TH Verifier (delegated by user). Gates for unassessed reports are NOT ASSESSED, not FAIL.",
+  "entries": [
+    {
+      "report_id": "azure-apim-classic-mzk9-gh0",
+      "path": "reports/Azure_APIM_Classic_MZK9-GH0_25 NOV 2026.md",
+      "status_at_queue": "PARTIAL",
+      "revision_hash_verified": null,
+      "current_blob": "56992fa1dc5b47056d8e2c1dbd1fa052bcb37568",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "cisco-expressway-cve-2026-76466",
+      "path": "reports/Cisco_Expressway_CVE-2026-76466_28 NOV 2026.md",
+      "status_at_queue": "PARTIAL",
+      "revision_hash_verified": null,
+      "current_blob": "5c5abbe8e0beb56a052fe45adcb5eec2ed20eb04",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "danfoss-ak-sm-800a-cve-2023-25915",
+      "path": "reports/Danfoss_AK-SM_800A_CVE-2023-25915_28 NOV 2026.md",
+      "status_at_queue": "PARTIAL",
+      "revision_hash_verified": null,
+      "current_blob": "15c1c872d7c216d173d597d49920ec8310bb70a1",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "drupal-core-cve-2026-136716",
+      "path": "reports/Drupal_Core_CVE-2026-136716_28 NOV 2026.md",
+      "status_at_queue": "PARTIAL",
+      "revision_hash_verified": null,
+      "current_blob": "ec1f5e3075265d26acb0f7f69b612d20a9587217",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "idunno-anticsrf-cve-2026-131914",
+      "path": "reports/Idunno_AntiCsrf_CVE-2026-131914_28 NOV 2026.md",
+      "status_at_queue": "PARTIAL",
+      "revision_hash_verified": null,
+      "current_blob": "8f4ad16809ee10e847488f24b71ec983becdffc6",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "juniper-session-smart-cve-2026-103406",
+      "path": "reports/Juniper_Session_Smart_CVE-2026-103406_28 NOV 2026.md",
+      "status_at_queue": "PARTIAL",
+      "revision_hash_verified": null,
+      "current_blob": "15fb16b5c8afa276a07c926b433ee5492cd81947",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "monai-label-cve-2026-133968",
+      "path": "reports/MONAI_Label_CVE-2026-133968_28 NOV 2026.md",
+      "status_at_queue": "PARTIAL",
+      "revision_hash_verified": null,
+      "current_blob": "e87882e626b68b5d264e460396bd354730f0a64c",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "mitel-micollab-cve-2026-133323",
+      "path": "reports/Mitel_MiCollab_CVE-2026-133323_27 NOV 2026.md",
+      "status_at_queue": "PARTIAL",
+      "revision_hash_verified": null,
+      "current_blob": "4815cc0270ff3b2f71e6f936fd870cc6abfd9bb8",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "n-able-mailassure-cve-2026-134624",
+      "path": "reports/N-able_MailAssure_CVE-2026-134624_28 NOV 2026.md",
+      "status_at_queue": "PARTIAL",
+      "revision_hash_verified": null,
+      "current_blob": "71b2e4ef487cd2482b91d4780fafe4575a119140",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "optimizely-web-experimentation-cve-2026-132224",
+      "path": "reports/Optimizely_Web_Experimentation_CVE-2026-132224_28 NOV 2026.md",
+      "status_at_queue": "PARTIAL",
+      "revision_hash_verified": null,
+      "current_blob": "e23e1195d699777d1537bd696c53dd7e3e3dcc8a",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "polinrider-supply-chain",
+      "path": "reports/PolinRider_Supply-Chain_27 NOV 2026.md",
+      "status_at_queue": "PARTIAL",
+      "revision_hash_verified": null,
+      "current_blob": "4aea355615b1a6fcf60366e6f5ebb98bb3d75dba",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "sap-netweaver-cve-2025-42884",
+      "path": "reports/SAP_NetWeaver_Enterprise_Portal_CVE-2025-42884_28 NOV 2026.md",
+      "status_at_queue": "PARTIAL",
+      "revision_hash_verified": null,
+      "current_blob": "b4faf8c8a4766115cb8188626282a675978a5363",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "vmware-vcenter-cve-2026-123890",
+      "path": "reports/VMware_vCenter_CVE-2026-123890_28 NOV 2026.md",
+      "status_at_queue": "PARTIAL",
+      "revision_hash_verified": null,
+      "current_blob": "74b78776c2707cadc418dfb666c9b1cef467e09e",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "xen-orchestra-cve-2026-133469",
+      "path": "reports/Xen_Orchestra_CVE-2026-133469_28 NOV 2026.md",
+      "status_at_queue": "PARTIAL",
+      "revision_hash_verified": null,
+      "current_blob": "2b09bd1e18cee6889d440311118ffc802c707ec1",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "geoserver-nov-2026",
+      "path": "reports/GeoServer_CVE-2026-129243_28 NOV 2026.md",
+      "status_at_queue": "PROVISIONAL",
+      "revision_hash_verified": null,
+      "current_blob": "2da446de849eac500fd73ea5c330ac2bca837eef",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [
+        "Canonical record not v3 schema (tools/check_repository.py error); provisional tier stored in reports/ not drafts/reports/ (§3.1)"
+      ],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "php2shell",
+      "path": "reports/PHP2Shell_CVE-2026-109618_28 NOV 2026.md",
+      "status_at_queue": "PROVISIONAL",
+      "revision_hash_verified": null,
+      "current_blob": "ac40a1a0a524e211aa7cedf43b5c34e3a30c53cc",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [
+        "Canonical record not v3 schema (tools/check_repository.py error); provisional tier stored in reports/ not drafts/reports/ (§3.1)"
+      ],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "barracuda-nov-2026",
+      "path": "reports/Barracuda_CVE-2026-116606_28 NOV 2026.md",
+      "status_at_queue": "PROVISIONAL",
+      "revision_hash_verified": "6b0970dbb6ef1a89e9c6139954357d1695288491 (rev 1, assessed 2026-11-28T01:45Z)",
+      "current_blob": "cccf108255a606d20626718679ca70592dc78835 (rev 2, verifier-authored)",
+      "last_verified_utc": "2026-11-28T01:55:00Z",
+      "gates": {
+        "intelligence": "FAIL (rev 1: CVE-2026-111560 version boundaries stated as exclusive, CNA says inclusive; no CVSS/CWE/EPSS/KEV due date; CNA research not cited)",
+        "detection": "PARTIAL (one generic V0 native hunt)",
+        "validation": "NOT EXECUTED",
+        "documentation": "PARTIAL (no companion IOC/playbook; non-v3 record)",
+        "operational": "PARTIAL",
+        "draft_floor": "PARTIAL (items 2,3,5,6,10 met; item 4 accuracy defect corrected in rev 2; item 9 location deviation)"
+      },
+      "open_gaps": [
+        "Vendor fixed build numbers per product",
+        "NVD vs CNA WAF/WSG/ESG(111560) boundary conflict",
+        "No published atomic IOCs",
+        "Appliance log schema unverified",
+        "Companion artifacts absent"
+      ],
+      "fixes_applied": [
+        {
+          "rev": 2,
+          "summary": "Corrected affected-version boundaries; added CNA MNDT-2026-0041/0042, NVD, KEV feed, EPSS, CSA, SecurityWeek sources; CVSS/CWE reconciliation; chronology; scenarios S3-S4; hunt H2; refined H1",
+          "commit": "PENDING"
+        }
+      ],
+      "blockers": [
+        "Canonical record not v3 schema (tools/check_repository.py error); provisional tier stored in reports/ not drafts/reports/ (§3.1)"
+      ],
+      "attempts": 1,
+      "next_action": "RE-VERIFY rev 2 in a later run (same-run rule)"
+    },
+    {
+      "report_id": "openssh-cve-2026-123158",
+      "path": "reports/OpenSSH_CVE-2026-123158_28 NOV 2026.md",
+      "status_at_queue": "PROVISIONAL",
+      "revision_hash_verified": null,
+      "current_blob": "ca72d1b0b5a9143aa33a52b1321e0570e61e959f",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [
+        "Canonical record not v3 schema (tools/check_repository.py error); provisional tier stored in reports/ not drafts/reports/ (§3.1)"
+      ],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "checkpoint-cve-2026-123039",
+      "path": "reports/Check_Point_Gaia_CVE-2026-123039_28 NOV 2026.md",
+      "status_at_queue": "PROVISIONAL",
+      "revision_hash_verified": null,
+      "current_blob": "2d60be399a9dfd52278f05cf69a1187b859aad56",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [
+        "Canonical record not v3 schema (tools/check_repository.py error); provisional tier stored in reports/ not drafts/reports/ (§3.1)"
+      ],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "synology-cve-2024-10441",
+      "path": "reports/Synology_CVE-2024-10441_28 NOV 2026.md",
+      "status_at_queue": "PROVISIONAL",
+      "revision_hash_verified": null,
+      "current_blob": "ac0db262e63b653cad658df80947fe09a07b275b",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [
+        "Canonical record not v3 schema (tools/check_repository.py error); provisional tier stored in reports/ not drafts/reports/ (§3.1)"
+      ],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "apache-roller-cve-2026-129448",
+      "path": "reports/Apache_Roller_CVE-2026-129448_28 NOV 2026.md",
+      "status_at_queue": "PROVISIONAL",
+      "revision_hash_verified": null,
+      "current_blob": "9ffdabbc69a4f5d33c1abf5e921b678549c300d2",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [
+        "Canonical record not v3 schema (tools/check_repository.py error); provisional tier stored in reports/ not drafts/reports/ (§3.1)"
+      ],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "litellm-cve-2026-40217",
+      "path": "reports/LiteLLM_CVE-2026-40217_28 NOV 2026.md",
+      "status_at_queue": "PROVISIONAL",
+      "revision_hash_verified": null,
+      "current_blob": "dfaa63189b5eab13b27260a7dc1dc9d8f5879d97",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [
+        "Canonical record not v3 schema (tools/check_repository.py error); provisional tier stored in reports/ not drafts/reports/ (§3.1)"
+      ],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "gpustack-cve-2026-102895",
+      "path": "reports/GPUStack_CVE-2026-102895_28 NOV 2026.md",
+      "status_at_queue": "PROVISIONAL",
+      "revision_hash_verified": null,
+      "current_blob": "68553a4076fe682823c69cfa0fcf239e271576bb",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [
+        "Canonical record not v3 schema (tools/check_repository.py error); provisional tier stored in reports/ not drafts/reports/ (§3.1)"
+      ],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    },
+    {
+      "report_id": "outlook-cve-2026-124194",
+      "path": "reports/Microsoft_Outlook_CVE-2026-124194_28 NOV 2026.md",
+      "status_at_queue": "PROVISIONAL",
+      "revision_hash_verified": null,
+      "current_blob": "995eb274c3d18c0735ba178a94aa9b72fc387984",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "NOT ASSESSED",
+        "detection": "NOT ASSESSED",
+        "validation": "NOT ASSESSED",
+        "documentation": "NOT ASSESSED",
+        "operational": "NOT ASSESSED",
+        "draft_floor": "NOT ASSESSED"
+      },
+      "open_gaps": [
+        "Not yet independently verified by CTI-TH Verifier"
+      ],
+      "fixes_applied": [],
+      "blockers": [
+        "Canonical record not v3 schema (tools/check_repository.py error); provisional tier stored in reports/ not drafts/reports/ (§3.1)"
+      ],
+      "attempts": 0,
+      "next_action": "VERIFY (queued; capacity)"
+    }
+  ]
+}

@@ -71,16 +71,24 @@
       "priority": "P1",
       "rank": 3,
       "source_urls": [
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-116606,CVE-2026-111560",
         "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4325e4d",
+        "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0041.md",
+        "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0042.md",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-111560",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-116606",
         "https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection",
-        "https://www.cyber.gc.ca/en/alerts-advisories/barracuda-networks-security-advisory-av26-1112"
+        "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+        "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-162/",
+        "https://www.cyber.gc.ca/en/alerts-advisories/barracuda-networks-security-advisory-av26-1112",
+        "https://www.securityweek.com/recently-patched-barracuda-vulnerabilities-exploited-in-attacks/"
       ],
       "source_date": "2026-11-10",
       "evidence_hashes": [],
       "state": "PUBLISHED",
       "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "External verification, IOC reconciliation, schema, fixtures, CI and companion exports pending",
-      "next_action": "Independently verify and expand native/Microsoft detections",
+      "missing_evidence": "Vendor fixed builds per product; NVD vs CNA WAF/WSG boundary conflict; no published atomic IOCs; log schema; companion artifacts",
+      "next_action": "RE-VERIFY rev 2 (verifier-authored) in a later run",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
       "publication_reference": "reports/Barracuda_CVE-2026-116606_28 NOV 2026.md"
