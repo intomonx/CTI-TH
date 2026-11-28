@@ -1,5 +1,600 @@
 {
   "schema_version": "3.0",
-  "candidates": [],
-  "note": "Initial empty queue; populate from independently checked evidence. No candidate claimed ready."
+  "census_head": "416b4a5323216d19f2aacc14e86e14b7bea682c4",
+  "last_checked": "2026-11-28",
+  "note": "Manual run discovery checkpoint; ranks are analyst triage, not confirmed exposure or publication eligibility. Source dates are advisory/KEV/update dates, not first-seen timestamps. Direct CISA catalog returned HTTP 403; 18 Nov bulletin retrieval failed; secondary sources are leads only. All 17 report bodies checked for initial candidate CVEs/advisories except newly discovered alias 2026-82384 and 2026-120705, which require follow-up. Full semantic dedup, source/IOC reconciliation, report construction, all release gates and validation remain pending.",
+  "candidates": [
+    {
+      "id": "geoserver-nov-2026",
+      "product": "GeoServer",
+      "cves": [
+        "CVE-2026-129243",
+        "CVE-2026-120705"
+      ],
+      "aliases": [],
+      "priority": "P1",
+      "rank": 1,
+      "source_urls": [
+        "https://geoserver.org/vulnerability/2026/11/23/cve-update.html",
+        "https://www.cyber.gc.ca/en/alerts-advisories/geoserver-security-advisory-av26-1207",
+        "https://www.govcert.gov.hk/en/alerts_detail.php?id=2220"
+      ],
+      "source_date": "2026-11-27",
+      "evidence_hashes": [],
+      "state": "RESEARCHING",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Group the November advisory and related exploitation evidence; reconcile all applicable CVEs and source-reported attempts; obtain original researcher observations and IOC category audit.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "php2shell",
+      "product": "PHP runtime",
+      "cves": [
+        "CVE-2026-109618",
+        "CVE-2026-109619"
+      ],
+      "aliases": [
+        "PHP2Shell"
+      ],
+      "priority": "P1",
+      "rank": 2,
+      "source_urls": [
+        "https://www.php.net/archive/2026.php",
+        "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/",
+        "https://unit42.paloaltonetworks.com/cve-2026-109618-cve-2026-109619/",
+        "https://www.zscaler.com/de/blogs/security-research/cve-2026-109618-and-cve-2026-109619-php-vulnerable-unauthenticated-rce"
+      ],
+      "source_date": "2026-11-19",
+      "evidence_hashes": [],
+      "state": "RESEARCHING",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Reconcile original IOC tables and linked datasets, observation windows, attempts versus compromise, and runtime versions.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "barracuda-nov-2026",
+      "product": "Barracuda ESG and related products",
+      "cves": [
+        "CVE-2026-116606",
+        "CVE-2026-111560"
+      ],
+      "aliases": [],
+      "priority": "P1",
+      "rank": 3,
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4325e4d",
+        "https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection",
+        "https://www.cyber.gc.ca/en/alerts-advisories/barracuda-networks-security-advisory-av26-1112"
+      ],
+      "source_date": "2026-11-10",
+      "evidence_hashes": [],
+      "state": "RESEARCHING",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Keep advisory chain together; reconcile product-specific fix versions, original forensic evidence and native collection.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "openssh-cve-2026-123158",
+      "product": "OpenSSH",
+      "cves": [
+        "CVE-2026-123158"
+      ],
+      "aliases": [],
+      "priority": "P1",
+      "rank": 4,
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4323900",
+        "https://access.redhat.com/security/cve/cve-2026-123158",
+        "https://explore.alas.aws.amazon.com/CVE-2026-123158.html"
+      ],
+      "source_date": "2026-11-09",
+      "evidence_hashes": [],
+      "state": "RESEARCHING",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Confirm affected libc/PAM/build combinations and original Alpine advisory; separate exposed from unaffected systems.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "checkpoint-cve-2026-123039",
+      "product": "Check Point",
+      "cves": [
+        "CVE-2026-123039"
+      ],
+      "aliases": [],
+      "priority": "P1",
+      "rank": 5,
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/432b09e",
+        "https://www.cyber.gc.ca/en/alerts-advisories/check-point-security-advisory-av26-1154",
+        "https://community.checkpoint.com/t5/General-Topics/ACTION-REQUIRED-Security-Advisory-Three-Vulnerabilities-Fixed-in/td-p/284887"
+      ],
+      "source_date": "2026-11-13",
+      "evidence_hashes": [],
+      "state": "RESEARCHING",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Confirm vendor hotfix and relation to PHP2Shell; cross-reference, not duplicate the runtime report.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "synology-cve-2024-10441",
+      "product": "Synology DSM/BeeStation",
+      "cves": [
+        "CVE-2024-10441"
+      ],
+      "aliases": [],
+      "priority": "P1",
+      "rank": 6,
+      "source_urls": [
+        "https://strikecyber.com/radar/month/2026-11/",
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4334cb5",
+        "https://www.synology.com/en-global/security/advisory/Synology_SA_24_20"
+      ],
+      "source_date": "2026-11-18",
+      "evidence_hashes": [],
+      "state": "DISCOVERED",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "CISA bulletin retrieval failed; corroborate KEV/ransomware classification independently and reconcile appliance versions.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "apache-roller-cve-2026-129448",
+      "product": "Apache Roller",
+      "cves": [
+        "CVE-2026-129448",
+        "CVE-2026-82384"
+      ],
+      "aliases": [],
+      "priority": "P1",
+      "rank": 7,
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/43398db",
+        "https://github.com/advisories/GHSA-pxp4-phq9-fx2q",
+        "https://security-tracker.debian.org/tracker/CVE-2026-129448"
+      ],
+      "source_date": "2026-11-20",
+      "evidence_hashes": [],
+      "state": "RESEARCHING",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Reconcile alias with earlier CVE and upstream versions; do not split aliases; complete IOC research.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "litellm-cve-2026-40217",
+      "product": "LiteLLM",
+      "cves": [
+        "CVE-2026-40217"
+      ],
+      "aliases": [],
+      "priority": "P1",
+      "rank": 8,
+      "source_urls": [
+        "https://strikecyber.com/radar/month/2026-11/",
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4334cb5",
+        "https://access.redhat.com/security/cve/cve-2026-40217"
+      ],
+      "source_date": "2026-11-18",
+      "evidence_hashes": [],
+      "state": "DISCOVERED",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Verify exact advisory, privilege prerequisite, affected versions and KEV via alternate primary source.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "gpustack-cve-2026-102895",
+      "product": "GPUStack",
+      "cves": [
+        "CVE-2026-102895"
+      ],
+      "aliases": [],
+      "priority": "P1",
+      "rank": 9,
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4323900",
+        "https://github.com/advisories/GHSA-gj9m-f8ph-pmhr"
+      ],
+      "source_date": "2026-11-09",
+      "evidence_hashes": [],
+      "state": "DISCOVERED",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Validate upstream versions, proxy architecture, identity and workload impact, IOC reconciliation.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "outlook-cve-2026-124194",
+      "product": "Microsoft Outlook",
+      "cves": [
+        "CVE-2026-124194"
+      ],
+      "aliases": [],
+      "priority": "P1",
+      "rank": 10,
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4325e4d",
+        "https://nvd.nist.gov/vuln/detail/cve-2026-124194",
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124194"
+      ],
+      "source_date": "2026-11-10",
+      "evidence_hashes": [],
+      "state": "DISCOVERED",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Read MSRC directly; verify spoofing impact rather than assuming RCE; establish investigation telemetry.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "ibm-aspera-cve-2026-123218",
+      "product": "IBM Aspera Faspex",
+      "cves": [
+        "CVE-2026-123218"
+      ],
+      "aliases": [],
+      "priority": "P2",
+      "rank": 11,
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4323900",
+        "https://www.ibm.com/support/pages/node/7295921"
+      ],
+      "source_date": "2026-11-09",
+      "evidence_hashes": [],
+      "state": "DISCOVERED",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Review vendor affected versions, authorization audit and transfer access evidence.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "freeswitch-cve-2026-116779",
+      "product": "SignalWire FreeSwitch",
+      "cves": [
+        "CVE-2026-116779"
+      ],
+      "aliases": [],
+      "priority": "P2",
+      "rank": 12,
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4323900"
+      ],
+      "source_date": "2026-11-09",
+      "evidence_hashes": [],
+      "state": "DISCOVERED",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Find original vendor advisory and fix, product-native telephony logs and IOC research.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "cisco-broadworks-cve-2026-20320",
+      "product": "Cisco BroadWorks",
+      "cves": [
+        "CVE-2026-20320"
+      ],
+      "aliases": [],
+      "priority": "P2",
+      "rank": 13,
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4325e4d",
+        "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-bworks-xxe-uwUd7CEt.html"
+      ],
+      "source_date": "2026-11-10",
+      "evidence_hashes": [],
+      "state": "DISCOVERED",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Verify affected components and supported remediation; distinguish from existing Expressway report.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "sonicwall-cve-2026-19868",
+      "product": "SonicWall SSLVPN",
+      "cves": [
+        "CVE-2026-19868"
+      ],
+      "aliases": [],
+      "priority": "P2",
+      "rank": 14,
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/431f873",
+        "https://strikecyber.com/radar/month/2026-11/"
+      ],
+      "source_date": "2026-11-06",
+      "evidence_hashes": [],
+      "state": "DISCOVERED",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Find vendor advisory and clarify authentication configuration versus software fix.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "redcap-cve-2026-90817",
+      "product": "REDCap",
+      "cves": [
+        "CVE-2026-90817"
+      ],
+      "aliases": [],
+      "priority": "P2",
+      "rank": 15,
+      "source_urls": [
+        "https://strikecyber.com/radar/month/2026-11/",
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4334cb5"
+      ],
+      "source_date": "2026-11-18",
+      "evidence_hashes": [],
+      "state": "DISCOVERED",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Find authoritative vendor/CNA evidence and verify KEV via alternate primary source; no private patient data.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "apache-axis-cve-2026-90436",
+      "product": "Apache Axis",
+      "cves": [
+        "CVE-2026-90436"
+      ],
+      "aliases": [],
+      "priority": "P2",
+      "rank": 16,
+      "source_urls": [
+        "https://strikecyber.com/radar/month/2026-11/",
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4334cb5"
+      ],
+      "source_date": "2026-11-18",
+      "evidence_hashes": [],
+      "state": "DISCOVERED",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Find authoritative advisory and affected supported versions; verify KEV through alternate source.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "puppet-cve-2026-115731",
+      "product": "Puppet Enterprise/OpenVox",
+      "cves": [
+        "CVE-2026-115731"
+      ],
+      "aliases": [],
+      "priority": "P2",
+      "rank": 17,
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4332383",
+        "https://access.redhat.com/security/cve/cve-2026-115731",
+        "https://portal.perforce.com/s/feed/0D5Qi00001kB3W7KAK"
+      ],
+      "source_date": "2026-11-17",
+      "evidence_hashes": [],
+      "state": "DISCOVERED",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Verify primary bulletin and upstream scope, management-plane trust and downstream node investigations.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "chromium-cve-2026-125350",
+      "product": "Chromium",
+      "cves": [
+        "CVE-2026-125350"
+      ],
+      "aliases": [],
+      "priority": "P2",
+      "rank": 18,
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4325e4d"
+      ],
+      "source_date": "2026-11-10",
+      "evidence_hashes": [],
+      "state": "DISCOVERED",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Find original Chrome release notice; map downstream browsers and evidence limitations.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "openwave-cve-2026-111793",
+      "product": "Openwave Webtop Media Transcoder",
+      "cves": [
+        "CVE-2026-111793"
+      ],
+      "aliases": [],
+      "priority": "P2",
+      "rank": 19,
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4325e4d",
+        "https://strikecyber.com/radar/month/2026-11/"
+      ],
+      "source_date": "2026-11-10",
+      "evidence_hashes": [],
+      "state": "DISCOVERED",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Verify original bulletin row and vendor mitigation, media processing scope and native audit.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "unrealircd-cve-2026-114713",
+      "product": "UnrealIRCd",
+      "cves": [
+        "CVE-2026-114713"
+      ],
+      "aliases": [],
+      "priority": "P2",
+      "rank": 20,
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/432b09e"
+      ],
+      "source_date": "2026-11-13",
+      "evidence_hashes": [],
+      "state": "DISCOVERED",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Find vendor release, affected versions, native logging and incident evidence.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "wordpress-cve-2026-119977",
+      "product": "WordPress Core",
+      "cves": [
+        "CVE-2026-119977"
+      ],
+      "aliases": [],
+      "priority": "P2",
+      "rank": 21,
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4318a48",
+        "https://strikecyber.com/radar/month/2026-11/"
+      ],
+      "source_date": "2026-11-03",
+      "evidence_hashes": [],
+      "state": "DISCOVERED",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Verify core advisory and exploitation evidence; distinguish existing WP Rocket report.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "mitel-openscape-misa-2026-0013",
+      "product": "Mitel OpenScape 4000/Manager",
+      "cves": [],
+      "aliases": [
+        "MISA-2026-0013",
+        "MTLVULN-1785",
+        "MTLVULN-1786",
+        "MTLVULN-1793"
+      ],
+      "priority": "P2",
+      "rank": 22,
+      "source_urls": [
+        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0013",
+        "https://www.rescana.com/post/mitel-openscape-4000-cve-2026-137724-and-cve-2026-137721-unauthenticated-access-and-command-injection-upgrade-now"
+      ],
+      "source_date": "2026-11-18",
+      "evidence_hashes": [],
+      "state": "RESEARCHING",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Vendor lists internal IDs; secondary CVE claims unverified. Reconcile assignment, supported hotfixes and native evidence; no assumed exploitation.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "mitel-mivoice-misa-2026-0011",
+      "product": "Mitel MiVoice MX-ONE",
+      "cves": [],
+      "aliases": [
+        "MISA-2026-0011"
+      ],
+      "priority": "P2",
+      "rank": 23,
+      "source_urls": [
+        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0011"
+      ],
+      "source_date": "2026-11-11",
+      "evidence_hashes": [],
+      "state": "DISCOVERED",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Verify CVE assignment and support KB, voice service continuity, native audit; no assumed exploitation.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "java-cve-2026-114938",
+      "product": "Oracle Java/OpenJDK",
+      "cves": [
+        "CVE-2026-114938"
+      ],
+      "aliases": [
+        "Java4Shell"
+      ],
+      "priority": "P2",
+      "rank": 24,
+      "source_urls": [
+        "https://www.oracle.com/security-alerts/cspunov2026.html",
+        "https://linux.oracle.com/cve/CVE-2026-114938.html"
+      ],
+      "source_date": "2026-11-17",
+      "evidence_hashes": [],
+      "state": "RESEARCHING",
+      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Reconcile deployment-specific exposure with research claims; vendor scope and severity take precedence unless corroborated.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": null
+    },
+    {
+      "id": "drupal-core-cve-2026-136716",
+      "product": "Drupal Core (existing report)",
+      "cves": [
+        "CVE-2026-132165"
+      ],
+      "aliases": [],
+      "priority": "P2",
+      "rank": 25,
+      "source_urls": [
+        "https://strikecyber.com/radar/month/2026-11/"
+      ],
+      "source_date": "2026-11-24",
+      "evidence_hashes": [],
+      "state": "UPDATE",
+      "dedup_outcome": "Existing registry/body match; update only",
+      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
+      "next_action": "Existing report registry and body match; review material new evidence only; no new quota entry.",
+      "last_checked": "2026-11-28",
+      "retry_status": "PENDING",
+      "publication_reference": "reports/Drupal_Core_CVE-2026-136716_28 NOV 2026.md"
+    }
+  ]
 }
