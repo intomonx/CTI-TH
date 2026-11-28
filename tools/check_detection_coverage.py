@@ -53,8 +53,14 @@ def test_evidence(root, ref, rid, report_blob, hunt_id, check):
     except (ValueError, OSError, TypeError, AttributeError):
         return False
 
-def audit(root):
+def audit(root, report_ids=None):
     inv = load(root, "validation/report-inventory.json")["report_inventory"]
+    if report_ids is not None:
+        report_ids = set(report_ids)
+        unknown = report_ids - {r["id"] for r in inv}
+        if unknown:
+            return ["unknown report ID: " + rid for rid in sorted(unknown)], [], []
+        inv = [r for r in inv if r["id"] in report_ids]
     baseline = load(root, "validation/detection-remediation-baseline.json")["entries"]
     old = {r["id"]: r for r in baseline}
     ver = {x["report_id"]: x for x in load(root, "state/verification.json")["entries"]}
@@ -173,9 +179,13 @@ def audit(root):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--require-backlog-clear", action="store_true")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--require-backlog-clear", action="store_true")
+    scope.add_argument("--report-id", action="append", help="Strictly assess only the specified registered report(s); does not certify the repository backlog")
     args = parser.parse_args()
-    errors, backlog, pending_review = audit(ROOT)
+    errors, backlog, pending_review = audit(ROOT, args.report_id)
+    if args.report_id:
+        print("SCOPED STRICT CHECK:", ", ".join(args.report_id))
     for rid in backlog:
         print("OPEN LEGACY COVERAGE:", rid)
     for rid in pending_review:
@@ -183,7 +193,7 @@ def main():
     for error in errors:
         print("FAIL:", error)
     print(f"Coverage metadata: {len(backlog)} unchanged legacy findings; {len(pending_review)} awaiting independent review; {len(errors)} gate errors. No intelligence, parser or environment certification.")
-    return int(bool(errors or (args.require_backlog_clear and (backlog or pending_review))))
+    return int(bool(errors or ((args.require_backlog_clear or args.report_id) and (backlog or pending_review))))
 
 if __name__ == "__main__":
     raise SystemExit(main())
