@@ -1,6 +1,6 @@
 # CTI-TH publisher/verifier operational handoff
 
-This operational runbook does not modify or supersede [master policy v4.3](../templates/CTI-TH-Master-Policy.md), particularly §0.1. The policy remains pinned to blob `be07b987ee6db69929e804b56fee2021a452c9fb`. No partial work, syntax-only check, or task completion is publication approval.
+This operational runbook does not modify or supersede [master policy v4.4](../templates/CTI-TH-Master-Policy.md), particularly §0.1. The policy remains pinned to blob `c2c99893427f3208c342b7214fbacd333132562c`. No partial work, syntax-only check, or task completion is publication approval.
 
 ## Durable state
 
@@ -13,11 +13,9 @@ This operational runbook does not modify or supersede [master policy v4.3](../te
 
 AUTHORING → TEST_PENDING → REVIEW_READY → REVIEW_APPROVED → PUBLISHED (or REMEDIATED for an existing report). A failure returns to AUTHORING or TEST_PENDING with the actual blocker. REVIEW_READY requires complete source/coverage/companion artifacts and real revision-bound parser/schema/fixture evidence, not an unfinished note. Verifier may independently inspect incomplete work but must not approve it. Only publisher publishes a passing new report ID; existing legacy reports remain explicitly open until strict closure. Preserve distinct roles. Read fresh branch/head and file blob before updating; if changed, re-read/reconcile without force. Update shared state with atomic non-force commits, verify read-back. Do not mistake staggering two schedules for a mutual-exclusion guarantee.
 
-## Execution evidence
+## Execution evidence — no-cost mode
 
-GitHub Actions [structural checks](../.github/workflows/cti-structural-qa.yml) run original repository QA, including incremental coverage. Retrieve the run for the exact commit/PR and actual logs, not an older green badge. Run `python3 tools/check_detection_coverage.py --require-backlog-clear` separately; it must fail until the backlog closes. Never suppress failures or interpret a passing incremental check as complete verification. Last inspected historical Actions run 46096342972 failed on nine missing report_id fields; those fields now exist in main but fresh full CI is needed to confirm the repair.
-
-KQL syntax, semantic schema analysis, benign fixture execution, independent review and tenant validation are distinct checks. Microsoft's [Kusto.Language parser](https://learn.microsoft.com/en-us/kusto/api/netfx/kusto-language-parse-queries) can provide syntax and, with actual schema symbols, semantic diagnostics; [Kusto emulator](https://learn.microsoft.com/en-us/azure/data-explorer/kusto-emulator-overview) is an option for isolated synthetic execution, subject to engine/platform differences and license. Neither is proof of Sentinel/Defender ingestion or tenant behavior. Test only benign synthetic data in a controlled, authorized environment; record actual engine/version, fixture, expected/actual, exact report and query blob, run link, outcome. No live probing or deployment. When unavailable, record NOT EXECUTED and continue bounded research and design off main.
+GitHub Actions and the isolated Kusto emulator are disabled as prerequisites under v4.4 §0.2. Do not trigger either, ask for setup, or incur charges. Historical workflow is retained in Git history. Run `python3 tools/check_repository.py` and `python3 tools/check_detection_coverage.py --require-backlog-clear` using an authorized available no-cost local runtime; report exact exit codes. Keep strict closure open while backlog remains. Use scoped connector read-back, exact export comparison, documented schema review and source corroboration when full execution is unavailable. Separate syntax/semantic analysis, fixture execution, independent review and tenant validation. No substitute tests or unexecuted checks may be called PASS. Existing staged parser and fixture harness artifacts are retained for traceability but neither GitHub Actions nor emulator execution is requested. Continue authoring and independent evidence review off main even when required runtime evidence is missing. Full-verification release requirements remain unchanged. No report certification from static checks alone.
 
 ## Progress reporting
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-28 (IST) — v4.4 no-cost dependency removal
+
+- User permanently disabled GitHub Actions and isolated Kusto emulator prerequisites due to cost constraints. No paid provisioning or automatic CI dispatch authorized. Retired the active structural workflow; original QA scripts remain intact for available no-cost local execution.
+- Two-report target, independent verification and all release gates unchanged; missing real test evidence remains NOT EXECUTED. No approval or report publication created.
+- Previous policy blob: `be07b987ee6db69929e804b56fee2021a452c9fb`; new policy blob: `c2c99893427f3208c342b7214fbacd333132562c`. Repin both scheduled tasks.
+
 ## 2026-11-28 (IST) — v4.3 publication target amendment
 
 - User explicitly reduced the target and ceiling from ten to two fully independently verified new reports per hourly publishing run; success is 2/2, shortfall is X/2.

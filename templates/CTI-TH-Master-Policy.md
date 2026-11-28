@@ -1,6 +1,8 @@
-# CTI-TH Master Policy v4.3 — consolidated scheduled intelligence engineering and publication contract
+# CTI-TH Master Policy v4.4 — consolidated scheduled intelligence engineering and publication contract
 
 > [!IMPORTANT]
+> v4.4 (user-approved no-cost amendment): GitHub Actions and isolated Kusto emulator are permanently disabled as operational prerequisites. No paid compute, cloud resources, subscriptions, Docker/emulator setup, or CI dispatch is authorized. Use available no-cost local/inline checks only. This changes the tools, not the meaning of verification; no unexecuted check may be certified as passed. The two-report target, independent approval and evidence-based release gates remain in force.
+>
 > v4.3, approved by the user on 2026-11-28 IST, changes the verified new-publication target and ceiling from ten to two per run. This amendment does not change any v4.2 release gate, existing-report remediation requirement, independent verification requirement, or hourly schedule. The historical v4.1 statement below is retained for traceability.
 >
 > v4.1, approved by the user on 2026-11-28 IST, makes ten independently confirmed new reports the mandatory run success target. All evidence, safety, draft-floor and release requirements remain unchanged. v4.0 replaces both v3.0 and the v3.1 publication-first override. It merges them into one contract with no requirement dropped. Where the two conflicted, §23 records how the conflict was resolved and where each original clause now lives. Intended repository path: `templates/CTI-TH-Master-Policy.md`.
@@ -35,6 +37,11 @@ This user quality directive takes precedence over the draft-publication allowanc
 - A scenario counts as fully covered only when each applicable platform has a source-supported complete query, matching export, documented telemetry, tested hunt, and independently reviewed evidence; a true non-applicability determination with verified alternative evidence is allowed. An unresolved telemetry, connector, scenario, source, test or native-only gap is not complete coverage. No artificial IOCs, fake tests or generic KQL padding. Verify table ingestion separately from schema visibility (notably Defender TVM tables are not natively ingested in Sentinel).
 - Run the strict coverage gate `python3 tools/check_detection_coverage.py --require-backlog-clear` and original repository QA. Use the revision-bound per-hunt test evidence format in validation/detection-remediation.md. Do not certify closure from metadata alone. Environment validation/production readiness require separate authorized tenant testing; never perform live probing, exploitation or rule deployment.
 - For each run, report current revision independently verified count, fully KQL-covered count, missing KQL, open scenarios, actual execution tests and blocked platform/tenant sources. No false success; existing unresolved findings remain open. Preserve independent approval and all existing safety constraints.
+
+
+## 0.2 No-cost operation and permanent dependency removal (v4.4)
+
+This user-approved amendment takes precedence over tooling and CI language elsewhere. Do not enable, require, trigger, rerun, provision or ask the user to configure GitHub Actions or an isolated Kusto emulator. Do not incur charges, purchase services, provision Azure resources, or accept licenses on the user's behalf. Never re-enable these dependencies without explicit user instruction. GitHub repository reads, non-force commits, static deterministic checks and separately delegated source and design review continue. Run original QA, strict coverage, parser, schema, rendering and fixture checks only when an authorized no-cost non-Actions, non-emulator execution environment is already available. Otherwise mark the individual check NOT EXECUTED with a specific reason and keep the corresponding verification gap open. Do not stop at a missing tool: continue bounded research, canonical synchronization, static checks, source corroboration and review. This amendment removes specific infrastructure prerequisites only; it does not waive actual execution evidence for full detection validation or publication under §0.1. No report can earn full verification or the two-report publication target by substituting a static review for missing required execution evidence. Record no-cost alternatives if genuinely available, and report any remaining quality-gate shortfall without requesting paid infrastructure.
 
 ---
 
@@ -1145,7 +1152,7 @@ These are historical checkpoints, not assumptions about the current state. **Rev
 Preserve compatibility, or obtain specific authorization for any breaking change.
 
 **Stabilize first:**
-- Synchronize this v4.3 policy into `templates/CTI-TH-Master-Policy.md` non-destructively, with every requirement intact. Keep the previous policy in Git history and reference it in the CHANGELOG.
+- Synchronize this v4.4 policy into `templates/CTI-TH-Master-Policy.md` non-destructively, with every requirement intact. Keep the previous policy in Git history and reference it in the CHANGELOG.
 - Fix stale generated counts and conflicting schemas by mapping losslessly to the canonical fields, including:
   - source URLs
   - all evidence, scenario and hunt IDs
@@ -1194,7 +1201,7 @@ Require explicit regression results before moving more reports.
 
 ## 22. Policy synchronization and the short scheduled prompt
 
-1. **Authoritative copy.** Once `templates/CTI-TH-Master-Policy.md` holds v4.3 and is verified on `main`, it is authoritative. Use it, and the validated generator once one exists, rather than restating the specification each run.
+1. **Authoritative copy.** Once `templates/CTI-TH-Master-Policy.md` holds v4.4 and is verified on `main`, it is authoritative. Use it, and the validated generator once one exists, rather than restating the specification each run.
 2. **Pinning.** The scheduled prompt pins a policy commit SHA. Each run:
    - compares the head copy's version header and hash against the pinned version
    - if the head copy is missing, stale, inaccessible or different, loads the pinned version from Git history, follows it, and reports the drift; an approved CHANGELOG entry documents a change but does not by itself change the scheduler pin

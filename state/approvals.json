@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "policy_blob": "be07b987ee6db69929e804b56fee2021a452c9fb",
+  "policy_blob": "c2c99893427f3208c342b7214fbacd333132562c",
   "entries": [],
   "note": "No approval is recorded. Only a genuine delegated verifier or user may record a revision-specific approval after all required gates and real test evidence pass; publisher must not create approvals."
 }
