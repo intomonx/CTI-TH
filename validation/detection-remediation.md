@@ -1,5 +1,7 @@
 # Detection completeness remediation — 28 November 2026
 
+> v4.5 §0.3 separates Intelligence Reviewed publication from full detection closure. This document's strict detection-validation requirements remain mandatory for Detection Validated and closure; missing runtime evidence alone does not block independently approved Intelligence Reviewed release. See the master policy and runbook. All older conflicting publication thresholds are superseded.
+
 Baseline: 7f90c8bb5552d32d14812182ecb91adbaf779615. 111 registered reports, 93 without KQL. All baseline revisions remain OPEN for full scenario and evidence review; no new intelligence certification is implied.
 
 ## Required assessment format

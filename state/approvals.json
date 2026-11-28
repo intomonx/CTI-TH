@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "policy_blob": "c2c99893427f3208c342b7214fbacd333132562c",
+  "policy_blob": "f839ed39fbeb9dc3d6c425bda3d6efdd06650dc4",
   "entries": [],
-  "note": "No approval is recorded. Only a genuine delegated verifier or user may record a revision-specific approval after all required gates and real test evidence pass; publisher must not create approvals."
+  "note": "Only genuine delegated verifier or user may record revision-specific tier approval under v4.5 §0.3. Add tier, approved_revision_hash, reviewed_commit_sha, approver, approver_note, approved_at_utc, evidence_paths. No author self-approval; higher-tier execution evidence remains mandatory."
 }

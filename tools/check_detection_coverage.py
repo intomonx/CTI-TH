@@ -64,6 +64,7 @@ def audit(root, report_ids=None):
     baseline = load(root, "validation/detection-remediation-baseline.json")["entries"]
     old = {r["id"]: r for r in baseline}
     ver = {x["report_id"]: x for x in load(root, "state/verification.json")["entries"]}
+    approvals = load(root, "state/approvals.json")["entries"]
     errors, backlog, pending_review = [], [], []
     for r in inv:
         rid = r["id"]
@@ -171,8 +172,26 @@ def audit(root, report_ids=None):
                       and all(passed(k) for k in required) and fully_covered and test_pass)
             if not closed:
                 pending_review.append(rid)
-                if rid not in old:
-                    errors.append(f"{rid}: new report is not fully independently verified and detection-tested; stage outside main")
+                # v4.5: publication at Intelligence Reviewed is distinct from strict detection closure.
+                def evidence_exists(ref):
+                    if not isinstance(ref, str) or not ref.strip():
+                        return False
+                    p = root / ref
+                    return p.resolve().is_relative_to(root.resolve()) and p.is_file()
+                reviewed_release = (verified == r["blob"] and bool(v.get("last_verified_utc"))
+                    and all(passed(k) for k in required)
+                    and v.get("review_tier") in ("INTELLIGENCE REVIEWED", "DETECTION VALIDATED", "ENVIRONMENT VALIDATED", "PRODUCTION READY")
+                    and any(a.get("report_id") == rid
+                        and a.get("approved_revision_hash") == r["blob"]
+                        and a.get("tier") in ("INTELLIGENCE REVIEWED", "DETECTION VALIDATED", "ENVIRONMENT VALIDATED", "PRODUCTION READY")
+                        and all(isinstance(a.get(k), str) and a[k].strip()
+                                for k in ("approver", "approver_note", "approved_at_utc", "reviewed_commit_sha"))
+                        and isinstance(a.get("evidence_paths"), list)
+                        and bool(a["evidence_paths"])
+                        and all(evidence_exists(ref) for ref in a["evidence_paths"])
+                        for a in approvals))
+                if rid not in old and not reviewed_release:
+                    errors.append(f"{rid}: new report lacks independent tier-specific release approval; stage outside main")
         except (ValueError, KeyError, TypeError, AttributeError, OSError) as exc:
             errors.append(f"{rid}: {exc}")
     return errors, backlog, pending_review

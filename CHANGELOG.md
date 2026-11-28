@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-28 (IST) — v4.5 tier-specific release
+
+- Separate Intelligence Reviewed publication from Detection Validated and environment/production tiers. Independent current-revision approval, source integrity, all content requirements and honest test evidence remain mandatory. No automatic promotion or approval created.
+- Preserve strict full detection closure, no-cost restrictions and two-new-report target. Incremental checker recognizes tier-specific approval without certifying runtime tests. Prior policy blob `c2c99893427f3208c342b7214fbacd333132562c`; new policy blob `f839ed39fbeb9dc3d6c425bda3d6efdd06650dc4`. Repin scheduled tasks without changing paused state.
+
 ## 2026-11-28 (IST) — v4.4 no-cost dependency removal
 
 - User permanently disabled GitHub Actions and isolated Kusto emulator prerequisites due to cost constraints. No paid provisioning or automatic CI dispatch authorized. Retired the active structural workflow; original QA scripts remain intact for available no-cost local execution.
