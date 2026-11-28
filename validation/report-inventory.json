@@ -349,7 +349,7 @@
     {
       "id": "outlook-cve-2026-124194",
       "path": "reports/Microsoft_Outlook_CVE-2026-124194_28 NOV 2026.md",
-      "blob": "02d78242774d1a2b56ad8aa7b69875dfb5705632",
+      "blob": "7d9b930caa6456dbaafb00f46d2e184bf16134e7",
       "prior_blob": "995eb274c3d18c0735ba178a94aa9b72fc387984",
       "queries": 5,
       "diagrams": 1,
