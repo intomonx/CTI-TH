@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "policy_blob": "96595adf46a14d7e98386fd61d036bf478dbaf8e",
+  "policy_blob": "be07b987ee6db69929e804b56fee2021a452c9fb",
   "items": [
     {
       "report_id": "synology-cve-2024-10441",

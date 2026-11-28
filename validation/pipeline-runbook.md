@@ -1,6 +1,6 @@
 # CTI-TH publisher/verifier operational handoff
 
-This operational runbook does not modify or supersede [master policy v4.2](../templates/CTI-TH-Master-Policy.md), particularly §0.1. The policy remains pinned to blob `96595adf46a14d7e98386fd61d036bf478dbaf8e`. No partial work, syntax-only check, or task completion is publication approval.
+This operational runbook does not modify or supersede [master policy v4.3](../templates/CTI-TH-Master-Policy.md), particularly §0.1. The policy remains pinned to blob `be07b987ee6db69929e804b56fee2021a452c9fb`. No partial work, syntax-only check, or task completion is publication approval.
 
 ## Durable state
 
@@ -21,4 +21,4 @@ KQL syntax, semantic schema analysis, benign fixture execution, independent revi
 
 ## Progress reporting
 
-Distinguish invocation accepted, run completed, checkpoint staged, candidate test passed, independent approval and main publication. Count only actual independently confirmed new reports on main toward 10/10; show existing remediation separately. Do not retry an unchanged blocker without attempting a different bounded action. A report checkpoint is not a report repair. Do not promise throughput or claim 100% coverage without evidence.
+Distinguish invocation accepted, run completed, checkpoint staged, candidate test passed, independent approval and main publication. Count only actual independently confirmed new reports on main toward 2/2 (maximum two per run); show existing remediation separately. Do not retry an unchanged blocker without attempting a different bounded action. A report checkpoint is not a report repair. Do not promise throughput or claim 100% coverage without evidence.

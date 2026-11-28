@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-28 (IST) — v4.3 publication target amendment
+
+- User explicitly reduced the target and ceiling from ten to two fully independently verified new reports per hourly publishing run; success is 2/2, shortfall is X/2.
+- All v4.2 quality gates, existing-report remediation priority, independent reviewer approval, actual parser/schema/fixture evidence, safety, deduplication and hourly schedule remain unchanged. No report or approval was created by this amendment.
+- Previous policy blob: `96595adf46a14d7e98386fd61d036bf478dbaf8e`; new policy blob: `be07b987ee6db69929e804b56fee2021a452c9fb`. Both retained in Git history; scheduled tasks must be repinned to this approved revision.
+
 ## 2026-11-28 — all-report verification check (user request)
 
 - Checked all 111 reports against CISA KEV 2026.11.27, NVD, FIRST EPSS, cited-URL status and repository QA ([register](validation/All-Report-Verification-2026-11-28.md), [CSV](validation/All-Report-Verification-2026-11-28.csv)). Result: 0 reports verified; 13 blockers, 5 fact errors, 40 gaps.
