@@ -2,6 +2,14 @@
 
 ## 2026-11-28 (IST) — Defensive research drafts
 
+- [Metabase authentication and database access — CVE-2026-72898](drafts/reports/Metabase_authentication_and_database_access_CVE-2026-72898_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Progress LoadMaster ADC management — CVE-2026-8037](drafts/reports/Progress_LoadMaster_ADC_management_CVE-2026-8037_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [JetBrains TeamCity server and agent trust — CVE-2026-63077](drafts/reports/JetBrains_TeamCity_server_and_agent_trust_CVE-2026-63077_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Apache Tomcat cluster encryption — CVE-2026-34486](drafts/reports/Apache_Tomcat_cluster_encryption_CVE-2026-34486_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [IBM Langflow OSS administration — CVE-2026-9198](drafts/reports/IBM_Langflow_OSS_administration_CVE-2026-9198_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+
+## 2026-11-28 (IST) — Defensive research drafts
+
 - [Zimbra Collaboration SNMP integration — CVE-2026-73570](drafts/reports/Zimbra_Collaboration_SNMP_integration_CVE-2026-73570_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [TrueConf Server communications service — CVE-2026-72530](drafts/reports/TrueConf_Server_communications_service_CVE-2026-72530_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [MLflow webhook destination trust — CVE-2026-64849](drafts/reports/MLflow_webhook_destination_trust_CVE-2026-64849_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.

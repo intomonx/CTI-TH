@@ -187,3 +187,13 @@
 - [windows-ike-service-extensions-cve-2026-33824](../drafts/reports/Windows_IKE_service_extensions_CVE-2026-33824_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](windows-ike-service-extensions-cve-2026-33824/manifest.json). Independent review pending.
 
 - [ray-developer-dashboard-trust-cve-2025-62593](../drafts/reports/Ray_developer_dashboard_trust_CVE-2025-62593_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](ray-developer-dashboard-trust-cve-2025-62593/manifest.json). Independent review pending.
+
+- [metabase-authentication-and-database-access-cve-2026-72898](../drafts/reports/Metabase_authentication_and_database_access_CVE-2026-72898_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](metabase-authentication-and-database-access-cve-2026-72898/manifest.json). Independent review pending.
+
+- [progress-loadmaster-adc-management-cve-2026-8037](../drafts/reports/Progress_LoadMaster_ADC_management_CVE-2026-8037_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](progress-loadmaster-adc-management-cve-2026-8037/manifest.json). Independent review pending.
+
+- [jetbrains-teamcity-server-and-agent-trust-cve-2026-63077](../drafts/reports/JetBrains_TeamCity_server_and_agent_trust_CVE-2026-63077_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](jetbrains-teamcity-server-and-agent-trust-cve-2026-63077/manifest.json). Independent review pending.
+
+- [apache-tomcat-cluster-encryption-cve-2026-34486](../drafts/reports/Apache_Tomcat_cluster_encryption_CVE-2026-34486_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](apache-tomcat-cluster-encryption-cve-2026-34486/manifest.json). Independent review pending.
+
+- [ibm-langflow-oss-administration-cve-2026-9198](../drafts/reports/IBM_Langflow_OSS_administration_CVE-2026-9198_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](ibm-langflow-oss-administration-cve-2026-9198/manifest.json). Independent review pending.

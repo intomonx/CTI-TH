@@ -139,3 +139,13 @@ Research drafts and provisional reports are not independently certified. This in
 - [Windows IKE service extensions — CVE-2026-33824](reports/Windows_IKE_service_extensions_CVE-2026-33824_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
 
 - [Ray developer dashboard trust — CVE-2025-62593](reports/Ray_developer_dashboard_trust_CVE-2025-62593_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Metabase authentication and database access — CVE-2026-72898](reports/Metabase_authentication_and_database_access_CVE-2026-72898_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Progress LoadMaster ADC management — CVE-2026-8037](reports/Progress_LoadMaster_ADC_management_CVE-2026-8037_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [JetBrains TeamCity server and agent trust — CVE-2026-63077](reports/JetBrains_TeamCity_server_and_agent_trust_CVE-2026-63077_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Apache Tomcat cluster encryption — CVE-2026-34486](reports/Apache_Tomcat_cluster_encryption_CVE-2026-34486_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [IBM Langflow OSS administration — CVE-2026-9198](reports/IBM_Langflow_OSS_administration_CVE-2026-9198_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
