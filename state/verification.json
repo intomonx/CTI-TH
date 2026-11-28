@@ -754,6 +754,41 @@
       ],
       "attempts": 0,
       "next_action": "Independent review of rev 1; no approval inferred"
+    },
+    {
+      "report_id": "ibm-aspera-cve-2026-123218",
+      "path": "drafts/reports/IBM_Aspera_Faspex_CVE-2026-123218_28 NOV 2026.md",
+      "status_at_queue": "RESEARCH DRAFT",
+      "revision_hash_verified": null,
+      "current_blob": "dbf1551c5f8180f7a021a91625a23e62a6b4f531",
+      "last_verified_utc": null,
+      "gates": {
+        "intelligence": "PARTIAL",
+        "detection": "PARTIAL",
+        "validation": "PARTIAL",
+        "documentation": "PARTIAL",
+        "operational": "PARTIAL",
+        "draft_floor": "PASS (publisher floor only)"
+      },
+      "open_gaps": [
+        "IBM authentication narrative and CVSS PR:N conflict unresolved; no exploit prerequisites inferred",
+        "Direct live CISA filtered catalog HTTP 403; NVD page unreadable; CVE.org UI requires JavaScript; CNA JSON retrieved; KEV addition verified in CISA bulletin",
+        "IBM 5.0.x application events page HTTP 403; alternate 5.0 documentation retrieved",
+        "No independently verified victim, actor or malicious atomic IOC; full public indicator reconciliation pending",
+        "Local native event availability, Microsoft connector schema, parser, fixture execution, Mermaid rendering, full-tree integration and environment validation NOT EXECUTED",
+        "Independent report review and approval pending"
+      ],
+      "fixes_applied": [],
+      "blockers": [
+        "IBM authentication narrative and CVSS PR:N conflict unresolved; no exploit prerequisites inferred",
+        "Direct live CISA filtered catalog HTTP 403; NVD page unreadable; CVE.org UI requires JavaScript; CNA JSON retrieved; KEV addition verified in CISA bulletin",
+        "IBM 5.0.x application events page HTTP 403; alternate 5.0 documentation retrieved",
+        "No independently verified victim, actor or malicious atomic IOC; full public indicator reconciliation pending",
+        "Local native event availability, Microsoft connector schema, parser, fixture execution, Mermaid rendering, full-tree integration and environment validation NOT EXECUTED",
+        "Independent report review and approval pending"
+      ],
+      "attempts": 0,
+      "next_action": "Independent review of rev 1; no approval inferred"
     }
   ]
 }

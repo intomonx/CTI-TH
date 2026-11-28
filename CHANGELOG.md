@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28 (IST) — IBM Aspera Faspex research draft
+
+- Published ibm-aspera-cve-2026-123218 as Research Draft: 24 sections, five V0 native investigations, one exposure and four behavioral hypotheses, five partially mapped scenarios, generated evidence, indicator, validation, playbook and fixture views. Scoped deterministic and bounded secret checks only; independent review, full integration, fixture execution and environment validation pending. No existing report content or approval modified.
+
 - 2026-11-28 (IST) — Hex.pm generated playbook link normalization: corrected relative links for its own directory; canonical input and generated playbook synchronized, report content, tier and maturity unchanged.
 
 ## 2026-11-28 (IST) — 1Password backend incident research draft

@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "census_head": "85769e5e08b2a634c73890ebe092c6d4082a2bcd",
+  "census_head": "d08715baaf68969f42595fe9da3327f48fab6c4c",
   "last_checked": "2026-11-28",
   "note": "Manual run discovery checkpoint; ranks are analyst triage, not confirmed exposure or publication eligibility. Source dates are advisory/KEV/update dates, not first-seen timestamps. Direct CISA catalog returned HTTP 403; 18 Nov bulletin retrieval failed; secondary sources are leads only. All 17 report bodies checked for initial candidate CVEs/advisories except newly discovered alias 2026-82384 and 2026-120705, which require follow-up. Full semantic dedup, source/IOC reconciliation, report construction, all release gates and validation remain pending.\n2026-11-28 manual v4.0 run: pinned policy matched main. Initial census 27 registered reports, 0 draft report files, 10 legacy provisional entries under reports/. Existing generator rejects drafts/reports paths; strict v4 draft support, legacy path reconciliation and full QA not executed. CISA catalog and JSON feed HTTP 403. Primary source discovery checkpoint only; no report publication, full body/semantic dedup, tests or approval inferred. Candidate ranks retained; appended leads are not a completed ranking.\n2026-11-28 subsequent manual run: main policy drift (blob a79ca776244b69cf2906c06b912f5c9834b07098); verified original pinned blob 7c75b9a390fda0fedda809bf37a0ccb68a1a123b used. Refreshed three existing P1 candidates from original sources. Direct CISA Nov 27 alert inaccessible. Canonical shape audit: 10 of 11 JSON records lack required renderer keys and section/hunt structure. No full QA or publication. See validation/v4-publication-blockers.md.",
   "candidates": [
@@ -271,18 +271,24 @@
       "priority": "P2",
       "rank": 11,
       "source_urls": [
+        "https://www.ibm.com/support/pages/node/7295921",
+        "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/123xxx/CVE-2026-123218.json",
         "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4323900",
-        "https://www.ibm.com/support/pages/node/7295921"
+        "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0546&pageid=PUBVLNOTES01",
+        "https://api.first.org/data/v1/epss?cve=CVE-2026-123218",
+        "https://www.ibm.com/docs/en/aspera-faspex/5.0?topic=admin-application-events",
+        "https://www.ibm.com/docs/en/aspera-faspex/5.0?topic=faspex-how-does-work",
+        "https://cve.circl.lu/vuln/cve-2026-123218"
       ],
       "source_date": "2026-11-09",
       "evidence_hashes": [],
-      "state": "DISCOVERED",
-      "dedup_outcome": "No initial identifier match in 17 reports; semantic/alias review pending",
-      "missing_evidence": "Full source and indicator-category reconciliation, source-linked scenarios/hunts, validation, artifacts and independent gates not completed.",
-      "next_action": "Review vendor affected versions, authorization audit and transfer access evidence.",
+      "state": "DRAFTED",
+      "dedup_outcome": "No identifier/product matches in all 29 registered report bodies; registry and queue checked; no executable queries or malicious atomic indicators to duplicate.",
+      "missing_evidence": "IBM authentication narrative and CVSS PR:N conflict unresolved; no exploit prerequisites inferred; Direct live CISA filtered catalog HTTP 403; NVD page unreadable; CVE.org UI requires JavaScript; CNA JSON retrieved; KEV addition verified in CISA bulletin; IBM 5.0.x application events page HTTP 403; alternate 5.0 documentation retrieved; No independently verified victim, actor or malicious atomic IOC; full public indicator reconciliation pending; Local native event availability, Microsoft connector schema, parser, fixture execution, Mermaid rendering, full-tree integration and environment validation NOT EXECUTED; Independent report review and approval pending",
+      "next_action": "Independent review; resolve prerequisite conflict and validate native evidence",
       "last_checked": "2026-11-28",
       "retry_status": "PENDING",
-      "publication_reference": null
+      "publication_reference": "drafts/reports/IBM_Aspera_Faspex_CVE-2026-123218_28 NOV 2026.md"
     },
     {
       "id": "freeswitch-cve-2026-116779",

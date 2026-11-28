@@ -27,3 +27,5 @@ The machine-readable [inventory](validation/report-inventory.json) is the author
 The v3 migration is incremental. Existing report and query URLs are retained. Exact duplicate standalone exports are retired; manifests link to canonical definitions, and historical copies can be exported on demand. Shared hunts are not product-specific evidence. See [migration status](validation/v3-migration.md). Run python3 tools/check_repository.py for offline structural checks; actual CI results and executed validation evidence must be reviewed independently. Do not probe targets or expose private telemetry.
 
 [Changelog](CHANGELOG.md)
+
+Latest research draft: [IBM Aspera Faspex CVE-2026-123218](drafts/reports/IBM_Aspera_Faspex_CVE-2026-123218_28%20NOV%202026.md) — V0; independent review pending. See the draft index for all drafts.

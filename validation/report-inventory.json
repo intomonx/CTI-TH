@@ -1,9 +1,9 @@
 {
   "snapshot_ist": "2026-11-28",
   "status": "MIXED_LEGACY_REVIEW_AND_PROVISIONAL_PUBLICATIONS",
-  "report_count": 29,
+  "report_count": 30,
   "kql_blocks": 118,
-  "source_rows": 183,
+  "source_rows": 188,
   "report_inventory": [
     {
       "id": "azure-apim-classic-mzk9-gh0",
@@ -383,6 +383,19 @@
       "sections": 24,
       "scenario_candidates": 4,
       "scenario_candidate_mappings": 4,
+      "status": "RESEARCH DRAFT"
+    },
+    {
+      "id": "ibm-aspera-cve-2026-123218",
+      "path": "drafts/reports/IBM_Aspera_Faspex_CVE-2026-123218_28 NOV 2026.md",
+      "blob": "dbf1551c5f8180f7a021a91625a23e62a6b4f531",
+      "prior_blob": null,
+      "queries": 0,
+      "diagrams": 1,
+      "rows": 5,
+      "sections": 24,
+      "scenario_candidates": 5,
+      "scenario_candidate_mappings": 5,
       "status": "RESEARCH DRAFT"
     }
   ]

@@ -33,3 +33,5 @@ All reports are now under this directory; filenames and report IDs remain unchan
 - [LiteLLM proxy](LiteLLM_CVE-2026-40217_28%20NOV%202026.md) — [review](../validation/litellm-cve-2026-40217/provisional-review.json)
 - [GPUStack](GPUStack_CVE-2026-102895_28%20NOV%202026.md) — [review](../validation/gpustack-cve-2026-102895/provisional-review.json)
 - [Microsoft Outlook](Microsoft_Outlook_CVE-2026-124194_28%20NOV%202026.md) — [review](../validation/outlook-cve-2026-124194/provisional-review.json)
+
+For unpublished-to-Reviewed research drafts see the [draft index](../drafts/index.md).

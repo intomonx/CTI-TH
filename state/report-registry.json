@@ -301,6 +301,20 @@
       ],
       "status": "RESEARCH DRAFT",
       "alias_review": "28 report bodies checked for identity; no match; distinct from Hex.pm and other supply-chain incidents"
+    },
+    {
+      "id": "ibm-aspera-cve-2026-123218",
+      "path": "drafts/reports/IBM_Aspera_Faspex_CVE-2026-123218_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-123218"
+      ],
+      "status": "RESEARCH DRAFT",
+      "aliases": [
+        "IBM Aspera Faspex",
+        "CIVN-2026-0546"
+      ],
+      "reserved_path": "reports/IBM_Aspera_Faspex_CVE-2026-123218_28 NOV 2026.md",
+      "alias_review": "29 report bodies checked for CVE and product; no match"
     }
   ]
 }

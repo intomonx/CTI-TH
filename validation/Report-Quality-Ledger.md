@@ -55,3 +55,5 @@
 - [hex-pm-security-incident-nov-2026](../drafts/reports/Hex_pm_CVE-2026-129514_28%20NOV%202026.md) — RESEARCH DRAFT; 24 sections, 4 native V0 hunts, 4 contextual/behavioral rows, 4 candidate scenarios, 0 malicious atomic IOCs asserted. Publisher Draft Floor PASS; all five higher-tier gates PARTIAL; independent review pending.
 
 - [1password-backend-incident-nov-2026](../drafts/reports/1Password_Backend_Security_Incident_28%20NOV%202026.md) — RESEARCH DRAFT; 24 sections, 3 native V0 hunts, 1 V0 visibility query, 3 behavioral hypotheses, 4 scenarios. Publisher Draft Floor PASS; five higher-tier gates PARTIAL; independent review pending.
+
+- [ibm-aspera-cve-2026-123218](../drafts/reports/IBM_Aspera_Faspex_CVE-2026-123218_28%20NOV%202026.md) — RESEARCH DRAFT; 24 sections, 5 native V0 hunts, 1 exposure and 4 behavioral hypothesis records, 5 candidate scenarios, no verified malicious atomic IOCs. Publisher Draft Floor PASS; five gates PARTIAL; independent review pending.
