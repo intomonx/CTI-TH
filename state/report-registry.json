@@ -575,6 +575,71 @@
       "status": "RESEARCH DRAFT",
       "reserved_path": "reports/Collabora_built-in_CODE_Server_CVE-2026-110447_28 NOV 2026.md",
       "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "siteguard-server-edition-cve-2026-106931",
+      "path": "drafts/reports/SiteGuard_Server_Edition_CVE-2026-106931_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-106931"
+      ],
+      "aliases": [
+        "SiteGuard Server Edition"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/SiteGuard_Server_Edition_CVE-2026-106931_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "plex-media-server-cve-2026-96656",
+      "path": "drafts/reports/Plex_Media_Server_CVE-2026-96656_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-96656"
+      ],
+      "aliases": [
+        "Media Server"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Plex_Media_Server_CVE-2026-96656_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "siemens-software-center-cve-2026-110936",
+      "path": "drafts/reports/Siemens_Software_Center_CVE-2026-110936_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-110936"
+      ],
+      "aliases": [
+        "Software Center"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Siemens_Software_Center_CVE-2026-110936_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "beyondtrust-remote-support-cve-2026-102764",
+      "path": "drafts/reports/BeyondTrust_Remote_Support_CVE-2026-102764_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-102764"
+      ],
+      "aliases": [
+        "Remote Support"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/BeyondTrust_Remote_Support_CVE-2026-102764_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "fortinet-appliance-file-access-cve-2025-61624",
+      "path": "drafts/reports/Fortinet_appliance_file_access_CVE-2025-61624_28 NOV 2026.md",
+      "cves": [
+        "CVE-2025-61624"
+      ],
+      "aliases": [
+        "Multiple Products"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Fortinet_appliance_file_access_CVE-2025-61624_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
     }
   ]
 }

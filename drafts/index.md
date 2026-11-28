@@ -49,3 +49,13 @@ Research drafts and provisional reports are not independently certified. This in
 - [Arista VeloCloud Orchestrator — CVE-2026-114625](reports/Arista_VeloCloud_Orchestrator_CVE-2026-114625_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
 
 - [Collabora built-in CODE Server — CVE-2026-110447](reports/Collabora_built-in_CODE_Server_CVE-2026-110447_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [SiteGuard Server Edition — CVE-2026-106931](reports/SiteGuard_Server_Edition_CVE-2026-106931_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Plex Media Server — CVE-2026-96656](reports/Plex_Media_Server_CVE-2026-96656_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Siemens Software Center — CVE-2026-110936](reports/Siemens_Software_Center_CVE-2026-110936_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [BeyondTrust Remote Support — CVE-2026-102764](reports/BeyondTrust_Remote_Support_CVE-2026-102764_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Fortinet appliance file access — CVE-2025-61624](reports/Fortinet_appliance_file_access_CVE-2025-61624_28%20NOV%202026.md) — Research Draft, two native V0 investigations.

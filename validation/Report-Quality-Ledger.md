@@ -97,3 +97,13 @@
 - [arista-velocloud-orchestrator-cve-2026-114625](../drafts/reports/Arista_VeloCloud_Orchestrator_CVE-2026-114625_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](arista-velocloud-orchestrator-cve-2026-114625/manifest.json). Independent review pending.
 
 - [collabora-built-in-code-server-cve-2026-110447](../drafts/reports/Collabora_built-in_CODE_Server_CVE-2026-110447_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](collabora-built-in-code-server-cve-2026-110447/manifest.json). Independent review pending.
+
+- [siteguard-server-edition-cve-2026-106931](../drafts/reports/SiteGuard_Server_Edition_CVE-2026-106931_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](siteguard-server-edition-cve-2026-106931/manifest.json). Independent review pending.
+
+- [plex-media-server-cve-2026-96656](../drafts/reports/Plex_Media_Server_CVE-2026-96656_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](plex-media-server-cve-2026-96656/manifest.json). Independent review pending.
+
+- [siemens-software-center-cve-2026-110936](../drafts/reports/Siemens_Software_Center_CVE-2026-110936_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](siemens-software-center-cve-2026-110936/manifest.json). Independent review pending.
+
+- [beyondtrust-remote-support-cve-2026-102764](../drafts/reports/BeyondTrust_Remote_Support_CVE-2026-102764_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](beyondtrust-remote-support-cve-2026-102764/manifest.json). Independent review pending.
+
+- [fortinet-appliance-file-access-cve-2025-61624](../drafts/reports/Fortinet_appliance_file_access_CVE-2025-61624_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](fortinet-appliance-file-access-cve-2025-61624/manifest.json). Independent review pending.

@@ -2,6 +2,14 @@
 
 ## 2026-11-28 (IST) — Defensive research drafts
 
+- [SiteGuard Server Edition — CVE-2026-106931](drafts/reports/SiteGuard_Server_Edition_CVE-2026-106931_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Plex Media Server — CVE-2026-96656](drafts/reports/Plex_Media_Server_CVE-2026-96656_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Siemens Software Center — CVE-2026-110936](drafts/reports/Siemens_Software_Center_CVE-2026-110936_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [BeyondTrust Remote Support — CVE-2026-102764](drafts/reports/BeyondTrust_Remote_Support_CVE-2026-102764_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Fortinet appliance file access — CVE-2025-61624](drafts/reports/Fortinet_appliance_file_access_CVE-2025-61624_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+
+## 2026-11-28 (IST) — Defensive research drafts
+
 - [Linux kernel network-buffer integrity — CVE-2026-46300](drafts/reports/Linux_kernel_network-buffer_integrity_CVE-2026-46300_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Adobe Commerce media handling — CVE-2026-48356](drafts/reports/Adobe_Commerce_media_handling_CVE-2026-48356_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Google Brotli decoder — CVE-2026-111497](drafts/reports/Google_Brotli_decoder_CVE-2026-111497_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
