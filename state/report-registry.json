@@ -445,6 +445,71 @@
       "status": "RESEARCH DRAFT",
       "reserved_path": "reports/Apple_platform_pointer_authentication_CVE-2024-27834_28 NOV 2026.md",
       "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "wordpress-cve-2026-119977",
+      "path": "drafts/reports/WordPress_Core_upgrade_integrity_CVE-2026-119977_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-119977"
+      ],
+      "aliases": [
+        "WordPress Core"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/WordPress_Core_upgrade_integrity_CVE-2026-119977_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "ivanti-connect-secure-file-handling-cve-2026-118527",
+      "path": "drafts/reports/Ivanti_Connect_Secure_file_handling_CVE-2026-118527_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-118527"
+      ],
+      "aliases": [
+        "Connect Secure"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Ivanti_Connect_Secure_file_handling_CVE-2026-118527_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "gitlab-ci-configuration-processing-cve-2026-97229",
+      "path": "drafts/reports/GitLab_CI_configuration_processing_CVE-2026-97229_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-97229"
+      ],
+      "aliases": [
+        "Community Edition and Enterprise Edition"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/GitLab_CI_configuration_processing_CVE-2026-97229_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "cisco-asa-and-ftd-remote-access-availability-cve-2026-76418",
+      "path": "drafts/reports/Cisco_ASA_and_FTD_remote-access_availability_CVE-2026-76418_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-76418"
+      ],
+      "aliases": [
+        "Secure Firewall ASA Software and Cisco Secure FTD Software"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/Cisco_ASA_and_FTD_remote-access_availability_CVE-2026-76418_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
+    },
+    {
+      "id": "vmware-esx-audit-coverage-cve-2026-41709",
+      "path": "drafts/reports/VMware_ESX_audit_coverage_CVE-2026-41709_28 NOV 2026.md",
+      "cves": [
+        "CVE-2026-41709"
+      ],
+      "aliases": [
+        "VMware ESX"
+      ],
+      "status": "RESEARCH DRAFT",
+      "reserved_path": "reports/VMware_ESX_audit_coverage_CVE-2026-41709_28 NOV 2026.md",
+      "alias_review": "Existing report bodies, advisory and product identity, registry, candidate queue and reserved paths checked. Existing discovery queue row reused where applicable."
     }
   ]
 }

@@ -77,3 +77,13 @@
 - [sonicwall-cve-2026-19868](../drafts/reports/SonicWall_SonicOS_SSLVPN_CVE-2026-19868_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](sonicwall-cve-2026-19868/manifest.json). Independent review pending.
 
 - [apple-platform-pointer-authentication-cve-2024-27834](../drafts/reports/Apple_platform_pointer_authentication_CVE-2024-27834_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](apple-platform-pointer-authentication-cve-2024-27834/manifest.json). Independent review pending.
+
+- [wordpress-cve-2026-119977](../drafts/reports/WordPress_Core_upgrade_integrity_CVE-2026-119977_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](wordpress-cve-2026-119977/manifest.json). Independent review pending.
+
+- [ivanti-connect-secure-file-handling-cve-2026-118527](../drafts/reports/Ivanti_Connect_Secure_file_handling_CVE-2026-118527_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](ivanti-connect-secure-file-handling-cve-2026-118527/manifest.json). Independent review pending.
+
+- [gitlab-ci-configuration-processing-cve-2026-97229](../drafts/reports/GitLab_CI_configuration_processing_CVE-2026-97229_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](gitlab-ci-configuration-processing-cve-2026-97229/manifest.json). Independent review pending.
+
+- [cisco-asa-and-ftd-remote-access-availability-cve-2026-76418](../drafts/reports/Cisco_ASA_and_FTD_remote-access_availability_CVE-2026-76418_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](cisco-asa-and-ftd-remote-access-availability-cve-2026-76418/manifest.json). Independent review pending.
+
+- [vmware-esx-audit-coverage-cve-2026-41709](../drafts/reports/VMware_ESX_audit_coverage_CVE-2026-41709_28%20NOV%202026.md) — Research Draft. 24 sections, two partial scenarios, two V0 native investigations, one exposure identifier. [Publisher manifest](vmware-esx-audit-coverage-cve-2026-41709/manifest.json). Independent review pending.

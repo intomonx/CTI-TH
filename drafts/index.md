@@ -29,3 +29,13 @@ Research drafts and provisional reports are not independently certified. This in
 - [SonicWall SonicOS SSLVPN — CVE-2026-19868](reports/SonicWall_SonicOS_SSLVPN_CVE-2026-19868_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
 
 - [Apple platform pointer authentication — CVE-2024-27834](reports/Apple_platform_pointer_authentication_CVE-2024-27834_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [WordPress Core upgrade integrity — CVE-2026-119977](reports/WordPress_Core_upgrade_integrity_CVE-2026-119977_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Ivanti Connect Secure file handling — CVE-2026-118527](reports/Ivanti_Connect_Secure_file_handling_CVE-2026-118527_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [GitLab CI configuration processing — CVE-2026-97229](reports/GitLab_CI_configuration_processing_CVE-2026-97229_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [Cisco ASA and FTD remote-access availability — CVE-2026-76418](reports/Cisco_ASA_and_FTD_remote-access_availability_CVE-2026-76418_28%20NOV%202026.md) — Research Draft, two native V0 investigations.
+
+- [VMware ESX audit coverage — CVE-2026-41709](reports/VMware_ESX_audit_coverage_CVE-2026-41709_28%20NOV%202026.md) — Research Draft, two native V0 investigations.

@@ -2,6 +2,14 @@
 
 ## 2026-11-28 (IST) — Defensive research drafts
 
+- [WordPress Core upgrade integrity — CVE-2026-119977](drafts/reports/WordPress_Core_upgrade_integrity_CVE-2026-119977_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Ivanti Connect Secure file handling — CVE-2026-118527](drafts/reports/Ivanti_Connect_Secure_file_handling_CVE-2026-118527_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [GitLab CI configuration processing — CVE-2026-97229](drafts/reports/GitLab_CI_configuration_processing_CVE-2026-97229_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [Cisco ASA and FTD remote-access availability — CVE-2026-76418](drafts/reports/Cisco_ASA_and_FTD_remote-access_availability_CVE-2026-76418_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+- [VMware ESX audit coverage — CVE-2026-41709](drafts/reports/VMware_ESX_audit_coverage_CVE-2026-41709_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
+
+## 2026-11-28 (IST) — Defensive research drafts
+
 - [FreeSWITCH — CVE-2026-116779](drafts/reports/FreeSWITCH_CVE-2026-116779_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [SonicWall SonicOS SSLVPN — CVE-2026-19868](drafts/reports/SonicWall_SonicOS_SSLVPN_CVE-2026-19868_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
 - [Apple platform pointer authentication — CVE-2024-27834](drafts/reports/Apple_platform_pointer_authentication_CVE-2024-27834_28%20NOV%202026.md) — sourced release guidance, local evidence procedures and validation limits.
