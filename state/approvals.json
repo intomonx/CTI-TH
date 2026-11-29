@@ -1,6 +1,5 @@
 {
   "schema_version": "1.0",
-  "policy_blob": "78256d551f1f47aa5abcb390de9f786fd8143bf9",
   "entries": [],
-  "note": "Only genuine delegated verifier or user may issue exact-revision tier approval under v4.6 §§0.3–0.4. Verification must include actual check_attempts. No author self-approval; real execution evidence remains mandatory for higher tiers."
+  "note": "Approver of record: the repository owner, or a reviewer the owner names here (policy v4.7 §0.5). Each entry approves one exact revision hash at one tier and must include check_attempts in state/verification.json. The authoring agent never approves its own work. Real execution evidence remains mandatory for higher tiers."
 }

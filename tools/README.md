@@ -27,3 +27,9 @@ GitHub Actions and isolated Kusto emulator prerequisites are disabled by user in
 ## v4.6 attempt-first checks
 
 Run `python3 -m unittest discover -s tools -p test_release_gate.py` for synthetic approval-metadata regressions. `python3 tools/check_detection_coverage.py --release-report-id REPORT_ID` checks Intelligence Reviewed metadata for a staged final revision, while `--report-id REPORT_ID` or `--require-backlog-clear` require full detection closure. Attempt applicable no-cost checks first; unavailable optional runtime evidence is documented for the lower tier. Neither checker authenticates reviewers or executes KQL.
+
+## v4.7 repair tools
+
+- `python3 tools/sync_report_hashes.py [--check] [--rebind-assessments]` refreshes live revision pointers after an intentional report edit. It never rewrites historical audits, the frozen baseline, approvals or `revision_hash_verified`.
+- `python3 tools/fix_table_citations.py [--check]` moves citations that spilled into an invisible extra table cell to a `Source:` line in canonical records. Regenerate afterwards.
+- `python3 -m unittest discover -s tools -p 'test_*.py'` runs all synthetic regressions (22 tests), including the legacy-revision and table-citation tests.

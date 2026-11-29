@@ -77,10 +77,17 @@ def audit(root, report_ids=None, release_only=False):
                 raise ValueError("inventory blob differs from actual report")
             path = root / f"validation/{rid}/coverage-assessment.json"
             if not path.exists():
-                if not release_only and rid in old and (r["path"], r["blob"]) == (old[rid]["path"], old[rid]["blob"]):
+                # A baseline report keeps its open legacy status after an
+                # in-place editorial revision (same ID and path). Editing never
+                # upgrades status: any review-tier claim still needs a current
+                # approval below, and promotion/new IDs still need the full set.
+                if not release_only and rid in old and r["path"] == old[rid]["path"]:
+                    v = ver.get(rid, {})
+                    if v.get("review_tier") and not review_approved(root, r, v, approvals):
+                        raise ValueError("review-tier claim on legacy report without current approval")
                     backlog.append(rid)
                     continue
-                raise ValueError("new/revised report has no coverage assessment")
+                raise ValueError("new or promoted report has no coverage assessment")
             a = json.loads(path.read_text(encoding="utf-8"))
             if a["report_id"] != rid or a["report_blob"] != r["blob"]:
                 raise ValueError("coverage assessment is stale or has wrong identity")
@@ -216,7 +223,7 @@ def main():
         print("OPEN INDEPENDENT REVIEW:", rid)
     for error in errors:
         print("FAIL:", error)
-    print(f"Coverage metadata: {len(backlog)} unchanged legacy findings; {len(pending_review)} awaiting full detection closure; {len(errors)} gate errors. No intelligence, parser or environment certification.")
+    print(f"Coverage metadata: {len(backlog)} open legacy findings; {len(pending_review)} awaiting full detection closure; {len(errors)} gate errors. No intelligence, parser or environment certification.")
     return int(bool(errors or ((args.require_backlog_clear or args.report_id) and (backlog or pending_review))))
 
 if __name__ == "__main__":

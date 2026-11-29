@@ -1,5 +1,8 @@
 # All-report remediation — current baseline
 
+> [!NOTE]
+> Historical checkpoint (28 Nov 2026, 27 reports). Counts and blockers here are out of date. Current status: [report inventory](report-inventory.json), [verification state](../state/verification.json) and the [29 Nov repair record](repair-2026-11-29.md).
+
 Census commit: `8a12793a0dfdfa4311929e4a6777c20c375a9d2b`. Registry: 27 reports. Verification queue: 27 report IDs. Current registry classifications: 14 PARTIAL, 10 PROVISIONAL, 3 INTELLIGENCE REVIEWED. These are inherited labels, not independent v4 PASS certifications.
 
 - Priority 1: repair the ten incompatible canonical JSON record shapes with lossless mapping and exact regeneration, one pilot before expansion; resolve cross-artifact/schema discrepancies. Draft path helper unit tests (3) passed locally on benign fixtures, full integration NOT EXECUTED.
