@@ -1,6 +1,8 @@
-# CTI-TH Master Policy v4.6 — consolidated scheduled intelligence engineering and publication contract
+# CTI-TH Master Policy v4.7 — consolidated scheduled intelligence engineering and publication contract
 
 > [!IMPORTANT]
+> v4.7 (repository repair, 29 Nov 2026 IST, owner-authorized): see controlling §0.5. In-place editorial fixes to legacy reports are allowed and stay OPEN; the repository owner is the approver of record; audit-only commits with no new evidence are prohibited; the run target is two new reports, never ten.
+>
 > v4.6: attempt every applicable check first, document real blockers and reasonable alternatives, and defer genuinely unavailable optional execution checks at the Intelligence Reviewed tier only. See controlling §0.4.
 >
 > v4.5: independent intelligence-reviewed release is separated from full detection validation and production readiness. See §0.3 for controlling requirements. No-cost restrictions and actual-test honesty remain mandatory.
@@ -84,6 +86,19 @@ This amendment implements the user's instruction to always try applicable compon
 **Attempt log:** In the exact-revision verification record, store `check_attempts` as an array of objects with `check`, `status` (PASS, FAIL, PARTIAL, NOT EXECUTED, NOT APPLICABLE), `attempted_at_utc` (offset-aware ISO timestamp), `method` (actual attempt or capability check), `result` (actual outcome or non-applicability rationale); for PARTIAL or NOT EXECUTED also `blocker` and `next_action`. Include evidence paths where available and describe alternatives and limitations. Group shared capability checks only when the scope and affected checks are explicit. Reviewer checks actual provenance and coverage, not just existence of the log. Gate-level PASS for Intelligence Reviewed is a release decision; underlying failed/unexecuted tests retain actual status. No new approvals are inferred from old records.
 
 **Independent paths:** Intelligence release uses `python3 tools/check_detection_coverage.py --release-report-id REPORT_ID` against the staged final-path inventory and matching evidence when runnable. Strict detection closure uses `--report-id REPORT_ID` or `--require-backlog-clear` and requires actual complete coverage, all applicable execution evidence and matching Detection Validated or higher approval. Unavailable tests remain mandatory for higher tiers; do not mark them PASS, close the backlog or deploy. A metadata check does not authenticate reviewers, verify factual sources or execute KQL. The publisher stages final bytes, verifier approves exact tier and revision, publisher promotes atomically and reads back. No unrelated legacy blocker prevents scoped Intelligence Reviewed release. Keep actual source/design review moving rather than repeatedly reporting the same unavailable tool. Report attempted, passed, failed, optional-deferred and not-applicable checks separately.
+
+---
+
+## 0.5 Repository repair and anti-churn rules (v4.7, 29 Nov 2026 IST)
+
+Owner-authorized repair amendment. It controls over conflicting older wording, including the historical v3.0 scheduled-task text and any "ten per run" statement. All safety, evidence-integrity and tier rules in §§0.3–0.4 still apply. Background: [repair record](../validation/repair-2026-11-29.md).
+
+1. **Editorial fixes are allowed.** A report already in the frozen baseline may be corrected in place (same ID and path) without a new coverage assessment. It stays OPEN in the backlog. An edit never upgrades status, and it invalidates any earlier review or test evidence bound to the old revision. After editing, run `python3 tools/generate_reports.py --write` (v3 records) and `python3 tools/sync_report_hashes.py`. Promotion to `reports/` and new IDs still require the full §0.3 requirements.
+2. **Approver of record.** Only the repository owner (or a reviewer the owner names in `state/approvals.json`) can create an approval entry. The authoring agent never approves its own work. When no approval exists, the agent stages the candidate revision and states clearly that release is waiting for the owner. It does not create audit records to fill the run.
+3. **No audit-only churn.** Do not commit re-audits, re-checks or status ledgers of unchanged revisions. Commit only when a report, source, detection, tool or approval actually changes. One run digest per run is enough. Keep it in the run output, not in a new repository file.
+4. **Throughput.** The target and ceiling are two new reports per run (§0.1). Mass generation of templated drafts is prohibited. A draft must contain product-specific analysis, not boilerplate repeated across reports.
+5. **Policy stability.** Do not create a new policy version during a scheduled run. Policy changes need an explicit owner request and must be recorded once here and in CHANGELOG.md.
+6. **CI.** Under §0.2, GitHub Actions stay disabled by the owner's decision. Run `python3 tools/check_repository.py` and `python3 -m unittest discover -s tools -p 'test_*.py'` locally before every commit.
 
 ---
 

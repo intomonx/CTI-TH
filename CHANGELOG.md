@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-29 (IST) — v4.7 repository repair
+
+- Owner-authorized repair. Full write-up: [validation/repair-2026-11-29.md](validation/repair-2026-11-29.md).
+- Gate deadlock fixed: in-place editorial revisions of baseline reports now stay in the OPEN backlog instead of failing the repository. Review claims, promotion and new IDs are still enforced. Added `tools/test_legacy_revision.py`.
+- Added `tools/sync_report_hashes.py` (live hash pointers only) and `tools/fix_table_citations.py`. Repaired invisible citations in 60 drafts and labelled 78 templated drafts honestly. Regenerated all v3 views.
+- Verified against primary data: 320 KEV statements, 62 CVSS statements and 107 CVE record URLs all match. No factual corrections were needed.
+- Policy v4.7 §0.5 adds editorial fixes, the owner as approver of record, no audit-only commits, two reports per run, no batch drafts and no policy edits during scheduled runs. Marked the v3.0 scheduled instructions and three stale status pages historical. Added `.gitignore`.
+- No approvals, promotions or status upgrades. Repin any scheduled task to the new policy blob.
+
 ## 2026-11-29 (IST) — v4.6 attempt-first optional checks
 
 - User requested attempting each component before deciding whether unavailable optional checks may be deferred. Added explicit capability/alternate-method attempts and revision-bound log; retained evidence, safety, independent approval and higher-tier execution requirements. Fixed README two-report target, promotion of baseline drafts approval enforcement and full-detection approval path. Added scoped release command and metadata regression suite.

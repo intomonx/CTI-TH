@@ -2361,7 +2361,7 @@
       "path": "drafts/reports/REDCap_CVE-2026-90817_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "5ed70309d0845e4ab637e124de4a49f81ccbbba5",
+      "current_blob": "efe419620d6d4943adfbbdca4ab6f0ebae4cf892",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "FAIL (contradicted or stale against primary data: source link returns HTTP 404 (ccts.uic.edu REDCap terms PDF))",
@@ -2440,7 +2440,7 @@
       "path": "drafts/reports/Apache_Axis_1.x_CVE-2026-90436_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "9af1592664d04f63780484bc238e43ca27140939",
+      "current_blob": "c668a844768066adb4971be3acb2d08e44bb0b1b",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-90436: KEV dateAdded 2026-11-18 matches; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -2519,7 +2519,7 @@
       "path": "drafts/reports/Puppet_Enterprise_CVE-2026-115731_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "2072f0b3c48488e1ac3315ec6b3d522df1713fec",
+      "current_blob": "535e994ccaed1870ec5a129bce1e455aefed6f58",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-115731: KEV dateAdded 2026-11-17 matches; CVE-2026-115731: CVSS ['9.4'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -2595,7 +2595,7 @@
       "path": "drafts/reports/UnrealIRCd_CVE-2026-114713_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "08c87eba0314277ea6cd716d16af723522928127",
+      "current_blob": "2b40f513ed07caef9e2bc63e8a3cebcda9723e3f",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-114713: KEV dateAdded 2026-11-13 matches; CVE-2026-114713: CVSS ['8.6'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -2671,7 +2671,7 @@
       "path": "drafts/reports/Openwave_Webtop_Media_Transcoder_CVE-2026-111793_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "733b45151e45d258069f498b15592665c9ff1072",
+      "current_blob": "c354961408f155070df55eecaa0d73d08032a2ac",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-111793: KEV dateAdded 2026-11-10 matches; CVE-2026-111793: CVSS ['4.3'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -2747,7 +2747,7 @@
       "path": "drafts/reports/Cisco_BroadWorks_CVE-2026-20320_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "4c20097587e37727d22a9656102248b73cf46bc3",
+      "current_blob": "5ef84d53cef3e3c7042d7feb087d4a32cf3715af",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-20320: KEV dateAdded 2026-11-10 matches; CVE-2026-20320: CVSS ['7.5'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -2823,7 +2823,7 @@
       "path": "drafts/reports/Google_Chrome_desktop_CVE-2026-125350_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "38963c53bd10944f59c1c0c539064879232723d8",
+      "current_blob": "240df529ac998fe4e7ef70884f1ba488183cace9",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-125350: KEV dateAdded 2026-11-10 matches; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -2902,7 +2902,7 @@
       "path": "drafts/reports/FreeSWITCH_CVE-2026-116779_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "f16ba719a736272ffa6315519943837ce5caf261",
+      "current_blob": "95ce8062dab66f86dbbd5c4e9e590789d148e71b",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-116779: KEV dateAdded 2026-11-09 matches; CVE-2026-116779: CVSS ['9.8'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -2978,7 +2978,7 @@
       "path": "drafts/reports/SonicWall_SonicOS_SSLVPN_CVE-2026-19868_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "a481d810b5faea3f25dc16d0ee47928e7ca5ab90",
+      "current_blob": "efca461f574b286ba8b5886ae5a9bb5974b5c0f1",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-19868: KEV dateAdded 2026-11-06 matches; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -3057,7 +3057,7 @@
       "path": "drafts/reports/Apple_platform_pointer_authentication_CVE-2024-27834_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "eff9a57963007dfe990aa3f80ebb5506b8bed096",
+      "current_blob": "001a079a0187f46c48cee5c4ff2b27f00250102a",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2024-27834: KEV dateAdded 2026-11-04 matches; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -3138,7 +3138,7 @@
       "path": "drafts/reports/WordPress_Core_upgrade_integrity_CVE-2026-119977_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "d3487d041d5e2ae5388d31a01da3d8d5910b7537",
+      "current_blob": "5d662270783362ae05f51421b9cb1998966974bd",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-119977: KEV dateAdded 2026-11-03 matches; CVE-2026-119977: CVSS ['8.1'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -3214,7 +3214,7 @@
       "path": "drafts/reports/Ivanti_Connect_Secure_file_handling_CVE-2026-118527_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "1121e135682b8cf016bea4b45131ed0e78ae75cc",
+      "current_blob": "244cd386a22c0917ccb657620688690f8b3be083",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-118527: KEV dateAdded 2026-10-30 matches; CVE-2026-118527: CVSS ['4.3'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -3290,7 +3290,7 @@
       "path": "drafts/reports/GitLab_CI_configuration_processing_CVE-2026-97229_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "fce40cbe8712fa7bdb436c96c80c4638065e001b",
+      "current_blob": "127373a2c28b1c851b36b05559abb07b8b25fd09",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-97229: KEV dateAdded 2026-10-29 matches; CVE-2026-97229: CVSS ['10.0'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -3366,7 +3366,7 @@
       "path": "drafts/reports/Cisco_ASA_and_FTD_remote-access_availability_CVE-2026-76418_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "8f750444c8878b92dc1fc07434fb88a444159cca",
+      "current_blob": "74f52a220003832ff6d6ac45be06d74309d5287e",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-76418: KEV dateAdded 2026-10-29 matches; CVE-2026-76418: CVSS ['8.6'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -3442,7 +3442,7 @@
       "path": "drafts/reports/VMware_ESX_audit_coverage_CVE-2026-41709_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "23c22cc6f88bdcc0603054260392eac5294af69e",
+      "current_blob": "d9f8cc817144d8dde2a71722d2e813ddd818dd88",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-41709: KEV dateAdded 2026-10-28 matches; CVE-2026-41709: CVSS ['2.7'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -3518,7 +3518,7 @@
       "path": "drafts/reports/Linux_kernel_network-buffer_integrity_CVE-2026-46300_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "d1c7a9873b81250284c4201b9b1bf0b3d5df2b06",
+      "current_blob": "35f38b545bc847afdf98f0ad1ddc3220b2e039c6",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-46300: KEV dateAdded 2026-10-28 matches; CVE-2026-46300: CVSS ['7.8'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -3601,7 +3601,7 @@
       "path": "drafts/reports/Adobe_Commerce_media_handling_CVE-2026-48356_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "0b6cdb7465a72a888eec391597c38f55a01b0bcb",
+      "current_blob": "7d527920a9353d76d20e8cba8c90b9c82a1dd6d4",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-48356: KEV dateAdded 2026-10-27 matches; CVE-2026-48356: CVSS ['9.3'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -3677,7 +3677,7 @@
       "path": "drafts/reports/Google_Brotli_decoder_CVE-2026-111497_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "5bcc747cdb3c70c4542b3ad7d16fd6a458a7aee0",
+      "current_blob": "61a6fd8ddb9fb118e85b37cff0c61902c61bd03e",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-111497: KEV dateAdded 2026-10-27 matches; CVE-2026-111497: CVSS ['9.2'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -3753,7 +3753,7 @@
       "path": "drafts/reports/Arista_VeloCloud_Orchestrator_CVE-2026-114625_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "c72e86b00635b02c63bbc231d00b630d8116058f",
+      "current_blob": "d5bb73317238cbfbd8ab35e81fe5662fa9c37752",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-114625: KEV dateAdded 2026-10-23 matches; CVE-2026-114625: CVSS ['9.4', '9.9'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -3829,7 +3829,7 @@
       "path": "drafts/reports/Collabora_built-in_CODE_Server_CVE-2026-110447_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "4f8f16d5cfc5f49ccaa682182a3f2ca57d0fe613",
+      "current_blob": "bf5810e8ac0f445da1b7adcc24eba141f41d8e45",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-110447: KEV dateAdded 2026-10-23 matches; CVE-2026-110447: CVSS ['9.2'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -3905,7 +3905,7 @@
       "path": "drafts/reports/SiteGuard_Server_Edition_CVE-2026-106931_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "c4bcef6b3f0f4149aaa72af7b6cd727ac6d8749d",
+      "current_blob": "f57f917b265992f90ec7f4150290b52a6a0a845a",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-106931: KEV dateAdded 2026-10-20 matches; CVE-2026-106931: CVSS ['7.8', '8.5'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -3981,7 +3981,7 @@
       "path": "drafts/reports/Plex_Media_Server_CVE-2026-96656_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "3333a64e5ad682fe312be1548c97204b82af2fdc",
+      "current_blob": "df19864a2d426cd6315757facc13f01847d3e875",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-96656: KEV dateAdded 2026-10-20 matches; CVE-2026-96656: CVSS ['7.2', '8.6'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -4057,7 +4057,7 @@
       "path": "drafts/reports/Siemens_Software_Center_CVE-2026-110936_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "53376026cadb913786895bfd7f2cef3694d6b8cc",
+      "current_blob": "2331e717550df58022c49c19ef5e33a11387f4d8",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-110936: KEV dateAdded 2026-10-20 matches; CVE-2026-110936: CVSS ['6.7', '8.4'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -4133,7 +4133,7 @@
       "path": "drafts/reports/BeyondTrust_Remote_Support_CVE-2026-102764_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "da7bda48c874ac661a2ac46feb80d19770cd7a55",
+      "current_blob": "8f93eb8695eb7dcece46a71e5335a0ae816da4be",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-102764: KEV dateAdded 2026-10-16 matches; CVE-2026-102764: CVSS ['9.3'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -4209,7 +4209,7 @@
       "path": "drafts/reports/Fortinet_appliance_file_access_CVE-2025-61624_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "84b4a5b53a536cc0e62c2c8052245b47f633b34f",
+      "current_blob": "1fb50ec58d5c038c66e9440713bb0719e997986b",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "FAIL (contradicted or stale against primary data: CVE-2025-61624: CVSS stated ['5.4'] vs NVD-listed ['6.0', '6.5']; states CVSS 3.1 5.4 with a vector whose base score is 6.0 (NVD 6.0/6.5); 5.4 looks like a temporal score)",
@@ -4290,7 +4290,7 @@
       "path": "drafts/reports/Atlassian_Data_Center_file_exposure_CVE-2026-21589_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "cf52b94ec52cfa1933fc057600b16a14480cd324",
+      "current_blob": "b8df29c38705b50c6a1e2e448cd501380e16d6e1",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-21589: KEV dateAdded 2026-10-15 matches; CVE-2026-21589: CVSS ['9.3'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -4369,7 +4369,7 @@
       "path": "drafts/reports/Cisco_Secure_Email_Gateway_CVE-2026-76519_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "2e799279d0e72695c974c6a74b3bd64fea9cb83a",
+      "current_blob": "ba059600423470cdca8927d6c0f2a0e09cd94e1a",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-76519: KEV dateAdded 2026-10-14 matches; CVE-2026-76519: CVSS ['9.8'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -4445,7 +4445,7 @@
       "path": "drafts/reports/Palo_Alto_Networks_PAN-OS_management_CVE-2026-0322_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "4fcfe039d2d7fb21eecb3d11e2c50b412e669539",
+      "current_blob": "6af0bb6c757672c773ac0671182f00f6ff65de9a",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-0322: KEV dateAdded 2026-10-14 matches; CVE-2026-0322: CVSS ['8.6'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -4521,7 +4521,7 @@
       "path": "drafts/reports/ISC_BIND_availability_CVE-2015-5477_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "3358d6fba7ca3b902c6bdeeed65a3e11a8020658",
+      "current_blob": "25bea62e09079448a8d4247b01e993329a4fc9d2",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2015-5477: KEV dateAdded 2026-10-08 matches; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -4604,7 +4604,7 @@
       "path": "drafts/reports/Apache_Struts_legacy_action_processing_CVE-2016-3081_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "738c0f6908d146871928f94a4d69a65cdced8e80",
+      "current_blob": "ca98c4e37aa1d2856c75482e7cc822844d52c6b0",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2016-3081: KEV dateAdded 2026-10-08 matches; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -4685,7 +4685,7 @@
       "path": "drafts/reports/Strapi_user-data_exposure_CVE-2023-22894_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "b44308f65e228be43774b7805ecf05040e70e173",
+      "current_blob": "89cb6283a53459caf618528fca3d3a2743c79e9f",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2023-22894: KEV dateAdded 2026-10-08 matches; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -4766,7 +4766,7 @@
       "path": "drafts/reports/ONLYOFFICE_Document_Server_CVE-2021-3199_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "b8684f6fdcac25dd3243cfba851730aed19c20df",
+      "current_blob": "e23def9d9962ece20bf64194949d10ccc7127550",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2021-3199: KEV dateAdded 2026-10-08 matches; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -4847,7 +4847,7 @@
       "path": "drafts/reports/ProFTPD_copy-module_access_CVE-2015-3306_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "fb1bb74c88ebcf33aad90091de66090481c526cf",
+      "current_blob": "0e02ee73185383a323291d0fd65ee57622ae6e53",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2015-3306: KEV dateAdded 2026-10-08 matches; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -4928,7 +4928,7 @@
       "path": "drafts/reports/NetScaler_ADC_and_Gateway_memory_safety_CVE-2026-88779_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "914463d821c62859d045106bb59131e58a2f4768",
+      "current_blob": "58374cc1d13bfbed3ab90efb5c5823163bbc867d",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-88779: KEV dateAdded 2026-10-04 matches; CVE-2026-88779: CVSS ['8.7'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -5007,7 +5007,7 @@
       "path": "drafts/reports/Zammad_package_privilege_boundary_CVE-2026-102490_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "b788150cea4de8d3a33eb50939025340871b7b40",
+      "current_blob": "c73fa41599ea904dea4c605ec151a1c29459b446",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-102490: KEV dateAdded 2026-10-02 matches; CVE-2026-102490: CVSS ['9.4'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -5086,7 +5086,7 @@
       "path": "drafts/reports/FortiMail_appliance_file_handling_CVE-2026-104286_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "ed5c3a567bb158551f8683af5cd93409e59f8139",
+      "current_blob": "6fdd7e26e8490d660a17d7aa7da040e7758b2ee7",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-104286: KEV dateAdded 2026-10-01 matches; CVE-2026-104286: CVSS ['9.8'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -5162,7 +5162,7 @@
       "path": "drafts/reports/Cisco_Catalyst_SD-WAN_Manager_session_trust_CVE-2026-76504_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "ba0457d8819bb073cef71629df356660a341b34e",
+      "current_blob": "3fc4e329044bb5a86d34c34a12215f5fe8c7c441",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-76504: KEV dateAdded 2026-09-30 matches; CVE-2026-76504: CVSS ['9.8'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -5238,7 +5238,7 @@
       "path": "drafts/reports/MikroTik_RouterOS_SSH_authorization_CVE-2026-67279_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "c1fc2d2c44c12a0a8aee051ab231f3df15515181",
+      "current_blob": "8412feb31a2c64825db2c2651abf224fd689d0cc",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-67279: KEV dateAdded 2026-09-25 matches; CVE-2026-67279: CVSS ['6.9'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -5314,7 +5314,7 @@
       "path": "drafts/reports/Microsoft_SharePoint_application_integrity_CVE-2026-65660_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "81a20d8a58fcdaec9f7741f738a13229427ac5c9",
+      "current_blob": "3cd4ff3977fc066863d258e9476ca34c9ec51a4f",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-65660: KEV dateAdded 2026-09-25 matches; CVE-2026-65660: CVSS ['8.8'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -5397,7 +5397,7 @@
       "path": "drafts/reports/F5_BIG-IP_APM_OAuth_policy_CVE-2026-94127_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "abec651b47f38e98d43cdd931dca95a7cf5ab378",
+      "current_blob": "2317734a8eaa0fcce1584308f7adb4ce3a5dff52",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-94127: KEV dateAdded 2026-09-22 matches; CVE-2026-94127: CVSS ['9.3', '9.8'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -5473,7 +5473,7 @@
       "path": "drafts/reports/Zyxel_GS1900_switch_management_CVE-2026-7273_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "e17fce5f5c6e8f7601600e922252b6a93b2196cd",
+      "current_blob": "55613b58763fa30b33051096eccd93296bf76a3b",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-7273: KEV dateAdded 2026-09-21 matches; CVE-2026-7273: CVSS ['8.8'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -5549,7 +5549,7 @@
       "path": "drafts/reports/Google_Pixel_cellular_modem_CVE-2026-58704_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "058394d7b8485f99371f662fcaf5518f703ab87c",
+      "current_blob": "6dc100d5d076580fd207a297f3165a8949fe2777",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-58704: KEV dateAdded 2026-09-16 matches; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -5632,7 +5632,7 @@
       "path": "drafts/reports/Cisco_Identity_Services_Engine_API_authorization_CVE-2026-76460_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "7b45375128cd2aab974de9b03353c79cb96cd1c7",
+      "current_blob": "2e00349a4f345447a69ba4dd04e3b829ce42d636",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-76460: KEV dateAdded 2026-09-16 matches; CVE-2026-76460: CVSS ['10.0'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -5708,7 +5708,7 @@
       "path": "drafts/reports/Acronis_Backup_hosting_plugins_CVE-2026-87886_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "6bb82c56578964be989335c2fd1d172419245d8a",
+      "current_blob": "78a7955a601cdb5e9ed7e3d561c0eb9be82b5cf8",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-87886: KEV dateAdded 2026-09-16 matches; CVE-2026-87886: CVSS ['7.8'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -5784,7 +5784,7 @@
       "path": "drafts/reports/ConnectWise_ScreenConnect_client_consent_CVE-2026-84869_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "6964182659c84820eeb1f030ae9765d45800b9d7",
+      "current_blob": "6e05525228b4cb1f0ad6d410ac74592112626a47",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-84869: KEV dateAdded 2026-09-11 matches; CVE-2026-84869: CVSS ['9.9'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -5860,7 +5860,7 @@
       "path": "drafts/reports/JFrog_Artifactory_token_scope_CVE-2026-42016_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "e8e19262132df7eb0152ffd00d000d7ec93cb695",
+      "current_blob": "2b94058ebd2800e4b04a7829a9aa2449cb06fe52",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-42016: KEV dateAdded 2026-09-11 matches; CVE-2026-42016: CVSS ['8.1'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -5936,7 +5936,7 @@
       "path": "drafts/reports/Cisco_Secure_Firewall_Management_Center_web_trust_CVE-2026-20079_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "0436cb4f96c3f7f32b1f690bd33a50eb4e9e119f",
+      "current_blob": "d0c5e6776ce29bd3c4044c795ae1c7e70ced2db7",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-20079: KEV dateAdded 2026-09-09 matches; CVE-2026-20079: CVSS ['10.0'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -6012,7 +6012,7 @@
       "path": "drafts/reports/N-able_N-central_management_service_CVE-2026-86218_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "5b99f76871babdebc26193dc764dda961e1c4d27",
+      "current_blob": "c3409f68ba13799090640b62f703efe6be6dcd90",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-86218: KEV dateAdded 2026-09-08 matches; CVE-2026-86218: CVSS ['10.0'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -6088,7 +6088,7 @@
       "path": "drafts/reports/Starlette_request_URL_integrity_CVE-2026-48710_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "5d10b2be106b22d1083aa81cea7ddd72f9610e62",
+      "current_blob": "c55927e96d876595e8c952fcd45b136feae40c16",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-48710: KEV dateAdded 2026-09-02 matches; CVE-2026-48710: CVSS ['6.5'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -6167,7 +6167,7 @@
       "path": "drafts/reports/Kestra_OSS_workflow_authorization_CVE-2026-49869_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "e98a3c4505635bd5e62f40acec480ff5714d725f",
+      "current_blob": "fdcb7a28ff0a462053770d6f8701c830afba9051",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-49869: KEV dateAdded 2026-09-02 matches; CVE-2026-49869: CVSS ['10.0'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -6243,7 +6243,7 @@
       "path": "drafts/reports/Sangoma_Switchvox_SMB_CVE-2026-9586_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "3d6dc09edf984c02f9c6eeee8265931f253ae5bf",
+      "current_blob": "22e2766ff86f262203b4d618b23d76df22317d34",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-9586: KEV dateAdded 2026-09-02 matches; CVE-2026-9586: CVSS ['9.3'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -6319,7 +6319,7 @@
       "path": "drafts/reports/SonicWall_SMA1000_appliance_requests_CVE-2026-83548_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "ffbe1697b51577faa587e9d7060ab63c46c4dcdc",
+      "current_blob": "46b0511ead23447c7efbee31a7b044c5c23d2b83",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-83548: KEV dateAdded 2026-09-02 matches; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -6398,7 +6398,7 @@
       "path": "drafts/reports/PaperCut_database_connection_utilities_CVE-2026-82078_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "55c283c0918f25033addfec28a15037ff59c5826",
+      "current_blob": "55d37a7109fb6fc96868ef6751c1e44c8fb70ed3",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-82078: KEV dateAdded 2026-08-31 matches; CVE-2026-82078: CVSS ['9.4'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -6474,7 +6474,7 @@
       "path": "drafts/reports/ownCloud_file-access_authorization_CVE-2023-49105_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "a4e589b71d8a354c5610af1afb79d9baead68383",
+      "current_blob": "2f2cc4b6ae7e1be9bbd1c7d3290e4169955f3d44",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2023-49105: KEV dateAdded 2026-08-27 matches; CVE-2023-49105: CVSS ['9.8'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -6553,7 +6553,7 @@
       "path": "drafts/reports/Ajax.NET_Professional_application_services_CVE-2021-23758_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "427c61c8921e11d5db1d514c6dc8982c6e277dc8",
+      "current_blob": "dcd6c8982be84ed97ee62fb8532e3c694eb409a3",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2021-23758: KEV dateAdded 2026-08-26 matches; CVE-2021-23758: CVSS ['8.1'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -6632,7 +6632,7 @@
       "path": "drafts/reports/Linux_libuser_account_database_integrity_CVE-2015-3246_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "cb6f6983c43922bb98852cdff0be76afba604b1b",
+      "current_blob": "1035b8a10f740ae4afa70ef4c736b0656e2f69f2",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2015-3246: KEV dateAdded 2026-08-26 matches; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -6715,7 +6715,7 @@
       "path": "drafts/reports/Red_Hat_ABRT_privileged_crash_handling_CVE-2015-5287_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "abfa9b5042a8d4d666f616a8ce391aeec8b3712f",
+      "current_blob": "12aafb679d5daeae634199d8bb640254de5850b7",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2015-5287: KEV dateAdded 2026-08-26 matches; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -6796,7 +6796,7 @@
       "path": "drafts/reports/Microsoft_SQL_Server_internal_processing_CVE-2019-1068_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "f9cae6d899e5c8f131544d8d5dd68f19466d22c4",
+      "current_blob": "01fa967b95f96f6a36850c0f655e68ab9c0a872e",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2019-1068: KEV dateAdded 2026-08-26 matches; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -6884,7 +6884,7 @@
       "path": "drafts/reports/Gitea_repository_hook_integrity_CVE-2026-60004_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "6fa4cd394b2ad0eb1e51fbc4e0b4d49263d83090",
+      "current_blob": "c353ab63d382c7388af423dfaadbe41bfea98859",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-60004: KEV dateAdded 2026-08-25 matches; CVE-2026-60004: CVSS ['9.8'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -6960,7 +6960,7 @@
       "path": "drafts/reports/Oracle_HTTP_and_WebLogic_proxy_integration_CVE-2026-21962_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "ad6d2108f9d45c05cea3d4b0fb1238846bca36d9",
+      "current_blob": "e81b43499d89bcbe42e6c3af279bd9653e318c6f",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-21962: KEV dateAdded 2026-08-24 matches; CVE-2026-21962: CVSS ['10.0'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -7039,7 +7039,7 @@
       "path": "drafts/reports/Zimbra_Collaboration_SNMP_integration_CVE-2026-73570_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "45d01a36fefc3d271480fda42f9f0eb5a3b84992",
+      "current_blob": "f174953f68c208062c879ab9a028eedc4d558c74",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-73570: KEV dateAdded 2026-08-21 matches; CVE-2026-73570: CVSS ['8.9'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -7115,7 +7115,7 @@
       "path": "drafts/reports/TrueConf_Server_communications_service_CVE-2026-72530_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "9b358cdce33d7ac6d403c0a8ee55641e8cad9f67",
+      "current_blob": "8582d59be707afd90c4739cbfa2fb28ec2efc1e1",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-72530: KEV dateAdded 2026-08-20 matches; CVE-2026-72530: CVSS ['9.5'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -7191,7 +7191,7 @@
       "path": "drafts/reports/MLflow_webhook_destination_trust_CVE-2026-64849_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "4dc2b603bd5559b3bb93075f2b04d3e51291b64d",
+      "current_blob": "1acbba25aed1ab89adcfe20bd50a7f5d53052c1f",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-64849: KEV dateAdded 2026-08-19 matches; CVE-2026-64849: CVSS ['9.3'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -7267,7 +7267,7 @@
       "path": "drafts/reports/Windows_IKE_service_extensions_CVE-2026-33824_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "cf7066ce54988fd79ad3cf72e77303ac08f337ef",
+      "current_blob": "c9b8df4426f060ab09a5ae7b66fe385f1c2d996e",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-33824: KEV dateAdded 2026-08-18 matches; CVE-2026-33824: CVSS ['9.8'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -7343,7 +7343,7 @@
       "path": "drafts/reports/Ray_developer_dashboard_trust_CVE-2025-62593_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "9ea24942630f8dcb2506e55856ea735e9b4f54aa",
+      "current_blob": "7c26a043fc812c3abd73886e244fc5714dce7e74",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2025-62593: KEV dateAdded 2026-08-17 matches; CVE-2025-62593: CVSS ['9.4'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -7419,7 +7419,7 @@
       "path": "drafts/reports/Metabase_authentication_and_database_access_CVE-2026-72898_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "6a7e1cd245d94d2f44b1625880a429de24c19d89",
+      "current_blob": "995bab8415d767d724214e512dbb176522fed064",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-72898: KEV dateAdded 2026-08-11 matches; CVE-2026-72898: CVSS ['10.0'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -7495,7 +7495,7 @@
       "path": "drafts/reports/Progress_LoadMaster_ADC_management_CVE-2026-8037_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "dd925037ea0a18d1e51286876d0bdbc901ce078f",
+      "current_blob": "e527fa1862f9d5c3761a966b359e8a85a940ba72",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-8037: KEV dateAdded 2026-08-07 matches; CVE-2026-8037: CVSS ['9.6'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -7571,7 +7571,7 @@
       "path": "drafts/reports/JetBrains_TeamCity_server_and_agent_trust_CVE-2026-63077_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "36453ca2c83e5a9bd3191daadfb42cf10062bc87",
+      "current_blob": "95680b38bb33d992ebee293ad46679b4186da821",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-63077: KEV dateAdded 2026-08-05 matches; CVE-2026-63077: CVSS ['9.8'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -7647,7 +7647,7 @@
       "path": "drafts/reports/Apache_Tomcat_cluster_encryption_CVE-2026-34486_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "5c6527857c5bd16e8963e6b66ef31635043537d2",
+      "current_blob": "a75d060a38b3261c608b5ff3bb822623ab7961c1",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-34486: KEV dateAdded 2026-08-04 matches; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -7728,7 +7728,7 @@
       "path": "drafts/reports/IBM_Langflow_OSS_administration_CVE-2026-9198_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "4bc321d16987bcf58a61d64a7025d83cdfe8da9a",
+      "current_blob": "4114c8f27ee765d3e5f9b3d96ab97ea80e0390a9",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-9198: KEV dateAdded 2026-08-04 matches; CVE-2026-9198: CVSS ['9.8'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -7804,7 +7804,7 @@
       "path": "drafts/reports/Check_Point_SmartConsole_authentication_CVE-2026-16232_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "3e38e7a0b65ebf8bca60de602e9914679efe3d2a",
+      "current_blob": "682c97ccf9a1ba4378da5d8f666d2f958f2cc741",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-16232: KEV dateAdded 2026-07-22 matches; CVE-2026-16232: CVSS ['9.3'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -7880,7 +7880,7 @@
       "path": "drafts/reports/DD-WRT_UPnP_service_availability_CVE-2021-27137_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "e9d91c16bcf98a5f79070b133cc2c6511beb589f",
+      "current_blob": "4503e3e77aca46d4eaee1ba3ca14d35b6b42fb4d",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2021-27137: KEV dateAdded 2026-07-21 matches; CVE-2021-27137: CVSS ['8.1'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -7956,7 +7956,7 @@
       "path": "drafts/reports/Fortinet_FortiSandbox_analysis_host_CVE-2026-25089_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "66ec5aacdc2aa24f9acc04fce59602cbad133745",
+      "current_blob": "3385401ff50f291c4622a77f0306ae052466b4e0",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "FAIL (contradicted or stale against primary data: CVE-2026-25089: CVSS stated ['9.1'] vs NVD-listed ['9.8']; states CVSS 3.1 9.1 with a vector whose base score is 9.8 (Fortinet PSIRT base 9.8 in NVD); 9.1 looks like a temporal score)",
@@ -8037,7 +8037,7 @@
       "path": "drafts/reports/Oracle_E-Business_Suite_Payments_transmission_CVE-2026-46817_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "3be2289d3b93788baa842c5d97db707fcf8dd7af",
+      "current_blob": "2a378b2b266a3f41ab3c159ce6c5fbb5a19f9713",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-46817: KEV dateAdded 2026-07-15 matches; CVE-2026-46817: CVSS ['9.8'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -8120,7 +8120,7 @@
       "path": "drafts/reports/KNX_connection_authorization_lockout_CVE-2023-4346_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "fc5d059c78aacc6db7def74ae3f6b1d2c54a34eb",
+      "current_blob": "29b165e2c1928b229ae4325e99c7e6dc62d29c9f",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2023-4346: KEV dateAdded 2026-07-15 matches; CVE-2023-4346: CVSS ['7.5'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -8196,7 +8196,7 @@
       "path": "drafts/reports/Active_Directory_Federation_Services_privilege_scope_CVE-2026-56155_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "d4b0ad744801f6677ddd6d4cbfe3739a1a2a9300",
+      "current_blob": "a7d40d565dc0ebe31d5b18da9809c7901d48e380",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-56155: KEV dateAdded 2026-07-14 matches; CVE-2026-56155: CVSS ['7.8'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -8272,7 +8272,7 @@
       "path": "drafts/reports/Cisco_IOS_871_web_administration_CVE-2008-4128_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "5ddb626a66a56bf07f60f25436edd8315ec04c9b",
+      "current_blob": "4fb92fe56cf965a22e211e154e72fe6dd4810cc7",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2008-4128: KEV dateAdded 2026-07-13 matches; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -8353,7 +8353,7 @@
       "path": "drafts/reports/Balbooa_Forms_file_integrity_CVE-2026-56291_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "9301768b23f6ec370bb30812f247afa17468d184",
+      "current_blob": "762f043e0b11dc5d087d5032899ff61f7259dc27",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-56291: KEV dateAdded 2026-07-10 matches; CVE-2026-56291: CVSS ['10.0'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -8429,7 +8429,7 @@
       "path": "drafts/reports/Adobe_ColdFusion_file_boundaries_CVE-2026-48282_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "4909db53d7f6f0707ecf420a12ccd5ceb0609552",
+      "current_blob": "fe5c0e546c88d0990b97c903be897d31de466501",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-48282: KEV dateAdded 2026-07-07 matches; CVE-2026-48282: CVSS ['10.0'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",
@@ -8505,7 +8505,7 @@
       "path": "drafts/reports/SimpleHelp_OIDC_session_identity_CVE-2026-48558_28 NOV 2026.md",
       "status_at_queue": "RESEARCH DRAFT",
       "revision_hash_verified": null,
-      "current_blob": "aa37af2e2c404533ce2eac573dba71e7dee7162f",
+      "current_blob": "42a143acfb250b856fba9dedfcf7a4d9a93dc657",
       "last_verified_utc": null,
       "gates": {
         "intelligence": "PARTIAL (primary-data match: CVE-2026-48558: KEV dateAdded 2026-06-29 matches; CVE-2026-48558: CVSS ['10.0', '9.5'] matches NVD; full source re-read and IOC reconciliation NOT EXECUTED)",

@@ -1,5 +1,8 @@
 # v4.0 publication readiness checkpoint — 28 November 2026 (IST)
 
+> [!NOTE]
+> Historical checkpoint (v4.0, 28 Nov 2026, 27 reports). Counts and blockers here are out of date. Current status: [report inventory](report-inventory.json), [verification state](../state/verification.json) and the [29 Nov repair record](repair-2026-11-29.md).
+
 - Repository census head: `6a3a7c0cc788c67b68b55b481b67d78ab1428cc7`.
 - Main policy blob `a79ca776244b69cf2906c06b912f5c9834b07098` differs from scheduler pin. Pinned commit `cbdac7db28e3466e717caad84811bfd0cde9c345`, blob `7c75b9a390fda0fedda809bf37a0ccb68a1a123b`, retrieved and verified. Main change adds delegated verifier (§3.4); not applied by this run. Scheduler repin requires explicit approval.
 - Census: 27 registered reports, 10 legacy PROVISIONAL paths under reports/, no draft reports. No root report files identified.

@@ -1,5 +1,8 @@
 # Report quality ledger — v2.0
 
+> [!NOTE]
+> Historical checkpoint (v2.0 ledger, original 14 reports). Counts and blockers here are out of date. Current status: [report inventory](report-inventory.json), [verification state](../state/verification.json) and the [29 Nov repair record](repair-2026-11-29.md).
+
 28 November 2026 IST. All 14 existing reports migrated in place to 24 canonical sections; original query code, diagrams, links and explicit anchors retained. Structural migration is complete; independent evidence review is not.
 
 | Report | Sections | KQL blocks | Mermaid | Source rows | Candidate scenarios | Quality status |
