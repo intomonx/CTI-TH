@@ -98,7 +98,8 @@ Owner-authorized repair amendment. It controls over conflicting older wording, i
 3. **No audit-only churn.** Do not commit re-audits, re-checks or status ledgers of unchanged revisions. Commit only when a report, source, detection, tool or approval actually changes. One run digest per run is enough. Keep it in the run output, not in a new repository file.
 4. **Throughput.** The target and ceiling are two new reports per run (§0.1). Mass generation of templated drafts is prohibited. A draft must contain product-specific analysis, not boilerplate repeated across reports.
 5. **Policy stability.** Do not create a new policy version during a scheduled run. Policy changes need an explicit owner request and must be recorded once here and in CHANGELOG.md.
-6. **CI.** Under §0.2, GitHub Actions stay disabled by the owner's decision. Run `python3 tools/check_repository.py` and `python3 -m unittest discover -s tools -p 'test_*.py'` locally before every commit.
+6. **Fix what is missing, in order.** After any new-report work in a run, run `python3 tools/report_gaps.py`. Take the reports nearest to release, and fix their gaps in the order the tool lists them. Each gap comes with its fix step. Use `--report-id <id>` for the detail of one report. Close a gap only with real work and real sources. Never fill one with placeholder text or a self-approval. The `APPROVAL` gap is always the owner's step.
+7. **CI.** Under §0.2, GitHub Actions stay disabled by the owner's decision. Run `python3 tools/check_repository.py` and `python3 -m unittest discover -s tools -p 'test_*.py'` locally before every commit.
 
 ---
 

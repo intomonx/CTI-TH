@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-29 (IST) — gap work list
+
+- Added `tools/report_gaps.py`, a read-only list of what each report is missing, with the fix step for each gap in release order. Policy §0.5 step 6 makes running it, and fixing gaps in order, part of every run. No report, status or approval changed.
+
 ## 2026-11-29 (IST) — v4.7 repository repair
 
 - Owner-authorized repair. Full write-up: [validation/repair-2026-11-29.md](validation/repair-2026-11-29.md).

@@ -32,4 +32,5 @@ Run `python3 -m unittest discover -s tools -p test_release_gate.py` for syntheti
 
 - `python3 tools/sync_report_hashes.py [--check] [--rebind-assessments]` refreshes live revision pointers after an intentional report edit. It never rewrites historical audits, the frozen baseline, approvals or `revision_hash_verified`.
 - `python3 tools/fix_table_citations.py [--check]` moves citations that spilled into an invisible extra table cell to a `Source:` line in canonical records. Regenerate afterwards.
-- `python3 -m unittest discover -s tools -p 'test_*.py'` runs all synthetic regressions (22 tests), including the legacy-revision and table-citation tests.
+- `python3 tools/report_gaps.py [--report-id ID] [--tier detection] [--json]` lists what each report is missing and the fix step for each gap, in release order. Read-only; it never approves or edits.
+- `python3 -m unittest discover -s tools -p 'test_*.py'` runs all synthetic regressions (26 tests), including the legacy-revision and table-citation tests.
