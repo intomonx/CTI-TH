@@ -32,7 +32,7 @@ PROVISIONAL = "PROVISIONAL — EXTERNAL VERIFICATION PENDING"
 # Gap code -> (title, fix step). Order is the order to fix them in.
 STEPS = {
     "LEGACY_SHAPE": ("No v3 canonical record",
-                     "Migrate the report losslessly into intelligence/<id>.json (see validation/v3-migration.md), "
+                     "Migrate the report losslessly into intelligence/<id>.json (see docs/history/v3-migration.md), "
                      "then run generate_reports.py --write and confirm the rendered report is unchanged."),
     "COMPANIONS": ("Missing companion artifacts",
                    "Create the listed files in the canonical record (indicators, hunt validation, fixtures, playbook), "

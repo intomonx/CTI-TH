@@ -1,6 +1,6 @@
 # CTI-TH publisher/verifier operational handoff
 
-Master policy [v4.6](../templates/CTI-TH-Master-Policy.md), blob `78256d551f1f47aa5abcb390de9f786fd8143bf9`, §§0.3–0.4 controls tier-specific release. No-cost restrictions, distinct roles, atomic writes and truthful evidence remain mandatory.
+Master policy [v4.6](../../templates/CTI-TH-Master-Policy.md), blob `78256d551f1f47aa5abcb390de9f786fd8143bf9`, §§0.3–0.4 controls tier-specific release. No-cost restrictions, distinct roles, atomic writes and truthful evidence remain mandatory.
 
 ## Workflow
 
@@ -8,7 +8,7 @@ AUTHORING → INTELLIGENCE_REVIEW_READY → REVIEW_APPROVED → PUBLISHED (Intel
 
 ## Durable records
 
-Maintain [queue](../state/review-queue.json), [approvals](../state/approvals.json), [registry](../state/report-registry.json), [inventory](report-inventory.json), [verification](../state/verification.json), [frozen baseline](detection-remediation-baseline.json), [candidates](../state/candidates.json). Store `review_tier` in verification and `tier` in approval; preserve historical assessments, exact revision hash, independent review date, five gate decisions, evidence paths and all unexecuted tests. Reconcile current head before atomic non-force writes and read back all changes. Prioritize confirmed source errors, then complete candidate designs, then independent review. Existing open detection gaps remain tracked after intelligence release.
+Maintain [queue](../../state/review-queue.json), [approvals](../../state/approvals.json), [registry](../../state/report-registry.json), [inventory](../../validation/report-inventory.json), [verification](../../state/verification.json), [frozen baseline](../../validation/detection-remediation-baseline.json), [candidates](../../state/candidates.json). Store `review_tier` in verification and `tier` in approval; preserve historical assessments, exact revision hash, independent review date, five gate decisions, evidence paths and all unexecuted tests. Reconcile current head before atomic non-force writes and read back all changes. Prioritize confirmed source errors, then complete candidate designs, then independent review. Existing open detection gaps remain tracked after intelligence release.
 
 ## Attempt-first optional components
 

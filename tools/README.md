@@ -2,6 +2,8 @@
 
 Run these commands from the repository root. Use the report inventory to locate the active revision and the master policy for release requirements. [Inventory](../validation/report-inventory.json) · [Master policy](../templates/CTI-TH-Master-Policy.md)
 
+The [publication runbook](../docs/runbooks/publication.md) describes the handoff between author and reviewer. Python regression tests live in [unit_tests](unit_tests/). Report-specific detection fixtures live in [tests](../tests/).
+
 ## Find the next gap
 
 `python3 tools/report_gaps.py` shows the reports closest to release and their outstanding work. Add `--report-id ID` for one report, `--tier detection` for detection-validation requirements, or `--json` for machine-readable output.
@@ -50,4 +52,4 @@ Approvals are revision-specific. Follow the master policy for the publication ta
 | `migrate_legacy_v3.py` | Reproduce the legacy-to-v3 migration. |
 | `apply_draft_rewrites.py` | Apply the recorded product-specific rewrites. |
 
-[Shared queries](../detections/library/README.md) · [Migration history](../validation/v3-migration.md) · [Repair record](../validation/repair-2026-11-29.md)
+[Shared queries](../detections/library/README.md) · [Migration history](../docs/history/v3-migration.md) · [Repair record](../validation/repair-2026-11-29.md)

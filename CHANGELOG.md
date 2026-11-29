@@ -16,7 +16,7 @@
 ## 2026-11-29 (IST) — v4.7 repository repair
 
 - Owner-authorized repair. Full write-up: [validation/repair-2026-11-29.md](validation/repair-2026-11-29.md).
-- Gate deadlock fixed: in-place editorial revisions of baseline reports now stay in the OPEN backlog instead of failing the repository. Review claims, promotion and new IDs are still enforced. Added `tools/test_legacy_revision.py`.
+- Gate deadlock fixed: in-place editorial revisions of baseline reports now stay in the OPEN backlog instead of failing the repository. Review claims, promotion and new IDs are still enforced. Added `tools/unit_tests/test_legacy_revision.py`.
 - Added `tools/sync_report_hashes.py` (live hash pointers only) and `tools/fix_table_citations.py`. Repaired invisible citations in 60 drafts and labelled 78 templated drafts honestly. Regenerated all v3 views.
 - Verified against primary data: 320 KEV statements, 62 CVSS statements and 107 CVE record URLs all match. No factual corrections were needed.
 - Policy v4.7 §0.5 adds editorial fixes, the owner as approver of record, no audit-only commits, two reports per run, no batch drafts and no policy edits during scheduled runs. Marked the v3.0 scheduled instructions and three stale status pages historical. Added `.gitignore`.
@@ -46,7 +46,7 @@
 
 ## 2026-11-28 — all-report verification check (user request)
 
-- Checked all 111 reports against CISA KEV 2026.11.27, NVD, FIRST EPSS, cited-URL status and repository QA ([register](validation/All-Report-Verification-2026-11-28.md), [CSV](validation/All-Report-Verification-2026-11-28.csv)). Result: 0 reports verified; 13 blockers, 5 fact errors, 40 gaps.
+- Checked all 111 reports against CISA KEV 2026.11.27, NVD, FIRST EPSS, cited-URL status and repository QA ([register](docs/audits/2026-11-28/All-Report-Verification-2026-11-28.md), [CSV](docs/audits/2026-11-28/All-Report-Verification-2026-11-28.csv)). Result: 0 reports verified; 13 blockers, 5 fact errors, 40 gaps.
 - Migrated 8 legacy-shape intelligence records to v3 losslessly so `tools/check_repository.py` passes again; report Markdown unchanged.
 - Recorded a current-revision review, errata and next action for every report in `state/verification.json`; earlier assessments kept in `assessment_history`. No approval, promotion or PASS gate recorded; KQL parser, schema and fixture tests NOT EXECUTED.
 
