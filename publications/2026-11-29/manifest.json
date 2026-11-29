@@ -1,4 +1,6 @@
 {
+  "publication_commit": "5a2e32578dff8950ea36db52073671eefafab0d0",
+  "path_reference": "On main, path is the local edition note and edition_note_sha256 verifies it. published_url and publication_sha256 identify the full report as issued.",
   "publication": "Working report edition",
   "date_ist": "2026-11-29",
   "source_commit": "6076059bcdb2ebaa1fa37e9a4e495e1dbe453bae",
@@ -13,7 +15,9 @@
       "scenario_assessment": "validation/1password-backend-incident-nov-2026/coverage-assessment.json",
       "scenarios": 4,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/1password-backend-incident-nov-2026.md",
+      "edition_note_sha256": "10f81266d5b05441c4e300f7e02e4cc8ebcd21022eeaf5c9156b7890cb493209"
     },
     {
       "report_id": "acronis-backup-hosting-plugins-cve-2026-87886",
@@ -25,7 +29,9 @@
       "scenario_assessment": "validation/acronis-backup-hosting-plugins-cve-2026-87886/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/acronis-backup-hosting-plugins-cve-2026-87886.md",
+      "edition_note_sha256": "8a5b17ae1da05fe123bb0e876410fcff5339a60d00cab9ac6bda4079d8720a17"
     },
     {
       "report_id": "active-directory-federation-services-privilege-scope-cve-2026-56155",
@@ -37,7 +43,9 @@
       "scenario_assessment": "validation/active-directory-federation-services-privilege-scope-cve-2026-56155/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/active-directory-federation-services-privilege-scope-cve-2026-56155.md",
+      "edition_note_sha256": "e688955cb302c34680e1eaa7eeca971ffc5d71f17455a29bc066e48e360aa6a4"
     },
     {
       "report_id": "adobe-coldfusion-file-boundaries-cve-2026-48282",
@@ -49,7 +57,9 @@
       "scenario_assessment": "validation/adobe-coldfusion-file-boundaries-cve-2026-48282/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/adobe-coldfusion-file-boundaries-cve-2026-48282.md",
+      "edition_note_sha256": "dc4c95835d62cbf551d2a8f04905f1ca37d742207556d3e63d47a70001713abe"
     },
     {
       "report_id": "adobe-commerce-media-handling-cve-2026-48356",
@@ -61,7 +71,9 @@
       "scenario_assessment": "validation/adobe-commerce-media-handling-cve-2026-48356/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/adobe-commerce-media-handling-cve-2026-48356.md",
+      "edition_note_sha256": "f4c6b6e235c7efd530ed88dbd3e2cb632fda6a36ecb4992614425497c1c562c7"
     },
     {
       "report_id": "ajax-net-professional-application-services-cve-2021-23758",
@@ -73,7 +85,9 @@
       "scenario_assessment": "validation/ajax-net-professional-application-services-cve-2021-23758/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/ajax-net-professional-application-services-cve-2021-23758.md",
+      "edition_note_sha256": "5119132ddbe0341ce06ce16c52b9e2b1d9bebba75c9d17b64ee7cf38cedd4c7b"
     },
     {
       "report_id": "apache-axis-cve-2026-90436",
@@ -85,7 +99,9 @@
       "scenario_assessment": "validation/apache-axis-cve-2026-90436/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/apache-axis-cve-2026-90436.md",
+      "edition_note_sha256": "9f581cc2dc16f5de1a5442dcafedb52267d8f0c36256f40b017771a0cfd8047d"
     },
     {
       "report_id": "apache-http-server-cve-2026-119618",
@@ -97,7 +113,9 @@
       "scenario_assessment": "validation/apache-http-server-cve-2026-119618/coverage-assessment.json",
       "scenarios": 6,
       "q": 3,
-      "bound": 3
+      "bound": 3,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/apache-http-server-cve-2026-119618.md",
+      "edition_note_sha256": "8194e8ab47a68ffd518a1d0f9945d6091d871427fd0684caa1cbe409458b903e"
     },
     {
       "report_id": "apache-roller-cve-2026-129448",
@@ -109,7 +127,9 @@
       "scenario_assessment": "validation/apache-roller-cve-2026-129448/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/apache-roller-cve-2026-129448.md",
+      "edition_note_sha256": "79037b4983101166cbad1f5300f1901b539fb361dbf1b0a944dbc390eb4ddc3e"
     },
     {
       "report_id": "apache-struts-legacy-action-processing-cve-2016-3081",
@@ -121,7 +141,9 @@
       "scenario_assessment": "validation/apache-struts-legacy-action-processing-cve-2016-3081/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/apache-struts-legacy-action-processing-cve-2016-3081.md",
+      "edition_note_sha256": "67cfd927eba2f81dd442f8587c99881531c9a2af2959f8ea4cf0437854e3faf0"
     },
     {
       "report_id": "apache-tomcat-cluster-encryption-cve-2026-34486",
@@ -133,7 +155,9 @@
       "scenario_assessment": "validation/apache-tomcat-cluster-encryption-cve-2026-34486/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/apache-tomcat-cluster-encryption-cve-2026-34486.md",
+      "edition_note_sha256": "09c1bce808613c09dcbffda7ab8432e11cef753ebfe2075d1754976e7c90639c"
     },
     {
       "report_id": "apple-platform-pointer-authentication-cve-2024-27834",
@@ -145,7 +169,9 @@
       "scenario_assessment": "validation/apple-platform-pointer-authentication-cve-2024-27834/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/apple-platform-pointer-authentication-cve-2024-27834.md",
+      "edition_note_sha256": "2955fe3b2cd1755a32ce4541d3c11752592080de63c78edfe1ae73f60797a353"
     },
     {
       "report_id": "arista-velocloud-orchestrator-cve-2026-114625",
@@ -157,7 +183,9 @@
       "scenario_assessment": "validation/arista-velocloud-orchestrator-cve-2026-114625/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/arista-velocloud-orchestrator-cve-2026-114625.md",
+      "edition_note_sha256": "c18c5333d788f862b3e0df370f4298e8e4c0ca3feec9167397b5af1460c8323e"
     },
     {
       "report_id": "atlassian-data-center-file-exposure-cve-2026-21589",
@@ -169,7 +197,9 @@
       "scenario_assessment": "validation/atlassian-data-center-file-exposure-cve-2026-21589/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/atlassian-data-center-file-exposure-cve-2026-21589.md",
+      "edition_note_sha256": "6e76b36d11b27932f1f61905e81ec9825dd6d39bdf510a0209561f6a0dbcdc35"
     },
     {
       "report_id": "azure-apim-classic-mzk9-gh0",
@@ -181,7 +211,9 @@
       "scenario_assessment": "validation/azure-apim-classic-mzk9-gh0/coverage-assessment.json",
       "scenarios": 3,
       "q": 11,
-      "bound": 5
+      "bound": 5,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/azure-apim-classic-mzk9-gh0.md",
+      "edition_note_sha256": "c8cd7490bacc7d5a80f0094fb6b7ebafffd5a2c3539bd29935210346b6f27e53"
     },
     {
       "report_id": "balbooa-forms-file-integrity-cve-2026-56291",
@@ -193,7 +225,9 @@
       "scenario_assessment": "validation/balbooa-forms-file-integrity-cve-2026-56291/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/balbooa-forms-file-integrity-cve-2026-56291.md",
+      "edition_note_sha256": "5a62316459056daebd14aab2bc46cb3a0ec971b35dc6c989fcbf51ebe36dd566"
     },
     {
       "report_id": "barracuda-nov-2026",
@@ -205,7 +239,9 @@
       "scenario_assessment": "validation/barracuda-nov-2026/coverage-assessment.json",
       "scenarios": 4,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/barracuda-nov-2026.md",
+      "edition_note_sha256": "408023b3b9eb60b8353a1ea2194b0e782bff866aa71a8be9bcd7602c6c45406f"
     },
     {
       "report_id": "beyondtrust-remote-support-cve-2026-102764",
@@ -217,7 +253,9 @@
       "scenario_assessment": "validation/beyondtrust-remote-support-cve-2026-102764/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/beyondtrust-remote-support-cve-2026-102764.md",
+      "edition_note_sha256": "b129aca24accd184c376fbede05aeb5eae6dcedfbee942bf1202e3acb62bf59b"
     },
     {
       "report_id": "vmware-vcenter-cve-2026-123890",
@@ -229,7 +267,9 @@
       "scenario_assessment": "validation/vmware-vcenter-cve-2026-123890/coverage-assessment.json",
       "scenarios": 3,
       "q": 6,
-      "bound": 6
+      "bound": 6,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/vmware-vcenter-cve-2026-123890.md",
+      "edition_note_sha256": "3577784d5cd71b3901b895f8b04e80de59701768f15f57b69b8e36401c983661"
     },
     {
       "report_id": "checkpoint-cve-2026-123039",
@@ -241,7 +281,9 @@
       "scenario_assessment": "validation/checkpoint-cve-2026-123039/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/checkpoint-cve-2026-123039.md",
+      "edition_note_sha256": "86288faa0a899a14ecf6409de0344c7174cb5a0798f2b4b45f34f6731a77054c"
     },
     {
       "report_id": "check-point-smartconsole-authentication-cve-2026-16232",
@@ -253,7 +295,9 @@
       "scenario_assessment": "validation/check-point-smartconsole-authentication-cve-2026-16232/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/check-point-smartconsole-authentication-cve-2026-16232.md",
+      "edition_note_sha256": "f3f2f2dd211eed6bf00fc468036312c5a9da2c55f9699bb774dafb75050dc019"
     },
     {
       "report_id": "cisco-asa-and-ftd-remote-access-availability-cve-2026-76418",
@@ -265,7 +309,9 @@
       "scenario_assessment": "validation/cisco-asa-and-ftd-remote-access-availability-cve-2026-76418/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/cisco-asa-and-ftd-remote-access-availability-cve-2026-76418.md",
+      "edition_note_sha256": "303267630fd80a920c370bf52d8543502871f982255d08288f2fa15bf97b136a"
     },
     {
       "report_id": "cisco-broadworks-cve-2026-20320",
@@ -277,7 +323,9 @@
       "scenario_assessment": "validation/cisco-broadworks-cve-2026-20320/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/cisco-broadworks-cve-2026-20320.md",
+      "edition_note_sha256": "81d3d303ae93e1f5fe1450abd664a24d41b90b60a153065c0528e9dd95431c8d"
     },
     {
       "report_id": "cisco-catalyst-sd-wan-manager-session-trust-cve-2026-76504",
@@ -289,7 +337,9 @@
       "scenario_assessment": "validation/cisco-catalyst-sd-wan-manager-session-trust-cve-2026-76504/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/cisco-catalyst-sd-wan-manager-session-trust-cve-2026-76504.md",
+      "edition_note_sha256": "f7ca56730ffe8dcb69dbd63b8d2414aa38c4e7141f8372a1ad0d2a889bba8037"
     },
     {
       "report_id": "cisco-expressway-cve-2026-76466",
@@ -301,7 +351,9 @@
       "scenario_assessment": "validation/cisco-expressway-cve-2026-76466/coverage-assessment.json",
       "scenarios": 3,
       "q": 4,
-      "bound": 4
+      "bound": 4,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/cisco-expressway-cve-2026-76466.md",
+      "edition_note_sha256": "982436e79c48d8ec99168f3caf7462c35ded31de4f2e488a1e614da1328e270d"
     },
     {
       "report_id": "cisco-identity-services-engine-api-authorization-cve-2026-76460",
@@ -313,7 +365,9 @@
       "scenario_assessment": "validation/cisco-identity-services-engine-api-authorization-cve-2026-76460/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/cisco-identity-services-engine-api-authorization-cve-2026-76460.md",
+      "edition_note_sha256": "66ef19c55de8eb13ba08e8d42ce8fc547f4863bf816529259f02aac251df3843"
     },
     {
       "report_id": "cisco-ios-871-web-administration-cve-2008-4128",
@@ -325,7 +379,9 @@
       "scenario_assessment": "validation/cisco-ios-871-web-administration-cve-2008-4128/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/cisco-ios-871-web-administration-cve-2008-4128.md",
+      "edition_note_sha256": "51fa57bd1c3aeb2ccf3ad67d2cc8512c6959f703865a6774e2028450132922ce"
     },
     {
       "report_id": "cisco-secure-email-gateway-cve-2026-76519",
@@ -337,7 +393,9 @@
       "scenario_assessment": "validation/cisco-secure-email-gateway-cve-2026-76519/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/cisco-secure-email-gateway-cve-2026-76519.md",
+      "edition_note_sha256": "bafea03d5bcedd0692efe33ce0d9bae00d53cb51d8a0621b8d0c3c3913b6b3b9"
     },
     {
       "report_id": "cisco-secure-firewall-management-center-web-trust-cve-2026-20079",
@@ -349,7 +407,9 @@
       "scenario_assessment": "validation/cisco-secure-firewall-management-center-web-trust-cve-2026-20079/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/cisco-secure-firewall-management-center-web-trust-cve-2026-20079.md",
+      "edition_note_sha256": "650ae17357bea8399dd7807a0b324976d998f1c8b9e3c35e593cd66f6f78bd09"
     },
     {
       "report_id": "collabora-built-in-code-server-cve-2026-110447",
@@ -361,7 +421,9 @@
       "scenario_assessment": "validation/collabora-built-in-code-server-cve-2026-110447/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/collabora-built-in-code-server-cve-2026-110447.md",
+      "edition_note_sha256": "9c8b634ea0e74299384a8f3142a29dc776652a59120c3543e04340b3a4d33d41"
     },
     {
       "report_id": "connectwise-screenconnect-client-consent-cve-2026-84869",
@@ -373,7 +435,9 @@
       "scenario_assessment": "validation/connectwise-screenconnect-client-consent-cve-2026-84869/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/connectwise-screenconnect-client-consent-cve-2026-84869.md",
+      "edition_note_sha256": "9df101d5bda2690652ebcb8b0e03b469ad97f10718667fb8adbacddbf28525bd"
     },
     {
       "report_id": "danfoss-ak-sm-800a-cve-2023-25915",
@@ -385,7 +449,9 @@
       "scenario_assessment": "validation/danfoss-ak-sm-800a-cve-2023-25915/coverage-assessment.json",
       "scenarios": 3,
       "q": 4,
-      "bound": 4
+      "bound": 4,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/danfoss-ak-sm-800a-cve-2023-25915.md",
+      "edition_note_sha256": "9f7eed074b8182df0dddc8070b2d72c05db37dbb895cfe8f1a67f04bb1281724"
     },
     {
       "report_id": "dd-wrt-upnp-service-availability-cve-2021-27137",
@@ -397,7 +463,9 @@
       "scenario_assessment": "validation/dd-wrt-upnp-service-availability-cve-2021-27137/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/dd-wrt-upnp-service-availability-cve-2021-27137.md",
+      "edition_note_sha256": "0ba82d0d3026656fac60b45a54b9b133c4ccc629a817d7386a217cd09ad083ee"
     },
     {
       "report_id": "drupal-core-cve-2026-136716",
@@ -409,7 +477,9 @@
       "scenario_assessment": "validation/drupal-core-cve-2026-136716/coverage-assessment.json",
       "scenarios": 3,
       "q": 7,
-      "bound": 7
+      "bound": 7,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/drupal-core-cve-2026-136716.md",
+      "edition_note_sha256": "a160085571b707eb1a1e6770a88637e2d86db986e97399933f63e8c06599d50b"
     },
     {
       "report_id": "f5-big-ip-apm-oauth-policy-cve-2026-94127",
@@ -421,7 +491,9 @@
       "scenario_assessment": "validation/f5-big-ip-apm-oauth-policy-cve-2026-94127/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/f5-big-ip-apm-oauth-policy-cve-2026-94127.md",
+      "edition_note_sha256": "ad6fea74681f34d8ba928f65ea8671cbbc2df92c133704f3b04c98d67f102300"
     },
     {
       "report_id": "fortimail-appliance-file-handling-cve-2026-104286",
@@ -433,7 +505,9 @@
       "scenario_assessment": "validation/fortimail-appliance-file-handling-cve-2026-104286/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/fortimail-appliance-file-handling-cve-2026-104286.md",
+      "edition_note_sha256": "f491967f08457278a50e2a9f1566b82e2dad354cc215b8584885019baef4ffef"
     },
     {
       "report_id": "fortinet-appliance-file-access-cve-2025-61624",
@@ -445,7 +519,9 @@
       "scenario_assessment": "validation/fortinet-appliance-file-access-cve-2025-61624/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/fortinet-appliance-file-access-cve-2025-61624.md",
+      "edition_note_sha256": "3daefa8bb0b4566d60904c1c07f13c09e6cf313b5813299d7a7283e986766f9f"
     },
     {
       "report_id": "fortinet-fortisandbox-analysis-host-cve-2026-25089",
@@ -457,7 +533,9 @@
       "scenario_assessment": "validation/fortinet-fortisandbox-analysis-host-cve-2026-25089/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/fortinet-fortisandbox-analysis-host-cve-2026-25089.md",
+      "edition_note_sha256": "e376fe5f64197e3e637409c56d9bdf01f02192656c39594cb45bd5a600451252"
     },
     {
       "report_id": "freeswitch-cve-2026-116779",
@@ -469,7 +547,9 @@
       "scenario_assessment": "validation/freeswitch-cve-2026-116779/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/freeswitch-cve-2026-116779.md",
+      "edition_note_sha256": "35167803f46f0083a8d49e0a065add2cefd5f7bc10a920c3d119d326e2a162d6"
     },
     {
       "report_id": "geoserver-nov-2026",
@@ -481,7 +561,9 @@
       "scenario_assessment": "validation/geoserver-nov-2026/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/geoserver-nov-2026.md",
+      "edition_note_sha256": "29a5908972917122cf46d3d1cd56cce85b413c34abe441b342bdec11396596af"
     },
     {
       "report_id": "gitea-repository-hook-integrity-cve-2026-60004",
@@ -493,7 +575,9 @@
       "scenario_assessment": "validation/gitea-repository-hook-integrity-cve-2026-60004/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/gitea-repository-hook-integrity-cve-2026-60004.md",
+      "edition_note_sha256": "c9dac5b89abe111c7206681e9202244de631d45ef1210b1c635effdbe1c00314"
     },
     {
       "report_id": "gitlab-ci-configuration-processing-cve-2026-97229",
@@ -505,7 +589,9 @@
       "scenario_assessment": "validation/gitlab-ci-configuration-processing-cve-2026-97229/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/gitlab-ci-configuration-processing-cve-2026-97229.md",
+      "edition_note_sha256": "3d33b04984ef25a3cd9f7558f70658881b1e0aba38fbf4a834822d14ec772787"
     },
     {
       "report_id": "google-brotli-decoder-cve-2026-111497",
@@ -517,7 +603,9 @@
       "scenario_assessment": "validation/google-brotli-decoder-cve-2026-111497/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/google-brotli-decoder-cve-2026-111497.md",
+      "edition_note_sha256": "00a0939ac11e8edaaec7939889dc96655fc87bd3f9171f8ab25267cebeb89d2f"
     },
     {
       "report_id": "chromium-cve-2026-125350",
@@ -529,7 +617,9 @@
       "scenario_assessment": "validation/chromium-cve-2026-125350/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/chromium-cve-2026-125350.md",
+      "edition_note_sha256": "b37c415dacae93b6e15a0334efbe9d6c2bd2adf669112b6e37b14bceed248280"
     },
     {
       "report_id": "google-pixel-cellular-modem-cve-2026-58704",
@@ -541,7 +631,9 @@
       "scenario_assessment": "validation/google-pixel-cellular-modem-cve-2026-58704/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/google-pixel-cellular-modem-cve-2026-58704.md",
+      "edition_note_sha256": "0f38046d027c3ac81ca2e64c2496938f0edbc6b6402aecc2173f8cabcc0ee584"
     },
     {
       "report_id": "gpustack-cve-2026-102895",
@@ -553,7 +645,9 @@
       "scenario_assessment": "validation/gpustack-cve-2026-102895/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/gpustack-cve-2026-102895.md",
+      "edition_note_sha256": "97ee686698f48852fc69f0c1753b4944cdb063e13ffe266fc7205761f1e39b47"
     },
     {
       "report_id": "hex-pm-security-incident-nov-2026",
@@ -565,7 +659,9 @@
       "scenario_assessment": "validation/hex-pm-security-incident-nov-2026/coverage-assessment.json",
       "scenarios": 4,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/hex-pm-security-incident-nov-2026.md",
+      "edition_note_sha256": "838bb80b57dbba073445beba2a1ec6b0bf58f83aeb390454df8ded4b9d0571d7"
     },
     {
       "report_id": "ibm-aspera-cve-2026-123218",
@@ -577,7 +673,9 @@
       "scenario_assessment": "validation/ibm-aspera-cve-2026-123218/coverage-assessment.json",
       "scenarios": 5,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/ibm-aspera-cve-2026-123218.md",
+      "edition_note_sha256": "5d1c43cde51a37b34b58d5d6aa706fe4ccdcff5f24706025b63f88b806121271"
     },
     {
       "report_id": "ibm-langflow-oss-administration-cve-2026-9198",
@@ -589,7 +687,9 @@
       "scenario_assessment": "validation/ibm-langflow-oss-administration-cve-2026-9198/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/ibm-langflow-oss-administration-cve-2026-9198.md",
+      "edition_note_sha256": "c26454c1b96b9c12f249cbe78cceae9b222027c8a01ab45d0ba87df00a5b7ec7"
     },
     {
       "report_id": "idunno-anticsrf-cve-2026-131914",
@@ -601,7 +701,9 @@
       "scenario_assessment": "validation/idunno-anticsrf-cve-2026-131914/coverage-assessment.json",
       "scenarios": 3,
       "q": 7,
-      "bound": 7
+      "bound": 7,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/idunno-anticsrf-cve-2026-131914.md",
+      "edition_note_sha256": "ff8310772e6cc275fc9b1f270caeaa29ea6cb00ba9bbe2a0ebc8205333ddb3dd"
     },
     {
       "report_id": "isc-bind-availability-cve-2015-5477",
@@ -613,7 +715,9 @@
       "scenario_assessment": "validation/isc-bind-availability-cve-2015-5477/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/isc-bind-availability-cve-2015-5477.md",
+      "edition_note_sha256": "6fc703eef44de7de3b3e09ed5fd0ca6b295bf1df15020ce9ee11bfe010a127cb"
     },
     {
       "report_id": "ivanti-connect-secure-file-handling-cve-2026-118527",
@@ -625,7 +729,9 @@
       "scenario_assessment": "validation/ivanti-connect-secure-file-handling-cve-2026-118527/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/ivanti-connect-secure-file-handling-cve-2026-118527.md",
+      "edition_note_sha256": "057833cbbe8ab6e89cea8fd9639dcc8c4527f3a645d1e907b21685cbb01fe0fb"
     },
     {
       "report_id": "java-cve-2026-114938",
@@ -637,7 +743,9 @@
       "scenario_assessment": "validation/java-cve-2026-114938/coverage-assessment.json",
       "scenarios": 3,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/java-cve-2026-114938.md",
+      "edition_note_sha256": "aef028462f489dfdef6bb4827c4ddddaa74e0eeb5dbfdef500eb4aa161cc2eae"
     },
     {
       "report_id": "jetbrains-teamcity-server-and-agent-trust-cve-2026-63077",
@@ -649,7 +757,9 @@
       "scenario_assessment": "validation/jetbrains-teamcity-server-and-agent-trust-cve-2026-63077/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/jetbrains-teamcity-server-and-agent-trust-cve-2026-63077.md",
+      "edition_note_sha256": "60d11d2b02ea443d3b1245eafa940ad32ebf5bc7794ff46a3f4d95d716c2c0ea"
     },
     {
       "report_id": "jfrog-artifactory-token-scope-cve-2026-42016",
@@ -661,7 +771,9 @@
       "scenario_assessment": "validation/jfrog-artifactory-token-scope-cve-2026-42016/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/jfrog-artifactory-token-scope-cve-2026-42016.md",
+      "edition_note_sha256": "afa78d8e99f7f7cf33c3fc003a8011b02fbeae456b85f86bbf1dce0d4d837b0c"
     },
     {
       "report_id": "juniper-session-smart-cve-2026-103406",
@@ -673,7 +785,9 @@
       "scenario_assessment": "validation/juniper-session-smart-cve-2026-103406/coverage-assessment.json",
       "scenarios": 3,
       "q": 4,
-      "bound": 4
+      "bound": 4,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/juniper-session-smart-cve-2026-103406.md",
+      "edition_note_sha256": "5a4ae027a247ce7f2b0d85ab269ee4750f002b4eb2355580b39a545c1cf01777"
     },
     {
       "report_id": "kestra-oss-workflow-authorization-cve-2026-49869",
@@ -685,7 +799,9 @@
       "scenario_assessment": "validation/kestra-oss-workflow-authorization-cve-2026-49869/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/kestra-oss-workflow-authorization-cve-2026-49869.md",
+      "edition_note_sha256": "499084e88444767f79ed2d1ce64b3175bf462346c2031edea7151b63ca2051f3"
     },
     {
       "report_id": "knx-connection-authorization-lockout-cve-2023-4346",
@@ -697,7 +813,9 @@
       "scenario_assessment": "validation/knx-connection-authorization-lockout-cve-2023-4346/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/knx-connection-authorization-lockout-cve-2023-4346.md",
+      "edition_note_sha256": "4f6f94824301c0b4e5d59e1d8587ba1d9e681c01a8e91ebfcb28435b5e6c206a"
     },
     {
       "report_id": "linux-kernel-network-buffer-integrity-cve-2026-46300",
@@ -709,7 +827,9 @@
       "scenario_assessment": "validation/linux-kernel-network-buffer-integrity-cve-2026-46300/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/linux-kernel-network-buffer-integrity-cve-2026-46300.md",
+      "edition_note_sha256": "56677d9f22d7da322d619840e0d31bbdc8e5d95fd9849cc080382c0bdfb77c73"
     },
     {
       "report_id": "linux-libuser-account-database-integrity-cve-2015-3246",
@@ -721,7 +841,9 @@
       "scenario_assessment": "validation/linux-libuser-account-database-integrity-cve-2015-3246/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/linux-libuser-account-database-integrity-cve-2015-3246.md",
+      "edition_note_sha256": "a0138f0fa7b7373c98dee044680a546260e24aa8569112621f9988187173f2b4"
     },
     {
       "report_id": "litellm-cve-2026-40217",
@@ -733,7 +855,9 @@
       "scenario_assessment": "validation/litellm-cve-2026-40217/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/litellm-cve-2026-40217.md",
+      "edition_note_sha256": "c16f608265fbdec386bd029321ae1c930d39f05ddb6781947756daeef1b91dd0"
     },
     {
       "report_id": "metabase-authentication-and-database-access-cve-2026-72898",
@@ -745,7 +869,9 @@
       "scenario_assessment": "validation/metabase-authentication-and-database-access-cve-2026-72898/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/metabase-authentication-and-database-access-cve-2026-72898.md",
+      "edition_note_sha256": "cb82697007b4b46c6b79f587371d961b40d34f0fa79c268bb9c5e81ae4d52036"
     },
     {
       "report_id": "outlook-cve-2026-124194",
@@ -757,7 +883,9 @@
       "scenario_assessment": "validation/outlook-cve-2026-124194/coverage-assessment.json",
       "scenarios": 4,
       "q": 5,
-      "bound": 5
+      "bound": 5,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/outlook-cve-2026-124194.md",
+      "edition_note_sha256": "fad3ba042bdc84969a8d760c4b327bc0991b47bddae4b0fa65ba422b54ae7856"
     },
     {
       "report_id": "microsoft-sharepoint-application-integrity-cve-2026-65660",
@@ -769,7 +897,9 @@
       "scenario_assessment": "validation/microsoft-sharepoint-application-integrity-cve-2026-65660/coverage-assessment.json",
       "scenarios": 3,
       "q": 5,
-      "bound": 5
+      "bound": 5,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/microsoft-sharepoint-application-integrity-cve-2026-65660.md",
+      "edition_note_sha256": "4e84d5e4500f550981f7eba09f15d0471a695af45da62d727807d3fe471c510a"
     },
     {
       "report_id": "microsoft-sql-server-internal-processing-cve-2019-1068",
@@ -781,7 +911,9 @@
       "scenario_assessment": "validation/microsoft-sql-server-internal-processing-cve-2019-1068/coverage-assessment.json",
       "scenarios": 3,
       "q": 5,
-      "bound": 5
+      "bound": 5,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/microsoft-sql-server-internal-processing-cve-2019-1068.md",
+      "edition_note_sha256": "488a05bc818099c1eed1500cf7b1239e9af6b8d735e8a18eefc95d1d57250022"
     },
     {
       "report_id": "mikrotik-routeros-ssh-authorization-cve-2026-67279",
@@ -793,7 +925,9 @@
       "scenario_assessment": "validation/mikrotik-routeros-ssh-authorization-cve-2026-67279/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/mikrotik-routeros-ssh-authorization-cve-2026-67279.md",
+      "edition_note_sha256": "25544422a741593a4f0ecd7638c3ad73c69c08c5268689fc2fd8420f72077710"
     },
     {
       "report_id": "mitel-micollab-cve-2026-133323",
@@ -805,7 +939,9 @@
       "scenario_assessment": "validation/mitel-micollab-cve-2026-133323/coverage-assessment.json",
       "scenarios": 4,
       "q": 25,
-      "bound": 25
+      "bound": 25,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/mitel-micollab-cve-2026-133323.md",
+      "edition_note_sha256": "bcaa7ef7066008a041586a8026be83f47fa725f8530c18598457c80d04308f9d"
     },
     {
       "report_id": "mlflow-webhook-destination-trust-cve-2026-64849",
@@ -817,7 +953,9 @@
       "scenario_assessment": "validation/mlflow-webhook-destination-trust-cve-2026-64849/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/mlflow-webhook-destination-trust-cve-2026-64849.md",
+      "edition_note_sha256": "7aba8ccdc64e5f079eba5f2270202884a1ee528a1285801349f750e84508aa29"
     },
     {
       "report_id": "n-able-mailassure-cve-2026-134624",
@@ -829,7 +967,9 @@
       "scenario_assessment": "validation/n-able-mailassure-cve-2026-134624/coverage-assessment.json",
       "scenarios": 3,
       "q": 4,
-      "bound": 4
+      "bound": 4,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/n-able-mailassure-cve-2026-134624.md",
+      "edition_note_sha256": "18906ed80105197cef72a082d742b1126772ddb20a0d6b701b0e6ecf5d710dce"
     },
     {
       "report_id": "n-able-n-central-management-service-cve-2026-86218",
@@ -841,7 +981,9 @@
       "scenario_assessment": "validation/n-able-n-central-management-service-cve-2026-86218/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/n-able-n-central-management-service-cve-2026-86218.md",
+      "edition_note_sha256": "addd9321860212af325ae2f78416c95cc326c0fecc01c2dd55171734abf9ed05"
     },
     {
       "report_id": "netscaler-adc-and-gateway-memory-safety-cve-2026-88779",
@@ -853,7 +995,9 @@
       "scenario_assessment": "validation/netscaler-adc-and-gateway-memory-safety-cve-2026-88779/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/netscaler-adc-and-gateway-memory-safety-cve-2026-88779.md",
+      "edition_note_sha256": "d1b3e462e542cd251058c9d8f384e6c58076429413e36fe11876c6eda95d0206"
     },
     {
       "report_id": "onlyoffice-document-server-cve-2021-3199",
@@ -865,7 +1009,9 @@
       "scenario_assessment": "validation/onlyoffice-document-server-cve-2021-3199/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/onlyoffice-document-server-cve-2021-3199.md",
+      "edition_note_sha256": "b2606ef46db84e7162356550f5857132884373e1cccd3f9f8a5ea7ff5d831b71"
     },
     {
       "report_id": "openssh-cve-2026-123158",
@@ -877,7 +1023,9 @@
       "scenario_assessment": "validation/openssh-cve-2026-123158/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/openssh-cve-2026-123158.md",
+      "edition_note_sha256": "2824c93140035d31782bb3182c21bc41da043552ac2374d177548cae61cb2b63"
     },
     {
       "report_id": "openwave-cve-2026-111793",
@@ -889,7 +1037,9 @@
       "scenario_assessment": "validation/openwave-cve-2026-111793/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/openwave-cve-2026-111793.md",
+      "edition_note_sha256": "8fcae277585fa1f1cb3ec9f71c71dd0fdc66fa4213c88d34fdb0b5b0d758514f"
     },
     {
       "report_id": "optimizely-web-experimentation-cve-2026-132224",
@@ -901,7 +1051,9 @@
       "scenario_assessment": "validation/optimizely-web-experimentation-cve-2026-132224/coverage-assessment.json",
       "scenarios": 3,
       "q": 4,
-      "bound": 4
+      "bound": 4,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/optimizely-web-experimentation-cve-2026-132224.md",
+      "edition_note_sha256": "ce4709d42062dad278366d93ea141044c673ab91bec1518b8fc9d76bf29b767c"
     },
     {
       "report_id": "oracle-e-business-suite-payments-transmission-cve-2026-46817",
@@ -913,7 +1065,9 @@
       "scenario_assessment": "validation/oracle-e-business-suite-payments-transmission-cve-2026-46817/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/oracle-e-business-suite-payments-transmission-cve-2026-46817.md",
+      "edition_note_sha256": "e293cae6dd1384c57046ce933dcb702e1c57dcf0ce04a9fb129123d44ef629ef"
     },
     {
       "report_id": "oracle-http-and-weblogic-proxy-integration-cve-2026-21962",
@@ -925,7 +1079,9 @@
       "scenario_assessment": "validation/oracle-http-and-weblogic-proxy-integration-cve-2026-21962/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/oracle-http-and-weblogic-proxy-integration-cve-2026-21962.md",
+      "edition_note_sha256": "2a608c1b198e342cbfcb2106910650c5a57750798320cd4daa64277f2ea69a04"
     },
     {
       "report_id": "owncloud-file-access-authorization-cve-2023-49105",
@@ -937,7 +1093,9 @@
       "scenario_assessment": "validation/owncloud-file-access-authorization-cve-2023-49105/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/owncloud-file-access-authorization-cve-2023-49105.md",
+      "edition_note_sha256": "4c97c2c757bc1e16c745ad047a6572b8ceacdc60ce22c75846459d9d291f6038"
     },
     {
       "report_id": "palo-alto-networks-pan-os-management-cve-2026-0322",
@@ -949,7 +1107,9 @@
       "scenario_assessment": "validation/palo-alto-networks-pan-os-management-cve-2026-0322/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/palo-alto-networks-pan-os-management-cve-2026-0322.md",
+      "edition_note_sha256": "1deaf23bbcb2d3342e503c4e148b28bedeaec83a15df11c942533d70d6317147"
     },
     {
       "report_id": "papercut-database-connection-utilities-cve-2026-82078",
@@ -961,7 +1121,9 @@
       "scenario_assessment": "validation/papercut-database-connection-utilities-cve-2026-82078/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/papercut-database-connection-utilities-cve-2026-82078.md",
+      "edition_note_sha256": "7781e9b46285bcc49080074957e9dbaf04ffc6f475e5c8e7fa01bbab9a8845ca"
     },
     {
       "report_id": "php2shell",
@@ -973,7 +1135,9 @@
       "scenario_assessment": "validation/php2shell/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/php2shell.md",
+      "edition_note_sha256": "947bfa58813c6446c3f2f1bee978abe9d4d068e090bdcbff214c948b56466a8d"
     },
     {
       "report_id": "plex-media-server-cve-2026-96656",
@@ -985,7 +1149,9 @@
       "scenario_assessment": "validation/plex-media-server-cve-2026-96656/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/plex-media-server-cve-2026-96656.md",
+      "edition_note_sha256": "6a6997bb7fbdc8a79ecf8156e203d82a26229b774a9a4e275dbc58882a9bba74"
     },
     {
       "report_id": "polinrider-supply-chain",
@@ -997,7 +1163,9 @@
       "scenario_assessment": "validation/polinrider-supply-chain/coverage-assessment.json",
       "scenarios": 4,
       "q": 17,
-      "bound": 16
+      "bound": 16,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/polinrider-supply-chain.md",
+      "edition_note_sha256": "dcb895e08667c49f8380e777b566ee05f87ed000544c3c6977df12454f935e16"
     },
     {
       "report_id": "proftpd-copy-module-access-cve-2015-3306",
@@ -1009,7 +1177,9 @@
       "scenario_assessment": "validation/proftpd-copy-module-access-cve-2015-3306/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/proftpd-copy-module-access-cve-2015-3306.md",
+      "edition_note_sha256": "44f121d5eda0576398c1d93da4dee10f0e8eeb1a3c61febb230d41c6f735ec3e"
     },
     {
       "report_id": "progress-loadmaster-adc-management-cve-2026-8037",
@@ -1021,7 +1191,9 @@
       "scenario_assessment": "validation/progress-loadmaster-adc-management-cve-2026-8037/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/progress-loadmaster-adc-management-cve-2026-8037.md",
+      "edition_note_sha256": "7e23a2f9d4b70c74e71edbdbe1f83a266045b34129a6a4baf22b9869a16cb5c8"
     },
     {
       "report_id": "monai-label-cve-2026-133968",
@@ -1033,7 +1205,9 @@
       "scenario_assessment": "validation/monai-label-cve-2026-133968/coverage-assessment.json",
       "scenarios": 3,
       "q": 6,
-      "bound": 6
+      "bound": 6,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/monai-label-cve-2026-133968.md",
+      "edition_note_sha256": "21b863aebaeec72c3044d9744221703a1b6ed8d07c5e54fc0e67a24362c05e07"
     },
     {
       "report_id": "puppet-cve-2026-115731",
@@ -1045,7 +1219,9 @@
       "scenario_assessment": "validation/puppet-cve-2026-115731/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/puppet-cve-2026-115731.md",
+      "edition_note_sha256": "e753f5580f89add1762dceb769ef0a25bf18f7efca7cb4e6f57defb2cf2e8a4d"
     },
     {
       "report_id": "ray-developer-dashboard-trust-cve-2025-62593",
@@ -1057,7 +1233,9 @@
       "scenario_assessment": "validation/ray-developer-dashboard-trust-cve-2025-62593/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/ray-developer-dashboard-trust-cve-2025-62593.md",
+      "edition_note_sha256": "5b2c2d5d00b0a37993264cbce6665fa9fc2f38069168ff52a0d0cdb65fb00e30"
     },
     {
       "report_id": "red-hat-abrt-privileged-crash-handling-cve-2015-5287",
@@ -1069,7 +1247,9 @@
       "scenario_assessment": "validation/red-hat-abrt-privileged-crash-handling-cve-2015-5287/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/red-hat-abrt-privileged-crash-handling-cve-2015-5287.md",
+      "edition_note_sha256": "191348a243c6315e7159b2a8dbfa69004a2d9848540a0f96cfedbc2eeb4ce783"
     },
     {
       "report_id": "redcap-cve-2026-90817",
@@ -1081,7 +1261,9 @@
       "scenario_assessment": "validation/redcap-cve-2026-90817/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/redcap-cve-2026-90817.md",
+      "edition_note_sha256": "199b9579ea5e528eda21a5baf183a1aa2dac072a0a3fc8041f213bd81ca714e1"
     },
     {
       "report_id": "sangoma-switchvox-smb-cve-2026-9586",
@@ -1093,7 +1275,9 @@
       "scenario_assessment": "validation/sangoma-switchvox-smb-cve-2026-9586/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/sangoma-switchvox-smb-cve-2026-9586.md",
+      "edition_note_sha256": "85e8a6a5a1ec6dbdb69fe20580b543765b30bb53c99b5ee1cac132b0f179553d"
     },
     {
       "report_id": "sap-netweaver-cve-2025-42884",
@@ -1105,7 +1289,9 @@
       "scenario_assessment": "validation/sap-netweaver-cve-2025-42884/coverage-assessment.json",
       "scenarios": 3,
       "q": 6,
-      "bound": 6
+      "bound": 6,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/sap-netweaver-cve-2025-42884.md",
+      "edition_note_sha256": "cb799ff07af3112a14554ed44b2b02fd6d7a6be9fdcaaf889afa35edd6d48edd"
     },
     {
       "report_id": "siemens-software-center-cve-2026-110936",
@@ -1117,7 +1303,9 @@
       "scenario_assessment": "validation/siemens-software-center-cve-2026-110936/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/siemens-software-center-cve-2026-110936.md",
+      "edition_note_sha256": "ed5bfffca4e2e20d7787b02ee272b2d3f9289d42f922e84fc422bd5cbe5d09cb"
     },
     {
       "report_id": "simplehelp-oidc-session-identity-cve-2026-48558",
@@ -1129,7 +1317,9 @@
       "scenario_assessment": "validation/simplehelp-oidc-session-identity-cve-2026-48558/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/simplehelp-oidc-session-identity-cve-2026-48558.md",
+      "edition_note_sha256": "eb200c08bdbe74de69d4e6680a26dd618f34b1bffdb7a903eec40cab4e483556"
     },
     {
       "report_id": "siteguard-server-edition-cve-2026-106931",
@@ -1141,7 +1331,9 @@
       "scenario_assessment": "validation/siteguard-server-edition-cve-2026-106931/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/siteguard-server-edition-cve-2026-106931.md",
+      "edition_note_sha256": "f9c49b4c54e74ef3e936178c90ea981e0ef31c94dbc737243a025aa610233731"
     },
     {
       "report_id": "sonicwall-sma1000-appliance-requests-cve-2026-83548",
@@ -1153,7 +1345,9 @@
       "scenario_assessment": "validation/sonicwall-sma1000-appliance-requests-cve-2026-83548/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/sonicwall-sma1000-appliance-requests-cve-2026-83548.md",
+      "edition_note_sha256": "ef971389dab05443b9b3fcf8f3f2d5469d6e29b57bf195a428e48b6be7616af8"
     },
     {
       "report_id": "sonicwall-cve-2026-19868",
@@ -1165,7 +1359,9 @@
       "scenario_assessment": "validation/sonicwall-cve-2026-19868/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/sonicwall-cve-2026-19868.md",
+      "edition_note_sha256": "f9a3a7a9acd023fd38af872d966325812b277fd0edb25da6fe92e58474268c8b"
     },
     {
       "report_id": "starlette-request-url-integrity-cve-2026-48710",
@@ -1177,7 +1373,9 @@
       "scenario_assessment": "validation/starlette-request-url-integrity-cve-2026-48710/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/starlette-request-url-integrity-cve-2026-48710.md",
+      "edition_note_sha256": "b7ff802f81a088bb6e5d693941629e2f08042d20beb07d235c1f563c1c06022a"
     },
     {
       "report_id": "strapi-user-data-exposure-cve-2023-22894",
@@ -1189,7 +1387,9 @@
       "scenario_assessment": "validation/strapi-user-data-exposure-cve-2023-22894/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/strapi-user-data-exposure-cve-2023-22894.md",
+      "edition_note_sha256": "2e91c1f96f52257043755ad36e9908565873df61d00085aab0c53494fdc4f77d"
     },
     {
       "report_id": "synology-cve-2024-10441",
@@ -1201,7 +1401,9 @@
       "scenario_assessment": "validation/synology-cve-2024-10441/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/synology-cve-2024-10441.md",
+      "edition_note_sha256": "1b0ab08ac88250a34c21de560f7077856dcbc19989961f6551690ba5adafd83e"
     },
     {
       "report_id": "traefik-cve-2026-137481",
@@ -1213,7 +1415,9 @@
       "scenario_assessment": "validation/traefik-cve-2026-137481/coverage-assessment.json",
       "scenarios": 5,
       "q": 2,
-      "bound": 2
+      "bound": 2,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/traefik-cve-2026-137481.md",
+      "edition_note_sha256": "794c8aa35690d0f0a7f1446135aa1c90d6b5a9aa4e721f3fff8fa60766955982"
     },
     {
       "report_id": "trueconf-server-communications-service-cve-2026-72530",
@@ -1225,7 +1429,9 @@
       "scenario_assessment": "validation/trueconf-server-communications-service-cve-2026-72530/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/trueconf-server-communications-service-cve-2026-72530.md",
+      "edition_note_sha256": "371f8e43a70268af52c3077be5a7c2feb4859acf38df82a30850cd90230823f5"
     },
     {
       "report_id": "unrealircd-cve-2026-114713",
@@ -1237,7 +1443,9 @@
       "scenario_assessment": "validation/unrealircd-cve-2026-114713/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/unrealircd-cve-2026-114713.md",
+      "edition_note_sha256": "3eb78c661daf583ede9458e749acf826b96842e2f576d51cc6ee8fd37a03ee97"
     },
     {
       "report_id": "xen-orchestra-cve-2026-133469",
@@ -1249,7 +1457,9 @@
       "scenario_assessment": "validation/xen-orchestra-cve-2026-133469/coverage-assessment.json",
       "scenarios": 3,
       "q": 7,
-      "bound": 7
+      "bound": 7,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/xen-orchestra-cve-2026-133469.md",
+      "edition_note_sha256": "9ad995681d5ee1d942a19c997871662674f746fc4be248e5fac005c5a6610056"
     },
     {
       "report_id": "vmware-esx-audit-coverage-cve-2026-41709",
@@ -1261,7 +1471,9 @@
       "scenario_assessment": "validation/vmware-esx-audit-coverage-cve-2026-41709/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/vmware-esx-audit-coverage-cve-2026-41709.md",
+      "edition_note_sha256": "7ca8c8b0b5e09aba46ab9c8e813eb812e13aa571185dc65c3399748f7f225008"
     },
     {
       "report_id": "windows-ike-service-extensions-cve-2026-33824",
@@ -1273,7 +1485,9 @@
       "scenario_assessment": "validation/windows-ike-service-extensions-cve-2026-33824/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/windows-ike-service-extensions-cve-2026-33824.md",
+      "edition_note_sha256": "f010132607cffb9bf77fff309c687e7faec4744fe7a686120e7d8190b8e85b86"
     },
     {
       "report_id": "wordpress-cve-2026-119977",
@@ -1285,7 +1499,9 @@
       "scenario_assessment": "validation/wordpress-cve-2026-119977/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/wordpress-cve-2026-119977.md",
+      "edition_note_sha256": "7f1d8548d37add37e73788d6c18084f9d17d00d95a067802090c4cf2adfe3b8d"
     },
     {
       "report_id": "wp-rocket-cve-2026-125812",
@@ -1297,7 +1513,9 @@
       "scenario_assessment": "validation/wp-rocket-cve-2026-125812/coverage-assessment.json",
       "scenarios": 5,
       "q": 5,
-      "bound": 5
+      "bound": 5,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/wp-rocket-cve-2026-125812.md",
+      "edition_note_sha256": "466112b2ef854f6c916d36afc418757fd34382da94d9c04c04ba13ddeccbd0e6"
     },
     {
       "report_id": "zammad-package-privilege-boundary-cve-2026-102490",
@@ -1309,7 +1527,9 @@
       "scenario_assessment": "validation/zammad-package-privilege-boundary-cve-2026-102490/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/zammad-package-privilege-boundary-cve-2026-102490.md",
+      "edition_note_sha256": "c5abb8e5feb5e75e96b33055ac5cfabf3188468485a53c35fa58d61d12ed3774"
     },
     {
       "report_id": "zimbra-collaboration-snmp-integration-cve-2026-73570",
@@ -1321,7 +1541,9 @@
       "scenario_assessment": "validation/zimbra-collaboration-snmp-integration-cve-2026-73570/coverage-assessment.json",
       "scenarios": 2,
       "q": 1,
-      "bound": 1
+      "bound": 1,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/zimbra-collaboration-snmp-integration-cve-2026-73570.md",
+      "edition_note_sha256": "c280e45b8d2f0af5efabade2456a1286b358fd103e76f3520e2d0c42260bca2b"
     },
     {
       "report_id": "zyxel-gs1900-switch-management-cve-2026-7273",
@@ -1333,7 +1555,9 @@
       "scenario_assessment": "validation/zyxel-gs1900-switch-management-cve-2026-7273/coverage-assessment.json",
       "scenarios": 2,
       "q": 0,
-      "bound": 0
+      "bound": 0,
+      "published_url": "https://github.com/intomonx/CTI-TH/blob/5a2e32578dff8950ea36db52073671eefafab0d0/publications/2026-11-29/reports/zyxel-gs1900-switch-management-cve-2026-7273.md",
+      "edition_note_sha256": "c46c26ab71a2722952bb5e0762a942b9fdb1852c87d9d11035f151409e5e8e51"
     }
   ]
 }
