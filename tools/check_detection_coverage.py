@@ -8,6 +8,7 @@ import json
 import re
 from pathlib import Path
 from urllib.parse import urlparse
+from release_gate import review_approved
 
 ROOT = Path(__file__).resolve().parents[1]
 PLATFORMS = ("Sentinel", "Defender XDR")
@@ -53,7 +54,7 @@ def test_evidence(root, ref, rid, report_blob, hunt_id, check):
     except (ValueError, OSError, TypeError, AttributeError):
         return False
 
-def audit(root, report_ids=None):
+def audit(root, report_ids=None, release_only=False):
     inv = load(root, "validation/report-inventory.json")["report_inventory"]
     if report_ids is not None:
         report_ids = set(report_ids)
@@ -70,11 +71,13 @@ def audit(root, report_ids=None):
         rid = r["id"]
         try:
             report = root / r["path"]
+            if release_only and not r["path"].startswith("reports/"):
+                raise ValueError("release check requires staged final reports/ path")
             if blob(report) != r["blob"]:
                 raise ValueError("inventory blob differs from actual report")
             path = root / f"validation/{rid}/coverage-assessment.json"
             if not path.exists():
-                if rid in old and (r["path"], r["blob"]) == (old[rid]["path"], old[rid]["blob"]):
+                if not release_only and rid in old and (r["path"], r["blob"]) == (old[rid]["path"], old[rid]["blob"]):
                     backlog.append(rid)
                     continue
                 raise ValueError("new/revised report has no coverage assessment")
@@ -113,6 +116,7 @@ def audit(root, report_ids=None):
             if blocks != exports:
                 raise ValueError("report/export query mismatch")
             mapped = set()
+            material_failed = False
             for s in scenarios:
                 if not s["evidence_ids"] or not set(s["evidence_ids"]) <= evidence_ids:
                     raise ValueError("scenario has no valid evidence references")
@@ -138,6 +142,8 @@ def audit(root, report_ids=None):
                         raise ValueError("unresolved applicability")
                     if p["validation"] not in ("NOT EXECUTED", "MANUAL REVIEW", "EXECUTED PASS", "EXECUTED FAIL"):
                         raise ValueError("invalid validation label")
+                    if p["validation"] == "EXECUTED FAIL":
+                        material_failed = True
                     if p["validation"] != "EXECUTED PASS":
                         fully_covered = False
                     if p["validation"].startswith("EXECUTED") and not p.get("validation_evidence", "").strip():
@@ -162,36 +168,32 @@ def audit(root, report_ids=None):
                                     "positive fixture", "negative fixture", "edge fixture")
                                    if hid in qmap else ("independent logic review", "native procedure fixture"))
                 checks = {x["check"]: x for x in by_hunt[hid]["checks"]}
+                if any(str(checks.get(name, {}).get("status", "")).upper() in ("FAIL", "EXECUTED FAIL") for name in required_checks):
+                    material_failed = True
                 if not all(checks.get(name, {}).get("status") == "PASS"
                            and test_evidence(root, checks[name].get("evidence"), rid, r["blob"], hid, name)
                            for name in required_checks):
                     test_pass = False
                 if hid in qmap and by_hunt[hid].get("maturity") not in ("V2", "V3", "V4", "V5"):
                     test_pass = False
-            closed = (verified == r["blob"] and bool(v.get("last_verified_utc"))
-                      and all(passed(k) for k in required) and fully_covered and test_pass)
+            reviewed_release = review_approved(root, r, v, approvals) and not material_failed
+            closed = (reviewed_release and review_approved(root, r, v, approvals, "DETECTION VALIDATED")
+                      and fully_covered and test_pass)
             if not closed:
                 pending_review.append(rid)
-                # v4.5: publication at Intelligence Reviewed is distinct from strict detection closure.
-                def evidence_exists(ref):
-                    if not isinstance(ref, str) or not ref.strip():
-                        return False
-                    p = root / ref
-                    return p.resolve().is_relative_to(root.resolve()) and p.is_file()
-                reviewed_release = (verified == r["blob"] and bool(v.get("last_verified_utc"))
-                    and all(passed(k) for k in required)
-                    and v.get("review_tier") in ("INTELLIGENCE REVIEWED", "DETECTION VALIDATED", "ENVIRONMENT VALIDATED", "PRODUCTION READY")
-                    and any(a.get("report_id") == rid
-                        and a.get("approved_revision_hash") == r["blob"]
-                        and a.get("tier") in ("INTELLIGENCE REVIEWED", "DETECTION VALIDATED", "ENVIRONMENT VALIDATED", "PRODUCTION READY")
-                        and all(isinstance(a.get(k), str) and a[k].strip()
-                                for k in ("approver", "approver_note", "approved_at_utc", "reviewed_commit_sha"))
-                        and isinstance(a.get("evidence_paths"), list)
-                        and bool(a["evidence_paths"])
-                        and all(evidence_exists(ref) for ref in a["evidence_paths"])
-                        for a in approvals))
-                if rid not in old and not reviewed_release:
-                    errors.append(f"{rid}: new report lacks independent tier-specific release approval; stage outside main")
+            # A new ID or promotion of a baseline draft requires real release approval.
+            new_or_promoted = r["path"].startswith("reports/") and (
+                rid not in old or old[rid]["path"].startswith("drafts/"))
+            higher_claim = v.get("review_tier") in ("DETECTION VALIDATED", "ENVIRONMENT VALIDATED", "PRODUCTION READY")
+            current_review_claim = v.get("revision_hash_verified") == r["blob"] and bool(v.get("review_tier"))
+            if release_only or new_or_promoted or current_review_claim:
+                if not reviewed_release:
+                    errors.append(f"{rid}: missing current independent approval, attempt log or unresolved material test failure")
+                elif higher_claim and not closed:
+                    errors.append(f"{rid}: higher-tier claim lacks complete detection evidence")
+            # New unreviewed IDs may not be added to main as drafts.
+            if rid not in old and r["path"].startswith("drafts/"):
+                errors.append(f"{rid}: new unreviewed ID must stage outside main")
         except (ValueError, KeyError, TypeError, AttributeError, OSError) as exc:
             errors.append(f"{rid}: {exc}")
     return errors, backlog, pending_review
@@ -201,8 +203,11 @@ def main():
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--require-backlog-clear", action="store_true")
     scope.add_argument("--report-id", action="append", help="Strictly assess only the specified registered report(s); does not certify the repository backlog")
+    scope.add_argument("--release-report-id", action="append", help="Intelligence release metadata for staged final report(s); does not certify detection execution")
     args = parser.parse_args()
-    errors, backlog, pending_review = audit(ROOT, args.report_id)
+    errors, backlog, pending_review = audit(ROOT, args.release_report_id or args.report_id, bool(args.release_report_id))
+    if args.release_report_id:
+        print("SCOPED INTELLIGENCE RELEASE CHECK:", ", ".join(args.release_report_id))
     if args.report_id:
         print("SCOPED STRICT CHECK:", ", ".join(args.report_id))
     for rid in backlog:
@@ -211,7 +216,7 @@ def main():
         print("OPEN INDEPENDENT REVIEW:", rid)
     for error in errors:
         print("FAIL:", error)
-    print(f"Coverage metadata: {len(backlog)} unchanged legacy findings; {len(pending_review)} awaiting independent review; {len(errors)} gate errors. No intelligence, parser or environment certification.")
+    print(f"Coverage metadata: {len(backlog)} unchanged legacy findings; {len(pending_review)} awaiting full detection closure; {len(errors)} gate errors. No intelligence, parser or environment certification.")
     return int(bool(errors or ((args.require_backlog_clear or args.report_id) and (backlog or pending_review))))
 
 if __name__ == "__main__":

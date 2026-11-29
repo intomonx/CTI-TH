@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "policy_blob": "f839ed39fbeb9dc3d6c425bda3d6efdd06650dc4",
+  "policy_blob": "78256d551f1f47aa5abcb390de9f786fd8143bf9",
   "entries": [],
-  "note": "Only genuine delegated verifier or user may record revision-specific tier approval under v4.5 §0.3. Add tier, approved_revision_hash, reviewed_commit_sha, approver, approver_note, approved_at_utc, evidence_paths. No author self-approval; higher-tier execution evidence remains mandatory."
+  "note": "Only genuine delegated verifier or user may issue exact-revision tier approval under v4.6 §§0.3–0.4. Verification must include actual check_attempts. No author self-approval; real execution evidence remains mandatory for higher tiers."
 }

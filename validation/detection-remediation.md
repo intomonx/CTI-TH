@@ -1,6 +1,6 @@
 # Detection completeness remediation — 28 November 2026
 
-> v4.5 §0.3 separates Intelligence Reviewed publication from full detection closure. This document's strict detection-validation requirements remain mandatory for Detection Validated and closure; missing runtime evidence alone does not block independently approved Intelligence Reviewed release. See the master policy and runbook. All older conflicting publication thresholds are superseded.
+> v4.6 §§0.3–0.4 separates Intelligence Reviewed publication from full detection closure. This document's strict detection-validation requirements remain mandatory for Detection Validated and closure; missing runtime evidence alone does not block independently approved Intelligence Reviewed release. See the master policy and runbook. All older conflicting publication thresholds are superseded.
 
 Baseline: 7f90c8bb5552d32d14812182ecb91adbaf779615. 111 registered reports, 93 without KQL. All baseline revisions remain OPEN for full scenario and evidence review; no new intelligence certification is implied.
 
@@ -60,3 +60,7 @@ In hunt-validation.json, record actual PASS checks for each KQL hunt: independen
 
 Microsoft TVM table ingestion constraint: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table — Sentinel schema visibility is not native ingestion. Assess actual ingestion separately. Use Defender XDR TVM queries, native inventory or separately verified custom ingestion paths; do not claim a native Sentinel TVM query produces data.
 
+
+## Attempt-first release
+
+The scoped `--release-report-id REPORT_ID` check verifies final-path release metadata; `--report-id` and `--require-backlog-clear` still require actual detection closure. Record attempted unavailable checks under `check_attempts` and continue independent source/design review. No fabricated execution or approval.

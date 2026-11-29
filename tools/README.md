@@ -23,3 +23,7 @@ Nine standalone copies are no longer tracked; manifests reference canonical file
 ## v4.4 no-cost operation
 
 GitHub Actions and isolated Kusto emulator prerequisites are disabled by user instruction. Run original QA locally only when an authorized no-cost runtime is available. No paid compute or automatic workflow triggers. Missing execution evidence stays NOT EXECUTED and blocks full verification, not source/design remediation.
+
+## v4.6 attempt-first checks
+
+Run `python3 -m unittest discover -s tools -p test_release_gate.py` for synthetic approval-metadata regressions. `python3 tools/check_detection_coverage.py --release-report-id REPORT_ID` checks Intelligence Reviewed metadata for a staged final revision, while `--report-id REPORT_ID` or `--require-backlog-clear` require full detection closure. Attempt applicable no-cost checks first; unavailable optional runtime evidence is documented for the lower tier. Neither checker authenticates reviewers or executes KQL.

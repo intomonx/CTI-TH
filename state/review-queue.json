@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "policy_blob": "f839ed39fbeb9dc3d6c425bda3d6efdd06650dc4",
+  "policy_blob": "78256d551f1f47aa5abcb390de9f786fd8143bf9",
   "items": [
     {
       "report_id": "synology-cve-2024-10441",
@@ -19,7 +19,7 @@
         "Actual parser, semantic schema, positive/negative/edge and native fixture execution absent; no-cost policy disables Actions and emulator",
         "Independent reviewer approval absent"
       ],
-      "next_action": "Resume rev 3, not rev 2. Four KQL exports including Q003 Syslog and Q004 downstream DeviceFileEvents are synchronized and read back. Complete remaining applicable scenario design, canonical artifacts, available no-cost QA and independent review. Do not treat rev 2 static checks or retired emulator harness as rev 3 test evidence. Use state/remediation-worklist.json for next report when a bounded item is blocked; never request paid infrastructure, GitHub Actions or emulator. PR #3 closed without merge at user request; retain branch, continue permitted remediation there, do not reopen until a complete eligible review revision exists.",
+      "next_action": "Resume rev 3, not rev 2. Four KQL exports including Q003 Syslog and Q004 downstream DeviceFileEvents are synchronized and read back. Complete remaining applicable scenario design, canonical artifacts, available no-cost QA and independent review. Do not treat rev 2 static checks or retired emulator harness as rev 3 test evidence. Use state/remediation-worklist.json for next report when a bounded item is blocked; never request paid infrastructure, GitHub Actions or emulator. PR #3 closed without merge at user request; retain branch, continue permitted remediation there, do not reopen until a complete eligible review revision exists. Under v4.6 §0.4, attempt available checks, log genuine unavailable execution as optional for Intelligence Reviewed, continue source/design repair and stage exact final bytes for independent review. Higher detection closure remains open.",
       "staged_report_blob": "a0ce9202fb6349003c0770a1073abf7a554d96c2",
       "retired_fixture_harness": {
         "path": "tests/synology-cve-2024-10441/kusto-fixture-runner.mjs",
@@ -33,7 +33,8 @@
         "merged": false,
         "head": "874fdfbe24edfac35ca9c58d10780b99743005a9",
         "disposition": "User-directed closure of incomplete PR; preserve branch for authoring; do not reopen until eligible for review."
-      }
+      },
+      "target_tier": "INTELLIGENCE REVIEWED"
     },
     {
       "report_id": "apple-platform-pointer-authentication-cve-2024-27834",
@@ -51,7 +52,8 @@
         "Assess Defender TVM exposure inventory and Sentinel/Defender scenario applicability, document actual ingestion and complete exports/tests wherever applicable",
         "Independent current-blob approval absent"
       ],
-      "next_action": "Read pilot evidence and exact report blob. Complete platform-specific scenario design, source evidence and canonical companion records; execute applicable real fixtures and request independent review only after all required evidence passes. Do not repeat the pilot unless report logic changes. No paid services, Actions, emulator or automatic promotion."
+      "next_action": "Read pilot evidence and exact report blob. Complete platform-specific scenario design, source evidence and canonical companion records; execute applicable real fixtures and request independent review only after all required evidence passes. Do not repeat the pilot unless report logic changes. No paid services, Actions, emulator or automatic promotion. Under v4.6 §0.4, attempt available checks, log genuine unavailable execution as optional for Intelligence Reviewed, continue source/design repair and stage exact final bytes for independent review. Higher detection closure remains open.",
+      "target_tier": "INTELLIGENCE REVIEWED"
     }
   ],
   "backlog_worklist": "state/remediation-worklist.json",

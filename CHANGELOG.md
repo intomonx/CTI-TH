@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-29 (IST) — v4.6 attempt-first optional checks
+
+- User requested attempting each component before deciding whether unavailable optional checks may be deferred. Added explicit capability/alternate-method attempts and revision-bound log; retained evidence, safety, independent approval and higher-tier execution requirements. Fixed README two-report target, promotion of baseline drafts approval enforcement and full-detection approval path. Added scoped release command and metadata regression suite.
+- Local Python 3.13.5 executed 13 synthetic helper tests, all passed; source and test Git blobs match the executed files. Direct repository clone failed DNS; full checker integration and KQL/Mermaid execution not performed. No report approvals or promotions. Policy blob `78256d551f1f47aa5abcb390de9f786fd8143bf9` replaces `f839ed39fbeb9dc3d6c425bda3d6efdd06650dc4`; repin tasks preserving schedule and pause state.
+
 ## 2026-11-28 (IST) — v4.5 tier-specific release
 
 - Separate Intelligence Reviewed publication from Detection Validated and environment/production tiers. Independent current-revision approval, source integrity, all content requirements and honest test evidence remain mandatory. No automatic promotion or approval created.
