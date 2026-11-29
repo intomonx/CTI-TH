@@ -1,5 +1,7 @@
 # Report index
 
+[Read the 29 November working edition · 111 full reports](../publications/2026-11-29/README.md). Each report includes its source checks, platform coverage and outstanding review items.
+
 All reports are now under this directory; filenames and report IDs remain unchanged. Old root URLs are superseded by the links below. See report-specific validation and outstanding quality gates.
 
 - [azure-apim-classic-mzk9-gh0](Azure_APIM_Classic_MZK9-GH0_25%20NOV%202026.md) — [review](../validation/azure-apim-classic-mzk9-gh0/README.md)

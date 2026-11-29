@@ -1,5 +1,7 @@
 # CTI & Threat Hunting — v4.7
 
+[Read the 29 November working edition · 111 full reports](publications/2026-11-29/README.md). Each report includes its source checks, platform coverage and outstanding review items.
+
 Evidence-backed defensive intelligence, SOC investigations, DFIR and detection engineering.
 
 **Start here:** [Report catalog](reports/index.md) · [Master operating policy v4.7](templates/CTI-TH-Master-Policy.md) · [Quality inventory](validation/report-inventory.json) · [Review ledger](validation/Report-Quality-Ledger.md) · [All-report verification](state/verification.json) · [Remediation baseline](validation/v4-remediation.md)
