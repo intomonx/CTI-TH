@@ -4,7 +4,7 @@
   "hunt_id": "Q013",
   "check": "schema validation",
   "status": "PASS",
-  "executed_at_utc": "2026-11-29T10:14:03Z",
+  "executed_at_utc": "2026-11-29T10:19:34Z",
   "engine_version": "@kusto/language-service-next 12.4.1",
   "method": "ParseAndAnalyze against tools/kql/schemas",
   "result": "no errors"

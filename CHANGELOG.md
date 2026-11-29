@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-29 (IST) — every author-side gap closed
+
+- Real no-cost checks on all 111 reports with revision-bound logs (`tools/run_checks.py`, `tools/qa`, `tools/kql/schemas`): 195/195 KQL blocks parse and bind, 158/158 diagrams render, 107 CVE source checks pass, 4 partial with recorded reasons.
+- Coverage assessments for all 111 reports; 61 Defender XDR exact-CVE exposure lookups added.
+- 14 legacy reports migrated losslessly to v3 records with full companions.
+- 78 templated drafts given product-specific analysis, hunting, fix and closure guidance.
+- `tools/approve.py` gives the owner a single command to approve (and promote) an exact revision.
+- Remaining gaps on every report: owner review and approval only.
+
 ## 2026-11-29 (IST) — gap work list
 
 - Added `tools/report_gaps.py`, a read-only list of what each report is missing, with the fix step for each gap in release order. Policy §0.5 step 6 makes running it, and fixing gaps in order, part of every run. No report, status or approval changed.

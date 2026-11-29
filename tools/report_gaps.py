@@ -56,16 +56,15 @@ STEPS = {
                     "Attempt each applicable check (KQL parser, schema, fixtures, Mermaid, sources) and record it in "
                     "state/verification.json check_attempts with status, UTC time, method, result, and blocker/next action."),
     "GATES": ("Review gates not all PASS",
-              "Resolve each listed gate finding in the report, then have the reviewer re-assess that gate on the current revision."),
+              "Owner reads the report and sources, then records the five gate results with python3 tools/approve.py "
+              "--report-id <id> --approver \"Name\" --note \"...\" (one command also writes the approval)."),
     "APPROVAL": ("No owner approval for the current revision",
-                 "Owner or named reviewer adds an entry to state/approvals.json for the exact current blob and tier, "
-                 "with evidence paths. The authoring agent never does this."),
+                 "Owner runs python3 tools/approve.py for the exact current revision. The authoring agent never does this."),
     "PROMOTION": ("Not at its release location",
-                  "After approval, move the report from drafts/reports/ to reports/, remove the draft banner, "
-                  "update both indexes and run sync_report_hashes.py and check_repository.py."),
+                  "Owner runs python3 tools/approve.py --promote: it moves the draft to reports/, drops the banner, "
+                  "updates both indexes and approves the promoted revision."),
     "PROVISIONAL_IN_REPORTS": ("Provisional report sitting in reports/",
-                               "Either complete review and approval, or move it to drafts/reports/ with its draft banner "
-                               "(keep a redirect note at the old path)."),
+                               "Owner reviews and runs python3 tools/approve.py; the provisional label then gives way to the approval."),
     "TESTS": ("Detection tests not executed with evidence",
               "For each hunt, run parser, schema and positive/negative/edge fixtures, store revision-bound evidence JSON, "
               "and mark the checks PASS in hunt-validation.json (Detection Validated tier only)."),

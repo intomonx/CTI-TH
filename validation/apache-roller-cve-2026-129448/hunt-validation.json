@@ -54,7 +54,7 @@
         "blocker": "Awaiting independent reviewer"
       }
     ],
-    "tested_at": "2026-11-29T10:14:03Z",
+    "tested_at": "2026-11-29T10:19:34Z",
     "limitations": "Exact-CVE exposure lookup; empty results are not evidence of absence."
   }
 ]
