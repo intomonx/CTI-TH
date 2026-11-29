@@ -14,7 +14,7 @@
     {
       "report_id": "apache-roller-cve-2026-129448",
       "path": "reports/Apache_Roller_CVE-2026-129448_28 NOV 2026.md",
-      "report_blob": "9ffdabbc69a4f5d33c1abf5e921b678549c300d2",
+      "report_blob": "8e996bf16271544d568f6c0a2323d798a4e79323",
       "kql_count": 0,
       "priority": 1,
       "priority_basis": "Recorded ledger flags require primary-source corroboration; not a fresh verified KEV claim",
@@ -55,7 +55,7 @@
     {
       "report_id": "geoserver-nov-2026",
       "path": "reports/GeoServer_CVE-2026-129243_28 NOV 2026.md",
-      "report_blob": "2da446de849eac500fd73ea5c330ac2bca837eef",
+      "report_blob": "9ad286ac14dd36c934c27eacd5d673268fdcae21",
       "kql_count": 0,
       "priority": 1,
       "priority_basis": "Recorded ledger flags require primary-source corroboration; not a fresh verified KEV claim",
@@ -74,7 +74,7 @@
     {
       "report_id": "gpustack-cve-2026-102895",
       "path": "reports/GPUStack_CVE-2026-102895_28 NOV 2026.md",
-      "report_blob": "68553a4076fe682823c69cfa0fcf239e271576bb",
+      "report_blob": "56a0f38c5c9fc8e9e4896fd507cc66d5a00b7d26",
       "kql_count": 0,
       "priority": 1,
       "priority_basis": "Recorded ledger flags require primary-source corroboration; not a fresh verified KEV claim",
@@ -96,7 +96,7 @@
     {
       "report_id": "litellm-cve-2026-40217",
       "path": "reports/LiteLLM_CVE-2026-40217_28 NOV 2026.md",
-      "report_blob": "dfaa63189b5eab13b27260a7dc1dc9d8f5879d97",
+      "report_blob": "b40fb7e6cf18aa0d39971334209bbdaf17883156",
       "kql_count": 0,
       "priority": 1,
       "priority_basis": "Recorded ledger flags require primary-source corroboration; not a fresh verified KEV claim",
@@ -137,7 +137,7 @@
     {
       "report_id": "php2shell",
       "path": "reports/PHP2Shell_CVE-2026-109618_28 NOV 2026.md",
-      "report_blob": "ac40a1a0a524e211aa7cedf43b5c34e3a30c53cc",
+      "report_blob": "86b2ad7db9b74cf392402f7915865871a3b40d2f",
       "kql_count": 0,
       "priority": 1,
       "priority_basis": "Recorded ledger flags require primary-source corroboration; not a fresh verified KEV claim",
@@ -205,7 +205,7 @@
     {
       "report_id": "acronis-backup-hosting-plugins-cve-2026-87886",
       "path": "drafts/reports/Acronis_Backup_hosting_plugins_CVE-2026-87886_28 NOV 2026.md",
-      "report_blob": "78a7955a601cdb5e9ed7e3d561c0eb9be82b5cf8",
+      "report_blob": "4f07090bcda1c0e473bc5db0ff61a09710333a66",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -222,7 +222,7 @@
     {
       "report_id": "active-directory-federation-services-privilege-scope-cve-2026-56155",
       "path": "drafts/reports/Active_Directory_Federation_Services_privilege_scope_CVE-2026-56155_28 NOV 2026.md",
-      "report_blob": "a7d40d565dc0ebe31d5b18da9809c7901d48e380",
+      "report_blob": "52bb2b479ad51b2d51c3f4bcb1de5efdd7f8f82e",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -239,7 +239,7 @@
     {
       "report_id": "adobe-coldfusion-file-boundaries-cve-2026-48282",
       "path": "drafts/reports/Adobe_ColdFusion_file_boundaries_CVE-2026-48282_28 NOV 2026.md",
-      "report_blob": "fe5c0e546c88d0990b97c903be897d31de466501",
+      "report_blob": "dc631d6b3368e4a6cf1fc9a7c6b445c31fa6833b",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -256,7 +256,7 @@
     {
       "report_id": "adobe-commerce-media-handling-cve-2026-48356",
       "path": "drafts/reports/Adobe_Commerce_media_handling_CVE-2026-48356_28 NOV 2026.md",
-      "report_blob": "7d527920a9353d76d20e8cba8c90b9c82a1dd6d4",
+      "report_blob": "0564233e196a75308b02b63dd79182290fea1c84",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -273,7 +273,7 @@
     {
       "report_id": "ajax-net-professional-application-services-cve-2021-23758",
       "path": "drafts/reports/Ajax.NET_Professional_application_services_CVE-2021-23758_28 NOV 2026.md",
-      "report_blob": "dcd6c8982be84ed97ee62fb8532e3c694eb409a3",
+      "report_blob": "a82efd149a20547b8e2f2c46f32124df103d3d44",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -291,7 +291,7 @@
     {
       "report_id": "apache-axis-cve-2026-90436",
       "path": "drafts/reports/Apache_Axis_1.x_CVE-2026-90436_28 NOV 2026.md",
-      "report_blob": "c668a844768066adb4971be3acb2d08e44bb0b1b",
+      "report_blob": "047e4a217a51dd772094094b81e4a0b61b6b98e5",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -309,7 +309,7 @@
     {
       "report_id": "apache-struts-legacy-action-processing-cve-2016-3081",
       "path": "drafts/reports/Apache_Struts_legacy_action_processing_CVE-2016-3081_28 NOV 2026.md",
-      "report_blob": "ca98c4e37aa1d2856c75482e7cc822844d52c6b0",
+      "report_blob": "8aa746d935be7f2df36206d07fd66b51c4294e0e",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -328,7 +328,7 @@
     {
       "report_id": "apache-tomcat-cluster-encryption-cve-2026-34486",
       "path": "drafts/reports/Apache_Tomcat_cluster_encryption_CVE-2026-34486_28 NOV 2026.md",
-      "report_blob": "a75d060a38b3261c608b5ff3bb822623ab7961c1",
+      "report_blob": "ed958218a62cdd3cbdfccbfed2921c14455071b0",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -347,7 +347,7 @@
     {
       "report_id": "apple-platform-pointer-authentication-cve-2024-27834",
       "path": "drafts/reports/Apple_platform_pointer_authentication_CVE-2024-27834_28 NOV 2026.md",
-      "report_blob": "001a079a0187f46c48cee5c4ff2b27f00250102a",
+      "report_blob": "51d0a2163271a3b78783f3d39a2f1bc3a489a2ff",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -383,7 +383,7 @@
     {
       "report_id": "atlassian-data-center-file-exposure-cve-2026-21589",
       "path": "drafts/reports/Atlassian_Data_Center_file_exposure_CVE-2026-21589_28 NOV 2026.md",
-      "report_blob": "b8df29c38705b50c6a1e2e448cd501380e16d6e1",
+      "report_blob": "aad5d7bf4ed7878f604c8a91840c5ce95e1d5ad8",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -401,7 +401,7 @@
     {
       "report_id": "balbooa-forms-file-integrity-cve-2026-56291",
       "path": "drafts/reports/Balbooa_Forms_file_integrity_CVE-2026-56291_28 NOV 2026.md",
-      "report_blob": "762f043e0b11dc5d087d5032899ff61f7259dc27",
+      "report_blob": "887c210ac71c54fe0b1b33ef3eb3ab1f1a9dea53",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -457,7 +457,7 @@
     {
       "report_id": "check-point-smartconsole-authentication-cve-2026-16232",
       "path": "drafts/reports/Check_Point_SmartConsole_authentication_CVE-2026-16232_28 NOV 2026.md",
-      "report_blob": "682c97ccf9a1ba4378da5d8f666d2f958f2cc741",
+      "report_blob": "9a723b2b8fe54577fbccf3318419e97ba3c6180d",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -474,7 +474,7 @@
     {
       "report_id": "chromium-cve-2026-125350",
       "path": "drafts/reports/Google_Chrome_desktop_CVE-2026-125350_28 NOV 2026.md",
-      "report_blob": "240df529ac998fe4e7ef70884f1ba488183cace9",
+      "report_blob": "b8d1fe93a8e27fedf80dfbf3345349b593271109",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -613,7 +613,7 @@
     {
       "report_id": "collabora-built-in-code-server-cve-2026-110447",
       "path": "drafts/reports/Collabora_built-in_CODE_Server_CVE-2026-110447_28 NOV 2026.md",
-      "report_blob": "bf5810e8ac0f445da1b7adcc24eba141f41d8e45",
+      "report_blob": "2c0434a58a1564a39bbab55c259401bfb9f3b8ba",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -630,7 +630,7 @@
     {
       "report_id": "connectwise-screenconnect-client-consent-cve-2026-84869",
       "path": "drafts/reports/ConnectWise_ScreenConnect_client_consent_CVE-2026-84869_28 NOV 2026.md",
-      "report_blob": "6e05525228b4cb1f0ad6d410ac74592112626a47",
+      "report_blob": "b6f6643407ed5653461a404f7311aff3ea4437cd",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -736,7 +736,7 @@
     {
       "report_id": "freeswitch-cve-2026-116779",
       "path": "drafts/reports/FreeSWITCH_CVE-2026-116779_28 NOV 2026.md",
-      "report_blob": "95ce8062dab66f86dbbd5c4e9e590789d148e71b",
+      "report_blob": "11e8e566185dc48845fce7e6a60d611bd7c9c7c6",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -753,7 +753,7 @@
     {
       "report_id": "gitea-repository-hook-integrity-cve-2026-60004",
       "path": "drafts/reports/Gitea_repository_hook_integrity_CVE-2026-60004_28 NOV 2026.md",
-      "report_blob": "c353ab63d382c7388af423dfaadbe41bfea98859",
+      "report_blob": "6d2baa42caaa56e998659be80e31c169e2001125",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -770,7 +770,7 @@
     {
       "report_id": "gitlab-ci-configuration-processing-cve-2026-97229",
       "path": "drafts/reports/GitLab_CI_configuration_processing_CVE-2026-97229_28 NOV 2026.md",
-      "report_blob": "127373a2c28b1c851b36b05559abb07b8b25fd09",
+      "report_blob": "8904818f305e53a124109de45d1f1781f053049d",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -787,7 +787,7 @@
     {
       "report_id": "google-brotli-decoder-cve-2026-111497",
       "path": "drafts/reports/Google_Brotli_decoder_CVE-2026-111497_28 NOV 2026.md",
-      "report_blob": "61a6fd8ddb9fb118e85b37cff0c61902c61bd03e",
+      "report_blob": "00cba3bd1560fbbb6d955161ff514223ede83705",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -842,7 +842,7 @@
     {
       "report_id": "ibm-aspera-cve-2026-123218",
       "path": "drafts/reports/IBM_Aspera_Faspex_CVE-2026-123218_28 NOV 2026.md",
-      "report_blob": "dbf1551c5f8180f7a021a91625a23e62a6b4f531",
+      "report_blob": "815ef9ce52c1685d26ac74b60218ded8063e135d",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -862,7 +862,7 @@
     {
       "report_id": "ibm-langflow-oss-administration-cve-2026-9198",
       "path": "drafts/reports/IBM_Langflow_OSS_administration_CVE-2026-9198_28 NOV 2026.md",
-      "report_blob": "4114c8f27ee765d3e5f9b3d96ab97ea80e0390a9",
+      "report_blob": "bc1f8cf3617a5131c6e9aa31dd27fe606da7cf6b",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -879,7 +879,7 @@
     {
       "report_id": "isc-bind-availability-cve-2015-5477",
       "path": "drafts/reports/ISC_BIND_availability_CVE-2015-5477_28 NOV 2026.md",
-      "report_blob": "25bea62e09079448a8d4247b01e993329a4fc9d2",
+      "report_blob": "75c3b5e3e6832510757c0ad0f59957c238360eeb",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -916,7 +916,7 @@
     {
       "report_id": "java-cve-2026-114938",
       "path": "drafts/reports/Java_OpenJDK_CVE-2026-114938_28 NOV 2026.md",
-      "report_blob": "5e49e93fbcf9a4a1086605fb739992db308d1f73",
+      "report_blob": "11025bab9894d160de881984705efb6ad1e92854",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -933,7 +933,7 @@
     {
       "report_id": "jetbrains-teamcity-server-and-agent-trust-cve-2026-63077",
       "path": "drafts/reports/JetBrains_TeamCity_server_and_agent_trust_CVE-2026-63077_28 NOV 2026.md",
-      "report_blob": "95680b38bb33d992ebee293ad46679b4186da821",
+      "report_blob": "51c734650ecc75a9c7190d2dc1619fe018f7b18f",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -950,7 +950,7 @@
     {
       "report_id": "jfrog-artifactory-token-scope-cve-2026-42016",
       "path": "drafts/reports/JFrog_Artifactory_token_scope_CVE-2026-42016_28 NOV 2026.md",
-      "report_blob": "2b94058ebd2800e4b04a7829a9aa2449cb06fe52",
+      "report_blob": "307053b68876785ce70764ef3bacdf3add59938d",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -967,7 +967,7 @@
     {
       "report_id": "kestra-oss-workflow-authorization-cve-2026-49869",
       "path": "drafts/reports/Kestra_OSS_workflow_authorization_CVE-2026-49869_28 NOV 2026.md",
-      "report_blob": "fdcb7a28ff0a462053770d6f8701c830afba9051",
+      "report_blob": "e2c2ae421deea626ed28597f85ad0b86e9cefd05",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1001,7 +1001,7 @@
     {
       "report_id": "linux-kernel-network-buffer-integrity-cve-2026-46300",
       "path": "drafts/reports/Linux_kernel_network-buffer_integrity_CVE-2026-46300_28 NOV 2026.md",
-      "report_blob": "35f38b545bc847afdf98f0ad1ddc3220b2e039c6",
+      "report_blob": "1fe9cdc24f4c5cd84cbcf4c9f39264e360290f36",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1021,7 +1021,7 @@
     {
       "report_id": "linux-libuser-account-database-integrity-cve-2015-3246",
       "path": "drafts/reports/Linux_libuser_account_database_integrity_CVE-2015-3246_28 NOV 2026.md",
-      "report_blob": "1035b8a10f740ae4afa70ef4c736b0656e2f69f2",
+      "report_blob": "6ee759b1c6b46271c99667a0ab366c1632e280d8",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1041,7 +1041,7 @@
     {
       "report_id": "metabase-authentication-and-database-access-cve-2026-72898",
       "path": "drafts/reports/Metabase_authentication_and_database_access_CVE-2026-72898_28 NOV 2026.md",
-      "report_blob": "995bab8415d767d724214e512dbb176522fed064",
+      "report_blob": "650f9c897c2443146a62d46ab88b1290f7eec10c",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1075,7 +1075,7 @@
     {
       "report_id": "mlflow-webhook-destination-trust-cve-2026-64849",
       "path": "drafts/reports/MLflow_webhook_destination_trust_CVE-2026-64849_28 NOV 2026.md",
-      "report_blob": "1acbba25aed1ab89adcfe20bd50a7f5d53052c1f",
+      "report_blob": "3b41dd440d1120a65242c96e20233a05b61a9ebf",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1127,7 +1127,7 @@
     {
       "report_id": "onlyoffice-document-server-cve-2021-3199",
       "path": "drafts/reports/ONLYOFFICE_Document_Server_CVE-2021-3199_28 NOV 2026.md",
-      "report_blob": "e23def9d9962ece20bf64194949d10ccc7127550",
+      "report_blob": "fbc1e1d6a84c3c78e1a748354996ea5a39b4a202",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1163,7 +1163,7 @@
     {
       "report_id": "oracle-e-business-suite-payments-transmission-cve-2026-46817",
       "path": "drafts/reports/Oracle_E-Business_Suite_Payments_transmission_CVE-2026-46817_28 NOV 2026.md",
-      "report_blob": "2a378b2b266a3f41ab3c159ce6c5fbb5a19f9713",
+      "report_blob": "e316f170a4b02ed71edfc20e67b908a70c7ddaa7",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1183,7 +1183,7 @@
     {
       "report_id": "oracle-http-and-weblogic-proxy-integration-cve-2026-21962",
       "path": "drafts/reports/Oracle_HTTP_and_WebLogic_proxy_integration_CVE-2026-21962_28 NOV 2026.md",
-      "report_blob": "e81b43499d89bcbe42e6c3af279bd9653e318c6f",
+      "report_blob": "7f3771d466d4b19856d44773960fece1857a3d04",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1201,7 +1201,7 @@
     {
       "report_id": "owncloud-file-access-authorization-cve-2023-49105",
       "path": "drafts/reports/ownCloud_file-access_authorization_CVE-2023-49105_28 NOV 2026.md",
-      "report_blob": "2f2cc4b6ae7e1be9bbd1c7d3290e4169955f3d44",
+      "report_blob": "4f8f4fba4613ec835e52b224170c944f84dc5d5e",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1236,7 +1236,7 @@
     {
       "report_id": "papercut-database-connection-utilities-cve-2026-82078",
       "path": "drafts/reports/PaperCut_database_connection_utilities_CVE-2026-82078_28 NOV 2026.md",
-      "report_blob": "55d37a7109fb6fc96868ef6751c1e44c8fb70ed3",
+      "report_blob": "9e0c7da9ac0f69d114845bbbae8f4328c9a93eab",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1253,7 +1253,7 @@
     {
       "report_id": "plex-media-server-cve-2026-96656",
       "path": "drafts/reports/Plex_Media_Server_CVE-2026-96656_28 NOV 2026.md",
-      "report_blob": "df19864a2d426cd6315757facc13f01847d3e875",
+      "report_blob": "67a445b9d4b624eb58fa79170f7780dcb65ae88c",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1270,7 +1270,7 @@
     {
       "report_id": "proftpd-copy-module-access-cve-2015-3306",
       "path": "drafts/reports/ProFTPD_copy-module_access_CVE-2015-3306_28 NOV 2026.md",
-      "report_blob": "0e02ee73185383a323291d0fd65ee57622ae6e53",
+      "report_blob": "22b31580e2c89940941b7ddb777d4254440396fc",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1306,7 +1306,7 @@
     {
       "report_id": "puppet-cve-2026-115731",
       "path": "drafts/reports/Puppet_Enterprise_CVE-2026-115731_28 NOV 2026.md",
-      "report_blob": "535e994ccaed1870ec5a129bce1e455aefed6f58",
+      "report_blob": "66166c8100ecc0b4af9d7f9c289039d7652c8973",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1323,7 +1323,7 @@
     {
       "report_id": "ray-developer-dashboard-trust-cve-2025-62593",
       "path": "drafts/reports/Ray_developer_dashboard_trust_CVE-2025-62593_28 NOV 2026.md",
-      "report_blob": "7c26a043fc812c3abd73886e244fc5714dce7e74",
+      "report_blob": "a5dea7f9978743aad4220e2c97eb87e7faecf7ec",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1340,7 +1340,7 @@
     {
       "report_id": "red-hat-abrt-privileged-crash-handling-cve-2015-5287",
       "path": "drafts/reports/Red_Hat_ABRT_privileged_crash_handling_CVE-2015-5287_28 NOV 2026.md",
-      "report_blob": "12aafb679d5daeae634199d8bb640254de5850b7",
+      "report_blob": "3b9b9068092eebbf52ff0f0140c204441213e002",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1359,7 +1359,7 @@
     {
       "report_id": "redcap-cve-2026-90817",
       "path": "drafts/reports/REDCap_CVE-2026-90817_28 NOV 2026.md",
-      "report_blob": "efe419620d6d4943adfbbdca4ab6f0ebae4cf892",
+      "report_blob": "2a886e8d2b48a8b10fc30b25ae026da93b91382f",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1394,7 +1394,7 @@
     {
       "report_id": "siemens-software-center-cve-2026-110936",
       "path": "drafts/reports/Siemens_Software_Center_CVE-2026-110936_28 NOV 2026.md",
-      "report_blob": "2331e717550df58022c49c19ef5e33a11387f4d8",
+      "report_blob": "83097c0a41925c44285aedb94cfc916b7ae06634",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1411,7 +1411,7 @@
     {
       "report_id": "simplehelp-oidc-session-identity-cve-2026-48558",
       "path": "drafts/reports/SimpleHelp_OIDC_session_identity_CVE-2026-48558_28 NOV 2026.md",
-      "report_blob": "42a143acfb250b856fba9dedfcf7a4d9a93dc657",
+      "report_blob": "17189610cc29984010ee988b7b92aa5436b1976e",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1428,7 +1428,7 @@
     {
       "report_id": "siteguard-server-edition-cve-2026-106931",
       "path": "drafts/reports/SiteGuard_Server_Edition_CVE-2026-106931_28 NOV 2026.md",
-      "report_blob": "f57f917b265992f90ec7f4150290b52a6a0a845a",
+      "report_blob": "29804b79caa6f9d37ca9fcf6e68dc8725d3da891",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1481,7 +1481,7 @@
     {
       "report_id": "starlette-request-url-integrity-cve-2026-48710",
       "path": "drafts/reports/Starlette_request_URL_integrity_CVE-2026-48710_28 NOV 2026.md",
-      "report_blob": "c55927e96d876595e8c952fcd45b136feae40c16",
+      "report_blob": "1766939651e822d6dd8ba96f4752801465723465",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1499,7 +1499,7 @@
     {
       "report_id": "strapi-user-data-exposure-cve-2023-22894",
       "path": "drafts/reports/Strapi_user-data_exposure_CVE-2023-22894_28 NOV 2026.md",
-      "report_blob": "89cb6283a53459caf618528fca3d3a2743c79e9f",
+      "report_blob": "aee3d56f20fb13051d3966be5357f7fa4e1dafb4",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1518,7 +1518,7 @@
     {
       "report_id": "trueconf-server-communications-service-cve-2026-72530",
       "path": "drafts/reports/TrueConf_Server_communications_service_CVE-2026-72530_28 NOV 2026.md",
-      "report_blob": "8582d59be707afd90c4739cbfa2fb28ec2efc1e1",
+      "report_blob": "597e680497c20b4951092c40b3c8149bbf9a3efa",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1535,7 +1535,7 @@
     {
       "report_id": "unrealircd-cve-2026-114713",
       "path": "drafts/reports/UnrealIRCd_CVE-2026-114713_28 NOV 2026.md",
-      "report_blob": "2b40f513ed07caef9e2bc63e8a3cebcda9723e3f",
+      "report_blob": "a8a69541f025764205ce45e6daaa652c46244d39",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1569,7 +1569,7 @@
     {
       "report_id": "windows-ike-service-extensions-cve-2026-33824",
       "path": "drafts/reports/Windows_IKE_service_extensions_CVE-2026-33824_28 NOV 2026.md",
-      "report_blob": "c9b8df4426f060ab09a5ae7b66fe385f1c2d996e",
+      "report_blob": "42e39fe7ca8accf95c04c327fc54157cd212ebe8",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1586,7 +1586,7 @@
     {
       "report_id": "wordpress-cve-2026-119977",
       "path": "drafts/reports/WordPress_Core_upgrade_integrity_CVE-2026-119977_28 NOV 2026.md",
-      "report_blob": "5d662270783362ae05f51421b9cb1998966974bd",
+      "report_blob": "4facd047727362dc9f70465eeda1969ca5b58704",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1603,7 +1603,7 @@
     {
       "report_id": "zammad-package-privilege-boundary-cve-2026-102490",
       "path": "drafts/reports/Zammad_package_privilege_boundary_CVE-2026-102490_28 NOV 2026.md",
-      "report_blob": "c73fa41599ea904dea4c605ec151a1c29459b446",
+      "report_blob": "8a4cfaa49a6a83ea3760a48c05e4cba73d9d922b",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1621,7 +1621,7 @@
     {
       "report_id": "zimbra-collaboration-snmp-integration-cve-2026-73570",
       "path": "drafts/reports/Zimbra_Collaboration_SNMP_integration_CVE-2026-73570_28 NOV 2026.md",
-      "report_blob": "f174953f68c208062c879ab9a028eedc4d558c74",
+      "report_blob": "11bca4769089135e46ff0f91ea8a732bb1faa15f",
       "kql_count": 0,
       "priority": 2,
       "priority_basis": "Zero KQL; assess applicability",
@@ -1673,7 +1673,7 @@
     {
       "report_id": "apache-http-server-cve-2026-119618",
       "path": "reports/Apache_HTTP_Server_CVE-2026-119618_28 NOV 2026.md",
-      "report_blob": "5ea00d701c784413823d2a7e219b43b3c6f8429d",
+      "report_blob": "0bffa0cd569674c65a9dfff2e3af06fd6bbe4186",
       "kql_count": 2,
       "priority": 3,
       "priority_basis": "Remaining coverage and verification",
