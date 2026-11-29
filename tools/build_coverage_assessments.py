@@ -146,7 +146,11 @@ def build(rec, cls, add_tvm):
                  f"Schema: [DeviceTvmSoftwareVulnerabilities]({TVM_LEARN}).\n\n```kql\n{kql}```\n")
         for s in rec["sections"]:
             if s["number"] == "07":
-                s["markdown"] = s["markdown"].rstrip("\n") + "\n" + block + "\n"
+                body = s["markdown"].rstrip("\n")
+                tail = re.search(r"\n*(<a name=\"[^\"]+\"></a>)$", body)  # keep the next section's anchor last
+                if tail:
+                    body = body[:tail.start()]
+                s["markdown"] = body + "\n" + block + ("\n" + tail.group(1) + "\n" if tail else "") + "\n"
             if s["number"] == "17":
                 s["markdown"] = s["markdown"].replace(
                     "Zero KQL blocks.",
@@ -154,7 +158,7 @@ def build(rec, cls, add_tvm):
         added = qid
 
     qmap = {q["id"]: q for q in qinv}
-    q_platform = {q["id"]: ("Sentinel" if "/Microsoft-Sentinel/" in q["path"] else "Defender XDR") for q in qinv}
+    q_platform = {q["id"]: ("Sentinel" if "Sentinel" in (q.get("platform") or q["path"]) else "Defender XDR") for q in qinv}
     qtext = {q["id"]: q["kql"] for q in rec["queries"]}
     scenarios = []
     for row in rows:

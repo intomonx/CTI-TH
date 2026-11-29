@@ -1,0 +1,486 @@
+[
+  {
+    "hunt_id": "Q001",
+    "maturity": "V0",
+    "checks": [
+      {
+        "check": "KQL parser",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q001-KQL-parser.json",
+        "blocker": null
+      },
+      {
+        "check": "schema validation",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q001-schema-validation.json",
+        "blocker": null
+      },
+      {
+        "check": "positive fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "negative fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "edge fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "independent logic review",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "Awaiting independent reviewer"
+      }
+    ],
+    "tested_at": "2026-11-29T10:07:25Z",
+    "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
+  },
+  {
+    "hunt_id": "Q002",
+    "maturity": "V0",
+    "checks": [
+      {
+        "check": "KQL parser",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q002-KQL-parser.json",
+        "blocker": null
+      },
+      {
+        "check": "schema validation",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q002-schema-validation.json",
+        "blocker": null
+      },
+      {
+        "check": "positive fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "negative fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "edge fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "independent logic review",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "Awaiting independent reviewer"
+      }
+    ],
+    "tested_at": "2026-11-29T10:07:25Z",
+    "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
+  },
+  {
+    "hunt_id": "Q003",
+    "maturity": "V0",
+    "checks": [
+      {
+        "check": "KQL parser",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q003-KQL-parser.json",
+        "blocker": null
+      },
+      {
+        "check": "schema validation",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q003-schema-validation.json",
+        "blocker": null
+      },
+      {
+        "check": "positive fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "negative fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "edge fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "independent logic review",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "Awaiting independent reviewer"
+      }
+    ],
+    "tested_at": "2026-11-29T10:07:25Z",
+    "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
+  },
+  {
+    "hunt_id": "Q004",
+    "maturity": "V0",
+    "checks": [
+      {
+        "check": "KQL parser",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q004-KQL-parser.json",
+        "blocker": null
+      },
+      {
+        "check": "schema validation",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q004-schema-validation.json",
+        "blocker": null
+      },
+      {
+        "check": "positive fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "negative fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "edge fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "independent logic review",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "Awaiting independent reviewer"
+      }
+    ],
+    "tested_at": "2026-11-29T10:07:25Z",
+    "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
+  },
+  {
+    "hunt_id": "Q005",
+    "maturity": "V0",
+    "checks": [
+      {
+        "check": "KQL parser",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q005-KQL-parser.json",
+        "blocker": null
+      },
+      {
+        "check": "schema validation",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q005-schema-validation.json",
+        "blocker": null
+      },
+      {
+        "check": "positive fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "negative fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "edge fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "independent logic review",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "Awaiting independent reviewer"
+      }
+    ],
+    "tested_at": "2026-11-29T10:07:25Z",
+    "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
+  },
+  {
+    "hunt_id": "Q006",
+    "maturity": "V0",
+    "checks": [
+      {
+        "check": "KQL parser",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q006-KQL-parser.json",
+        "blocker": null
+      },
+      {
+        "check": "schema validation",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q006-schema-validation.json",
+        "blocker": null
+      },
+      {
+        "check": "positive fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "negative fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "edge fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "independent logic review",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "Awaiting independent reviewer"
+      }
+    ],
+    "tested_at": "2026-11-29T10:07:25Z",
+    "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
+  },
+  {
+    "hunt_id": "Q007",
+    "maturity": "V0",
+    "checks": [
+      {
+        "check": "KQL parser",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q007-KQL-parser.json",
+        "blocker": null
+      },
+      {
+        "check": "schema validation",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q007-schema-validation.json",
+        "blocker": null
+      },
+      {
+        "check": "positive fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "negative fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "edge fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "independent logic review",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "Awaiting independent reviewer"
+      }
+    ],
+    "tested_at": "2026-11-29T10:07:25Z",
+    "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
+  },
+  {
+    "hunt_id": "Q008",
+    "maturity": "V0",
+    "checks": [
+      {
+        "check": "KQL parser",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q008-KQL-parser.json",
+        "blocker": null
+      },
+      {
+        "check": "schema validation",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q008-schema-validation.json",
+        "blocker": null
+      },
+      {
+        "check": "positive fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "negative fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "edge fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "independent logic review",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "Awaiting independent reviewer"
+      }
+    ],
+    "tested_at": "2026-11-29T10:07:25Z",
+    "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
+  },
+  {
+    "hunt_id": "Q009",
+    "maturity": "V0",
+    "checks": [
+      {
+        "check": "KQL parser",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q009-KQL-parser.json",
+        "blocker": null
+      },
+      {
+        "check": "schema validation",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q009-schema-validation.json",
+        "blocker": null
+      },
+      {
+        "check": "positive fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "negative fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "edge fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "independent logic review",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "Awaiting independent reviewer"
+      }
+    ],
+    "tested_at": "2026-11-29T10:07:25Z",
+    "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
+  },
+  {
+    "hunt_id": "Q010",
+    "maturity": "V0",
+    "checks": [
+      {
+        "check": "KQL parser",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q010-KQL-parser.json",
+        "blocker": null
+      },
+      {
+        "check": "schema validation",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q010-schema-validation.json",
+        "blocker": null
+      },
+      {
+        "check": "positive fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "negative fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "edge fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "independent logic review",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "Awaiting independent reviewer"
+      }
+    ],
+    "tested_at": "2026-11-29T10:07:25Z",
+    "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
+  },
+  {
+    "hunt_id": "Q011",
+    "maturity": "V0",
+    "checks": [
+      {
+        "check": "KQL parser",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q011-KQL-parser.json",
+        "blocker": null
+      },
+      {
+        "check": "schema validation",
+        "status": "PASS",
+        "evidence": "validation/azure-apim-classic-mzk9-gh0/evidence/Q011-schema-validation.json",
+        "blocker": null
+      },
+      {
+        "check": "positive fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "negative fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "edge fixture",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "No free offline KQL execution engine"
+      },
+      {
+        "check": "independent logic review",
+        "status": "NOT EXECUTED",
+        "evidence": null,
+        "blocker": "Awaiting independent reviewer"
+      }
+    ],
+    "tested_at": "2026-11-29T10:07:25Z",
+    "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
+  }
+]

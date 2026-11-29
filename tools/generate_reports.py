@@ -78,7 +78,8 @@ def render(record):
     }
     for q in queries:
         p = Path(q["path"])
-        if len(p.parts) != 4 or p.parts[0] != "detections" or p.parts[2] != rid or p.suffix != ".kql" or ".." in p.parts:
+        shared = len(p.parts) >= 4 and p.parts[:2] == ("detections", "library")
+        if p.suffix != ".kql" or ".." in p.parts or not (shared or (len(p.parts) == 4 and p.parts[0] == "detections" and p.parts[2] == rid)):
             raise ValueError("Unsafe query path")
         output[p.as_posix()] = q["kql"]
     return output
@@ -95,7 +96,7 @@ def run(write=False):
             if path.stem != record["report_id"]:
                 raise ValueError("Canonical filename differs from report ID")
             for name, content in render(record).items():
-                if name in outputs:
+                if name in outputs and not (name.startswith("detections/library/") and outputs[name] == content):
                     raise ValueError("Output collision: " + name)
                 outputs[name] = content
         except (ValueError, KeyError, TypeError, OSError) as exc:

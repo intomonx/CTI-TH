@@ -1673,7 +1673,7 @@
     {
       "report_id": "apache-http-server-cve-2026-119618",
       "path": "reports/Apache_HTTP_Server_CVE-2026-119618_28 NOV 2026.md",
-      "report_blob": "0bffa0cd569674c65a9dfff2e3af06fd6bbe4186",
+      "report_blob": "3d51eb3616e6a6d4a72840ba20d50c9d52dac399",
       "kql_count": 2,
       "priority": 3,
       "priority_basis": "Remaining coverage and verification",
@@ -1873,7 +1873,7 @@
     {
       "report_id": "monai-label-cve-2026-133968",
       "path": "reports/MONAI_Label_CVE-2026-133968_28 NOV 2026.md",
-      "report_blob": "e87882e626b68b5d264e460396bd354730f0a64c",
+      "report_blob": "82a8f116b750161b6406496a60fdfcbe41e49ec6",
       "kql_count": 5,
       "priority": 3,
       "priority_basis": "Remaining coverage and verification",
@@ -1897,7 +1897,7 @@
     {
       "report_id": "sap-netweaver-cve-2025-42884",
       "path": "reports/SAP_NetWeaver_Enterprise_Portal_CVE-2025-42884_28 NOV 2026.md",
-      "report_blob": "b4faf8c8a4766115cb8188626282a675978a5363",
+      "report_blob": "a3908b834c8c9030b44caf61319db091d610468b",
       "kql_count": 5,
       "priority": 3,
       "priority_basis": "Remaining coverage and verification",
@@ -1940,7 +1940,7 @@
     {
       "report_id": "drupal-core-cve-2026-136716",
       "path": "reports/Drupal_Core_CVE-2026-136716_28 NOV 2026.md",
-      "report_blob": "ec1f5e3075265d26acb0f7f69b612d20a9587217",
+      "report_blob": "c00b0c5fceff8f9b37af99c2a03bcdaf2347cbc3",
       "kql_count": 6,
       "priority": 3,
       "priority_basis": "Remaining coverage and verification",
@@ -1965,7 +1965,7 @@
     {
       "report_id": "idunno-anticsrf-cve-2026-131914",
       "path": "reports/Idunno_AntiCsrf_CVE-2026-131914_28 NOV 2026.md",
-      "report_blob": "8f4ad16809ee10e847488f24b71ec983becdffc6",
+      "report_blob": "39361db9b3c5ddd5d47771f62c9fde29232c3345",
       "kql_count": 6,
       "priority": 3,
       "priority_basis": "Remaining coverage and verification",
