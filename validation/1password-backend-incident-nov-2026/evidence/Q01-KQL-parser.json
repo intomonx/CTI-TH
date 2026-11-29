@@ -1,0 +1,11 @@
+{
+  "report_id": "1password-backend-incident-nov-2026",
+  "report_blob": "98162bdcad9776f85d8ee88d671bac019c4b0e0b",
+  "hunt_id": "Q01",
+  "check": "KQL parser",
+  "status": "PASS",
+  "executed_at_utc": "2026-11-29T09:57:08Z",
+  "engine_version": "@kusto/language-service-next 12.4.1",
+  "method": "syntax diagnostics",
+  "result": "no errors"
+}

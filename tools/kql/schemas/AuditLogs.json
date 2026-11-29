@@ -1,0 +1,131 @@
+{
+ "Name": "AuditLogs",
+ "Source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
+ "Retrieved": "2026-11-29",
+ "Properties": [
+  {
+   "Name": "AADOperationType",
+   "Type": "string"
+  },
+  {
+   "Name": "AADTenantId",
+   "Type": "string"
+  },
+  {
+   "Name": "ActivityDateTime",
+   "Type": "datetime"
+  },
+  {
+   "Name": "ActivityDisplayName",
+   "Type": "string"
+  },
+  {
+   "Name": "AdditionalDetails",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "_BilledSize",
+   "Type": "real"
+  },
+  {
+   "Name": "Category",
+   "Type": "string"
+  },
+  {
+   "Name": "CorrelationId",
+   "Type": "string"
+  },
+  {
+   "Name": "DurationMs",
+   "Type": "long"
+  },
+  {
+   "Name": "Id",
+   "Type": "string"
+  },
+  {
+   "Name": "Identity",
+   "Type": "string"
+  },
+  {
+   "Name": "InitiatedBy",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "_IsBillable",
+   "Type": "string"
+  },
+  {
+   "Name": "Level",
+   "Type": "string"
+  },
+  {
+   "Name": "Location",
+   "Type": "string"
+  },
+  {
+   "Name": "LoggedByService",
+   "Type": "string"
+  },
+  {
+   "Name": "OperationName",
+   "Type": "string"
+  },
+  {
+   "Name": "OperationVersion",
+   "Type": "string"
+  },
+  {
+   "Name": "Resource",
+   "Type": "string"
+  },
+  {
+   "Name": "ResourceGroup",
+   "Type": "string"
+  },
+  {
+   "Name": "ResourceId",
+   "Type": "string"
+  },
+  {
+   "Name": "ResourceProvider",
+   "Type": "string"
+  },
+  {
+   "Name": "Result",
+   "Type": "string"
+  },
+  {
+   "Name": "ResultDescription",
+   "Type": "string"
+  },
+  {
+   "Name": "ResultReason",
+   "Type": "string"
+  },
+  {
+   "Name": "ResultSignature",
+   "Type": "string"
+  },
+  {
+   "Name": "ResultType",
+   "Type": "string"
+  },
+  {
+   "Name": "SourceSystem",
+   "Type": "string"
+  },
+  {
+   "Name": "TargetResources",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "TimeGenerated",
+   "Type": "datetime"
+  },
+  {
+   "Name": "Type",
+   "Type": "string"
+  }
+ ]
+}

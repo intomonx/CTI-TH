@@ -17,7 +17,7 @@ for p in ROOT.glob("*.md"):
     if p.name not in {"README.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "LICENSE.md", "CODE_OF_CONDUCT.md", "AGENTS.md"}:
         fail(f"{p.relative_to(ROOT)}: unexpected root Markdown; reports belong in reports/")
 for p in ROOT.rglob("*.md"):
-    if ".git" in p.parts:
+    if ".git" in p.parts or "node_modules" in p.parts:
         continue
     s = read(p)
     if len(re.findall(r"^\x60\x60\x60", s, re.M)) % 2:
@@ -31,7 +31,7 @@ for p in ROOT.rglob("*.md"):
         if a not in anchors:
             fail(f"{p.relative_to(ROOT)}: missing anchor {a}")
 for p in ROOT.rglob("*.json"):
-    if ".git" in p.parts:
+    if ".git" in p.parts or "node_modules" in p.parts:
         continue
     try:
         json.loads(read(p))

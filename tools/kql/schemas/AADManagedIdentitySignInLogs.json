@@ -1,0 +1,195 @@
+{
+ "Name": "AADManagedIdentitySignInLogs",
+ "Source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadmanagedidentitysigninlogs",
+ "Retrieved": "2026-11-29",
+ "Properties": [
+  {
+   "Name": "AADTenantId",
+   "Type": "string"
+  },
+  {
+   "Name": "Agent",
+   "Type": "string"
+  },
+  {
+   "Name": "AppId",
+   "Type": "string"
+  },
+  {
+   "Name": "AppOwnerTenantId",
+   "Type": "string"
+  },
+  {
+   "Name": "AuthenticationContextClassReferences",
+   "Type": "string"
+  },
+  {
+   "Name": "AuthenticationProcessingDetails",
+   "Type": "string"
+  },
+  {
+   "Name": "_BilledSize",
+   "Type": "real"
+  },
+  {
+   "Name": "Category",
+   "Type": "string"
+  },
+  {
+   "Name": "ClientCredentialType",
+   "Type": "string"
+  },
+  {
+   "Name": "ConditionalAccessAudiences",
+   "Type": "string"
+  },
+  {
+   "Name": "ConditionalAccessPolicies",
+   "Type": "string"
+  },
+  {
+   "Name": "ConditionalAccessStatus",
+   "Type": "string"
+  },
+  {
+   "Name": "CorrelationId",
+   "Type": "string"
+  },
+  {
+   "Name": "CreatedDateTime",
+   "Type": "datetime"
+  },
+  {
+   "Name": "DurationMs",
+   "Type": "long"
+  },
+  {
+   "Name": "FederatedCredentialId",
+   "Type": "string"
+  },
+  {
+   "Name": "Id",
+   "Type": "string"
+  },
+  {
+   "Name": "Identity",
+   "Type": "string"
+  },
+  {
+   "Name": "IPAddress",
+   "Type": "string"
+  },
+  {
+   "Name": "_IsBillable",
+   "Type": "string"
+  },
+  {
+   "Name": "Level",
+   "Type": "string"
+  },
+  {
+   "Name": "Location",
+   "Type": "string"
+  },
+  {
+   "Name": "LocationDetails",
+   "Type": "string"
+  },
+  {
+   "Name": "ManagedServiceIdentity",
+   "Type": "string"
+  },
+  {
+   "Name": "NetworkLocationDetails",
+   "Type": "string"
+  },
+  {
+   "Name": "OperationName",
+   "Type": "string"
+  },
+  {
+   "Name": "OperationVersion",
+   "Type": "string"
+  },
+  {
+   "Name": "ResourceDisplayName",
+   "Type": "string"
+  },
+  {
+   "Name": "ResourceGroup",
+   "Type": "string"
+  },
+  {
+   "Name": "ResourceIdentity",
+   "Type": "string"
+  },
+  {
+   "Name": "ResourceOwnerTenantId",
+   "Type": "string"
+  },
+  {
+   "Name": "ResourceServicePrincipalId",
+   "Type": "string"
+  },
+  {
+   "Name": "ResultDescription",
+   "Type": "string"
+  },
+  {
+   "Name": "ResultSignature",
+   "Type": "string"
+  },
+  {
+   "Name": "ResultType",
+   "Type": "string"
+  },
+  {
+   "Name": "ServicePrincipalCredentialKeyId",
+   "Type": "string"
+  },
+  {
+   "Name": "ServicePrincipalCredentialThumbprint",
+   "Type": "string"
+  },
+  {
+   "Name": "ServicePrincipalId",
+   "Type": "string"
+  },
+  {
+   "Name": "ServicePrincipalName",
+   "Type": "string"
+  },
+  {
+   "Name": "SessionId",
+   "Type": "string"
+  },
+  {
+   "Name": "SourceAppClientId",
+   "Type": "string"
+  },
+  {
+   "Name": "SourceSystem",
+   "Type": "string"
+  },
+  {
+   "Name": "TenantId",
+   "Type": "string"
+  },
+  {
+   "Name": "TimeGenerated",
+   "Type": "datetime"
+  },
+  {
+   "Name": "Type",
+   "Type": "string"
+  },
+  {
+   "Name": "UniqueTokenIdentifier",
+   "Type": "string"
+  },
+  {
+   "Name": "UserAgent",
+   "Type": "string"
+  }
+ ]
+}

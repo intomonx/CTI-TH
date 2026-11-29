@@ -1,0 +1,10 @@
+{
+  "name": "cti-th-qa",
+  "private": true,
+  "description": "No-cost local QA: Kusto language service parsing/binding and Mermaid rendering in local Chrome",
+  "dependencies": {
+    "@kusto/language-service-next": "12.4.1",
+    "mermaid": "11.12.0",
+    "puppeteer-core": "24.31.0"
+  }
+}

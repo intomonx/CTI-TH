@@ -1,0 +1,395 @@
+{
+ "Name": "SigninLogs",
+ "Source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs",
+ "Retrieved": "2026-11-29",
+ "Properties": [
+  {
+   "Name": "AADTenantId",
+   "Type": "string"
+  },
+  {
+   "Name": "Agent",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "AlternateSignInName",
+   "Type": "string"
+  },
+  {
+   "Name": "AppDisplayName",
+   "Type": "string"
+  },
+  {
+   "Name": "AppId",
+   "Type": "string"
+  },
+  {
+   "Name": "AppliedConditionalAccessPolicies",
+   "Type": "string"
+  },
+  {
+   "Name": "AppliedEventListeners",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "AppOwnerTenantId",
+   "Type": "string"
+  },
+  {
+   "Name": "AuthenticationAppDeviceDetails",
+   "Type": "string"
+  },
+  {
+   "Name": "AuthenticationAppPolicyEvaluationDetails",
+   "Type": "string"
+  },
+  {
+   "Name": "AuthenticationContextClassReferences",
+   "Type": "string"
+  },
+  {
+   "Name": "AuthenticationDetails",
+   "Type": "string"
+  },
+  {
+   "Name": "AuthenticationMethodsUsed",
+   "Type": "string"
+  },
+  {
+   "Name": "AuthenticationProcessingDetails",
+   "Type": "string"
+  },
+  {
+   "Name": "AuthenticationProtocol",
+   "Type": "string"
+  },
+  {
+   "Name": "AuthenticationRequirement",
+   "Type": "string"
+  },
+  {
+   "Name": "AuthenticationRequirementPolicies",
+   "Type": "string"
+  },
+  {
+   "Name": "AuthenticatorAppLocation",
+   "Type": "string"
+  },
+  {
+   "Name": "AutonomousSystemNumber",
+   "Type": "string"
+  },
+  {
+   "Name": "_BilledSize",
+   "Type": "real"
+  },
+  {
+   "Name": "Category",
+   "Type": "string"
+  },
+  {
+   "Name": "ClientAppUsed",
+   "Type": "string"
+  },
+  {
+   "Name": "ClientCredentialType",
+   "Type": "string"
+  },
+  {
+   "Name": "ClientSessionId",
+   "Type": "string"
+  },
+  {
+   "Name": "ConditionalAccessAudiences",
+   "Type": "string"
+  },
+  {
+   "Name": "ConditionalAccessPolicies",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "ConditionalAccessStatus",
+   "Type": "string"
+  },
+  {
+   "Name": "CorrelationId",
+   "Type": "string"
+  },
+  {
+   "Name": "CreatedDateTime",
+   "Type": "datetime"
+  },
+  {
+   "Name": "CrossTenantAccessType",
+   "Type": "string"
+  },
+  {
+   "Name": "DeviceDetail",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "DurationMs",
+   "Type": "long"
+  },
+  {
+   "Name": "FederatedCredentialId",
+   "Type": "string"
+  },
+  {
+   "Name": "FlaggedForReview",
+   "Type": "bool"
+  },
+  {
+   "Name": "GlobalSecureAccessIpAddress",
+   "Type": "string"
+  },
+  {
+   "Name": "HomeTenantId",
+   "Type": "string"
+  },
+  {
+   "Name": "HomeTenantName",
+   "Type": "string"
+  },
+  {
+   "Name": "Id",
+   "Type": "string"
+  },
+  {
+   "Name": "Identity",
+   "Type": "string"
+  },
+  {
+   "Name": "IncomingTokenType",
+   "Type": "string"
+  },
+  {
+   "Name": "IPAddress",
+   "Type": "string"
+  },
+  {
+   "Name": "IPAddressFromResourceProvider",
+   "Type": "string"
+  },
+  {
+   "Name": "_IsBillable",
+   "Type": "string"
+  },
+  {
+   "Name": "IsInteractive",
+   "Type": "bool"
+  },
+  {
+   "Name": "IsRisky",
+   "Type": "bool"
+  },
+  {
+   "Name": "IsTenantRestricted",
+   "Type": "bool"
+  },
+  {
+   "Name": "IsThroughGlobalSecureAccess",
+   "Type": "bool"
+  },
+  {
+   "Name": "Level",
+   "Type": "string"
+  },
+  {
+   "Name": "Location",
+   "Type": "string"
+  },
+  {
+   "Name": "LocationDetails",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "MfaDetail",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "NetworkLocationDetails",
+   "Type": "string"
+  },
+  {
+   "Name": "OperationName",
+   "Type": "string"
+  },
+  {
+   "Name": "OperationVersion",
+   "Type": "string"
+  },
+  {
+   "Name": "OriginalRequestId",
+   "Type": "string"
+  },
+  {
+   "Name": "OriginalTransferMethod",
+   "Type": "string"
+  },
+  {
+   "Name": "ProcessingTimeInMilliseconds",
+   "Type": "string"
+  },
+  {
+   "Name": "Resource",
+   "Type": "string"
+  },
+  {
+   "Name": "ResourceDisplayName",
+   "Type": "string"
+  },
+  {
+   "Name": "ResourceGroup",
+   "Type": "string"
+  },
+  {
+   "Name": "ResourceId",
+   "Type": "string"
+  },
+  {
+   "Name": "ResourceIdentity",
+   "Type": "string"
+  },
+  {
+   "Name": "ResourceOwnerTenantId",
+   "Type": "string"
+  },
+  {
+   "Name": "ResourceProvider",
+   "Type": "string"
+  },
+  {
+   "Name": "ResourceServicePrincipalId",
+   "Type": "string"
+  },
+  {
+   "Name": "ResourceTenantId",
+   "Type": "string"
+  },
+  {
+   "Name": "ResultDescription",
+   "Type": "string"
+  },
+  {
+   "Name": "ResultSignature",
+   "Type": "string"
+  },
+  {
+   "Name": "ResultType",
+   "Type": "string"
+  },
+  {
+   "Name": "RiskDetail",
+   "Type": "string"
+  },
+  {
+   "Name": "RiskEventTypes",
+   "Type": "string"
+  },
+  {
+   "Name": "RiskEventTypes_V2",
+   "Type": "string"
+  },
+  {
+   "Name": "RiskLevel",
+   "Type": "string"
+  },
+  {
+   "Name": "RiskLevelAggregated",
+   "Type": "string"
+  },
+  {
+   "Name": "RiskLevelDuringSignIn",
+   "Type": "string"
+  },
+  {
+   "Name": "RiskState",
+   "Type": "string"
+  },
+  {
+   "Name": "RootActorID",
+   "Type": "string"
+  },
+  {
+   "Name": "ServicePrincipalId",
+   "Type": "string"
+  },
+  {
+   "Name": "ServicePrincipalName",
+   "Type": "string"
+  },
+  {
+   "Name": "SessionId",
+   "Type": "string"
+  },
+  {
+   "Name": "SessionLifetimePolicies",
+   "Type": "string"
+  },
+  {
+   "Name": "SignInIdentifier",
+   "Type": "string"
+  },
+  {
+   "Name": "SignInIdentifierType",
+   "Type": "string"
+  },
+  {
+   "Name": "SourceAppClientId",
+   "Type": "string"
+  },
+  {
+   "Name": "SourceSystem",
+   "Type": "string"
+  },
+  {
+   "Name": "Status",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "TimeGenerated",
+   "Type": "datetime"
+  },
+  {
+   "Name": "TokenIssuerName",
+   "Type": "string"
+  },
+  {
+   "Name": "TokenIssuerType",
+   "Type": "string"
+  },
+  {
+   "Name": "TokenProtectionStatusDetails",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "Type",
+   "Type": "string"
+  },
+  {
+   "Name": "UniqueTokenIdentifier",
+   "Type": "string"
+  },
+  {
+   "Name": "UserAgent",
+   "Type": "string"
+  },
+  {
+   "Name": "UserDisplayName",
+   "Type": "string"
+  },
+  {
+   "Name": "UserId",
+   "Type": "string"
+  },
+  {
+   "Name": "UserPrincipalName",
+   "Type": "string"
+  },
+  {
+   "Name": "UserType",
+   "Type": "string"
+  }
+ ]
+}

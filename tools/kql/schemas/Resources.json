@@ -1,0 +1,71 @@
+{
+ "Name": "Resources",
+ "Source": "https://learn.microsoft.com/en-us/azure/governance/resource-graph/concepts/explore-resources (Azure Resource Graph resource shape)",
+ "Retrieved": "2026-11-29",
+ "Properties": [
+  {
+   "Name": "id",
+   "Type": "string"
+  },
+  {
+   "Name": "name",
+   "Type": "string"
+  },
+  {
+   "Name": "type",
+   "Type": "string"
+  },
+  {
+   "Name": "tenantId",
+   "Type": "string"
+  },
+  {
+   "Name": "kind",
+   "Type": "string"
+  },
+  {
+   "Name": "location",
+   "Type": "string"
+  },
+  {
+   "Name": "resourceGroup",
+   "Type": "string"
+  },
+  {
+   "Name": "subscriptionId",
+   "Type": "string"
+  },
+  {
+   "Name": "managedBy",
+   "Type": "string"
+  },
+  {
+   "Name": "sku",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "plan",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "properties",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "tags",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "identity",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "zones",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "extendedLocation",
+   "Type": "dynamic"
+  }
+ ]
+}
