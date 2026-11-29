@@ -1035,7 +1035,7 @@
           "blocker": "Awaiting independent reviewer"
         }
       ],
-      "tested_at": "2026-11-29T10:07:25Z",
+      "tested_at": "2026-11-29T10:14:03Z",
       "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
     },
     {
@@ -1079,7 +1079,7 @@
           "blocker": "Awaiting independent reviewer"
         }
       ],
-      "tested_at": "2026-11-29T10:07:25Z",
+      "tested_at": "2026-11-29T10:14:03Z",
       "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
     },
     {
@@ -1123,7 +1123,7 @@
           "blocker": "Awaiting independent reviewer"
         }
       ],
-      "tested_at": "2026-11-29T10:07:25Z",
+      "tested_at": "2026-11-29T10:14:03Z",
       "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
     },
     {
@@ -1167,7 +1167,7 @@
           "blocker": "Awaiting independent reviewer"
         }
       ],
-      "tested_at": "2026-11-29T10:07:25Z",
+      "tested_at": "2026-11-29T10:14:03Z",
       "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
     },
     {
@@ -1211,7 +1211,7 @@
           "blocker": "Awaiting independent reviewer"
         }
       ],
-      "tested_at": "2026-11-29T10:07:25Z",
+      "tested_at": "2026-11-29T10:14:03Z",
       "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
     },
     {
@@ -1255,7 +1255,7 @@
           "blocker": "Awaiting independent reviewer"
         }
       ],
-      "tested_at": "2026-11-29T10:07:25Z",
+      "tested_at": "2026-11-29T10:14:03Z",
       "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
     },
     {
@@ -1299,7 +1299,7 @@
           "blocker": "Awaiting independent reviewer"
         }
       ],
-      "tested_at": "2026-11-29T10:07:25Z",
+      "tested_at": "2026-11-29T10:14:03Z",
       "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
     },
     {
@@ -1343,7 +1343,7 @@
           "blocker": "Awaiting independent reviewer"
         }
       ],
-      "tested_at": "2026-11-29T10:07:25Z",
+      "tested_at": "2026-11-29T10:14:03Z",
       "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
     },
     {
@@ -1387,7 +1387,7 @@
           "blocker": "Awaiting independent reviewer"
         }
       ],
-      "tested_at": "2026-11-29T10:07:25Z",
+      "tested_at": "2026-11-29T10:14:03Z",
       "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
     },
     {
@@ -1431,7 +1431,7 @@
           "blocker": "Awaiting independent reviewer"
         }
       ],
-      "tested_at": "2026-11-29T10:07:25Z",
+      "tested_at": "2026-11-29T10:14:03Z",
       "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
     },
     {
@@ -1475,7 +1475,7 @@
           "blocker": "Awaiting independent reviewer"
         }
       ],
-      "tested_at": "2026-11-29T10:07:25Z",
+      "tested_at": "2026-11-29T10:14:03Z",
       "limitations": "Migrated legacy hunt; fields drawn from the report text and the query itself."
     }
   ],

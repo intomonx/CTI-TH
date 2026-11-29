@@ -26,6 +26,7 @@ COMPANIONS = ("intelligence/{id}.json", "indicators/{id}/indicators.json",
               "validation/{id}/hunt-validation.json", "playbooks/{id}.md",
               "tests/{id}/fixtures.json")
 TEMPLATED = "Templated advisory summary"
+PARTLY_TEMPLATED = "Partly templated draft"
 PROVISIONAL = "PROVISIONAL — EXTERNAL VERIFICATION PENDING"
 
 # Gap code -> (title, fix step). Order is the order to fix them in.
@@ -39,6 +40,9 @@ STEPS = {
     "TEMPLATED": ("Templated, not product-specific",
                   "Rewrite sections 05–22 with product-specific analysis from the advisory and vendor docs, "
                   "then remove the 'Templated advisory summary' note from the draft banner."),
+    "PARTLY_TEMPLATED": ("Some sections still generic",
+                         "Rewrite sections 14–18 and 20–22 for the product (anomaly, identity, native forensics, detection, triage, "
+                         "post-remediation, closure), then remove the 'Partly templated draft' note from the banner."),
     "COVERAGE": ("No Sentinel / Defender XDR coverage assessment",
                  "Write validation/<id>/coverage-assessment.json: for every scenario, a KQL or NATIVE_OR_GAP decision "
                  "for both platforms with rationale, telemetry, Microsoft Learn schema links and hunt IDs "
@@ -95,6 +99,8 @@ def report_gaps(r, ver, approvals, tier):
         add("COMPANIONS", ", ".join(missing))
     if TEMPLATED in head:
         add("TEMPLATED")
+    elif PARTLY_TEMPLATED in head:
+        add("PARTLY_TEMPLATED")
 
     assessment = ROOT / f"validation/{rid}/coverage-assessment.json"
     if not assessment.is_file():

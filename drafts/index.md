@@ -1,7 +1,7 @@
 # Draft report index
 
 > [!NOTE]
-> 78 of these 84 drafts are templated advisory summaries. All of them came from a 14-minute burst of 80 drafts on 28 Nov 2026. About three quarters of each one's prose is shared word for word with ten or more other drafts. The CVE, CVSS and KEV facts in them were cross-checked against primary records on 29 Nov 2026. The hunting and response sections are generic. Six drafts have product-specific content: Java/OpenJDK, 1Password, IBM Aspera Faspex, Hex.pm, SharePoint and SQL Server. See the [repair record](../validation/repair-2026-11-29.md).
+> 78 of these 84 drafts started as templated advisory summaries from a 14-minute burst of 80 drafts on 28 Nov 2026. On 29 Nov 2026 their sections 05 (technical analysis), 13 (behaviour hunting) and 19 (fix and mitigation) were rewritten for each product from its CVE record. Sections 14–18 and 20–22 are still generic and are marked in each banner. CVE, CVSS and KEV facts were cross-checked against primary records. Six drafts were product-specific from the start: Java/OpenJDK, 1Password, IBM Aspera Faspex, Hex.pm, SharePoint and SQL Server. See the [repair record](../validation/repair-2026-11-29.md).
 
 Research drafts and provisional reports are not independently certified. This index is maintained atomically with draft publication and promotion. Ten existing legacy provisional reports remain at their historical paths pending validated migration. See [remediation baseline](../validation/v4-remediation.md) and [verification queue](../state/verification.json).
 
