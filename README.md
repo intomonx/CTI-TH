@@ -39,6 +39,22 @@ The v3 migration is incremental. Existing report and query URLs are retained. Ex
 2. Run `python3 tools/generate_reports.py --write`, then `python3 tools/sync_report_hashes.py`.
 3. Run `python3 tools/check_repository.py` and `python3 -m unittest discover -s tools -p 'test_*.py'`.
 
+## Releasing a report (owner only)
+
+After you have read a report and its sources and decided it is fit to publish:
+
+```
+python3 tools/run_checks.py
+python3 tools/approve.py --report-id <id> --approver "Your Name" --note "What you reviewed" [--promote]
+python3 tools/check_repository.py
+```
+
+`approve.py` records your five gate results and an approval bound to the exact report revision. `--promote` also moves a draft into `reports/` and updates both indexes. The authoring agent never runs this step.
+
+## Fixing what a report is missing
+
+Run `python3 tools/report_gaps.py`. It lists every gap across all reports with the step that fixes it, in release order, and the reports nearest to release. `python3 tools/report_gaps.py --report-id <id>` shows one report's gaps and fix steps; add `--tier detection` for Detection Validated gaps. The tool is read-only. Fix each gap, then follow the editing steps above.
+
 An edit keeps the report OPEN and invalidates earlier review of that revision (policy §0.5).
 
 [Changelog](CHANGELOG.md) · [Draft index](drafts/index.md)

@@ -1,0 +1,202 @@
+{
+  "report_id": "polinrider-supply-chain",
+  "report_blob": "4aea355615b1a6fcf60366e6f5ebb98bb3d75dba",
+  "method": "tools/build_coverage_assessments.py with validation/product-telemetry-classes.json",
+  "class": "SERVICE",
+  "scenarios": [
+    {
+      "scenario_id": "POLINRIDER-SUPPLY-CHAIN-S01",
+      "evidence_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-E01"
+      ],
+      "platforms": {
+        "Sentinel": {
+          "decision": "NATIVE_OR_GAP",
+          "rationale": "Provider-side incident. Customer Sentinel data covers only the organisation's own identities, endpoints and API use, not the provider's systems; the native investigations define what to review. Open-source package supply-chain campaign; customer telemetry is developer-endpoint and source-control activity.",
+          "telemetry": "Review Git object provenance, before/after revisions and authenticated actor.",
+          "source_urls": [
+            "https://github.com/intomonx/CTI-TH/blob/88388c660b0b00afdc6689f2663f4d8054e4dd90/PolinRider_Supply-Chain_27%20NOV%202026.md"
+          ],
+          "schema_urls": [],
+          "hunt_ids": [],
+          "alternative": "Native procedure(s)  (report section 16).",
+          "validation": "NOT EXECUTED"
+        },
+        "Defender XDR": {
+          "decision": "KQL",
+          "rationale": "Existing Defender XDR query mapped to this scenario on documented tables DeviceInfo, DeviceProcessEvents, GitHubAuditLogsV3_CL.",
+          "telemetry": "DeviceInfo, DeviceProcessEvents, GitHubAuditLogsV3_CL",
+          "source_urls": [
+            "https://github.com/intomonx/CTI-TH/blob/88388c660b0b00afdc6689f2663f4d8054e4dd90/PolinRider_Supply-Chain_27%20NOV%202026.md",
+            "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table",
+            "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
+            "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference"
+          ],
+          "schema_urls": [
+            "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
+            "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table",
+            "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table"
+          ],
+          "hunt_ids": [
+            "Q001",
+            "Q005",
+            "Q006"
+          ],
+          "alternative": "Native procedure(s)  confirm leads and cover hosts the query cannot see.",
+          "validation": "NOT EXECUTED"
+        }
+      }
+    },
+    {
+      "scenario_id": "POLINRIDER-SUPPLY-CHAIN-S02",
+      "evidence_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-E02"
+      ],
+      "platforms": {
+        "Sentinel": {
+          "decision": "KQL",
+          "rationale": "Existing Sentinel query mapped to this scenario on documented tables CommonSecurityLog.",
+          "telemetry": "CommonSecurityLog",
+          "source_urls": [
+            "https://github.com/intomonx/CTI-TH/blob/88388c660b0b00afdc6689f2663f4d8054e4dd90/PolinRider_Supply-Chain_27%20NOV%202026.md",
+            "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/commonsecuritylog"
+          ],
+          "schema_urls": [
+            "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/commonsecuritylog"
+          ],
+          "hunt_ids": [
+            "Q017"
+          ],
+          "alternative": "Native procedure(s)  confirm leads and cover hosts the query cannot see.",
+          "validation": "NOT EXECUTED"
+        },
+        "Defender XDR": {
+          "decision": "KQL",
+          "rationale": "Existing Defender XDR query mapped to this scenario on documented tables DeviceFileEvents, DeviceNetworkEvents, DeviceProcessEvents.",
+          "telemetry": "DeviceFileEvents, DeviceNetworkEvents, DeviceProcessEvents",
+          "source_urls": [
+            "https://github.com/intomonx/CTI-TH/blob/88388c660b0b00afdc6689f2663f4d8054e4dd90/PolinRider_Supply-Chain_27%20NOV%202026.md",
+            "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table",
+            "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table",
+            "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table"
+          ],
+          "schema_urls": [
+            "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table",
+            "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table",
+            "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table"
+          ],
+          "hunt_ids": [
+            "Q002",
+            "Q003",
+            "Q004",
+            "Q007"
+          ],
+          "alternative": "Native procedure(s)  confirm leads and cover hosts the query cannot see.",
+          "validation": "NOT EXECUTED"
+        }
+      }
+    },
+    {
+      "scenario_id": "POLINRIDER-SUPPLY-CHAIN-S03",
+      "evidence_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-E03"
+      ],
+      "platforms": {
+        "Sentinel": {
+          "decision": "KQL",
+          "rationale": "Existing Sentinel query mapped to this scenario on documented tables AADServicePrincipalSignInLogs, AuditLogs, SigninLogs.",
+          "telemetry": "AADServicePrincipalSignInLogs, AuditLogs, SigninLogs",
+          "source_urls": [
+            "https://github.com/intomonx/CTI-TH/blob/88388c660b0b00afdc6689f2663f4d8054e4dd90/PolinRider_Supply-Chain_27%20NOV%202026.md",
+            "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
+            "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
+            "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs"
+          ],
+          "schema_urls": [
+            "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs",
+            "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
+            "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs"
+          ],
+          "hunt_ids": [
+            "Q008",
+            "Q009",
+            "Q011"
+          ],
+          "alternative": "Native procedure(s)  confirm leads and cover hosts the query cannot see.",
+          "validation": "NOT EXECUTED"
+        },
+        "Defender XDR": {
+          "decision": "KQL",
+          "rationale": "Existing Defender XDR query mapped to this scenario on documented tables DeviceLogonEvents, DeviceProcessEvents.",
+          "telemetry": "DeviceLogonEvents, DeviceProcessEvents",
+          "source_urls": [
+            "https://github.com/intomonx/CTI-TH/blob/88388c660b0b00afdc6689f2663f4d8054e4dd90/PolinRider_Supply-Chain_27%20NOV%202026.md",
+            "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicelogonevents-table",
+            "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table"
+          ],
+          "schema_urls": [
+            "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicelogonevents-table",
+            "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table"
+          ],
+          "hunt_ids": [
+            "Q010",
+            "Q012"
+          ],
+          "alternative": "Native procedure(s)  confirm leads and cover hosts the query cannot see.",
+          "validation": "NOT EXECUTED"
+        }
+      }
+    },
+    {
+      "scenario_id": "POLINRIDER-SUPPLY-CHAIN-S04",
+      "evidence_ids": [
+        "POLINRIDER-SUPPLY-CHAIN-E04"
+      ],
+      "platforms": {
+        "Sentinel": {
+          "decision": "KQL",
+          "rationale": "Existing Sentinel query mapped to this scenario on documented tables AZKVAuditLogs, AzureActivity, Resources, StorageBlobLogs.",
+          "telemetry": "AZKVAuditLogs, AzureActivity, Resources, StorageBlobLogs",
+          "source_urls": [
+            "https://github.com/intomonx/CTI-TH/blob/88388c660b0b00afdc6689f2663f4d8054e4dd90/PolinRider_Supply-Chain_27%20NOV%202026.md",
+            "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azkvauditlogs",
+            "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity",
+            "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/resources"
+          ],
+          "schema_urls": [
+            "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azkvauditlogs",
+            "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity",
+            "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/resources",
+            "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/storagebloblogs"
+          ],
+          "hunt_ids": [
+            "Q013",
+            "Q014",
+            "Q015"
+          ],
+          "alternative": "Native procedure(s)  confirm leads and cover hosts the query cannot see.",
+          "validation": "NOT EXECUTED"
+        },
+        "Defender XDR": {
+          "decision": "KQL",
+          "rationale": "Existing Defender XDR query mapped to this scenario on documented tables DeviceNetworkEvents, DeviceProcessEvents.",
+          "telemetry": "DeviceNetworkEvents, DeviceProcessEvents",
+          "source_urls": [
+            "https://github.com/intomonx/CTI-TH/blob/88388c660b0b00afdc6689f2663f4d8054e4dd90/PolinRider_Supply-Chain_27%20NOV%202026.md",
+            "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table",
+            "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table"
+          ],
+          "schema_urls": [
+            "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table",
+            "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table"
+          ],
+          "hunt_ids": [
+            "Q016"
+          ],
+          "alternative": "Native procedure(s)  confirm leads and cover hosts the query cannot see.",
+          "validation": "NOT EXECUTED"
+        }
+      }
+    }
+  ]
+}

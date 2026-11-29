@@ -122,9 +122,21 @@
         "status": "NOT EXECUTED",
         "evidence": null,
         "blocker": "No authorized environment or official parser available in this run"
+      },
+      {
+        "check": "KQL parser",
+        "status": "PASS",
+        "evidence": "validation/1password-backend-incident-nov-2026/evidence/Q01-KQL-parser.json",
+        "blocker": null
+      },
+      {
+        "check": "schema validation",
+        "status": "PASS",
+        "evidence": "validation/1password-backend-incident-nov-2026/evidence/Q01-schema-validation.json",
+        "blocker": null
       }
     ],
-    "tested_at": null,
+    "tested_at": "2026-11-29T10:19:34Z",
     "limitations": "V0; structural checks are not detection validation."
   }
 ]

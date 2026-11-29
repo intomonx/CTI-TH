@@ -1,0 +1,155 @@
+{
+  "report_id": "1password-backend-incident-nov-2026",
+  "report_blob": "98162bdcad9776f85d8ee88d671bac019c4b0e0b",
+  "method": "tools/build_coverage_assessments.py with validation/product-telemetry-classes.json",
+  "class": "SERVICE",
+  "scenarios": [
+    {
+      "scenario_id": "S01",
+      "evidence_ids": [
+        "E01"
+      ],
+      "platforms": {
+        "Sentinel": {
+          "decision": "NATIVE_OR_GAP",
+          "rationale": "Provider-side incident. Customer Sentinel data covers only the organisation's own identities, endpoints and API use, not the provider's systems; the native investigations define what to review.",
+          "telemetry": "Unexpected recovery or invitation requests",
+          "source_urls": [
+            "https://1password.com/blog/update-on-nov-2026-security-incident"
+          ],
+          "schema_urls": [],
+          "hunt_ids": [
+            "H03"
+          ],
+          "alternative": "Native procedure(s) H03 (report section 16).",
+          "validation": "NOT EXECUTED"
+        },
+        "Defender XDR": {
+          "decision": "NATIVE_OR_GAP",
+          "rationale": "Provider-side incident. Customer Defender XDR data covers only the organisation's own identities, endpoints and API use, not the provider's systems; the native investigations define what to review.",
+          "telemetry": "Unexpected recovery or invitation requests",
+          "source_urls": [
+            "https://1password.com/blog/update-on-nov-2026-security-incident"
+          ],
+          "schema_urls": [],
+          "hunt_ids": [
+            "H03"
+          ],
+          "alternative": "Native procedure(s) H03 (report section 16).",
+          "validation": "NOT EXECUTED"
+        }
+      }
+    },
+    {
+      "scenario_id": "S02",
+      "evidence_ids": [
+        "E01"
+      ],
+      "platforms": {
+        "Sentinel": {
+          "decision": "NATIVE_OR_GAP",
+          "rationale": "Provider-side incident. Customer Sentinel data covers only the organisation's own identities, endpoints and API use, not the provider's systems; the native investigations define what to review.",
+          "telemetry": "Account and privileged access changes",
+          "source_urls": [
+            "https://1password.com/blog/update-on-nov-2026-security-incident"
+          ],
+          "schema_urls": [],
+          "hunt_ids": [
+            "H03"
+          ],
+          "alternative": "Native procedure(s) H03 (report section 16).",
+          "validation": "NOT EXECUTED"
+        },
+        "Defender XDR": {
+          "decision": "NATIVE_OR_GAP",
+          "rationale": "Provider-side incident. Customer Defender XDR data covers only the organisation's own identities, endpoints and API use, not the provider's systems; the native investigations define what to review.",
+          "telemetry": "Account and privileged access changes",
+          "source_urls": [
+            "https://1password.com/blog/update-on-nov-2026-security-incident"
+          ],
+          "schema_urls": [],
+          "hunt_ids": [
+            "H03"
+          ],
+          "alternative": "Native procedure(s) H03 (report section 16).",
+          "validation": "NOT EXECUTED"
+        }
+      }
+    },
+    {
+      "scenario_id": "S03",
+      "evidence_ids": [
+        "E01"
+      ],
+      "platforms": {
+        "Sentinel": {
+          "decision": "NATIVE_OR_GAP",
+          "rationale": "Provider-side incident. Customer Sentinel data covers only the organisation's own identities, endpoints and API use, not the provider's systems; the native investigations define what to review.",
+          "telemetry": "Source-control and release provenance review",
+          "source_urls": [
+            "https://1password.com/blog/update-on-nov-2026-security-incident"
+          ],
+          "schema_urls": [],
+          "hunt_ids": [
+            "H03"
+          ],
+          "alternative": "Native procedure(s) H03 (report section 16).",
+          "validation": "NOT EXECUTED"
+        },
+        "Defender XDR": {
+          "decision": "NATIVE_OR_GAP",
+          "rationale": "Provider-side incident. Customer Defender XDR data covers only the organisation's own identities, endpoints and API use, not the provider's systems; the native investigations define what to review.",
+          "telemetry": "Source-control and release provenance review",
+          "source_urls": [
+            "https://1password.com/blog/update-on-nov-2026-security-incident"
+          ],
+          "schema_urls": [],
+          "hunt_ids": [
+            "H03"
+          ],
+          "alternative": "Native procedure(s) H03 (report section 16).",
+          "validation": "NOT EXECUTED"
+        }
+      }
+    },
+    {
+      "scenario_id": "S04",
+      "evidence_ids": [
+        "E02"
+      ],
+      "platforms": {
+        "Sentinel": {
+          "decision": "KQL",
+          "rationale": "Existing Sentinel query mapped to this scenario on documented tables OnePasswordEventLogs_CL.",
+          "telemetry": "OnePasswordEventLogs_CL",
+          "source_urls": [
+            "https://support.1password.com/events-reporting/",
+            "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference"
+          ],
+          "schema_urls": [
+            "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference"
+          ],
+          "hunt_ids": [
+            "Q01"
+          ],
+          "alternative": "Native procedure(s) H03 confirm leads and cover hosts the query cannot see.",
+          "validation": "NOT EXECUTED"
+        },
+        "Defender XDR": {
+          "decision": "NATIVE_OR_GAP",
+          "rationale": "Provider-side incident. Customer Defender XDR data covers only the organisation's own identities, endpoints and API use, not the provider's systems; the native investigations define what to review.",
+          "telemetry": "Sentinel event coverage for investigation",
+          "source_urls": [
+            "https://support.1password.com/events-reporting/"
+          ],
+          "schema_urls": [],
+          "hunt_ids": [
+            "H03"
+          ],
+          "alternative": "Native procedure(s) H03 (report section 16).",
+          "validation": "NOT EXECUTED"
+        }
+      }
+    }
+  ]
+}

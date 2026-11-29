@@ -1,0 +1,187 @@
+{
+ "Name": "AADServicePrincipalSignInLogs",
+ "Properties": [
+  {
+   "Name": "AADTenantId",
+   "Type": "String"
+  },
+  {
+   "Name": "Agent",
+   "Type": "String"
+  },
+  {
+   "Name": "AppId",
+   "Type": "String"
+  },
+  {
+   "Name": "AppOwnerTenantId",
+   "Type": "String"
+  },
+  {
+   "Name": "AuthenticationContextClassReferences",
+   "Type": "String"
+  },
+  {
+   "Name": "AuthenticationProcessingDetails",
+   "Type": "String"
+  },
+  {
+   "Name": "AutonomousSystemNumber",
+   "Type": "String"
+  },
+  {
+   "Name": "_BilledSize",
+   "Type": "Real"
+  },
+  {
+   "Name": "Category",
+   "Type": "String"
+  },
+  {
+   "Name": "ClientCredentialType",
+   "Type": "String"
+  },
+  {
+   "Name": "ConditionalAccessAudiences",
+   "Type": "String"
+  },
+  {
+   "Name": "ConditionalAccessPolicies",
+   "Type": "String"
+  },
+  {
+   "Name": "ConditionalAccessStatus",
+   "Type": "String"
+  },
+  {
+   "Name": "CorrelationId",
+   "Type": "String"
+  },
+  {
+   "Name": "CreatedDateTime",
+   "Type": "DateTime"
+  },
+  {
+   "Name": "DurationMs",
+   "Type": "Long"
+  },
+  {
+   "Name": "FederatedCredentialId",
+   "Type": "String"
+  },
+  {
+   "Name": "Id",
+   "Type": "String"
+  },
+  {
+   "Name": "Identity",
+   "Type": "String"
+  },
+  {
+   "Name": "IPAddress",
+   "Type": "String"
+  },
+  {
+   "Name": "_IsBillable",
+   "Type": "String"
+  },
+  {
+   "Name": "Location",
+   "Type": "String"
+  },
+  {
+   "Name": "LocationDetails",
+   "Type": "String"
+  },
+  {
+   "Name": "NetworkLocationDetails",
+   "Type": "String"
+  },
+  {
+   "Name": "OperationName",
+   "Type": "String"
+  },
+  {
+   "Name": "OperationVersion",
+   "Type": "String"
+  },
+  {
+   "Name": "ResourceDisplayName",
+   "Type": "String"
+  },
+  {
+   "Name": "ResourceGroup",
+   "Type": "String"
+  },
+  {
+   "Name": "ResourceIdentity",
+   "Type": "String"
+  },
+  {
+   "Name": "ResourceOwnerTenantId",
+   "Type": "String"
+  },
+  {
+   "Name": "ResourceServicePrincipalId",
+   "Type": "String"
+  },
+  {
+   "Name": "ResultDescription",
+   "Type": "String"
+  },
+  {
+   "Name": "ResultSignature",
+   "Type": "String"
+  },
+  {
+   "Name": "ResultType",
+   "Type": "String"
+  },
+  {
+   "Name": "ServicePrincipalCredentialKeyId",
+   "Type": "String"
+  },
+  {
+   "Name": "ServicePrincipalCredentialThumbprint",
+   "Type": "String"
+  },
+  {
+   "Name": "ServicePrincipalId",
+   "Type": "String"
+  },
+  {
+   "Name": "ServicePrincipalName",
+   "Type": "String"
+  },
+  {
+   "Name": "SessionId",
+   "Type": "String"
+  },
+  {
+   "Name": "SourceSystem",
+   "Type": "String"
+  },
+  {
+   "Name": "TenantId",
+   "Type": "String"
+  },
+  {
+   "Name": "TimeGenerated",
+   "Type": "DateTime"
+  },
+  {
+   "Name": "Type",
+   "Type": "String"
+  },
+  {
+   "Name": "UniqueTokenIdentifier",
+   "Type": "String"
+  },
+  {
+   "Name": "UserAgent",
+   "Type": "String"
+  }
+ ],
+ "Source": "https://github.com/Azure/Azure-Sentinel/tree/master/.script/tests/KqlvalidationsTests/CustomTables (MIT)",
+ "Retrieved": "2026-11-29"
+}

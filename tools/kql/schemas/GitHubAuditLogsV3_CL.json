@@ -1,0 +1,1963 @@
+{
+ "Name": "GitHubAuditLogsV3_CL",
+ "Source": "https://github.com/Azure/Azure-Sentinel/blob/master/Solutions/GitHub/Data%20Connectors/GitHubAuditLogs_AzStorage/table_GitHubAuditLogsV3.json (MIT)",
+ "Retrieved": "2026-11-29",
+ "Properties": [
+  {
+   "Name": "TimeGenerated",
+   "Type": "datetime"
+  },
+  {
+   "Name": "Org",
+   "Type": "string"
+  },
+  {
+   "Name": "Action",
+   "Type": "string"
+  },
+  {
+   "Name": "Repo",
+   "Type": "string"
+  },
+  {
+   "Name": "Actor",
+   "Type": "string"
+  },
+  {
+   "Name": "CountryCode",
+   "Type": "string"
+  },
+  {
+   "Name": "User",
+   "Type": "string"
+  },
+  {
+   "Name": "Permission",
+   "Type": "string"
+  },
+  {
+   "Name": "Visibility",
+   "Type": "string"
+  },
+  {
+   "Name": "PreviousVisibility",
+   "Type": "string"
+  },
+  {
+   "Name": "OldPermission",
+   "Type": "string"
+  },
+  {
+   "Name": "Team",
+   "Type": "string"
+  },
+  {
+   "Name": "BlockedUser",
+   "Type": "string"
+  },
+  {
+   "Name": "OperationType",
+   "Type": "string"
+  },
+  {
+   "Name": "PublicRepo",
+   "Type": "boolean"
+  },
+  {
+   "Name": "OrgId",
+   "Type": "real"
+  },
+  {
+   "Name": "CreatedAt",
+   "Type": "real"
+  },
+  {
+   "Name": "InviteeEmail",
+   "Type": "string"
+  },
+  {
+   "Name": "ActorIp",
+   "Type": "string"
+  },
+  {
+   "Name": "ActorId",
+   "Type": "real"
+  },
+  {
+   "Name": "ActorIsBot",
+   "Type": "boolean"
+  },
+  {
+   "Name": "BusinessId",
+   "Type": "real"
+  },
+  {
+   "Name": "RepoId",
+   "Type": "real"
+  },
+  {
+   "Name": "UserAgent",
+   "Type": "string"
+  },
+  {
+   "Name": "UserId",
+   "Type": "real"
+  },
+  {
+   "Name": "Email",
+   "Type": "string"
+  },
+  {
+   "Name": "RepositorySecurityConfigurationFailureReason",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "RepositorySecurityConfigurationState",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "SecurityConfigurationName",
+   "Type": "string"
+  },
+  {
+   "Name": "OauthApplication",
+   "Type": "string"
+  },
+  {
+   "Name": "OauthApplicationUrl",
+   "Type": "string"
+  },
+  {
+   "Name": "OauthApplicationState",
+   "Type": "string"
+  },
+  {
+   "Name": "Reason",
+   "Type": "string"
+  },
+  {
+   "Name": "MembershipType",
+   "Type": "string"
+  },
+  {
+   "Name": "UserCanInviteCollaborators",
+   "Type": "boolean"
+  },
+  {
+   "Name": "CanCreateRepositories",
+   "Type": "boolean"
+  },
+  {
+   "Name": "SecurityConfigurationId",
+   "Type": "real"
+  },
+  {
+   "Name": "InvitationId",
+   "Type": "real"
+  },
+  {
+   "Name": "Topic",
+   "Type": "string"
+  },
+  {
+   "Name": "DocumentId",
+   "Type": "string"
+  },
+  {
+   "Name": "Business",
+   "Type": "string"
+  },
+  {
+   "Name": "RequestCategory",
+   "Type": "string"
+  },
+  {
+   "Name": "OauthApplicationId",
+   "Type": "real"
+  },
+  {
+   "Name": "OldRepoPermission",
+   "Type": "string"
+  },
+  {
+   "Name": "NewRepoPermission",
+   "Type": "string"
+  },
+  {
+   "Name": "RepositoriesRemovedNames",
+   "Type": "string"
+  },
+  {
+   "Name": "Active",
+   "Type": "boolean"
+  },
+  {
+   "Name": "ActiveWas",
+   "Type": "boolean"
+  },
+  {
+   "Name": "Data",
+   "Type": "string"
+  },
+  {
+   "Name": "Config",
+   "Type": "string"
+  },
+  {
+   "Name": "ConfigWas",
+   "Type": "string"
+  },
+  {
+   "Name": "ContentType",
+   "Type": "string"
+  },
+  {
+   "Name": "DeployKeyFingerprint",
+   "Type": "string"
+  },
+  {
+   "Name": "Emoji",
+   "Type": "string"
+  },
+  {
+   "Name": "Events",
+   "Type": "string"
+  },
+  {
+   "Name": "EventsWere",
+   "Type": "string"
+  },
+  {
+   "Name": "Explanation",
+   "Type": "string"
+  },
+  {
+   "Name": "Fingerprint",
+   "Type": "string"
+  },
+  {
+   "Name": "HookId",
+   "Type": "real"
+  },
+  {
+   "Name": "LimitedAvailability",
+   "Type": "boolean"
+  },
+  {
+   "Name": "Message",
+   "Type": "string"
+  },
+  {
+   "Name": "Name",
+   "Type": "string"
+  },
+  {
+   "Name": "OldUser",
+   "Type": "string"
+  },
+  {
+   "Name": "OpensshPublicKey",
+   "Type": "string"
+  },
+  {
+   "Name": "ReadOnly",
+   "Type": "boolean"
+  },
+  {
+   "Name": "TargetLogin",
+   "Type": "string"
+  },
+  {
+   "Name": "TransportProtocol",
+   "Type": "real"
+  },
+  {
+   "Name": "TransportProtocolName",
+   "Type": "string"
+  },
+  {
+   "Name": "StartedAt",
+   "Type": "datetime"
+  },
+  {
+   "Name": "CompletedAt",
+   "Type": "datetime"
+  },
+  {
+   "Name": "Conclusion",
+   "Type": "string"
+  },
+  {
+   "Name": "Event",
+   "Type": "string"
+  },
+  {
+   "Name": "HeadBranch",
+   "Type": "string"
+  },
+  {
+   "Name": "HeadSha",
+   "Type": "string"
+  },
+  {
+   "Name": "RunAttempt",
+   "Type": "real"
+  },
+  {
+   "Name": "RunNumber",
+   "Type": "real"
+  },
+  {
+   "Name": "TriggerId",
+   "Type": "real"
+  },
+  {
+   "Name": "WorkflowId",
+   "Type": "real"
+  },
+  {
+   "Name": "WorkflowRunId",
+   "Type": "real"
+  },
+  {
+   "Name": "EnvironmentName",
+   "Type": "string"
+  },
+  {
+   "Name": "IsHostedRunner",
+   "Type": "boolean"
+  },
+  {
+   "Name": "JobName",
+   "Type": "string"
+  },
+  {
+   "Name": "JobWorkflowRef",
+   "Type": "string"
+  },
+  {
+   "Name": "RunnerGroupId",
+   "Type": "real"
+  },
+  {
+   "Name": "RunnerGroupName",
+   "Type": "string"
+  },
+  {
+   "Name": "RunnerId",
+   "Type": "real"
+  },
+  {
+   "Name": "RunnerLabels",
+   "Type": "string"
+  },
+  {
+   "Name": "RunnerName",
+   "Type": "string"
+  },
+  {
+   "Name": "SecretsPassed",
+   "Type": "string"
+  },
+  {
+   "Name": "HashedToken",
+   "Type": "string"
+  },
+  {
+   "Name": "ProgrammaticAccessType",
+   "Type": "string"
+  },
+  {
+   "Name": "RequestAccessSecurityHeader",
+   "Type": "string"
+  },
+  {
+   "Name": "TokenId",
+   "Type": "real"
+  },
+  {
+   "Name": "PullRequestId",
+   "Type": "real"
+  },
+  {
+   "Name": "PullRequestTitle",
+   "Type": "string"
+  },
+  {
+   "Name": "PullRequestUrl",
+   "Type": "string"
+  },
+  {
+   "Name": "OldRolePermissions",
+   "Type": "string"
+  },
+  {
+   "Name": "RolePermissions",
+   "Type": "string"
+  },
+  {
+   "Name": "RequestId",
+   "Type": "string"
+  },
+  {
+   "Name": "BaseRole",
+   "Type": "string"
+  },
+  {
+   "Name": "CustomPattern",
+   "Type": "string"
+  },
+  {
+   "Name": "Source",
+   "Type": "string"
+  },
+  {
+   "Name": "ActivityType",
+   "Type": "string"
+  },
+  {
+   "Name": "GhsaId",
+   "Type": "string"
+  },
+  {
+   "Name": "Recipient",
+   "Type": "string"
+  },
+  {
+   "Name": "RunnerOwnerType",
+   "Type": "string"
+  },
+  {
+   "Name": "OrganizationRoleId",
+   "Type": "real"
+  },
+  {
+   "Name": "OrganizationRoleName",
+   "Type": "string"
+  },
+  {
+   "Name": "Owner",
+   "Type": "string"
+  },
+  {
+   "Name": "OldTokenExpiration",
+   "Type": "real"
+  },
+  {
+   "Name": "ExemptAdministrators",
+   "Type": "boolean"
+  },
+  {
+   "Name": "TokenExpiration",
+   "Type": "real"
+  },
+  {
+   "Name": "Policy",
+   "Type": "string"
+  },
+  {
+   "Name": "ApplicationClientId",
+   "Type": "string"
+  },
+  {
+   "Name": "Integration",
+   "Type": "string"
+  },
+  {
+   "Name": "RepositoriesRemoved",
+   "Type": "string"
+  },
+  {
+   "Name": "RepositorySelection",
+   "Type": "string"
+  },
+  {
+   "Name": "NewProjectBaseRole",
+   "Type": "string"
+  },
+  {
+   "Name": "OldProjectBaseRole",
+   "Type": "string"
+  },
+  {
+   "Name": "ProjectId",
+   "Type": "real"
+  },
+  {
+   "Name": "ProjectNumber",
+   "Type": "real"
+  },
+  {
+   "Name": "PublicProject",
+   "Type": "boolean"
+  },
+  {
+   "Name": "RulesetBypassActors",
+   "Type": "string"
+  },
+  {
+   "Name": "RulesetConditions",
+   "Type": "string"
+  },
+  {
+   "Name": "RulesetEnforcement",
+   "Type": "string"
+  },
+  {
+   "Name": "RulesetId",
+   "Type": "real"
+  },
+  {
+   "Name": "RulesetName",
+   "Type": "string"
+  },
+  {
+   "Name": "RulesetRules",
+   "Type": "string"
+  },
+  {
+   "Name": "RulesetSourceType",
+   "Type": "string"
+  },
+  {
+   "Name": "RulesetRulesDeleted",
+   "Type": "string"
+  },
+  {
+   "Name": "RulesetConditionsUpdated",
+   "Type": "string"
+  },
+  {
+   "Name": "AdminEnforced",
+   "Type": "boolean"
+  },
+  {
+   "Name": "AllowDeletionsEnforcementLevel",
+   "Type": "real"
+  },
+  {
+   "Name": "AllowForcePushesEnforcementLevel",
+   "Type": "real"
+  },
+  {
+   "Name": "AuthorizedActorNames",
+   "Type": "string"
+  },
+  {
+   "Name": "CreateProtected",
+   "Type": "boolean"
+  },
+  {
+   "Name": "DismissStaleReviewsOnPush",
+   "Type": "boolean"
+  },
+  {
+   "Name": "EnforcementLevel",
+   "Type": "string"
+  },
+  {
+   "Name": "IgnoreApprovalsFromContributors",
+   "Type": "boolean"
+  },
+  {
+   "Name": "LinearHistoryRequirementEnforcementLevel",
+   "Type": "real"
+  },
+  {
+   "Name": "LockAllowsFetchAndMerge",
+   "Type": "boolean"
+  },
+  {
+   "Name": "LockBranchEnforcementLevel",
+   "Type": "real"
+  },
+  {
+   "Name": "MergeQueueEnforcementLevel",
+   "Type": "real"
+  },
+  {
+   "Name": "PullRequestReviewsEnforcementLevel",
+   "Type": "real"
+  },
+  {
+   "Name": "RequireCodeOwnerReview",
+   "Type": "boolean"
+  },
+  {
+   "Name": "RequireLastPushApproval",
+   "Type": "boolean"
+  },
+  {
+   "Name": "RequiredApprovingReviewCount",
+   "Type": "real"
+  },
+  {
+   "Name": "RequiredDeploymentsEnforcementLevel",
+   "Type": "real"
+  },
+  {
+   "Name": "RequiredReviewThreadResolutionEnforcementLevel",
+   "Type": "real"
+  },
+  {
+   "Name": "RequiredStatusChecksEnforcementLevel",
+   "Type": "real"
+  },
+  {
+   "Name": "SignatureRequirementEnforcementLevel",
+   "Type": "real"
+  },
+  {
+   "Name": "StrictRequiredStatusChecksPolicy",
+   "Type": "boolean"
+  },
+  {
+   "Name": "AllowedValues",
+   "Type": "string"
+  },
+  {
+   "Name": "DefaultValue",
+   "Type": "string"
+  },
+  {
+   "Name": "DefinitionId",
+   "Type": "real"
+  },
+  {
+   "Name": "Description",
+   "Type": "string"
+  },
+  {
+   "Name": "PropertyName",
+   "Type": "string"
+  },
+  {
+   "Name": "ValueType",
+   "Type": "string"
+  },
+  {
+   "Name": "ValuesEditableBy",
+   "Type": "string"
+  },
+  {
+   "Name": "OldValuesEditableBy",
+   "Type": "string"
+  },
+  {
+   "Name": "OldDefaultValue",
+   "Type": "string"
+  },
+  {
+   "Name": "OldRequired",
+   "Type": "boolean"
+  },
+  {
+   "Name": "Required",
+   "Type": "boolean"
+  },
+  {
+   "Name": "Enablement",
+   "Type": "string"
+  },
+  {
+   "Name": "OwnerType",
+   "Type": "string"
+  },
+  {
+   "Name": "CommitId",
+   "Type": "string"
+  },
+  {
+   "Name": "RuleSuiteId",
+   "Type": "real"
+  },
+  {
+   "Name": "Referrer",
+   "Type": "string"
+  },
+  {
+   "Name": "Reasons",
+   "Type": "string"
+  },
+  {
+   "Name": "OverriddenCodes",
+   "Type": "string"
+  },
+  {
+   "Name": "After",
+   "Type": "string"
+  },
+  {
+   "Name": "Before",
+   "Type": "string"
+  },
+  {
+   "Name": "Branch",
+   "Type": "string"
+  },
+  {
+   "Name": "IssueTypeName",
+   "Type": "string"
+  },
+  {
+   "Name": "OldDescription",
+   "Type": "string"
+  },
+  {
+   "Name": "OldEnabled",
+   "Type": "boolean"
+  },
+  {
+   "Name": "OldIssueTypeName",
+   "Type": "string"
+  },
+  {
+   "Name": "NewAccess",
+   "Type": "string"
+  },
+  {
+   "Name": "OldAccess",
+   "Type": "string"
+  },
+  {
+   "Name": "UpdatedAllowedTypes",
+   "Type": "boolean"
+  },
+  {
+   "Name": "NewPolicy",
+   "Type": "string"
+  },
+  {
+   "Name": "NewRepoRunnersPolicy",
+   "Type": "string"
+  },
+  {
+   "Name": "OldRepoRunnersPolicy",
+   "Type": "string"
+  },
+  {
+   "Name": "Limit",
+   "Type": "real"
+  },
+  {
+   "Name": "RunnerGroupRestrictedToWorkflows",
+   "Type": "boolean"
+  },
+  {
+   "Name": "RunnerGroupSelectedWorkflowRefs",
+   "Type": "string"
+  },
+  {
+   "Name": "RunnerGroupAllowPublic",
+   "Type": "boolean"
+  },
+  {
+   "Name": "IpAllowListEntry",
+   "Type": "string"
+  },
+  {
+   "Name": "TwoFactorMethod",
+   "Type": "string"
+  },
+  {
+   "Name": "AlertNumbers",
+   "Type": "string"
+  },
+  {
+   "Name": "CommitOid",
+   "Type": "string"
+  },
+  {
+   "Name": "Ref",
+   "Type": "string"
+  },
+  {
+   "Name": "DefaultForNewPrivateRepos",
+   "Type": "boolean"
+  },
+  {
+   "Name": "DefaultForNewPublicRepos",
+   "Type": "boolean"
+  },
+  {
+   "Name": "DomainName",
+   "Type": "string"
+  },
+  {
+   "Name": "Key",
+   "Type": "string"
+  },
+  {
+   "Name": "SecurityConfigurationCodeScanning",
+   "Type": "string"
+  },
+  {
+   "Name": "SecurityConfigurationCodeSecuritySkuEnabled",
+   "Type": "boolean"
+  },
+  {
+   "Name": "SecurityConfigurationCreatedAt",
+   "Type": "datetime"
+  },
+  {
+   "Name": "SecurityConfigurationDependabotAlerts",
+   "Type": "string"
+  },
+  {
+   "Name": "SecurityConfigurationDependabotSecurityUpdates",
+   "Type": "string"
+  },
+  {
+   "Name": "SecurityConfigurationDependencyGraph",
+   "Type": "string"
+  },
+  {
+   "Name": "SecurityConfigurationDependencyGraphAutosubmitAction",
+   "Type": "string"
+  },
+  {
+   "Name": "SecurityConfigurationDescription",
+   "Type": "string"
+  },
+  {
+   "Name": "SecurityConfigurationEnableGhas",
+   "Type": "boolean"
+  },
+  {
+   "Name": "SecurityConfigurationPrivateVulnerabilityReporting",
+   "Type": "string"
+  },
+  {
+   "Name": "SecurityConfigurationSecretProtectionSkuEnabled",
+   "Type": "boolean"
+  },
+  {
+   "Name": "SecurityConfigurationSecretScanning",
+   "Type": "string"
+  },
+  {
+   "Name": "SecurityConfigurationSecretScanningDelegatedBypass",
+   "Type": "string"
+  },
+  {
+   "Name": "SecurityConfigurationSecretScanningGenericSecrets",
+   "Type": "string"
+  },
+  {
+   "Name": "SecurityConfigurationSecretScanningNonProviderPatterns",
+   "Type": "string"
+  },
+  {
+   "Name": "SecurityConfigurationSecretScanningPushProtection",
+   "Type": "string"
+  },
+  {
+   "Name": "SecurityConfigurationSecretScanningValidityChecks",
+   "Type": "string"
+  },
+  {
+   "Name": "SecurityConfigurationUpdatedAt",
+   "Type": "datetime"
+  },
+  {
+   "Name": "ThreatModel",
+   "Type": "string"
+  },
+  {
+   "Name": "QuerySuite",
+   "Type": "string"
+  },
+  {
+   "Name": "VulnerabilityAlertRuleActionsAlertActionsAutoDismiss",
+   "Type": "string"
+  },
+  {
+   "Name": "VulnerabilityAlertRuleActionsVersion",
+   "Type": "real"
+  },
+  {
+   "Name": "VulnerabilityAlertRuleConditionsCwe",
+   "Type": "string"
+  },
+  {
+   "Name": "VulnerabilityAlertRuleConditionsEcosystem",
+   "Type": "string"
+  },
+  {
+   "Name": "VulnerabilityAlertRuleConditionsScope",
+   "Type": "string"
+  },
+  {
+   "Name": "VulnerabilityAlertRuleId",
+   "Type": "real"
+  },
+  {
+   "Name": "VulnerabilityAlertRuleName",
+   "Type": "string"
+  },
+  {
+   "Name": "DismissalApproverId",
+   "Type": "real"
+  },
+  {
+   "Name": "SsoUrl",
+   "Type": "string"
+  },
+  {
+   "Name": "Issuer",
+   "Type": "string"
+  },
+  {
+   "Name": "ExternalIdentityUsername",
+   "Type": "string"
+  },
+  {
+   "Name": "ExternalIdentityNameid",
+   "Type": "string"
+  },
+  {
+   "Name": "AuditLogStreamResult",
+   "Type": "string"
+  },
+  {
+   "Name": "AuditLogStreamSinkDetails",
+   "Type": "string"
+  },
+  {
+   "Name": "AuditLogStreamId",
+   "Type": "real"
+  },
+  {
+   "Name": "AuditLogStreamSink",
+   "Type": "string"
+  },
+  {
+   "Name": "Repository",
+   "Type": "string"
+  },
+  {
+   "Name": "RepositoryId",
+   "Type": "real"
+  },
+  {
+   "Name": "TokenScopes",
+   "Type": "string"
+  },
+  {
+   "Name": "RequestMethod",
+   "Type": "string"
+  },
+  {
+   "Name": "QueryString",
+   "Type": "string"
+  },
+  {
+   "Name": "RequestBody",
+   "Type": "string"
+  },
+  {
+   "Name": "StatusCode",
+   "Type": "real"
+  },
+  {
+   "Name": "UrlPath",
+   "Type": "string"
+  },
+  {
+   "Name": "Route",
+   "Type": "string"
+  },
+  {
+   "Name": "RateLimitRemaining",
+   "Type": "real"
+  },
+  {
+   "Name": "ActorLocation",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "RepositoryPublic",
+   "Type": "boolean"
+  },
+  {
+   "Name": "public_repo",
+   "Type": "boolean"
+  },
+  {
+   "Name": "access_level",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "actions_cache_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "actions_cache_key",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "actions_cache_scope",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "actions_cache_version",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "ActorIsAgent",
+   "Type": "boolean"
+  },
+  {
+   "Name": "AgentSessionId",
+   "Type": "string"
+  },
+  {
+   "Name": "alert_enabled",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "alert_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "alert_number",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "alert_recipient_user_ids",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "allowed",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "allowlist_description",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "allowlist_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "allowlist_name",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "api_request_body",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "application_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "application_name",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "application_type",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "approvers",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "approvers_was",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "assignment_type",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "audit_log_stream_enabled",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "authorized_actors",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "authorized_actors_only",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "block_local_servers",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "body",
+   "Type": "string"
+  },
+  {
+   "Name": "calling_workflow_refs",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "calling_workflow_shas",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "can_admins_bypass",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "cancelled_at",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "category",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "check_response_timeout_minutes",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "check_run_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "cname",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "collaborator",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "collaborator_type",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "color",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "comment",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "comment_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "compliant_pull_request_ids",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "context",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "count",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "current_plan",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "current_validity",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "current_value",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "custom_instructions",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "custom_pattern_name",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "custom_pattern_scope",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "default_branch",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "deleted_at",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "deleted_by",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "deleted_by_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "deleted_content",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "devcontainer_path",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "dismiss_comment",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "dismiss_reason",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "dismissal_request_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "domain",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "ecosystem",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "editor",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "editor_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "enabled",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "end",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "end_date",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "endpoint",
+   "Type": "string"
+  },
+  {
+   "Name": "enforcement",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "enterprise_id",
+   "Type": "long"
+  },
+  {
+   "Name": "enterprise_role_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "enterprise_role_name",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "enterprise_team",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "enterprise_team_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "entries",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "environment_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "event_id",
+   "Type": "string"
+  },
+  {
+   "Name": "event_name",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "excluded_paths",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "external_group",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "external_group_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "external_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "failover_network_enabled",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "failover_network_settings_ids",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "filename",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "from_business",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "github_request_id",
+   "Type": "string"
+  },
+  {
+   "Name": "imposer_repo",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "initiated_from",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "integration_installation_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "invitee",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "inviter",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "is_republished",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "languages",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "machine_type",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "managed_hashed_token",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "managed_oauth_access_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "managed_oauth_scopes",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "managed_token_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "managed_token_scopes",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "manager",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "marketplace_listing",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "max_entries_to_build",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "max_entries_to_merge",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "mcp_policy",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "merge_method",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "merging_strategy",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "min_entries_to_merge",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "min_entries_to_merge_wait_minutes",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "multi_repo",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "name_was",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "network_configuration_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "network_settings_ids",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "new_branch",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "new_config",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "new_emu_repo_runners_policy",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "new_nwo",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "new_repo_base_role",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "new_value",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "number",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "OauthApplicationName",
+   "Type": "string"
+  },
+  {
+   "Name": "oauth_credential_type",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_alert_enabled",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_allowed_values",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_allowlist_name",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_base_role",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_block_local_servers",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_branch",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_cname",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_color",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_emu_repo_runners_policy",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_login",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_mcp_policy",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_message",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_name",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_plan",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_policy",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_project_role",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_repo_base_role",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_settings",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_value",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "old_value_type",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "organization_names",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "organization_upgrade",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "origin_repository",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "owner_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "package",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "patreon_email",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "patreon_username",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "plan",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "prevent_self_review",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "previous_settings_ids",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "previous_validity",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "previous_value",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "primary_category",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "project_kind",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "project_name",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "project_role",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "publicly_leaked",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "push_protection_bypass_reason",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "push_protection_setting",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "query",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "query_phrase",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "remove_existing_unaffiliated_users",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "repo_was",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "report_result",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "repositories",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "repositories_added",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "repositories_added_names",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "request_reviewer",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "request_reviewer_comment",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "request_reviewer_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "requested_at",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "requester",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "requester_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "rerun_type",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "resolution",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "resource_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "resource_type",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "review_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "reviewer",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "reviewer_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "reviewer_type",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "ruleset_bypass_actors_added",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "ruleset_bypass_actors_deleted",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "ruleset_bypass_actors_updated",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "ruleset_conditions_added",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "ruleset_conditions_deleted",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "ruleset_ids",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "ruleset_old_enforcement",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "ruleset_old_name",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "ruleset_rules_added",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "ruleset_rules_updated",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "scheduled_plan",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "scim_group_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "scim_user_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "seat_assignment",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "seats_plan_type",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "seats_plan_type_was",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "secondary_category",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "secret_type",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "secret_type_display_name",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "secret_type_provider",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "secret_types",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "secrets_updated",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "selected_service",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "server_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "server_name",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "source_slug",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "source_version",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "sponsors_listing_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "ssl_verify",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "start",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "start_date",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "state",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "status",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "target_version",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "team_type",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "to_business",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "token_expires_at",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "tool",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "transfer_from",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "transfer_from_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "transfer_from_type",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "transfer_to",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "transfer_to_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "transfer_to_type",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "truncated",
+   "Type": "boolean"
+  },
+  {
+   "Name": "type_slug",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "updated_access_policy",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "updated_github_owned_allowed",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "updated_patterns",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "updated_verified_allowed",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "url",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "user_content_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "user_content_type",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "user_programmatic_access_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "user_programmatic_access_name",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "user_programmatic_access_request_id",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "users_removed_count",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "uuid",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "value",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "version",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "version_count",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "violations",
+   "Type": "dynamic"
+  },
+  {
+   "Name": "AdditionalFields",
+   "Type": "dynamic"
+  }
+ ]
+}

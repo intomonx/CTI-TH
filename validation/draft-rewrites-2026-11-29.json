@@ -1,0 +1,786 @@
+{
+  "schema_version": 1,
+  "purpose": "Product-specific replacements for sections 05, 13, 14, 15, 18, 19 (fix paragraph), 20 and 22 of the templated drafts. Facts come from each report's CNA CVE record (evidence E01) and vendor guidance; behaviour and anomaly leads are analyst hypotheses derived from the described mechanism. Applied by tools/apply_draft_rewrites.py.",
+  "reports": {
+    "acronis-backup-hosting-plugins-cve-2026-87886": {
+      "s05": "The Acronis Backup plugins for cPanel & WHM, Plesk and DirectAdmin on Linux install files with insecure permissions (CWE-276). A local user who already has a low-privilege account on the hosting server can modify plugin-owned files that are later used with higher privileges, which leads to local privilege escalation with full confidentiality, integrity and availability impact (CVSS 3.0 AV:L/PR:L). It is not remotely exploitable on its own: the attacker first needs shell or file-write access, which on shared hosting can come from any tenant account.",
+      "s13": "Look for changes to files under the plugin's install directories made by accounts other than root or the control-panel service, and for new or modified scripts there that are later executed by root. On hosts with Defender for Endpoint, review DeviceFileEvents for writes to the plugin paths by tenant users and DeviceProcessEvents for root processes launched from those paths. Unexpected setuid files or new root cron entries created after such a write are strong corroboration.",
+      "s19": "Install the fixed builds: plugin for cPanel & WHM 1.9.3.1021 or later, extension for Plesk 1.8.11.638 or later, and plugin for DirectAdmin 1.2.3.238 or later. After updating, check that plugin files are owned by root and not writable by tenant accounts.",
+      "s14": "Baseline which accounts normally write to the Acronis plugin directories on each hosting server, then flag any tenant account that writes there.",
+      "s15": "Review tenant accounts that gained root-level actions after the exposure window, and backup jobs or restore targets changed by non-administrators.",
+      "s18": "Confirm the plugin build per control panel; check plugin file ownership and recent writes by tenant users; if found, treat the host as root-compromised and escalate.",
+      "s20": "For 30 days after patching, watch for new writes to plugin paths by tenant users and for new root cron jobs or setuid files.",
+      "s22": "Close when every cPanel, Plesk and DirectAdmin server runs a fixed plugin build, plugin files are root-owned, and no tenant write to them is unexplained."
+    },
+    "active-directory-federation-services-privilege-scope-cve-2026-56155": {
+      "s05": "AD FS applies access control that is not granular enough (CWE-1220), so an attacker who is already authorized on the AD FS server can elevate privileges locally (CVSS 3.1 AV:L/PR:L, full C/I/A impact; exploit code maturity listed as functional). Because AD FS signs tokens for federated applications, local elevation on a farm member can extend to the token-signing material and every relying party that trusts it.",
+      "s13": "On AD FS servers, review new local sessions and process launches by non-administrative accounts that are followed by access to the AD FS configuration database, the service account context or the token-signing and token-decrypting certificates. Windows Security events for privilege use and service changes on farm members, and AD FS admin events showing relying-party or claim-rule changes, are the main sources. Unexpected exports of the signing certificate or new relying-party trusts are high-priority leads.",
+      "s19": "Apply the Microsoft security update listed for CVE-2026-56155 to every AD FS farm member. If compromise is suspected, rotate the token-signing and token-decrypting certificates after patching and review relying-party trusts.",
+      "s14": "Baseline interactive and service logons on AD FS farm members; flag new accounts, new source hosts and logons outside maintenance windows.",
+      "s15": "Review relying-party trusts, claim rules and token-signing certificate operations; check sign-ins to federated applications for tokens issued during the exposure window from unusual locations.",
+      "s18": "Confirm the update on every farm member; review local logons and AD FS admin changes; if signing material may be exposed, escalate immediately and plan certificate rollover.",
+      "s20": "For 30 days, review AD FS configuration changes and federated sign-ins for anomalies, and confirm no new relying-party trusts appear.",
+      "s22": "Close when every farm member is patched, configuration changes since exposure are explained, and signing certificates are rotated if compromise could not be ruled out."
+    },
+    "adobe-coldfusion-file-boundaries-cve-2026-48282": {
+      "s05": "ColdFusion 2025 update 9, 2023 update 20 and earlier fail to restrict file paths to the intended directory (CWE-22, path traversal). An unauthenticated network attacker can use this to reach files outside the allowed location, which Adobe says can lead to arbitrary code execution as the ColdFusion service account. No user interaction is needed and scope is changed (CVSS 3.1 AV:N/PR:N/S:C), so the impact can reach other components on the same server.",
+      "s13": "In web server and ColdFusion access logs, look for requests with traversal sequences (../, encoded %2e%2e or %252e) aimed at ColdFusion handlers, especially from sources that do not normally use the application. On the server, new or modified .cfm, .cfc or .jsp files in web roots, and child processes such as cmd.exe, powershell.exe, sh or bash started by the ColdFusion (coldfusion.exe or java) process, indicate possible code execution. DeviceProcessEvents and DeviceFileEvents cover these on hosts with Defender for Endpoint.",
+      "s19": "Apply the Adobe security update that supersedes ColdFusion 2025 update 9 and 2023 update 20, following Adobe's lockdown guide. Restrict ColdFusion administrator and internal endpoints to management networks while patching.",
+      "s14": "Baseline request paths and source addresses for ColdFusion endpoints; flag first-seen sources reaching administrator or internal handlers.",
+      "s15": "Review the ColdFusion service account and data source credentials; check databases and file shares reached with them for unusual access after the exposure window.",
+      "s18": "Confirm the ColdFusion update level; search logs for traversal requests; check web roots for new .cfm/.jsp files and the ColdFusion process for child shells; escalate any match.",
+      "s20": "For 30 days, watch web roots for new files and the ColdFusion process for child processes.",
+      "s22": "Close when all instances run the fixed update, web roots match a known-good baseline, and data source credentials are rotated if code execution was possible."
+    },
+    "adobe-commerce-media-handling-cve-2026-48356": {
+      "s05": "Adobe Commerce accepts uploads of files with dangerous types (CWE-434). An attacker can place a crafted file that runs in a victim's context when the victim visits a malicious URL or a compromised page, leading to code execution, session or account takeover (CVSS 3.1 AV:N/PR:N/UI:R/S:C). The user-interaction requirement means administrators and staff who browse store content are the likely targets.",
+      "s13": "Check media and upload directories (for example pub/media) for files with executable or script extensions such as .php, .phtml or .html that the store would not normally serve. In web logs, look for upload requests followed by direct requests to the uploaded file, and for admin sessions that perform unusual actions right after visiting store content. Web server processes starting shells on the host would indicate server-side execution.",
+      "s19": "Apply the Adobe Commerce security update for CVE-2026-48356 on every branch in use. Until patched, block execution of scripts in media directories at the web server and review recently uploaded media.",
+      "s14": "Baseline file types and sizes in the media directories; flag new script or HTML files and uploads from new sources.",
+      "s15": "Review admin accounts for sessions that followed visits to store content, new admin users, and changes to payment or integration settings.",
+      "s18": "Confirm the Commerce patch level; search media directories for dangerous file types; review admin activity after suspicious uploads; escalate if an admin session was misused.",
+      "s20": "For 30 days, review new files in media directories and new admin users.",
+      "s22": "Close when every Commerce instance is patched, media directories contain no unexplained executable files, and admin accounts and integrations are reviewed."
+    },
+    "ajax-net-professional-application-services-cve-2021-23758": {
+      "s05": "The ajaxpro.2 package (Ajax.NET Professional) deserializes data that can name arbitrary .NET classes (deserialization of untrusted data). An unauthenticated attacker who can send requests to an application using the library can supply a crafted payload that instantiates dangerous types, leading to remote code execution as the web application identity (CVSS 3.1 AV:N/AC:H/PR:N). All versions of the package are listed as affected.",
+      "s13": "In IIS logs (W3CIISLog in Sentinel), look for POST requests to ajaxpro handler paths (typically ending in .ashx under /ajaxpro/) with unusually large bodies or from unfamiliar sources. On the server, w3wp.exe starting cmd.exe, powershell.exe or other interpreters, and new files in the web root written by the application pool identity, are strong indicators. Defender for Endpoint DeviceProcessEvents shows w3wp.exe child processes.",
+      "s19": "All ajaxpro.2 versions are affected, so remove the library or replace it with a maintained alternative. If removal is not immediately possible, restrict access to the ajaxpro handlers to trusted users and monitor IIS for the requests above.",
+      "s14": "Baseline request rates and body sizes to ajaxpro handlers per application; flag new sources and unusually large POSTs.",
+      "s15": "Review the application pool identity and any credentials in web.config; check SQL and file share access by that identity after the exposure window.",
+      "s18": "List applications that ship ajaxpro.2; search IIS logs for unusual POSTs to its handlers; check w3wp.exe for child shells; escalate any match.",
+      "s20": "After removal or replacement, confirm no requests still reach ajaxpro handlers and no w3wp.exe child shells appear for 30 days.",
+      "s22": "Close when no application loads ajaxpro.2, or every remaining use is restricted and monitored with an accepted risk."
+    },
+    "apache-axis-cve-2026-90436": {
+      "s05": "Apache Axis 1.x (through 1.4) parses an inbound SOAP fault before it chooses the target service. If the fault carries a detail exceptionName element, Axis loads the named class and, with a String data element, instantiates it before checking that it is an AxisFault. Loading runs the class's static initializer, so a suitable class on the classpath gives unauthenticated remote code execution (CWE-470). Service-level authentication handlers run later and do not protect against this. Axis 1 is end of life.",
+      "s13": "Look for inbound SOAP messages that contain a Fault element in requests (faults normally appear only in responses), especially with exceptionName values naming non-Axis classes. On the server, the Java process hosting Axis starting shells or making unexpected outbound connections after such requests is a strong lead. Application server logs may show class-loading or instantiation errors for unusual class names.",
+      "s19": "Axis 1.x is end of life and no fixed 1.x release is expected. Migrate to a supported SOAP engine such as Apache Axis2/Java. Until then, block inbound requests containing SOAP Fault elements at a gateway or WAF, and keep unnecessary classes off the application classpath.",
+      "s14": "Baseline SOAP request shapes per Axis service; flag requests that contain Fault elements or exceptionName values.",
+      "s15": "Review credentials available to the Axis application (database, LDAP, downstream services) for use from unusual hosts after the exposure window.",
+      "s18": "Inventory Axis 1.x deployments; search for inbound SOAP faults; check the hosting JVM for child processes; escalate any match.",
+      "s20": "Until migration is complete, keep monitoring for inbound SOAP faults at the gateway.",
+      "s22": "Close when no Axis 1.x service is reachable from untrusted networks, or migration to a supported SOAP engine is complete."
+    },
+    "apache-struts-legacy-action-processing-cve-2016-3081": {
+      "s05": "Apache Struts 2.3.19 to 2.3.20.2, 2.3.21 to 2.3.24.1 and 2.3.25 to 2.3.28 evaluate OGNL expressions passed with the method: prefix when Dynamic Method Invocation (DMI) is enabled. A remote unauthenticated attacker can chain expressions to run arbitrary code as the application server account. Applications with DMI disabled are not exposed to this path.",
+      "s13": "In web and application server logs, look for request parameters starting with method: that contain OGNL syntax such as %23, #_memberAccess, @java.lang.Runtime or new java.lang.ProcessBuilder. On the host, the Java application server (for example Tomcat or another servlet container) starting shells, downloaders or unusual network connections is a strong indicator.",
+      "s19": "Upgrade to Struts 2.3.20.3, 2.3.24.3 or 2.3.28.1 or later on the respective branch, or to a currently supported Struts release. Where upgrading must wait, disable Dynamic Method Invocation by setting struts.enable.DynamicMethodInvocation to false.",
+      "s14": "Baseline request parameters per Struts application; flag any parameter that starts with method: or contains OGNL characters.",
+      "s15": "Review credentials held by the application server (data sources, service accounts) for use from unusual hosts.",
+      "s18": "Confirm the Struts version and DMI setting; search logs for method: parameters with OGNL; check the application server for child processes; escalate any match.",
+      "s20": "For 30 days, monitor for method: parameters and application server child processes.",
+      "s22": "Close when every application runs a fixed or supported Struts release, or DMI is disabled with the setting verified."
+    },
+    "apache-tomcat-cluster-encryption-cve-2026-34486": {
+      "s05": "The fix for CVE-2026-29146 introduced a way to bypass Tomcat's EncryptInterceptor in releases 11.0.20, 10.1.53 and 9.0.116 (CWE-311, missing encryption of sensitive data). Clusters that rely on EncryptInterceptor to protect session replication traffic may send or accept that traffic without the intended protection. Exposure depends on whether clustering with EncryptInterceptor is configured and on who can reach the cluster channel.",
+      "s13": "Check whether any Tomcat node runs a cluster configuration (Cluster/Channel elements in server.xml) with EncryptInterceptor. Then look for cluster-port traffic from hosts that are not cluster members, and for unexpected session attribute changes or replication errors in Tomcat logs. Network flow data for the cluster membership and replication ports is the most useful telemetry.",
+      "s19": "Upgrade to Tomcat 11.0.21, 10.1.54 or 9.0.117. Keep cluster replication on an isolated network segment so that only member nodes can reach the cluster ports.",
+      "s14": "Baseline which hosts talk to Tomcat cluster ports; flag any host that is not a cluster member.",
+      "s15": "Review session replication for user sessions that changed identity or privileges unexpectedly.",
+      "s18": "Find Tomcat nodes on 11.0.20, 10.1.53 or 9.0.116 with EncryptInterceptor; check who can reach cluster ports; escalate if non-members connected.",
+      "s20": "After upgrading, confirm only members reach cluster ports for 30 days.",
+      "s22": "Close when no node runs an affected release and cluster ports are reachable only by members."
+    },
+    "apple-platform-pointer-authentication-cve-2024-27834": {
+      "s05": "Apple fixed improper checks that let an attacker who already has arbitrary read and write capability bypass Pointer Authentication (PAC). This is an exploit-chain component: on its own it does not grant access, but it removes a key memory-safety mitigation after a separate bug provides read and write, typically through malicious web content in WebKit. Fixed in Safari 17.5, iOS and iPadOS 16.7.8 and 17.5, macOS Sonoma 14.5, tvOS 17.5 and watchOS 10.5.",
+      "s13": "Because this is a mitigation bypass, there is no distinct network or file artifact for the flaw itself. Focus on device posture: managed devices still below the fixed versions, and crash reports for Safari or WebKit processes on those devices. For macOS hosts with Defender for Endpoint, unexpected child processes of Safari or WebKit helper processes are a lead for a full exploit chain.",
+      "s19": "Update to Safari 17.5, iOS and iPadOS 16.7.8 or 17.5, macOS Sonoma 14.5, tvOS 17.5 or watchOS 10.5, or any later supported release. Use MDM to enforce the minimum OS version and identify devices that can no longer be updated.",
+      "s14": "Baseline Safari and WebKit crash rates on managed devices; flag devices with repeated crashes on unfixed versions.",
+      "s15": "For devices with suspicious crashes, review sign-ins and token use by their users for unusual locations or apps.",
+      "s18": "Find managed devices below the fixed versions; review WebKit crash reports; escalate devices with crashes plus other suspicious signs.",
+      "s20": "Track that all managed devices stay at or above the fixed versions.",
+      "s22": "Close when all managed Apple devices are at or above the fixed versions, or out-of-support devices are retired."
+    },
+    "arista-velocloud-orchestrator-cve-2026-114625": {
+      "s05": "On-premises VeloCloud Orchestrator (VCO) contains a SQL injection flaw (CWE-89). Any authenticated user can gain operator privileges and masquerade as the local superuser operator, reaching internal-only functionality and affecting the VCO host. Successful exploitation can compromise confidentiality, integrity and availability of the orchestrator and the SD-WAN data it manages (CVSS 3.1 AV:N/PR:L/S:C). Hosted and Dedicated VCO instances were already patched by the vendor.",
+      "s13": "Review VCO audit logs for actions performed as the superuser operator or other operator-level accounts by users who normally have customer or partner roles. Look for SQL syntax in request parameters and database errors in VCO application logs. Configuration pushes to edges, new operator accounts or profile changes that do not match change records are strong leads.",
+      "s19": "Apply the Arista fixed VCO release for on-premises deployments; hosted VCO requires no customer action. After patching, review operator accounts and recent edge configuration changes.",
+      "s14": "Baseline which users perform operator-level actions in VCO; flag customer or partner accounts doing so.",
+      "s15": "Review operator and customer accounts, API tokens and edge activation keys created or used during the exposure window.",
+      "s18": "Confirm the VCO build; review audit logs for superuser-operator actions by non-operators; compare edge configurations with approved profiles; escalate any mismatch.",
+      "s20": "For 30 days, review operator actions and edge configuration changes.",
+      "s22": "Close when on-premises VCO runs the fixed release, operator accounts are verified, and edge configurations match approved profiles."
+    },
+    "atlassian-data-center-file-exposure-cve-2026-21589": {
+      "s05": "Several Atlassian Data Center products (Bitbucket, Confluence, Jira Service Management, Jira Software, Bamboo, Crowd, Crucible and Fisheye) let an unauthenticated attacker read specific files within the web application root. The attacker must know the exact file name and path; directory listing is not possible. Severity depends on which sensitive files exist under the web root in a given configuration (CVSS 4.0 AV:N/PR:N).",
+      "s13": "In reverse proxy and Tomcat access logs, look for unauthenticated requests for configuration, backup or properties files under the application context, and repeated requests probing known file names. Successful (HTTP 200) responses to such paths from unfamiliar sources are the key lead. Follow up by checking whether any secrets in those files (database passwords, tokens) have since been used.",
+      "s19": "Upgrade each affected Data Center product to the fixed version listed for its release line in the Atlassian advisory. Remove sensitive files from the web root, and rotate any secret that was stored in a file that could be read.",
+      "s14": "Baseline unauthenticated request paths per product; flag requests for configuration or backup file names.",
+      "s15": "Review database and integration credentials stored in web-root files for use from unusual hosts.",
+      "s18": "Confirm each product's version; search logs for successful unauthenticated file requests; list secrets in readable files; rotate them if requested.",
+      "s20": "For 30 days, monitor unauthenticated requests for file names under the web root.",
+      "s22": "Close when every product is on a fixed version, sensitive files are out of the web root, and exposed secrets are rotated."
+    },
+    "balbooa-forms-file-integrity-cve-2026-56291": {
+      "s05": "The Balbooa Forms extension for Joomla before 2.4.1 allows unauthenticated upload of arbitrary files, including executable scripts (CWE-434). An attacker can upload a PHP file and request it to run code as the web server user, which gives full remote code execution on the site. CVSS 4.0 marks the issue as automatable.",
+      "s13": "Look for POST requests to the Balbooa Forms upload handler from unauthenticated sources, followed by requests to new files under the Joomla images or upload folders. New .php or .phtml files in upload directories, and the web server process (php-fpm, apache2 or httpd) starting shells or making outbound connections, are strong indicators.",
+      "s19": "Update Balbooa Forms to 2.4.1 or later. Block script execution in Joomla upload directories and remove any unexpected files found there.",
+      "s14": "Baseline submissions and file uploads to Balbooa Forms; flag uploads of script file types.",
+      "s15": "Review Joomla administrator accounts and database credentials in configuration.php for misuse after the exposure window.",
+      "s18": "Confirm the extension version; search upload folders for script files; check the web server for child shells; escalate any match.",
+      "s20": "For 30 days, monitor upload folders for new script files.",
+      "s22": "Close when Balbooa Forms is 2.4.1 or later, upload folders hold no executable files, and admin accounts are reviewed."
+    },
+    "beyondtrust-remote-support-cve-2026-102764": {
+      "s05": "Internal components of BeyondTrust Remote Support do not properly validate the origin of messages they receive (CWE-290, authentication bypass by spoofing). Under certain conditions an unauthenticated network attacker can make the appliance perform file operations, with high confidentiality, integrity and availability impact on the appliance (CVSS 4.0 AV:N/PR:N). Because Remote Support brokers privileged access to endpoints, appliance compromise can lead to downstream access.",
+      "s13": "Review the appliance's own logs and syslog forwarding for configuration or file changes not tied to an administrator session, and for new or modified support-session settings. Look for support sessions to endpoints that were not requested through normal workflows. On endpoints, the Remote Support client launching unexpected commands outside an approved session is a lead.",
+      "s19": "Apply the BeyondTrust patch for CVE-2026-102764 to self-hosted appliances; cloud instances are patched by the vendor. Afterwards, review session logs and representative accounts.",
+      "s14": "Baseline appliance file and configuration changes; flag changes without an administrator session.",
+      "s15": "Review representative and admin accounts, Jump Clients and session targets for additions or changes during the exposure window.",
+      "s18": "Confirm the patch on self-hosted appliances; review appliance logs for unexplained file operations; review recent sessions; escalate unexplained access to endpoints.",
+      "s20": "For 30 days, review session logs and appliance configuration changes.",
+      "s22": "Close when appliances are patched, accounts and Jump Clients are verified, and no unexplained sessions remain."
+    },
+    "check-point-smartconsole-authentication-cve-2026-16232": {
+      "s05": "The SmartConsole login process lets an unauthenticated remote attacker obtain an application login token and use it to authenticate with full administrative privileges (CWE-287). The attacker can then change security policies and configuration. Remote exploitation requires internet access to the Management Server IP address and a configuration that does not restrict Trusted Clients. Check Point reports exploitation against a very small number of customers.",
+      "s13": "On the Management Server, review the audit log for administrator logins from IP addresses outside the defined administrators' networks, and for policy installs, rule changes or new administrators that do not match change records. Gateway connections to the management server from internet addresses on the SmartConsole ports are a lead. CommonSecurityLog in Sentinel may carry these audit events if Check Point logs are forwarded.",
+      "s19": "Install the Check Point hotfix for CVE-2026-16232 on the Management Server. Restrict Trusted Clients to known administrator addresses and do not expose the management interface to the internet.",
+      "s14": "Baseline administrator login sources and times; flag logins from outside administrator networks.",
+      "s15": "Review administrator accounts, API keys and policy changes made during the exposure window.",
+      "s18": "Confirm the hotfix; review the audit log for logins and policy installs from unexpected sources; compare the installed policy with the approved revision; escalate any mismatch.",
+      "s20": "For 30 days, review administrator logins and policy installs.",
+      "s22": "Close when the hotfix is installed, Trusted Clients are restricted, and policy changes since exposure are explained."
+    },
+    "chromium-cve-2026-125350": {
+      "s05": "A use-after-free in Chrome's XML handling before 157.0.8103.50 lets a remote attacker run code inside the renderer sandbox through a crafted HTML page. Chromium rates it High. Code runs in the sandboxed renderer only, so a full host compromise would need a separate sandbox escape.",
+      "s13": "Look for Chrome renderer crashes on unpatched devices and for chrome.exe processes starting unexpected child processes outside the normal Chrome helpers. On hosts with Defender for Endpoint, DeviceProcessEvents for children of chrome.exe and DeviceNetworkEvents for unusual downloads right after browsing an unfamiliar site are useful pivots.",
+      "s19": "Update Chrome to 157.0.8103.50/51 or later on Windows and macOS and 157.0.8103.50 or later on Linux, and make sure the browser has been relaunched. Use browser management policies to enforce the minimum version.",
+      "s14": "Baseline renderer crash rates; flag unpatched devices with repeated renderer crashes.",
+      "s15": "For devices with suspicious browser behaviour, review sign-ins and session tokens of their users.",
+      "s18": "Find devices below the fixed build; review crashes and unusual chrome.exe child processes; escalate devices with both.",
+      "s20": "Track that managed browsers stay at or above the fixed build and relaunch.",
+      "s22": "Close when managed devices run 157.0.8103.50 or later and stale devices are handled."
+    },
+    "cisco-asa-and-ftd-remote-access-availability-cve-2026-76418": {
+      "s05": "Logic errors in the Remote Access SSL VPN service of Cisco ASA and FTD software, when secondary authentication is configured on a tunnel group, let an unauthenticated remote attacker send a crafted connection request that causes an unchecked NULL return value to be dereferenced (CWE-690). The device reloads, causing a denial of service (CVSS 3.1 AV:N/PR:N/S:C/A:H). Confidentiality and integrity are not affected.",
+      "s13": "Look for unexpected device reloads, crash files and syslog messages about reboots on ASA or FTD units that run SSL VPN with secondary authentication. Correlate the reload time with VPN connection attempts from unfamiliar sources just before the event. Forwarded ASA syslog in CommonSecurityLog or Syslog is the main source.",
+      "s19": "Upgrade to the fixed ASA or FTD release for your train listed in the Cisco advisory. If upgrading must wait, review whether secondary authentication on tunnel groups is required.",
+      "s14": "Baseline reload frequency per ASA/FTD unit; flag unplanned reloads.",
+      "s15": "No credential impact is described; review VPN user sessions only to find the source of crafted connection attempts.",
+      "s18": "Confirm the software train; check for unplanned reloads and crash files; correlate with VPN connection attempts; escalate repeated reloads.",
+      "s20": "For 30 days, monitor for unplanned reloads.",
+      "s22": "Close when units run fixed releases and no unplanned reloads recur."
+    },
+    "cisco-broadworks-cve-2026-20320": {
+      "s05": "The Open Client Interface (OCI) XML parser in Cisco BroadWorks resolves external entities by default (CWE-611, XXE). An unauthenticated remote attacker can send a crafted XML message to the OCI-Provisioning (OCI-P) service and read sensitive files from the filesystem with the privileges of the BroadWorks user. Integrity and availability are not affected (CVSS 3.1 AV:N/PR:N/C:H).",
+      "s13": "Review OCI-P request logs for XML containing DOCTYPE or ENTITY declarations, which normal provisioning clients do not send. Look for OCI-P sessions from sources other than the approved provisioning systems and for outbound connections from BroadWorks servers to unexpected hosts (out-of-band XXE). Later use of credentials found in BroadWorks configuration files is a follow-on lead.",
+      "s19": "Apply the BroadWorks patch or release named in the Cisco advisory for CVE-2026-20320. Restrict OCI-P access to approved provisioning systems.",
+      "s14": "Baseline OCI-P clients and message shapes; flag new clients and XML with DOCTYPE or ENTITY.",
+      "s15": "Review credentials found in BroadWorks configuration files for use from unexpected systems.",
+      "s18": "Confirm the patch; search OCI-P logs for external entities; check outbound connections from BroadWorks servers; rotate exposed secrets if found.",
+      "s20": "For 30 days, monitor OCI-P for DOCTYPE or ENTITY declarations.",
+      "s22": "Close when BroadWorks is patched, OCI-P is restricted, and any exposed secrets are rotated."
+    },
+    "cisco-catalyst-sd-wan-manager-session-trust-cve-2026-76504": {
+      "s05": "Cisco Catalyst SD-WAN Manager mishandles URI encoding in API session authentication (CWE-177). A crafted HTTP request can bypass an authentication rule meant to protect a specific API endpoint, so an unauthenticated remote attacker gets API access as the admin user (CVSS 3.1 AV:N/PR:N, full C/I/A impact). From there the attacker can change SD-WAN configuration that is pushed to edge devices.",
+      "s13": "In SD-WAN Manager audit logs, look for API calls under the admin identity that do not match an administrator login, especially from unfamiliar source addresses. Requests with percent-encoded characters in API paths, new users, template changes and configuration pushes outside change windows are strong leads.",
+      "s19": "Upgrade SD-WAN Manager to the fixed release in the Cisco advisory. Limit API and management access to trusted networks.",
+      "s14": "Baseline API callers and endpoints; flag admin API calls without a matching login.",
+      "s15": "Review SD-WAN Manager users, API tokens and device certificates created during the exposure window.",
+      "s18": "Confirm the release; review admin API activity; compare templates and policies with approved versions; escalate unexplained changes.",
+      "s20": "For 30 days, review admin API activity and configuration pushes.",
+      "s22": "Close when SD-WAN Manager is upgraded, users are verified, and pushed configurations match approved versions."
+    },
+    "cisco-identity-services-engine-api-authorization-cve-2026-76460": {
+      "s05": "An API endpoint in Cisco Identity Services Engine (ISE) has insufficient authentication control. An unauthenticated remote attacker can send a crafted request to that endpoint and gain unauthorized access to the device, bypassing the web management interface (CVSS 3.1 AV:N/PR:N/S:C, full C/I/A impact). Because ISE decides network access, compromise can affect authorization for the whole network.",
+      "s13": "Review ISE API and administrative audit logs for requests from addresses that are not approved management or integration systems, and for configuration changes without a matching admin login. New admin accounts, changed authorization policies and new network device entries are high-priority leads.",
+      "s19": "Upgrade ISE to the fixed release or patch in the Cisco advisory. Restrict access to ISE APIs to approved integration hosts.",
+      "s14": "Baseline API callers; flag requests from non-integration hosts.",
+      "s15": "Review ISE admin accounts, authorization policies and network device entries changed during the exposure window.",
+      "s18": "Confirm the release; review API and admin audit logs; compare policies with approved backups; escalate unexplained changes.",
+      "s20": "For 30 days, review API calls and policy changes.",
+      "s22": "Close when ISE is upgraded, admin accounts are verified, and policies match approved backups."
+    },
+    "cisco-ios-871-web-administration-cve-2008-4128": {
+      "s05": "The HTTP Administration component of Cisco IOS 12.4 on the 871 Integrated Services Router is vulnerable to cross-site request forgery (CSRF). If an administrator with an active session visits a malicious page, the attacker can make the browser send requests to /level/15/exec/- and /level/15/exec/-/configure/http, running commands such as show privilege or alias exec on the router.",
+      "s13": "Look for HTTP requests to the router's /level/15/exec/ paths whose Referer is not the router itself, and for configuration changes (new aliases, new users) without a CLI session. Router syslog and AAA accounting records show configuration commands; forwarded Syslog in Sentinel is the main source.",
+      "s19": "The 871 and IOS 12.4 are long out of support, so replacement is the lasting fix. Until then, disable the HTTP server (no ip http server, no ip http secure-server) or restrict it to a management host, and administer the device from a dedicated browser session.",
+      "s14": "Baseline configuration changes on the router; flag changes without a CLI session.",
+      "s15": "Review local router accounts and aliases for additions.",
+      "s18": "Check whether the HTTP server is enabled; review syslog and AAA records for configuration changes; escalate unexplained changes.",
+      "s20": "After disabling HTTP administration or replacing the router, confirm the HTTP server stays off.",
+      "s22": "Close when the router is replaced, or HTTP administration is disabled and configuration is verified."
+    },
+    "cisco-secure-email-gateway-cve-2026-76519": {
+      "s05": "When file reputation in the Advanced Malware Protection (AMP) feature is enabled, Cisco Secure Email Gateway mishandles attachment file names (CWE-23, relative path traversal). An unauthenticated remote attacker can send an email with a crafted attachment that writes arbitrary files and executes commands as root on the underlying operating system (CVSS 3.1 AV:N/PR:N, full C/I/A impact).",
+      "s13": "In message tracking and AMP logs, look for attachments whose file names contain path separators or traversal sequences. On the appliance, unexpected files or processes, configuration changes without an admin session, and outbound connections from the gateway to unfamiliar hosts are strong leads. Mail logs forwarded to Sentinel help correlate the triggering message.",
+      "s19": "Upgrade AsyncOS to the fixed release in the Cisco advisory. If upgrading must wait, follow Cisco's documented workaround for the file reputation feature, if one is listed.",
+      "s14": "Baseline attachment names and AMP verdict volume; flag attachments with path characters.",
+      "s15": "Review gateway admin accounts and any credentials stored on the appliance (LDAP, SMTP auth) for misuse.",
+      "s18": "Confirm the AsyncOS release; search message tracking for crafted attachment names; review appliance changes; escalate any match.",
+      "s20": "For 30 days, monitor for crafted attachment names and appliance changes.",
+      "s22": "Close when AsyncOS is upgraded, the appliance state is verified, and stored credentials are rotated if root access was possible."
+    },
+    "cisco-secure-firewall-management-center-web-trust-cve-2026-20079": {
+      "s05": "An improper system process created at boot time lets an unauthenticated remote attacker bypass authentication on the Cisco Secure Firewall Management Center (FMC) web interface (CWE-288). By sending crafted HTTP requests, the attacker can run scripts and commands as root on the underlying operating system (CVSS 3.1 AV:N/PR:N/S:C). FMC compromise exposes the policy for every managed firewall.",
+      "s13": "Review FMC web server logs for requests from outside the management network and for request patterns that reach script or command endpoints without a login. Unexpected policy deployments, new users and changes to managed device registrations are strong leads. Check managed firewalls for policy changes that came from FMC outside change windows.",
+      "s19": "Upgrade FMC to the fixed release in the Cisco advisory. Restrict access to the FMC web interface to the management network.",
+      "s14": "Baseline FMC web access sources; flag access from outside the management network.",
+      "s15": "Review FMC users, API keys and managed device registrations changed during the exposure window.",
+      "s18": "Confirm the FMC release; review web logs and policy deployments; compare policies with approved versions; escalate unexplained changes.",
+      "s20": "For 30 days, review policy deployments and FMC logins.",
+      "s22": "Close when FMC is upgraded, users are verified, and deployed policies match approved versions."
+    },
+    "collabora-built-in-code-server-cve-2026-110447": {
+      "s05": "The Nextcloud Collabora Online Built-in CODE Server app (richdocumentscode) before 26.4.303 has an OS command injection in proxy.php that is reachable when the CODE server is not running, for example shortly after a restart (CWE-78). Remote unauthenticated attackers can execute commands as the web server user. It was exploited in the wild in September and October 2026. Standalone Collabora Online servers are not affected.",
+      "s13": "In Nextcloud web logs, look for requests to apps/richdocumentscode/proxy.php with unusual query parameters, especially around service restarts. On the host, the web server process (php-fpm, apache2) starting shells or downloaders, and new files in the Nextcloud app directories, are strong indicators.",
+      "s19": "Update the Built-in CODE Server app to 26.4.303 or later, or move to a standalone Collabora Online server. Review the server for unexpected files and processes created around recent restarts.",
+      "s14": "Baseline proxy.php requests; flag requests with unusual parameters, especially near restarts.",
+      "s15": "Review Nextcloud admin accounts and app passwords for misuse after the exposure window.",
+      "s18": "Confirm the app version; search logs for proxy.php requests; check the web server for child shells; escalate any match.",
+      "s20": "For 30 days, monitor proxy.php requests and web server child processes.",
+      "s22": "Close when the app is 26.4.303 or later, or replaced with a standalone server, and the host shows no unexplained changes."
+    },
+    "connectwise-screenconnect-client-consent-cve-2026-84869": {
+      "s05": "In certain circumstances, the ScreenConnect client allows files to be transferred and executed through an active remote session without authorization or Host confirmation (CWE-862, CWE-269). The issue is in the client; ScreenConnect servers are not affected. An attacker who controls or hijacks a session can run files on the endpoint without the user's consent (CVSS 3.1 AV:N/PR:L/S:C).",
+      "s13": "On endpoints, look for files written by the ScreenConnect client service and then executed, especially when no Host-approved transfer appears in the session log. DeviceFileEvents and DeviceProcessEvents for the ScreenConnect client process, and ScreenConnect server session and audit logs, are the main sources. Sessions from unfamiliar technicians or outside support hours are leads.",
+      "s19": "Update ScreenConnect clients to the fixed version in the ConnectWise bulletin. Review recent sessions that transferred files.",
+      "s14": "Baseline file transfers per technician; flag transfers without Host approval.",
+      "s15": "Review technician accounts and sessions to endpoints outside their assignments.",
+      "s18": "Confirm client versions; review session logs for unapproved file transfers; check executed files on endpoints; escalate any match.",
+      "s20": "For 30 days, review file transfers in sessions.",
+      "s22": "Close when clients are updated and unapproved transfers are explained."
+    },
+    "dd-wrt-upnp-service-availability-cve-2021-27137": {
+      "s05": "In DD-WRT before build 45724, the UPnP SSDP handler (ssdp_msearch in router/upnp/src/ssdp.c) copies attacker-controlled data with an unsafe strcpy, so an M-SEARCH request can overflow a fixed stack buffer (CWE-121). An unauthenticated attacker on a network where UPnP listens can crash the service or potentially run code. UPnP is off by default and listens only on internal interfaces by default.",
+      "s13": "Look for oversized or malformed SSDP M-SEARCH requests (UDP 1900) to the router, and for UPnP daemon crashes or router reboots in syslog. Unexpected port mappings created through UPnP are a follow-on lead.",
+      "s19": "Update to DD-WRT build 45724 or later. Disable UPnP where it is not needed, and never expose it on WAN interfaces.",
+      "s14": "Baseline SSDP traffic to the router; flag oversized M-SEARCH requests.",
+      "s15": "Review UPnP port mappings for unexpected entries.",
+      "s18": "Check the build and whether UPnP is enabled; review crashes; remove unexpected mappings; escalate repeated crashes.",
+      "s20": "After updating or disabling UPnP, confirm no unexpected mappings appear.",
+      "s22": "Close when the router runs build 45724 or later or UPnP is disabled."
+    },
+    "f5-big-ip-apm-oauth-policy-cve-2026-94127": {
+      "s05": "When a BIG-IP APM access policy and an OAuth profile acting as an OAuth Authorization Server are configured on a virtual server, specific malicious traffic triggers a heap-based buffer overflow (CWE-122) that allows unauthenticated remote code execution. Appliance mode is also vulnerable. APM used only as an OAuth client or resource server is not affected. This is a data-plane issue; the control plane is not exposed.",
+      "s13": "Check which virtual servers have an OAuth authorization server profile. On those, look for TMM crashes or restarts, core files and unusual request sizes on the OAuth endpoints, and for new processes or outbound connections from the BIG-IP. Forwarded BIG-IP logs in Syslog or CommonSecurityLog are the main source.",
+      "s19": "Upgrade BIG-IP to the fixed release for your branch in the F5 advisory. Versions past End of Technical Support were not evaluated and should be upgraded.",
+      "s14": "Baseline TMM restarts and OAuth endpoint request sizes; flag restarts and oversized requests.",
+      "s15": "Review OAuth clients, scopes and tokens issued during the exposure window.",
+      "s18": "Confirm which virtual servers act as OAuth authorization servers; check TMM crashes; review BIG-IP for new processes; escalate any match.",
+      "s20": "For 30 days, monitor TMM restarts and OAuth server behaviour.",
+      "s22": "Close when BIG-IP is upgraded and OAuth server configuration is verified."
+    },
+    "fortimail-appliance-file-handling-cve-2026-104286": {
+      "s05": "FortiMail 8.0.0 through 8.0.1, 7.6.0 through 7.6.6, 7.4.0 through 7.4.8, 7.2.0 through 7.2.9 and all 7.0 versions have a path traversal flaw (CWE-22) that may let an unauthenticated attacker write arbitrary files on the underlying system through crafted HTTP or HTTPS requests. Arbitrary file write on an appliance commonly leads to code execution (Fortinet categorises the impact as executing unauthorized code or commands).",
+      "s13": "In FortiMail web and event logs, look for HTTP requests with traversal sequences from unfamiliar sources and for configuration or file changes without an administrator session. Outbound connections from the appliance to unexpected hosts, and new administrator accounts, are strong leads. Forwarded FortiMail logs in CommonSecurityLog support correlation.",
+      "s19": "Upgrade to the fixed FortiMail release for your branch in the Fortinet PSIRT advisory; 7.0 users must move to a fixed branch. Restrict administrative and web interfaces to trusted networks.",
+      "s14": "Baseline web requests to FortiMail; flag traversal sequences and new sources.",
+      "s15": "Review FortiMail admin accounts and any stored LDAP or relay credentials.",
+      "s18": "Confirm the release; search logs for traversal requests; review admin and configuration changes; escalate any match.",
+      "s20": "For 30 days, monitor web requests and admin changes.",
+      "s22": "Close when FortiMail is upgraded, admin accounts are verified, and configuration matches backups."
+    },
+    "fortinet-appliance-file-access-cve-2025-61624": {
+      "s05": "FortiOS, FortiPAM, FortiProxy and FortiSwitchManager (versions listed in the advisory, including all 6.4, 7.0 and 7.2 FortiOS releases) have a path traversal flaw (CWE-22) in specific CLI commands. An authenticated administrator with a read-write admin profile can write or delete arbitrary files (CVSS 3.1 AV:L/PR:H, integrity and availability impact). The risk is misuse by a compromised or malicious administrator account.",
+      "s13": "Review the appliance event log for CLI sessions using the affected file-related commands, especially from administrator accounts that do not normally use the CLI or from unfamiliar source addresses. Unexpected reboots, configuration loss or file changes afterwards are follow-on leads. Forwarded FortiGate logs in CommonSecurityLog include administrator activity.",
+      "s19": "Upgrade each product line to its fixed release in the Fortinet advisory. Limit read-write admin profiles to the people who need them and enforce MFA for administrators.",
+      "s14": "Baseline CLI usage per admin; flag file-related commands by unusual admins.",
+      "s15": "Review admin accounts with read-write profiles and their recent logins.",
+      "s18": "Confirm firmware; review CLI logs for file commands; check for file loss or reboots; escalate unexplained activity.",
+      "s20": "For 30 days, review CLI use by read-write admins.",
+      "s22": "Close when firmware is fixed and read-write admin accounts are reviewed."
+    },
+    "fortinet-fortisandbox-analysis-host-cve-2026-25089": {
+      "s05": "FortiSandbox 5.0.0 through 5.0.5, 4.4.0 through 4.4.8 and all 4.2 versions, plus FortiSandbox Cloud and PaaS 5.0.4 through 5.0.5, have an OS command injection flaw (CWE-78). An unauthenticated attacker may run commands through crafted HTTP requests (CVSS 3.1 AV:N/PR:N, functional exploit code reported). A compromised sandbox can tamper with verdicts for files submitted by other Fortinet devices.",
+      "s13": "In FortiSandbox web logs, look for HTTP requests with shell metacharacters from sources other than the devices and administrators that use it. Unexpected processes, outbound connections, changed verdicts for known-bad samples, and configuration changes without an admin session are strong leads.",
+      "s19": "Upgrade to the fixed FortiSandbox release in the Fortinet advisory; Cloud and PaaS customers should confirm the vendor's update. Restrict the web interface to trusted networks.",
+      "s14": "Baseline web requests and verdict rates; flag shell characters in requests and verdict shifts.",
+      "s15": "Review FortiSandbox admin accounts and integrations with other Fortinet devices.",
+      "s18": "Confirm the release; search web logs; compare verdicts for known samples; escalate any mismatch.",
+      "s20": "For 30 days, monitor verdicts and web requests.",
+      "s22": "Close when FortiSandbox is upgraded and verdicts are verified."
+    },
+    "freeswitch-cve-2026-116779": {
+      "s05": "Before FreeSWITCH 1.11.3, the SIP MESSAGE handler split the To user on a plus sign and treated the left side as a chat protocol. Choosing the api protocol reached switch_api_execute(), so any peer whose MESSAGE was accepted could run FreeSWITCH API commands, including operating-system command sinks, with the daemon's privileges (CWE-77/78). Inbound chat is on in the stock internal and external profiles and any authenticated account is enough; some stock directory users have no password.",
+      "s13": "In SIP logs or captures, look for MESSAGE requests whose To user has the form api+... or another chat protocol followed by a plus sign. On the server, the freeswitch process starting shells or other programs, unexpected dialplan or configuration changes, and outbound calls to unusual destinations are strong leads.",
+      "s19": "Upgrade to FreeSWITCH 1.11.3 or later. Until then, disable inbound chat on SIP profiles where it is not needed and remove or password-protect stock directory users.",
+      "s14": "Baseline SIP MESSAGE volume and To users; flag To users with a protocol+ prefix.",
+      "s15": "Review SIP accounts, especially stock directory users, and call detail records for unusual destinations.",
+      "s18": "Confirm the version; search SIP logs for api+ MESSAGE requests; check the freeswitch process for child processes; escalate any match.",
+      "s20": "For 30 days, monitor MESSAGE requests and outbound call destinations.",
+      "s22": "Close when FreeSWITCH is 1.11.3 or later, inbound chat is restricted, and directory users have passwords."
+    },
+    "gitea-repository-hook-integrity-cve-2026-60004": {
+      "s05": "Gitea before 1.27.1 allows remote code execution through the diffpatch API by installing a Git hook (CWE-94). Hooks run on the Gitea server as the Gitea service account when repository operations happen, so a hook planted this way gives code execution on the server (CVSS 3.1 AV:N/PR:N, full C/I/A impact).",
+      "s13": "Check repository hooks directories on the Gitea server for hook files that were not installed by administrators, and review API logs for calls to the diffpatch endpoint. On the host, git or gitea processes starting shells, curl or wget, and new outbound connections, are strong indicators.",
+      "s19": "Upgrade Gitea to 1.27.1 or later. Afterwards, inspect every repository's hooks directory and remove unexpected hooks.",
+      "s14": "Baseline hook files per repository; flag new or changed hooks.",
+      "s15": "Review Gitea admin accounts, deploy keys and tokens created during the exposure window.",
+      "s18": "Confirm the version; inspect hooks directories; review diffpatch API calls; escalate unexpected hooks.",
+      "s20": "For 30 days, monitor hooks directories.",
+      "s22": "Close when Gitea is 1.27.1 or later and hooks are verified."
+    },
+    "gitlab-ci-configuration-processing-cve-2026-97229": {
+      "s05": "GitLab CE/EE 19.2 before 19.2.8, 19.3 before 19.3.5 and 19.4 before 19.4.2 do not validate regular expressions in CI/CD configuration sufficiently (CWE-190). Under certain conditions an unauthenticated user can run arbitrary code on the GitLab server with a crafted regular expression in a CI/CD configuration (CVSS 3.1 AV:N/PR:N/S:C).",
+      "s13": "Review recent CI/CD configuration changes and pipeline creation events for unusual regular expressions (for example in rules or only/except clauses), especially from new or unauthenticated sources such as public projects or merge requests from forks. On GitLab servers, GitLab service processes (puma, sidekiq) starting shells or making unexpected outbound connections are strong leads.",
+      "s19": "Upgrade GitLab to 19.2.8, 19.3.5, 19.4.2 or later. Review who can create pipelines on public projects.",
+      "s14": "Baseline pipeline creators and CI configuration changes; flag unusual regular expressions.",
+      "s15": "Review GitLab tokens, runners and admin accounts created during the exposure window.",
+      "s18": "Confirm the version; review CI configuration changes; check service processes for child shells; escalate any match.",
+      "s20": "For 30 days, review CI configuration changes.",
+      "s22": "Close when GitLab is upgraded and tokens and runners are verified."
+    },
+    "google-brotli-decoder-cve-2026-111497": {
+      "s05": "The Brotli decoder (c/dec/decode.c) in Google Brotli 1.0.3 through 1.2.0 has an out-of-bounds write (CWE-787). A crafted compressed stream can corrupt decoder state memory, leak memory contents, crash the process or potentially run code. Any application that decompresses untrusted Brotli data is exposed, including web servers, proxies and clients that accept br content encoding.",
+      "s13": "Identify services that decode Brotli from untrusted sources, such as reverse proxies, download handlers and APIs that accept br encoding. Look for crashes of those processes and for unusually small inputs that expand abnormally. Processes that crash and restart repeatedly after receiving compressed input are the main lead.",
+      "s19": "Update Brotli to 1.0.10, 1.1.1 or 1.2.1 or later. Check for copies bundled inside applications and language packages, not only the system library.",
+      "s14": "Baseline crash rates of services that decode Brotli; flag repeated crashes.",
+      "s15": "Secrets in memory of crashing services may have leaked; review them if crashes coincide with untrusted input.",
+      "s18": "Inventory Brotli copies; check crash logs of consuming services; escalate repeated crashes after compressed input.",
+      "s20": "After updating, confirm crashes stop.",
+      "s22": "Close when no service uses Brotli 1.0.3 to 1.2.0 for untrusted input."
+    },
+    "google-pixel-cellular-modem-cve-2026-58704": {
+      "s05": "A logic error in the Pixel cellular modem allows a permission bypass that can lead to remote escalation of privilege from a proximal or adjacent position. No extra execution privileges and no user interaction are needed. Modem firmware runs separately from Android, so the device's endpoint tools cannot see it directly.",
+      "s13": "Device-side detection is very limited. Use mobile device management to find Pixel devices without the security patch level that fixes CVE-2026-58704. Unexplained baseband crashes, loss of service or unusual cellular behaviour reported by users are the only practical behavioural leads.",
+      "s19": "Install the Pixel security update that fixes CVE-2026-58704 and enforce the minimum security patch level through device management. Devices no longer receiving updates should be replaced.",
+      "s14": "Baseline modem-related crash reports from managed Pixels; flag unusual spikes.",
+      "s15": "Review sign-ins from affected devices only if other suspicious signs exist.",
+      "s18": "Find Pixels below the fixed patch level; check for reported service issues; escalate devices with suspicious behaviour.",
+      "s20": "Track that managed Pixels stay at or above the fixed patch level.",
+      "s22": "Close when managed Pixels have the fixed patch level or are retired."
+    },
+    "ibm-langflow-oss-administration-cve-2026-9198": {
+      "s05": "IBM Langflow OSS 1.0.0 through 1.10.0 lets unauthenticated attackers call /api/v1/auto_login, which issues SUPERUSER tokens to any caller, and then /api/v1/validate/code, which runs submitted code through exec(). Chained, this gives full remote code execution on default Langflow deployments (CWE-94).",
+      "s13": "In Langflow or reverse-proxy logs, look for calls to /api/v1/auto_login followed by /api/v1/validate/code from the same source, especially from addresses outside the user population. On the host or container, the Python process starting shells, writing new files or connecting to unfamiliar hosts are strong indicators.",
+      "s19": "Upgrade Langflow to the fixed release in IBM's bulletin. Disable auto login, require authentication and do not expose Langflow directly to the internet.",
+      "s14": "Baseline API callers; flag auto_login calls and validate/code calls from new sources.",
+      "s15": "Review API keys and credentials stored in Langflow flows, such as model provider keys.",
+      "s18": "Confirm the version; search logs for the auto_login and validate/code chain; check the process for child shells; rotate stored keys if found.",
+      "s20": "For 30 days, monitor auto_login and validate/code calls.",
+      "s22": "Close when Langflow is upgraded, auto login is off, and stored keys are rotated if exposure was possible."
+    },
+    "isc-bind-availability-cve-2015-5477": {
+      "s05": "named in ISC BIND 9.x before 9.9.7-P2 and 9.10.x before 9.10.2-P3 hits a REQUIRE assertion and exits when it processes a crafted TKEY query. Any remote client that can send queries can stop the DNS service, on both recursive and authoritative servers.",
+      "s13": "Look for named process exits with assertion failures in syslog, and for inbound DNS queries of type TKEY from unusual sources just before. Repeated service restarts on DNS servers are the main lead.",
+      "s19": "Upgrade to BIND 9.9.7-P2 or 9.10.2-P3 or later, or a currently supported BIND release from ISC or your distribution.",
+      "s14": "Baseline named restarts; flag unplanned exits.",
+      "s15": "No credential impact is described.",
+      "s18": "Confirm the BIND version; check for assertion failures; review TKEY queries; escalate repeated exits.",
+      "s20": "For 30 days, monitor named restarts.",
+      "s22": "Close when every DNS server runs a fixed BIND."
+    },
+    "ivanti-connect-secure-file-handling-cve-2026-118527": {
+      "s05": "Ivanti Connect Secure before 25.1.1.3 and 22.8R2.6 uses predictable file names (CWE-340). An authenticated remote attacker can upload files with attacker-controlled content to a known location on disk (CVSS 3.1 AV:N/PR:L, low integrity impact). On its own this is a limited write, but known-location writes are often combined with other flaws on VPN appliances.",
+      "s13": "Review appliance logs for file uploads by user accounts that do not normally upload, and for repeated upload attempts. Run Ivanti's Integrity Checker Tool to look for unexpected files. Unusual user sessions followed by configuration changes or new administrator accounts are follow-on leads.",
+      "s19": "Upgrade Connect Secure to 25.1.1.3 or 22.8R2.6 or later, and run the Ivanti Integrity Checker Tool after the upgrade.",
+      "s14": "Baseline uploads per user; flag users who do not normally upload.",
+      "s15": "Review VPN user accounts, admin accounts and sessions during the exposure window.",
+      "s18": "Confirm the version; run the Integrity Checker Tool; review uploads; escalate unexpected files.",
+      "s20": "For 30 days, run integrity checks and review uploads.",
+      "s22": "Close when Connect Secure is upgraded and integrity checks are clean."
+    },
+    "jetbrains-teamcity-server-and-agent-trust-cve-2026-63077": {
+      "s05": "TeamCity before 2026.1.3 and 2025.11.7 allows unauthenticated remote code execution through the agent polling protocol (CWE-502, deserialization of untrusted data). An attacker who can reach the server's agent endpoints can run code on the TeamCity server, which holds build secrets and can push code to downstream systems.",
+      "s13": "Look for agent connections from hosts that are not registered build agents, and for new or unauthorised agents in the TeamCity agent list. On the server, the TeamCity Java process starting shells and unexpected outbound connections are strong indicators. Review recent changes to build configurations and new administrator accounts.",
+      "s19": "Upgrade TeamCity to 2026.1.3 or 2025.11.7 or later. Restrict agent and server ports to the build network and rotate secrets stored in TeamCity if compromise is suspected.",
+      "s14": "Baseline agent connections; flag unregistered hosts.",
+      "s15": "Review TeamCity admin accounts, tokens and stored secrets such as VCS credentials and deployment keys.",
+      "s18": "Confirm the version; review agent lists and connections; check the server for child shells; rotate secrets if found.",
+      "s20": "For 30 days, monitor agent registrations and build configuration changes.",
+      "s22": "Close when TeamCity is upgraded, agents are verified, and secrets are rotated if exposure was possible."
+    },
+    "jfrog-artifactory-token-scope-cve-2026-42016": {
+      "s05": "Self-hosted JFrog Artifactory before 7.133.11 checks a token's signature and issuer but not its scope (CWE-863). A user holding a valid token with limited scope can use it for actions outside that scope, escalating privileges (CVSS 3.1 AV:N/PR:L, high confidentiality and integrity impact). Artifact repositories feed builds and deployments, so this can affect the software supply chain.",
+      "s13": "Review Artifactory access logs for tokens performing actions their scope should not allow, such as uploads to restricted repositories or administrative API calls by service tokens. Unexpected artifact overwrites, new repositories or permission changes are strong leads.",
+      "s19": "Upgrade Artifactory to 7.133.11 or later. Review tokens issued to service accounts and revoke any that are not needed.",
+      "s14": "Baseline actions per token; flag actions outside each token's normal scope.",
+      "s15": "Review service tokens and their permissions.",
+      "s18": "Confirm the version; review access logs for out-of-scope actions; check artifacts for overwrites; escalate any match.",
+      "s20": "For 30 days, review token activity.",
+      "s22": "Close when Artifactory is 7.133.11 or later and token use is verified."
+    },
+    "kestra-oss-workflow-authorization-cve-2026-49869": {
+      "s05": "Before Kestra OSS 1.0.45 and 1.3.21, the authentication filter exempts any request path ending in /configs from Basic Auth because it uses a suffix match. An unauthenticated attacker can reach any API path whose last segment is configs, create and run workflows, and, because script plugins are enabled by default, execute code as root inside the Kestra worker container (CWE-78, CWE-184).",
+      "s13": "In Kestra or proxy logs, look for unauthenticated API calls whose path ends in /configs other than the public configuration endpoint, and for new flows or executions created without a user. In the worker container, shell or Python script tasks that are not part of approved flows, and outbound connections from workers, are strong indicators.",
+      "s19": "Upgrade Kestra OSS to 1.0.45 or 1.3.21 or later. Review flows created recently and disable script plugins that are not needed.",
+      "s14": "Baseline API paths and flow creators; flag unauthenticated /configs-suffixed calls.",
+      "s15": "Review Kestra secrets and credentials used in flows.",
+      "s18": "Confirm the version; search logs for suffix calls; review recent flows and executions; rotate secrets if found.",
+      "s20": "For 30 days, monitor flow creation and executions.",
+      "s22": "Close when Kestra is upgraded, flows are verified, and secrets are rotated if exposure was possible."
+    },
+    "knx-connection-authorization-lockout-cve-2023-4346": {
+      "s05": "KNX devices that use KNX Connection Authorization with Option 1 can be locked by an attacker who reaches the KNX installation over the network or physically. The attacker purges devices that lack extra security options and sets a BCU key; the password often cannot be reset without the current one, leaving the device locked (CWE-645). The impact is loss of control of building automation.",
+      "s13": "Look for programming or purge commands on the KNX bus outside planned maintenance, using KNX/IP gateway logs or ETS diagnostics where available. Devices that suddenly reject the configured key, or failed commissioning attempts, are the main leads. Network access to KNX/IP interfaces from outside the building-automation segment is a high-priority finding.",
+      "s19": "Follow the device manufacturer's guidance for CVE-2023-4346. Isolate KNX/IP interfaces from general networks, enable KNX Secure where supported and keep a record of BCU keys.",
+      "s14": "Baseline programming activity on the KNX bus; flag commands outside maintenance.",
+      "s15": "Review who has access to KNX/IP interfaces and ETS projects.",
+      "s18": "Check KNX/IP exposure; review logs for purge or programming commands; escalate locked devices.",
+      "s20": "After isolation, confirm no unexplained programming activity.",
+      "s22": "Close when KNX/IP interfaces are isolated and device keys are recorded."
+    },
+    "linux-kernel-network-buffer-integrity-cve-2026-46300": {
+      "s05": "In the Linux kernel, skb_try_coalesce() can move paged fragments marked as shared (SKBFL_SHARED_FRAG) into another socket buffer without carrying the marker. ESP (IPsec) input then wrongly treats the buffer as unshared and decrypts in place over page-cache-backed memory. A local, low-privileged user can use this to corrupt memory that should be read-only, with full confidentiality, integrity and availability impact (CVSS 3.1 AV:L/PR:L). Systems that process IPsec ESP traffic are the ones exposed.",
+      "s13": "There is no simple log signature. Look for unexpected kernel warnings or oopses mentioning skbuff or ESP on hosts that use IPsec, unexplained changes to file contents in the page cache, and local users running unusual network tooling. On Linux hosts with Defender for Endpoint, unexpected root processes started by non-administrative users are the follow-on lead.",
+      "s19": "Install a kernel that includes the upstream fix (net: skbuff: preserve shared-frag marker during coalescing) from your distribution, and reboot into it.",
+      "s14": "Baseline kernel warnings on IPsec hosts; flag new skbuff or ESP warnings.",
+      "s15": "Review local accounts on affected hosts and any privilege changes.",
+      "s18": "Confirm the running kernel; check kernel logs; review local users; escalate signs of privilege escalation.",
+      "s20": "After rebooting into a fixed kernel, confirm the running version.",
+      "s22": "Close when every host runs a fixed kernel."
+    },
+    "linux-libuser-account-database-integrity-cve-2015-3246": {
+      "s05": "libuser before 0.56.13-8 and 0.60 before 0.60-7, as used by the userhelper program in usermode, edits /etc/passwd directly. A local user can cause an error during modification and leave the file inconsistent, causing a denial of service. Combined with CVE-2015-3245 it can be used to gain root.",
+      "s13": "Look for userhelper (chfn, chsh) runs by ordinary users with unusual arguments, and for unexpected changes to /etc/passwd or /etc/shadow. DeviceFileEvents on Linux hosts with Defender for Endpoint, or auditd watches on those files, are the main sources. New UID 0 entries are critical.",
+      "s19": "Update libuser to 0.56.13-8 or 0.60-7 or later from your distribution. Removing the setuid bit from userhelper is an interim mitigation where chfn and chsh are not needed.",
+      "s14": "Baseline changes to /etc/passwd; flag changes outside account management tools.",
+      "s15": "Review new or changed accounts, especially UID 0 entries.",
+      "s18": "Confirm the libuser version; check /etc/passwd integrity; review userhelper use; escalate unexpected accounts.",
+      "s20": "For 30 days, monitor /etc/passwd changes.",
+      "s22": "Close when libuser is fixed on every host and account files are verified."
+    },
+    "metabase-authentication-and-database-access-cve-2026-72898": {
+      "s05": "Metabase lets a remote, unauthenticated attacker inject SQL through the /reset_password database endpoint (CWE-89) and gain administrator access to the Metabase instance (CVSS 4.0 AV:N/PR:N). An administrator can see every connected data source and often its stored credentials, so the impact reaches the analytics databases.",
+      "s13": "In Metabase and proxy logs, look for requests to the /reset_password endpoint with SQL syntax or from unusual sources, followed by administrator logins. New admin users, changed database connections and large exports are strong leads. On the connected databases, queries from the Metabase account outside normal patterns are follow-on leads.",
+      "s19": "Upgrade Metabase to the fixed release in the Metabase advisory. Rotate stored database credentials if compromise is suspected.",
+      "s14": "Baseline /reset_password requests; flag unusual volume or SQL syntax.",
+      "s15": "Review Metabase admin accounts and stored database credentials.",
+      "s18": "Confirm the version; search logs; review admin users; rotate database credentials if found.",
+      "s20": "For 30 days, monitor admin logins and queries.",
+      "s22": "Close when Metabase is upgraded and credentials are rotated if exposure was possible."
+    },
+    "mikrotik-routeros-ssh-authorization-cve-2026-67279": {
+      "s05": "RouterOS SSH moves to the connection protocol after a client-requested rekey even when user authentication never happened (CWE-841). An unauthenticated client can open a session channel and send an exec request, and affected builds run the command. This allows unauthenticated creation, overwrite and reconstruction of files in the RouterOS file namespace, including support files that contain configuration and diagnostic data.",
+      "s13": "Look for SSH sessions with no authentication log entry, for new or changed files in the router's file list (including supout.rif support files), and for SSH connections from unfamiliar addresses. Forwarded RouterOS logs in Syslog cover SSH and system events.",
+      "s19": "Upgrade RouterOS to 6.49.21 or 7.23.4 (long-term) or 7.24.2 (stable) or later. Restrict SSH to management networks with /ip service address lists.",
+      "s14": "Baseline SSH sessions; flag sessions without authentication records.",
+      "s15": "Review router users and support files that may contain configuration secrets.",
+      "s18": "Confirm RouterOS version; review SSH logs and the file list; escalate unexpected files.",
+      "s20": "For 30 days, monitor SSH sessions and file changes.",
+      "s22": "Close when RouterOS is upgraded and SSH is restricted."
+    },
+    "mlflow-webhook-destination-trust-cve-2026-64849": {
+      "s05": "From MLflow 3.3.0 until 3.15.0, the POST /api/2.0/mlflow/webhooks/{id}/test endpoint validates only the original URL, while the delivery code follows redirects and re-resolves the host name (CWE-918, SSRF). Attackers can reach internal services or cloud metadata endpoints and read the response status and body. Without built-in authentication the endpoint is open to anyone; with it, valid credentials are needed.",
+      "s13": "In MLflow logs, look for calls to the webhooks test endpoint from unexpected users or sources. From the MLflow host, look for outbound requests to cloud metadata addresses (169.254.169.254) or internal services the server does not normally use. Subsequent use of cloud credentials from the instance role is a follow-on lead.",
+      "s19": "Upgrade MLflow to 3.15.0 or later, enable authentication, and use IMDSv2 or equivalent metadata protection on cloud hosts.",
+      "s14": "Baseline outbound requests from MLflow; flag metadata or internal destinations.",
+      "s15": "Review cloud role credentials of the MLflow host for unusual use.",
+      "s18": "Confirm the version; review webhook test calls and outbound requests; escalate any metadata access.",
+      "s20": "For 30 days, monitor outbound requests.",
+      "s22": "Close when MLflow is 3.15.0 or later and authentication is enabled."
+    },
+    "n-able-n-central-management-service-cve-2026-86218": {
+      "s05": "N-able N-central before 2026.3.1.14 is vulnerable to pre-authentication remote code execution through static code injection (CWE-96). An unauthenticated attacker can run code on the N-central server, which manages agents on every enrolled endpoint, so compromise can spread to managed devices (CVSS 4.0 with high subsequent-system impact).",
+      "s13": "On the N-central server, look for unexpected processes, new files in web directories and outbound connections to unfamiliar hosts. In N-central, review new administrator accounts, new scripts or automation policies, and jobs pushed to many devices outside change windows. On endpoints, the N-able agent starting unusual commands is the follow-on lead.",
+      "s19": "Upgrade N-central to 2026.3.1.14 or later. Review scripts and automation policies created recently.",
+      "s14": "Baseline scripts and jobs pushed from N-central; flag new ones outside change windows.",
+      "s15": "Review N-central users, API keys and agents.",
+      "s18": "Confirm the version; review the server and recent jobs; escalate unexplained jobs to endpoints.",
+      "s20": "For 30 days, review jobs and scripts.",
+      "s22": "Close when N-central is upgraded and jobs are verified."
+    },
+    "netscaler-adc-and-gateway-memory-safety-cve-2026-88779": {
+      "s05": "The CNA record lists affected NetScaler ADC builds before 14.1-73.41 and 13.1-64.28 (and the FIPS builds before 14.1-73.41 FIPS and 13.1-37.282) and NetScaler Gateway before 14.1-73.41 and 13.1-64.28. The CVSS 4.0 vector is network, unauthenticated, with high availability impact and no confidentiality or integrity impact, so the main effect is denial of service of the appliance.",
+      "s13": "Look for unexpected appliance restarts, packet engine crashes and core files, and correlate them with traffic spikes to Gateway or virtual-server addresses. Forwarded NetScaler syslog in Syslog or CommonSecurityLog is the main source.",
+      "s19": "Upgrade to 14.1-73.41, 13.1-64.28, or the matching FIPS builds (14.1-73.41 FIPS, 13.1-37.282) or later.",
+      "s14": "Baseline appliance restarts; flag unplanned restarts.",
+      "s15": "No credential impact is described.",
+      "s18": "Confirm builds; check for crashes; correlate with traffic; escalate repeated crashes.",
+      "s20": "For 30 days, monitor restarts.",
+      "s22": "Close when all appliances run fixed builds."
+    },
+    "onlyoffice-document-server-cve-2021-3199": {
+      "s05": "ONLYOFFICE Document Server before 5.6.3, when JWT is used, allows directory traversal through a /.. sequence in an image upload parameter of /upload, which can lead to remote code execution.",
+      "s13": "In Document Server or proxy logs, look for requests to /upload with traversal sequences in parameters. On the host, new files outside the expected cache and upload directories, and Document Server processes starting shells, are strong indicators.",
+      "s19": "Upgrade ONLYOFFICE Document Server to 5.6.3 or later, preferably a currently supported release.",
+      "s14": "Baseline /upload requests; flag traversal sequences.",
+      "s15": "Review the JWT secret and integration credentials.",
+      "s18": "Confirm the version; search logs; check for new files; escalate any match.",
+      "s20": "For 30 days, monitor /upload requests.",
+      "s22": "Close when Document Server is upgraded and the host is verified."
+    },
+    "openwave-cve-2026-111793": {
+      "s05": "Openwave Webtop Media Transcoder before 1.1.22.0 does not enforce administrator-defined restrictions on which file types may be converted (CWE-669). An authenticated user who bypasses the Webmail interface can submit unintended document types for conversion (CVSS 3.1 AV:N/PR:L, low availability impact). The main risk is processing of file types the operator meant to block.",
+      "s13": "Review transcoder logs for conversions of file types that are not on the allowed list and for requests that reach the transcoder directly rather than through Webmail. Unusual conversion volume from a single account is a lead.",
+      "s19": "Upgrade the Media Transcoder to 1.1.22.0 or later, and allow access to it only from the Webmail front ends.",
+      "s14": "Baseline converted file types; flag disallowed types.",
+      "s15": "Review accounts that submitted disallowed types.",
+      "s18": "Confirm the version; review conversion logs; escalate direct access to the transcoder.",
+      "s20": "For 30 days, monitor conversions.",
+      "s22": "Close when the transcoder is 1.1.22.0 or later and access is restricted."
+    },
+    "oracle-e-business-suite-payments-transmission-cve-2026-46817": {
+      "s05": "The File Transmission component of Oracle Payments in E-Business Suite 12.2.3 to 12.2.15 is easily exploitable by an unauthenticated attacker over HTTP. Successful attacks can take over Oracle Payments (CVSS 3.1 9.8, full C/I/A impact). Payments holds bank account and payment file data, so the business impact is high.",
+      "s13": "In EBS web and Oracle HTTP Server logs, look for unauthenticated requests to Payments file transmission endpoints from unfamiliar sources. Unexpected payment file transmissions, changed payee or bank account details and new responsibilities granted to users are strong leads. Compare outbound payment files with the approved run schedule.",
+      "s19": "Apply the Oracle Critical Patch Update that fixes CVE-2026-46817. Limit internet exposure of EBS to the modules that require it.",
+      "s14": "Baseline Payments file transmissions; flag transmissions outside schedules.",
+      "s15": "Review EBS responsibilities and payee or bank changes.",
+      "s18": "Confirm the patch; review Payments logs; compare transmissions with schedules; escalate unexpected ones.",
+      "s20": "For 30 days, review transmissions and bank detail changes.",
+      "s22": "Close when the CPU is applied and transmissions are verified."
+    },
+    "oracle-http-and-weblogic-proxy-integration-cve-2026-21962": {
+      "s05": "The WebLogic Server Proxy Plug-in for Apache HTTP Server and for IIS, in Oracle HTTP Server and WebLogic proxy plug-in 12.2.1.4.0, 14.1.1.0.0 and 14.1.2.0.0, is easily exploitable by an unauthenticated attacker over HTTP. Attacks can create, change, delete or read critical data, and can affect additional products behind the proxy (scope change, CVSS 3.1 AV:N/PR:N/S:C).",
+      "s13": "In Oracle HTTP Server, Apache or IIS logs, look for unusual requests forwarded to WebLogic, such as malformed headers or unexpected paths, from unfamiliar sources. On the back-end WebLogic servers, look for unexpected requests and data changes that cannot be tied to user sessions.",
+      "s19": "Apply the Oracle Critical Patch Update for CVE-2026-21962 to every Oracle HTTP Server and to the proxy plug-in on Apache and IIS.",
+      "s14": "Baseline requests through the plug-in; flag malformed headers.",
+      "s15": "Review back-end application accounts for unexpected data changes.",
+      "s18": "Confirm the patch on every tier; review logs; escalate unexplained back-end changes.",
+      "s20": "For 30 days, monitor proxy logs.",
+      "s22": "Close when all tiers are patched."
+    },
+    "owncloud-file-access-authorization-cve-2023-49105": {
+      "s05": "ownCloud core 10.6.0 to before 10.13.1 accepts pre-signed URLs even when the file owner has no signing key configured. An attacker who knows a user's username can access, modify or delete any of that user's files without authentication, and can reach WebDAV with that user's rights.",
+      "s13": "In ownCloud and web server logs, look for WebDAV requests containing pre-signed URL parameters (OC-Credential, OC-Signature) for users who never created signed links, especially from unfamiliar sources. Mass downloads, deletions or file changes by such requests are strong leads.",
+      "s19": "Upgrade ownCloud core to 10.13.1 or later. Review file activity for users targeted by unauthenticated pre-signed requests.",
+      "s14": "Baseline pre-signed URL use; flag users who never create signed links.",
+      "s15": "Review files accessed or changed through pre-signed requests.",
+      "s18": "Confirm the version; search logs for OC-Signature requests; escalate unexpected access.",
+      "s20": "For 30 days, monitor pre-signed requests.",
+      "s22": "Close when ownCloud is 10.13.1 or later and file activity is reviewed."
+    },
+    "palo-alto-networks-pan-os-management-cve-2026-0322": {
+      "s05": "The PAN-OS management interface lets an authenticated attacker with network access run arbitrary code as root on the firewall (CWE-94). It applies to PA-Series and VM-Series firewalls and to Panorama; Cloud NGFW and Prisma Access are not affected. Risk is much lower when the management interface is limited to trusted internal addresses, as Palo Alto recommends.",
+      "s13": "Review management interface access logs and system logs for logins from unexpected addresses, unusual administrative API calls and configuration commits outside change windows. Unexpected processes or outbound connections from the management plane, and new administrator accounts, are strong leads. Forwarded PAN-OS logs in CommonSecurityLog cover system and configuration events.",
+      "s19": "Upgrade PAN-OS to the fixed release in the Palo Alto Networks advisory. Restrict management interface access to trusted internal addresses.",
+      "s14": "Baseline management logins and commits; flag unusual sources.",
+      "s15": "Review admin accounts and API keys.",
+      "s18": "Confirm the release; review system and config logs; compare running config with approved; escalate mismatches.",
+      "s20": "For 30 days, review management access.",
+      "s22": "Close when PAN-OS is upgraded and management access is restricted."
+    },
+    "papercut-database-connection-utilities-cve-2026-82078": {
+      "s05": "PaperCut MF and NG load database driver classes from configurable names without an allowlist (CWE-470). An attacker who can change system configuration, which normally requires administrative access, can make the server run Java bytecode from the application classpath as the PaperCut server process (CVSS 4.0 PR:H, high impact on the server and connected systems).",
+      "s13": "In PaperCut audit logs, look for changes to database or driver configuration settings, especially by accounts that do not normally administer the system. On the server, the PaperCut Java process starting shells or loading unfamiliar classes is a strong indicator.",
+      "s19": "Upgrade PaperCut MF or NG to the fixed release in PaperCut's advisory. Limit administrator access and enforce MFA for it.",
+      "s14": "Baseline configuration changes; flag driver setting changes.",
+      "s15": "Review PaperCut admin accounts.",
+      "s18": "Confirm the version; review audit logs; check for child shells; escalate any match.",
+      "s20": "For 30 days, monitor configuration changes.",
+      "s22": "Close when PaperCut is upgraded and admin accounts are verified."
+    },
+    "plex-media-server-cve-2026-96656": {
+      "s05": "Plex Media Server before 1.43.3.10861 lets an admin user write arbitrary files that may be run when the server loads. The TranscoderH264Options preference is passed verbatim to x264 on every transcode, and at startup every .so file is loaded without signature, execute-bit or symbol checks (CWE-73). Anyone with admin rights, or a stolen admin session, can get code execution as the Plex service account.",
+      "s13": "Check the TranscoderH264Options preference for values that are not standard x264 options, and look for new .so files in Plex directories. On the host, the Plex transcoder or server process starting shells, and new outbound connections from the Plex host, are strong indicators.",
+      "s19": "Update Plex Media Server to 1.43.3.10861 or later. Review the TranscoderH264Options preference and remove unexpected shared libraries.",
+      "s14": "Baseline Plex preferences and module files; flag changes.",
+      "s15": "Review Plex admin accounts and sessions.",
+      "s18": "Confirm the version; check TranscoderH264Options and .so files; escalate unexpected values.",
+      "s20": "For 30 days, monitor preferences and modules.",
+      "s22": "Close when Plex is upgraded and preferences and modules are verified."
+    },
+    "proftpd-copy-module-access-cve-2015-3306": {
+      "s05": "The mod_copy module in ProFTPD 1.3.5 lets remote attackers read and write arbitrary files with the SITE CPFR and SITE CPTO commands, without authentication. Copying a file into a web root, for example, can lead to code execution through the web server.",
+      "s13": "In ProFTPD logs, look for SITE CPFR and SITE CPTO commands, especially before login or from unfamiliar sources. New files in web directories with the FTP service as owner are follow-on leads.",
+      "s19": "Upgrade to a supported ProFTPD release that fixes mod_copy, or disable mod_copy if it is not needed.",
+      "s14": "Baseline SITE commands; flag CPFR and CPTO.",
+      "s15": "Review files copied and web roots.",
+      "s18": "Confirm the version and mod_copy; search logs; escalate any match.",
+      "s20": "For 30 days, monitor SITE commands.",
+      "s22": "Close when ProFTPD is fixed or mod_copy is disabled."
+    },
+    "progress-loadmaster-adc-management-cve-2026-8037": {
+      "s05": "Multiple API command endpoints in Progress LoadMaster do not sanitise input (CWE-77). An unauthenticated attacker on an adjacent network can run arbitrary commands on the appliance (CVSS 3.1 AV:A/PR:N/S:C, full C/I/A impact). A compromised load balancer can intercept or redirect traffic to the applications behind it.",
+      "s13": "Review LoadMaster API and audit logs for API calls from sources other than approved administrators and automation, especially to command endpoints. Unexpected configuration changes, new users and outbound connections from the appliance are strong leads.",
+      "s19": "Apply the LoadMaster release that fixes CVE-2026-8037. Restrict the management and API interfaces to a management network.",
+      "s14": "Baseline API callers; flag new sources.",
+      "s15": "Review LoadMaster users and certificates.",
+      "s18": "Confirm the release; review API logs; escalate unexplained changes.",
+      "s20": "For 30 days, review API activity.",
+      "s22": "Close when LoadMaster is upgraded and management access is restricted."
+    },
+    "puppet-cve-2026-115731": {
+      "s05": "Puppet Server's report processing deserializes untrusted data (CWE-502). Any client holding a CA-signed agent certificate can send a report with a crafted rich-data type via PUT and run code on Puppet Server as its service user. Where the CA autosigns without strong checks, an unauthenticated attacker can get such a certificate. Puppet Server pushes configuration to every managed node, so compromise can spread widely.",
+      "s13": "Review Puppet Server access logs for report submissions (PUT to the reports endpoint) from certificates that were issued recently or by autosign, and for agents that are not in the inventory. On the server, the puppetserver Java process starting shells and new catalog or module changes outside change control are strong indicators.",
+      "s19": "Upgrade Puppet Enterprise to 2023.8.13, 2025.12.1 or 2026.0.1 or later, or the fixed open-source Puppet Server release. Disable or tighten certificate autosigning.",
+      "s14": "Baseline report submitters; flag new certificates.",
+      "s15": "Review issued certificates and autosign settings.",
+      "s18": "Confirm the version; review reports and certificates; check the server for child shells; escalate any match.",
+      "s20": "For 30 days, review certificate issuance and catalog changes.",
+      "s22": "Close when Puppet is upgraded and autosign is restricted."
+    },
+    "ray-developer-dashboard-trust-cve-2025-62593": {
+      "s05": "Before Ray 2.52.0, the dashboard defends against browser-based attacks only by checking that the User-Agent starts with Mozilla, which a web page can change. Combined with DNS rebinding, a malicious website or advertisement visited by a developer running Ray locally can submit jobs and run code (CWE-94, CWE-352). Firefox and Safari are named as exploitable browsers.",
+      "s13": "On developer machines running Ray, look for jobs submitted to the local dashboard while the user was browsing, and for Ray worker processes starting shells or connecting to unfamiliar hosts. DNS responses resolving an external name to 127.0.0.1 or private addresses (DNS rebinding) are a supporting lead.",
+      "s19": "Upgrade Ray to 2.52.0 or later. Do not expose the dashboard on shared networks and stop Ray clusters when not in use.",
+      "s14": "Baseline job submissions on developer machines; flag jobs during browsing.",
+      "s15": "Review cloud and repository credentials on affected developer machines.",
+      "s18": "Confirm Ray versions; review dashboard job logs; escalate unexpected jobs.",
+      "s20": "Track that developer installs stay at 2.52.0 or later.",
+      "s22": "Close when all developer installs are upgraded."
+    },
+    "red-hat-abrt-privileged-crash-handling-cve-2015-5287": {
+      "s05": "The abrt-hook-ccpp helper in ABRT before 2.7.1 writes core dumps to predictable file names, such as /var/tmp/abrt/abrt-hax-coredump. A local user can plant a symlink at that name to make the root-run helper write to a file of their choice and gain privileges.",
+      "s13": "Look for symlinks under /var/tmp/abrt and /var/spool/abrt created by non-root users, and for crashes triggered by ordinary users just before root-owned files change. auditd or DeviceFileEvents on Linux hosts can capture these.",
+      "s19": "Update ABRT to 2.7.1 or later from your distribution.",
+      "s14": "Baseline symlinks in ABRT directories; flag user-created ones.",
+      "s15": "Review local privilege changes.",
+      "s18": "Confirm the ABRT version; check directories; escalate symlinks.",
+      "s20": "For 30 days, monitor ABRT directories.",
+      "s22": "Close when ABRT is 2.7.1 or later."
+    },
+    "redcap-cve-2026-90817": {
+      "s05": "REDCap 13.3.0 and later can be made to reach an unintended controller route from a public survey and to accept a crafted file-path or stream parameter during data import. An unauthenticated attacker who knows a valid public survey hash can run code on the REDCap server (CWE-94, CWE-73). REDCap often holds research and clinical data, so impact on confidentiality is significant.",
+      "s13": "In REDCap and web server logs, look for public survey requests that carry parameters for other controllers or data import, and for import requests with file-path or stream values. On the server, the PHP process starting shells and new files in REDCap directories are strong indicators.",
+      "s19": "Upgrade to REDCap 16.0.49 LTS, 17.3.10 LTS or 17.4.4 Standard or later.",
+      "s14": "Baseline public survey traffic; flag unexpected parameters.",
+      "s15": "Review REDCap admin and API tokens.",
+      "s18": "Confirm the version; review logs; check the server; escalate any match.",
+      "s20": "For 30 days, monitor survey and import requests.",
+      "s22": "Close when REDCap is upgraded and the server is verified."
+    },
+    "sangoma-switchvox-smb-cve-2026-9586": {
+      "s05": "Switchvox SMB 8.3 (104997) puts the PhoneIP value from XML posted to the /pa endpoint directly into PostgreSQL queries (CWE-89). An unauthenticated remote attacker can run arbitrary SQL with one request, including database operations and remote code execution.",
+      "s13": "In Switchvox web logs, look for POST requests to /pa with PolycomIPPhone XML from sources that are not your phones, especially with quotes or SQL keywords in PhoneIP. Unexpected database changes, new admin users and outbound calls to unusual destinations are follow-on leads.",
+      "s19": "Apply the Switchvox update that fixes CVE-2026-9586. Restrict /pa and the web interface to the phone and management networks.",
+      "s14": "Baseline /pa requests by phone IP; flag non-phone sources.",
+      "s15": "Review Switchvox admin accounts.",
+      "s18": "Confirm the version; search logs; escalate any match.",
+      "s20": "For 30 days, monitor /pa requests.",
+      "s22": "Close when Switchvox is patched and /pa is restricted."
+    },
+    "siemens-software-center-cve-2026-110936": {
+      "s05": "Siemens Software Center before V4.0.9.8 loads DLLs from an uncontrolled search path (CWE-427). An authenticated local attacker who can write to a searched directory can plant a DLL that runs with the application's privileges (CVSS 3.1 AV:L/PR:H).",
+      "s13": "On engineering workstations, look for DLLs written to Software Center directories or other searched paths by users, and for the Software Center process loading DLLs from unusual locations. DeviceImageLoadEvents and DeviceFileEvents cover this on hosts with Defender for Endpoint.",
+      "s19": "Update Siemens Software Center to V4.0.9.8 or later. Make sure ordinary users cannot write to the application's directories.",
+      "s14": "Baseline DLLs loaded by Software Center; flag new ones.",
+      "s15": "Review local accounts on engineering workstations.",
+      "s18": "Confirm the version; check image loads; escalate unexpected DLLs.",
+      "s20": "For 30 days, monitor image loads.",
+      "s22": "Close when Software Center is V4.0.9.8 or later."
+    },
+    "simplehelp-oidc-session-identity-cve-2026-48558": {
+      "s05": "SimpleHelp 5.5.15 and earlier, and 6.0 pre-releases, accept OIDC identity tokens at login without checking their signature (CWE-347). When OIDC is configured, an unauthenticated attacker can forge a token with any identity and get a technician session, in some configurations bypassing MFA. Technician sessions can control every endpoint the server manages.",
+      "s13": "In SimpleHelp logs, look for technician logins through OIDC that have no matching sign-in at the identity provider (compare with SigninLogs for the SimpleHelp application in Entra ID). New technicians, remote sessions outside working hours and file transfers to many endpoints are strong leads.",
+      "s19": "Upgrade SimpleHelp to the fixed release in the SimpleHelp advisory. Review technician accounts and recent sessions.",
+      "s14": "Baseline technician logins; flag logins without IdP records.",
+      "s15": "Review technician accounts and sessions.",
+      "s18": "Confirm the version; compare logins with IdP; escalate mismatches.",
+      "s20": "For 30 days, compare logins with IdP.",
+      "s22": "Close when SimpleHelp is upgraded and technicians are verified."
+    },
+    "siteguard-server-edition-cve-2026-106931": {
+      "s05": "SiteGuard Server Edition contains an OS command injection flaw (CWE-78) that may let an attacker run arbitrary OS commands as root or SYSTEM on the host running the product. The CNA's CVSS 3.0 vector is local with low privileges, so the attacker needs some prior access to the server.",
+      "s13": "On hosts running SiteGuard, look for SiteGuard processes starting shells or other programs that are not part of normal operation, and for configuration changes to SiteGuard by unexpected users. DeviceProcessEvents on hosts with Defender for Endpoint shows the parent-child chain.",
+      "s19": "Update SiteGuard Server Edition to the fixed version from the vendor (EG Secure Solutions) advisory.",
+      "s14": "Baseline SiteGuard child processes; flag new ones.",
+      "s15": "Review local accounts on the host.",
+      "s18": "Confirm the version; check processes; escalate any match.",
+      "s20": "For 30 days, monitor processes.",
+      "s22": "Close when SiteGuard is upgraded."
+    },
+    "sonicwall-cve-2026-19868": {
+      "s05": "The SonicOS SSLVPN service does not consistently enforce the configured authentication method (CWE-308). A user with valid credentials for an alternate authentication method can bypass SAML authentication and any MFA enforced through SAML. The attacker still needs valid credentials for the alternate method.",
+      "s13": "In SonicOS logs, look for SSLVPN logins that used a non-SAML method for users who should authenticate through SAML, and for SSLVPN sessions that have no matching sign-in at the SAML identity provider. Forwarded SonicWall logs in CommonSecurityLog include authentication events.",
+      "s19": "Upgrade SonicOS beyond 7.3.3-7015 and 8.2.2-8015 to the fixed release for your model. Disable alternate authentication methods for SSLVPN users who should use SAML only.",
+      "s14": "Baseline auth methods per user; flag non-SAML logins.",
+      "s15": "Review users who logged in without SAML and their sessions.",
+      "s18": "Confirm firmware; review auth logs; escalate mismatches.",
+      "s20": "For 30 days, compare SSLVPN logins with IdP.",
+      "s22": "Close when SonicOS is upgraded and alternate methods are restricted."
+    },
+    "sonicwall-sma1000-appliance-requests-cve-2026-83548": {
+      "s05": "The SMA1000 Work Place interface has an unintended alternate access path that allows pre-authentication server-side request forgery (CWE-918, CWE-441). A remote unauthenticated attacker can reach sensitive functionality and perform unauthorized operations through the appliance.",
+      "s13": "In SMA1000 logs, look for Work Place requests from unauthenticated sources that reach internal or administrative paths, and for outbound requests from the appliance to internal hosts it does not normally contact. Configuration changes without an admin session are strong leads.",
+      "s19": "Upgrade SMA1000 firmware to the fixed release in the SonicWall advisory, and restrict the management interface to trusted networks.",
+      "s14": "Baseline Work Place requests; flag internal paths.",
+      "s15": "Review admin accounts and portal resources.",
+      "s18": "Confirm firmware; review logs; escalate any match.",
+      "s20": "For 30 days, monitor requests.",
+      "s22": "Close when SMA1000 is upgraded."
+    },
+    "starlette-request-url-integrity-cve-2026-48710": {
+      "s05": "Before Starlette 1.0.1, the Host header is not validated when request.url is rebuilt. Routing uses the raw path, but request.url comes from the Host header, so a malformed header can make request.url.path differ from the path actually served (CWE-444). Middleware or endpoints that enforce security on request.url instead of the scope path can be bypassed (CVSS 3.1 low confidentiality and integrity impact).",
+      "s13": "In proxy and application logs, look for requests with malformed Host headers, for example containing slashes, spaces or path characters, especially to protected routes. Responses that succeed for protected paths without the expected authentication are the key lead.",
+      "s19": "Upgrade Starlette to 1.0.1 or later (FastAPI users should update to a FastAPI release that depends on it). Enforce valid Host headers at the reverse proxy.",
+      "s14": "Baseline Host headers; flag malformed values.",
+      "s15": "Review access to protected routes.",
+      "s18": "Confirm versions; search logs; escalate bypasses.",
+      "s20": "For 30 days, monitor Host headers.",
+      "s22": "Close when Starlette is 1.0.1 or later."
+    },
+    "strapi-user-data-exposure-cve-2023-22894": {
+      "s05": "Strapi through 4.5.5 lets users with admin panel access filter users by sensitive columns and infer values from responses. A super admin can recover password hashes and reset tokens for all users. An admin with access to lower-privileged API users can learn sensitive data for those users, but not for other admins.",
+      "s13": "In Strapi or proxy logs, look for admin API queries that filter users on password, resetPasswordToken or similar fields, often many requests with changing filter values. Password resets or logins for other accounts shortly afterwards are follow-on leads.",
+      "s19": "Upgrade Strapi to 4.8.0 or later, or a currently supported release. Reset passwords and tokens if such queries are found.",
+      "s14": "Baseline admin user queries; flag filters on sensitive fields.",
+      "s15": "Review password resets and logins after such queries.",
+      "s18": "Confirm the version; search logs; reset exposed credentials.",
+      "s20": "For 30 days, monitor admin queries.",
+      "s22": "Close when Strapi is upgraded and exposed credentials are reset."
+    },
+    "trueconf-server-communications-service-cve-2026-72530": {
+      "s05": "TrueConf Server 5.3.x to 5.3.9, 5.4.x to 5.4.9, 5.5.x to 5.5.5 and earlier let a remote unauthenticated attacker with network access to TCP port 4307 use a crafted script to escape the isolated environment and run code on the host (CWE-94). The CVSS 4.0 vector rates exploitation complexity as high with attack requirements present.",
+      "s13": "Look for connections to TCP 4307 from sources outside the expected clients, and for TrueConf processes starting shells or other programs. New files and outbound connections from the server host are follow-on leads.",
+      "s19": "Upgrade TrueConf Server to a fixed release above 5.3.9, 5.4.9 or 5.5.5 as listed by the vendor. Restrict TCP 4307 to trusted networks.",
+      "s14": "Baseline sources on TCP 4307; flag new ones.",
+      "s15": "Review TrueConf admin accounts.",
+      "s18": "Confirm the version; review connections; escalate any match.",
+      "s20": "For 30 days, monitor TCP 4307.",
+      "s22": "Close when TrueConf is upgraded and the port is restricted."
+    },
+    "unrealircd-cve-2026-114713": {
+      "s05": "The labeled-response module in UnrealIRCd 6.0.0 before 6.2.7.1 does not escape the IRCv3 label tag when echoing it in replies (CWE-140). On networks with two or more linked servers, any user can inject server-to-server commands that run with server authority (CVSS 3.1 S:C, high integrity impact).",
+      "s13": "In server logs, look for client messages carrying label tags with unusual characters such as line breaks or semicolons, and for server-to-server commands that no linked server should have sent, such as unexpected KILLs, mode changes or operator grants.",
+      "s19": "Upgrade every linked server to UnrealIRCd 6.2.7.1 or later. Until then, unload the labeled-response module.",
+      "s14": "Baseline label tags; flag unusual characters.",
+      "s15": "Review operator grants and server commands.",
+      "s18": "Confirm versions on all linked servers; review logs; escalate unexpected commands.",
+      "s20": "For 30 days, monitor server commands.",
+      "s22": "Close when all servers are 6.2.7.1 or later."
+    },
+    "vmware-esx-audit-coverage-cve-2026-41709": {
+      "s05": "VMware ESX does not log certain operations (CWE-778, insufficient logging). A malicious administrator can perform those operations without leaving a record (CVSS 3.1 AV:N/PR:H, low integrity impact). This is an accountability gap: it requires administrator access and hides activity rather than granting access.",
+      "s13": "Because the issue suppresses logs, compare ESX host state with what the logs show: VM, network and configuration changes visible in vCenter or in inventory snapshots that have no matching event. Administrator logins at unusual times followed by such unexplained changes are the main lead. Forward ESX and vCenter logs to Syslog for independent retention.",
+      "s19": "Apply the Broadcom (VMware) update that fixes CVE-2026-41709. Limit ESX administrator access and send host logs to a remote collector.",
+      "s14": "Compare inventory snapshots with logs; flag changes without events.",
+      "s15": "Review ESX admin accounts.",
+      "s18": "Confirm the build; compare state with logs; escalate unexplained changes.",
+      "s20": "For 30 days, compare state with logs.",
+      "s22": "Close when ESX is upgraded and admin access is reviewed."
+    },
+    "windows-ike-service-extensions-cve-2026-33824": {
+      "s05": "A double free in the Windows IKE Extension (CWE-415) lets an unauthenticated network attacker run code. IKE is used by IPsec, so systems that accept IKE traffic on UDP 500 and 4500, such as VPN servers, are the exposed ones.",
+      "s13": "Look for crashes of the IKEEXT service or of svchost.exe hosting it, and for inbound UDP 500 or 4500 traffic from unexpected sources on servers that do not need IPsec. DeviceNetworkEvents and DeviceProcessEvents show inbound IKE traffic and unexpected child processes of the IKE service host.",
+      "s19": "Install the Microsoft security update for CVE-2026-33824. Block UDP 500 and 4500 at the perimeter for hosts that do not need IPsec.",
+      "s14": "Baseline IKE traffic per host; flag hosts that do not need IPsec.",
+      "s15": "Review accounts on affected servers.",
+      "s18": "Confirm the update; check IKEEXT crashes; escalate any match.",
+      "s20": "For 30 days, monitor IKEEXT crashes.",
+      "s22": "Close when all hosts are updated."
+    },
+    "wordpress-cve-2026-119977": {
+      "s05": "WordPress Core 4.7 through 7.1.3 uses predictable, web-accessible staging paths during full-package core upgrades (CWE-367, race condition). An unauthenticated attacker can run code on the server during the upgrade window by requesting files from the staging path before they are moved (CVSS 3.1 AV:N/AC:H/PR:N).",
+      "s13": "In web logs, look for requests to wp-content/upgrade/ paths, especially during core update windows and from unfamiliar sources. New PHP files in WordPress directories after an upgrade, and the web server process starting shells, are strong indicators.",
+      "s19": "Update WordPress Core to the release after 7.1.3 that fixes CVE-2026-119977. Block web access to wp-content/upgrade/ at the web server.",
+      "s14": "Baseline requests to wp-content/upgrade; flag any.",
+      "s15": "Review WordPress admin accounts.",
+      "s18": "Confirm the version; search logs; check new PHP files; escalate any match.",
+      "s20": "For 30 days, monitor upgrade paths.",
+      "s22": "Close when WordPress is upgraded and files are verified."
+    },
+    "zammad-package-privilege-boundary-cve-2026-102490": {
+      "s05": "Zammad DEB and RPM packages built with packager.io started service processes as root and ran files owned and writable by the zammad account before dropping privileges. A local attacker who can already write as the zammad service account can escalate to root within seconds, because the services restart automatically. Source installs and official container images are not affected.",
+      "s13": "On hosts with packaged Zammad, look for changes to Zammad application files by the zammad account outside upgrades, and for root processes started from those files. Unexpected restarts of Zammad services right after file changes are a strong lead.",
+      "s19": "Install the fixed Zammad package from the official repository. Check Zammad directories for unexpected file changes.",
+      "s14": "Baseline file changes by the zammad account; flag changes outside upgrades.",
+      "s15": "Review root processes on the host.",
+      "s18": "Confirm the package; check files; escalate any match.",
+      "s20": "For 30 days, monitor file changes.",
+      "s22": "Close when the fixed package is installed."
+    },
+    "zimbra-collaboration-snmp-integration-cve-2026-73570": {
+      "s05": "Zimbra Collaboration before 10.1.20, with the optional zimbra-snmp package installed and SNMP notifications enabled, does not sanitise input during SNMP notification processing (CWE-78). An unauthenticated attacker can send crafted SMTP requests that run OS commands as the zimbra user.",
+      "s13": "Check whether zimbra-snmp is installed and notifications are enabled. In mail logs, look for SMTP sessions with shell metacharacters in envelope or header fields, and on the server look for zimbra-owned processes starting shells or making unexpected outbound connections.",
+      "s19": "Upgrade Zimbra to 10.1.20 or later. If zimbra-snmp is not needed, remove it or disable SNMP notifications.",
+      "s14": "Baseline SMTP sessions; flag shell characters.",
+      "s15": "Review Zimbra admin accounts.",
+      "s18": "Confirm the version and zimbra-snmp; review logs; escalate any match.",
+      "s20": "For 30 days, monitor SMTP and processes.",
+      "s22": "Close when Zimbra is 10.1.20 or later or zimbra-snmp is removed."
+    },
+    "zyxel-gs1900-switch-management-cve-2026-7273": {
+      "s05": "A stack-based buffer overflow in the CGI program of Zyxel GS1900 series firmware (for example GS1900-48HPv2 through 2.90(ABTQ.1)C0) lets an unauthenticated attacker on the LAN send a crafted HTTP request and potentially run OS commands (CWE-121, CVSS 3.1 AV:A/PR:N, full C/I/A impact). Exposure is limited to networks that can reach the switch's web management interface.",
+      "s13": "Look for HTTP requests to the switch management interface from hosts outside the management VLAN, and for switch reboots or configuration changes without an administrator session. Switch syslog forwarded to Sentinel, and central configuration backups, are the main sources.",
+      "s19": "Upgrade to the fixed firmware for each GS1900 model listed in the Zyxel advisory. Restrict web management to a dedicated management VLAN.",
+      "s14": "Baseline management access sources; flag hosts outside the management VLAN.",
+      "s15": "Review switch admin accounts.",
+      "s18": "Confirm firmware per model; review logs; escalate unexplained changes.",
+      "s20": "For 30 days, monitor management access.",
+      "s22": "Close when switches run fixed firmware and management is restricted."
+    }
+  }
+}
