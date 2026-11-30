@@ -55,20 +55,32 @@ flowchart TD
 
 ## 4. Exposure Assessment
 
+<details>
+<summary>Product and version entries from the assigning authority</summary>
+
+| Product and platform | Recorded status | Version or range |
+|---|---|---|
+| CVE-2026-109618 · PHP | affected | `8.2.*` before `8.2.35`, `8.3.*` before `8.3.36`, `8.4.*` before `8.4.27`, `8.5.*` before `8.5.12` |
+| CVE-2026-109619 · PHP | affected | `8.2.*` before `8.2.35`, `8.3.*` before `8.3.36`, `8.4.*` before `8.4.27`, `8.5.*` before `8.5.12` |
+
+Apply each row to its product and release branch. Version labels, including vendor-defined ranges, retain the authority's meaning. For backported fixes, match the distributor's build or package release. [CVE-2026-109618](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/109xxx/CVE-2026-109618.json) · [CVE-2026-109619](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/109xxx/CVE-2026-109619.json)
+
+</details>
+
 October fixed releases: 8.5.12, 8.4.27, 8.3.36 and 8.2.35 or vendor backports. Use current supported updates and review NCSC session-upload guidance. CVSS, EPSS and KEV not independently verified unless specifically attributed above; no inferred ransomware classification.
 
 Inventory owner, actual running build, historical reachability and applicable controls for PHP runtime (PHP2Shell). Document affected, unaffected with evidence, and unknown separately.
 
 **Defender XDR exposure lookup (php2shell-Q101).** Where Defender Vulnerability Management runs, this query lists onboarded devices it assesses as affected by CVE-2026-109618, CVE-2026-109619. Rows are exposure leads to confirm against the running build. An empty result does not prove absence: unonboarded hosts, containers and bundled copies are not inventoried. Microsoft Sentinel does not receive this table, so Sentinel coverage relies on the native inventory investigation. Schema: [DeviceTvmSoftwareVulnerabilities](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table).
 
-### Exploitation evidence
+### Exploitation evidence reviewed on 1 December 2026
 
-[CISA KEV catalog 2026.11.27](https://github.com/cisagov/kev-data/blob/2e72167134c741e68926dacbbb632ab543b28f13/known_exploited_vulnerabilities.json) was checked on 30 November. A catalog listing records known exploitation in the wild. The dates do not establish when a particular asset was accessed. An absent listing leaves exploitation unresolved.
-
-| Identifier | Added | Catalog due date | Ransomware use (CISA) |
+| Identifier | Assigning authority and record update | SSVC exploitation field and assessment date | CISA KEV 2026.11.27 |
 |---|---|---|---|
-| CVE-2026-109618 | 2026-10-26 | 2026-10-29 | Unknown |
-| CVE-2026-109619 | 2026-10-26 | 2026-10-29 | Unknown |
+| [CVE-2026-109618](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/109xxx/CVE-2026-109618.json) | php · 2026-11-24 | active (2026-10-21) | Listed · 2026-10-26 · due 2026-10-29 · ransomware use: Unknown |
+| [CVE-2026-109619](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/109xxx/CVE-2026-109619.json) | php · 2026-11-24 | active (2026-10-21) | Listed · 2026-10-26 · due 2026-10-29 · ransomware use: Unknown |
+
+The SSVC column reports a dated assessment in the CVE record. A catalog listing establishes exploitation in the wild. An absent listing or an older assessment leaves exploitation unresolved unless a separate source establishes it. Local impact requires the asset and activity evidence below. [CISA catalog snapshot](https://github.com/cisagov/kev-data/blob/2e72167134c741e68926dacbbb632ab543b28f13/known_exploited_vulnerabilities.json)
 
 <a name="sec-05"></a>
 
@@ -191,6 +203,39 @@ DeviceTvmSoftwareVulnerabilities
 
 ## 10. Anomaly-Based Threat Hunting
 
+<details>
+<summary>Q301 · New child images beneath a PHP worker · Defender XDR</summary>
+
+**Objective and scope.** Investigate the PHP worker image for the affected site and execution mode. Enter the endpoint ID and the parent image name from service inventory. Use the process tree to check which instance spawned the child on a shared host.
+
+**Data and logic.** Find child image and execution-account pairs under that parent in the last day which did not appear in the previous fourteen days. [DeviceProcessEvents schema](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table)
+
+```kusto
+let Device = "replace-with-device-id";
+let Parent = "replace-with-service-image";
+let WindowEnd = now();
+let WindowStart = WindowEnd - 1d;
+let Observations = DeviceProcessEvents
+| where Timestamp >= WindowStart - 14d and Timestamp < WindowEnd
+| where DeviceId == Device and InitiatingProcessFileName =~ Parent and isnotempty(FileName)
+| project Timestamp, DeviceName, TimestampParent = InitiatingProcessCreationTime, InitiatingProcessId, ProcessId, FileName, AccountName, FolderPath;
+let Prior = Observations | where Timestamp < WindowStart | distinct FileName, AccountName;
+Observations
+| where Timestamp >= WindowStart
+| join kind=leftanti Prior on FileName, AccountName
+| order by Timestamp desc
+```
+
+**Threshold and baseline.** Review each new pair or combination. First confirm that the baseline contains normal events for this asset. Extend it through a representative service cycle when retention allows.
+
+**Triage.** Resolve the pool's runtime version and service user. Tie the process to the request and compare changes with the deployed application manifest.
+
+**False positives and coverage.** Patching, maintenance helpers and a newly enabled integration can introduce a legitimate process. Requires a monitored OS and retained process telemetry. In-process execution and an attacker reusing a familiar child can evade this comparison.
+
+**ATT&CK.** A match alone does not establish an adversary technique. Apply the evidence conditions in [MITRE ATT&CK Mapping](#sec-13) after corroboration.
+
+</details>
+
 Verify running build and control state after approved remediation, repeat native hunt daily for at least seven days adjusted for retention and risk, and review service health and old identity activity.
 
 <a name="sec-13"></a>
@@ -260,7 +305,11 @@ E2: https://unit42.paloaltonetworks.com/cve-2026-109618-cve-2026-109619/?facet=a
 
 [Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/php2shell.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/php2shell/coverage-assessment.json) · [Source evidence](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/php2shell/source-evidence.csv) · [Recorded hunt checks](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/php2shell/hunt-validation.json)
 
-### Validation and open questions · 30 November 2026
+### Validation and remaining gaps · 1 December 2026
+
+The report's Mermaid flowcharts passed offline syntax checks. Q301 uses documented Defender XDR fields and received an offline logic and schema review. Live query execution, tenant-specific parser output, event retention and case outcomes remain unverified. The CVE and CISA records above were checked for this edition. Older publication checks below apply to their dated editions.
+
+### Earlier publication checks · 30 November 2026
 
 All 1 KQL blocks passed offline syntax parsing. All 2 Mermaid figures rendered in the offline browser check. The reference check retrieved 7 of 9 distinct external URLs. Retrieval confirms access only. Attribution, affected local assets and the outcome of any activity depend on the evidence stated above. No query was run in a live tenant. Offline schema analysis used documented table columns.
 
