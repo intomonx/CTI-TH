@@ -408,11 +408,6 @@ _GetWatchlist('APIMClassicAssets')
 </details>
 
 
-
-
-
-
-
 <details>
 <summary>Q004 · Inspect actual operation names before deploying rules</summary>
 
@@ -442,6 +437,39 @@ AzureActivity
 <a name="sec-10"></a>
 
 ## 10. Anomaly-Based Threat Hunting
+
+<details>
+<summary>Q301 · Interactive reuse of a named administrative identity · Sentinel</summary>
+
+**Objective and scope.** Investigate the Entra application ID of a downstream service and the user session under review. Enter the enterprise application's client ID from the service owner. Check the tenant and application mapping with a known legitimate interactive sign-in.
+
+**Data and logic.** Find successful user and source-IP pairs seen during the last day but absent in the preceding fourteen days for the same app. [SigninLogs schema](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs)
+
+```kusto
+let Application = "replace-with-application-client-id";
+let WindowEnd = now();
+let WindowStart = WindowEnd - 1d;
+let Observations = SigninLogs
+| where TimeGenerated >= WindowStart - 14d and TimeGenerated < WindowEnd
+| where AppId =~ Application and ResultType == "0" and IsInteractive == true
+| where isnotempty(UserId) and isnotempty(IPAddress)
+| project TimeGenerated, UserId, IPAddress, CorrelationId, AppDisplayName;
+let Prior = Observations | where TimeGenerated < WindowStart | distinct UserId, IPAddress;
+Observations
+| where TimeGenerated >= WindowStart
+| join kind=leftanti Prior on UserId, IPAddress
+| order by TimeGenerated desc
+```
+
+**Threshold and baseline.** Review each new pair or combination. First confirm that the baseline contains normal events for this asset. Extend it through a representative service cycle when retention allows.
+
+**Triage.** Compare the new session with an issuer's revocation time and the downstream resource's access log. This hunt covers interactive identities only. APIM subscription keys and app-only tokens need issuer-specific logs.
+
+**False positives and coverage.** New users, VPN egress changes and mobile sign-ins can all match. Coverage is limited to Entra interactive sign-ins. Local accounts, application-only access, replay of an existing session and an alternate authentication path may leave no such record.
+
+**ATT&CK.** [T1078, Valid Accounts](https://attack.mitre.org/techniques/T1078/) applies after evidence confirms unauthorized use of the identity.
+
+</details>
 
 <details>
 <summary>Q201 · Successful sign-in from a new identity and IP pair</summary>
@@ -867,6 +895,8 @@ flowchart TD
 
 ## 15. Closure Criteria and References
 
+- [ ] For every named value or downstream credential in the affected Classic instance, record the issuer, old identifier, revocation time, replacement consumer and owner. Confirm a successful production call using the replacement and review the downstream service for acceptance of the prior credential after revocation. Retain identifiers or fingerprints only. [NSM advisory](https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/nsm-deler-tiltak-mot-sarbarhet-i-azure-api-management)
+
 - [ ] Verify the owner’s remediation on all serving replicas and document any exceptions.
 - [ ] Resolve or hand over unexplained findings, record visibility gaps, and confirm recovery with the service owner.
 
@@ -929,6 +959,10 @@ All 11 KQL blocks passed syntax parsing. Offline semantic analysis returned no d
 
 [Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/azure-apim-classic-mzk9-gh0.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/azure-apim-classic-mzk9-gh0/coverage-assessment.json) · [Source evidence](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/azure-apim-classic-mzk9-gh0/source-evidence.csv) · [Recorded hunt checks](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/azure-apim-classic-mzk9-gh0/hunt-validation.json)
 
-### Validation and open questions · 30 November 2026
+### Validation and remaining gaps · 1 December 2026
+
+The report's Mermaid flowcharts passed offline syntax checks. Q301 uses documented Sentinel fields and received an offline logic and schema review. Live query execution, tenant-specific parser output, event retention and case outcomes remain unverified. The [primary incident source](https://nsm.no/fagomrader/digital-sikkerhet/digital-hendelseshandtering/varsler-fra-nsm/nsm-deler-tiltak-mot-sarbarhet-i-azure-api-management) was reviewed for this edition. Older publication checks below apply to their dated editions.
+
+### Earlier publication checks · 30 November 2026
 
 All 12 KQL blocks passed offline syntax parsing. All 7 Mermaid figures rendered in the offline browser check. The reference check retrieved 21 of 21 distinct external URLs. Retrieval confirms access only. Attribution, affected local assets and the outcome of any activity depend on the evidence stated above. No query was run in a live tenant. Offline schema analysis used documented table columns and explicit environment-specific declarations for Q001, Q002, Q005, Q006, Q007, Q010.
