@@ -80,13 +80,13 @@ No local build or patch state asserted. EPSS is predictive, not evidence against
 
 Using existing CMDB, approved release records and CI configuration, enumerate owned Hex consumers and any self-hosted registry. Record running server revision, verified fix ancestry, package sources, signature verification settings, account owners, log retention and dependent services. Compare against CNA range [E03](https://github.com/hexpm/hexpm/security/advisories/GHSA-9pmm-hf4r-27pg) and client configuration guidance [E05](https://hex.hexdocs.pm/Mix.Tasks.Hex.Config.html). Assign affected, unaffected, patched-with-evidence or unknown; no live probing.
 
-### Exploitation evidence
+### Exploitation evidence reviewed on 1 December 2026
 
-[CISA KEV catalog 2026.11.27](https://github.com/cisagov/kev-data/blob/2e72167134c741e68926dacbbb632ab543b28f13/known_exploited_vulnerabilities.json) was checked on 30 November. A catalog listing records known exploitation in the wild. The dates do not establish when a particular asset was accessed. An absent listing leaves exploitation unresolved.
-
-| Identifier | Added | Catalog due date | Ransomware use (CISA) |
+| Identifier | Assigning authority and record update | SSVC exploitation field and assessment date | CISA KEV 2026.11.27 |
 |---|---|---|---|
-| CVE-2026-129514 | Absent | — | — |
+| [CVE-2026-129514](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/129xxx/CVE-2026-129514.json) | EEF · 2026-11-30 | none (2026-11-30) | Absent from this snapshot |
+
+The SSVC column reports a dated assessment in the CVE record. A catalog listing establishes exploitation in the wild. An absent listing or an older assessment leaves exploitation unresolved unless a separate source establishes it. Local impact requires the asset and activity evidence below. [CISA catalog snapshot](https://github.com/cisagov/kev-data/blob/2e72167134c741e68926dacbbb632ab543b28f13/known_exploited_vulnerabilities.json)
 
 <a name="sec-05"></a>
 
@@ -97,6 +97,9 @@ Operator found no unexpected package modifications, but unlogged database reads 
 <a name="sec-06"></a>
 
 ## 6. Incident Response and Containment
+
+> [!IMPORTANT]
+> Hex reported that database reads were unlogged and that package storage writes it checked matched the database. Track account-secret rotation independently of package integrity. Record whether the account password and authenticator seed were changed and whether dependent CI jobs can authenticate with replacement credentials. [Hex incident report](https://hex.pm/blog/security-incident-on-hexpm)
 
 - [ ] Follow the operator's password, two-factor and client-update guidance. Use the official package service and verify the registry-signing transition before relying on a mirror.
 
@@ -230,6 +233,39 @@ For each acquisition record collector role, UTC timestamp, source, scope, SHA-25
 <a name="sec-10"></a>
 
 ## 10. Anomaly-Based Threat Hunting
+
+<details>
+<summary>Q301 · Registry destinations observed on a Hex build worker · Defender XDR</summary>
+
+**Objective and scope.** Investigate the dependency-fetching process on the build worker for the affected release. Enter the endpoint ID and the exact image name observed for the service. Validate direction and action semantics in your tenant.
+
+**Data and logic.** Return peer IP, port and event outcome combinations newly seen for the process within one day, measured against the prior fourteen days. [DeviceNetworkEvents schema](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table)
+
+```kusto
+let Device = "replace-with-device-id";
+let Image = "replace-with-process-name";
+let WindowEnd = now();
+let WindowStart = WindowEnd - 1d;
+let Observations = DeviceNetworkEvents
+| where Timestamp >= WindowStart - 14d and Timestamp < WindowEnd
+| where DeviceId == Device and InitiatingProcessFileName =~ Image and isnotempty(RemoteIP)
+| project Timestamp, DeviceName, InitiatingProcessFileName, RemoteIP, RemotePort, ActionType;
+let Prior = Observations | where Timestamp < WindowStart | distinct RemoteIP, RemotePort, ActionType;
+Observations
+| where Timestamp >= WindowStart
+| join kind=leftanti Prior on RemoteIP, RemotePort, ActionType
+| order by Timestamp desc
+```
+
+**Threshold and baseline.** Review each new pair or combination. First confirm that the baseline contains normal events for this asset. Extend it through a representative service cycle when retention allows.
+
+**Triage.** Compare the destination with the resolved registry and approved proxy. Verify lockfile and artifact digests using an independent build record; an IP alone cannot identify the registry.
+
+**False positives and coverage.** CDN address rotation, upgrades and approved service discovery frequently introduce peers. Address reuse, NAT and proxies complicate attribution. Network events do not record the remote resource or prove disclosure.
+
+**ATT&CK.** A match alone does not establish an adversary technique. Apply the evidence conditions in [MITRE ATT&CK Mapping](#sec-13) after corroboration.
+
+</details>
 
 <details>
 <summary>Q201 · Hex build-runner execution scope</summary>
@@ -408,7 +444,11 @@ The 29 November edition contained no KQL exports.
 
 [Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/hex-pm-security-incident-nov-2026.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/hex-pm-security-incident-nov-2026/coverage-assessment.json) · [Source evidence](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/hex-pm-security-incident-nov-2026/source-evidence.csv) · [Recorded hunt checks](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/hex-pm-security-incident-nov-2026/hunt-validation.json)
 
-### Validation and open questions · 30 November 2026
+### Validation and remaining gaps · 1 December 2026
+
+The report's Mermaid flowcharts passed offline syntax checks. Q301 uses documented Defender XDR fields and received an offline logic and schema review. Live query execution, tenant-specific parser output, event retention and case outcomes remain unverified. The CVE and CISA records above were checked for this edition. Older publication checks below apply to their dated editions.
+
+### Earlier publication checks · 30 November 2026
 
 All 1 KQL blocks passed offline syntax parsing. All 2 Mermaid figures rendered in the offline browser check. The reference check retrieved 9 of 11 distinct external URLs. Retrieval confirms access only. Attribution, affected local assets and the outcome of any activity depend on the evidence stated above. No query was run in a live tenant. Offline schema analysis used documented table columns.
 
