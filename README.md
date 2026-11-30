@@ -1,12 +1,14 @@
 # Cyber threat intelligence and threat hunting
 
-Find a product or incident below. Each report explains the exposure, identifies records to investigate and gives a response tied to the cited sources. Findings reflect the sources reviewed through 29 November 2026.
+Find a product or incident below. Each report opens with a short summary. The analysis below it covers affected versions, evidence, telemetry, investigation procedures and recovery. Expand the diagrams and hunt details as needed. Findings reflect the sources reviewed through 29 November 2026.
 
 - [Reports](reports/) contains one editable Markdown file per topic.
 - [Detections](detections/) contains KQL for Microsoft Sentinel and Defender XDR. Each report links its queries. The queries have not been tested against a live tenant.
-- [Indicators](indicators/) contains observable values with their original classifications and handling notes. Contextual or unassessed values need corroboration before use.
+- [Indicators](indicators/) contains the original nonempty registers, including behavioral observations, product exposure, hashes, addresses and their handling notes. Contextual or unassessed values need corroboration before use.
 
 The [previous repository edition](https://github.com/intomonx/CTI-TH/tree/3fc45d362a254448a102dc375eaadfb9bdb40be4) preserves the full reports, diagrams, evidence tables and review history.
+
+When using the reports, preserve the source, custodian and UTC time for evidence. Gaps in retention or clock alignment limit what a search can establish. Version tables retain the advisory’s range conventions. A missing upper bound requires vendor or distributor confirmation for the installed branch.
 
 ## Report index
 

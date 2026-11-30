@@ -10,6 +10,129 @@ Compare workspace and layer-access rules with approved snapshots. Match unusual 
 
 The project identifies 3.0.2, 2.28.6 and 2.27.7 as corrected releases on their respective branches. Deploy the appropriate supported update and retest layer permissions with the GIS owner.
 
+## Disclosure timeline and confidence
+
+Advisory dates: Nov 23–27, 2026. Evidence E1: https://geoserver.org/vulnerability/2026/11/23/cve-update.html; E2: https://www.cyber.gc.ca/en/alerts-advisories/geoserver-security-advisory-av26-1207. Source chronology is not an observed attack timeline. Independent source reconciliation pending.
+
+Actor, geography and campaign attribution unresolved. Do not infer local targeting from public advisory or exploitation reports.
+
+## Affected versions and exposure
+
+Use supported security releases 3.0.2, 2.28.6 or 2.27.7 as applicable; confirm modules and branch-specific fixes. CVSS, EPSS and KEV not independently verified unless specifically attributed above; no inferred ransomware classification.
+
+Inventory owner, actual running build, historical reachability and applicable controls for GeoServer. Document affected, unaffected with evidence, and unknown separately.
+
+**Defender XDR exposure lookup (geoserver-nov-2026-Q101).** Where Defender Vulnerability Management runs, this query lists onboarded devices it assesses as affected by CVE-2026-129243, CVE-2026-120705, CVE-2026-129244, CVE-2026-129245, CVE-2026-129242. Rows are exposure leads to confirm against the running build. An empty result does not prove absence: unonboarded hosts, containers and bundled copies are not inventoried. Microsoft Sentinel does not receive this table, so Sentinel coverage relies on the native inventory investigation. Schema: [DeviceTvmSoftwareVulnerabilities](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table).
+
+## Business impact and telemetry
+
+Mapping service availability and restricted geospatial data. Document affected services, dependencies, identities, data classes and business-owner recovery objectives.
+
+For GIS gateway, GeoServer JVM, spatial data stores, assess available logs, retention, UTC normalization and native audit coverage. Preserve originals and chain of custody. No environment access.
+
+## Incident response and recovery
+
+SOC confirms asset/build, preserves logs, reviews authorized changes, corroborates suspicious observations with owner, and escalates independently supported compromise.
+
+Restrict unnecessary public services; preserve configuration and access logs; verify spatial datastore integrity and credentials. Apply only through authorized change control; no live actions were recorded.
+
+Verify running build and control state after approved remediation, repeat native hunt daily for at least seven days adjusted for retention and risk, and review service health and old identity activity.
+
+Close with per-asset exposure disposition, reviewed suspicious activity, approved recovery and service test, residual risk acceptance and documented monitoring period. No local closure asserted.
+
+## Publication evidence, 29 November 2026
+
+| Cited identifier | Primary record | CISA KEV addition | CISA due date |
+|---|---|---|---|
+| CVE-2026-129243 | [GeoServer advisory](https://geoserver.org/vulnerability/2026/11/23/cve-update.html) | 2026-11-27 | 2026-11-30 |
+| CVE-2026-120705 | [GeoServer advisory](https://geoserver.org/vulnerability/2026/11/23/cve-update.html) | 2026-11-27 | 2026-11-30 |
+| CVE-2026-129244 | [GeoServer advisory](https://geoserver.org/vulnerability/2026/11/23/cve-update.html) | Absent from snapshot | — |
+| CVE-2026-129245 | [GeoServer advisory](https://geoserver.org/vulnerability/2026/11/23/cve-update.html) | Absent from snapshot | — |
+| CVE-2026-129242 | [GeoServer advisory](https://geoserver.org/vulnerability/2026/11/23/cve-update.html) | Absent from snapshot | — |
+
+[CISA catalog 2026.11.27](https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json). Dates apply to the catalog entry. EPSS values use the observation dates in the published report.
+
+The KQL block passed syntax parsing. Offline semantic analysis returned no diagnostics for 1 of 1 exports.
+
+## Investigation diagrams
+
+<details>
+<summary>Architecture and trust boundaries</summary>
+
+```mermaid
+flowchart LR
+  node_client["Client or administrator"] --> node_boundary["Access boundary"]
+  node_boundary --> node_app["GeoServer"]
+  node_app --> node_dependencies["Dependent systems and identities"]
+  node_app --> node_logs["Audit records"]
+```
+
+</details>
+
+## Scenario coverage
+
+**S1** · Unauthorized product or downstream activity may be visible in local records; not an observed IOC
+
+- **Sentinel** · Native investigation or visibility gap. Sentinel has no native installed-software vulnerability table: DeviceTvmSoftwareVulnerabilities is Defender XDR only and is not streamed by the Defender XDR connector. Exposure of GeoServer is established from owner inventory. Evidence: GIS gateway, GeoServer JVM, spatial data stores. Hunts: H1.
+- **Defender XDR** · Query available. Exact-CVE vulnerability inventory for host-installed GeoServer. Evidence: DeviceTvmSoftwareVulnerabilities. Hunts: Q101.
+
+**S2** · Unauthorized product or downstream activity may be visible in local records; not an observed IOC
+
+- **Sentinel** · Native investigation or visibility gap. The cited sources describe no process, file, network or log artifact specific to exploitation of GeoServer for this scenario. A generic Sentinel behaviour query on the host would not separate exploitation from normal use, so the native investigation is primary and Sentinel data is a pivot on the hosts it identifies. Evidence: GIS gateway, GeoServer JVM, spatial data stores. Hunts: H1.
+- **Defender XDR** · Native investigation or visibility gap. The cited sources describe no process, file, network or log artifact specific to exploitation of GeoServer for this scenario. A generic Defender XDR behaviour query on the host would not separate exploitation from normal use, so the native investigation is primary and Defender XDR data is a pivot on the hosts it identifies. Evidence: GIS gateway, GeoServer JVM, spatial data stores. Hunts: H1.
+
+## Hunting queries and procedures
+
 **Hunting queries**  [Vulnerable device inventory](../detections/Microsoft-Defender-XDR/geoserver-nov-2026/Q101.kql) (Defender XDR)
 
-**Sources**  [geoserver.org](https://geoserver.org/vulnerability/2026/11/23/cve-update.html) · [CVE-2026-129243](https://www.cve.org/CVERecord?id=CVE-2026-129243) · [CVE-2026-120705](https://www.cve.org/CVERecord?id=CVE-2026-120705) · [CVE-2026-129244](https://www.cve.org/CVERecord?id=CVE-2026-129244) · [CVE-2026-129245](https://www.cve.org/CVERecord?id=CVE-2026-129245) · [CVE-2026-129242](https://www.cve.org/CVERecord?id=CVE-2026-129242)
+<details>
+<summary>H1 · Product-native evidence correlation</summary>
+
+- **Objective** · Determine exposure and investigate suspicious activity
+- **Data** · GIS gateway, GeoServer JVM, spatial data stores
+- **Lookback** · Current 7 days vs prior 30 days non-overlapping, extend to plausible exposure window subject to retention
+- **Procedure** · Compare workspace/layer access rules and administrative changes to approved snapshots; correlate service access logs with abnormal restricted-dataset reads and database audit. Review JVM restarts and datastore account permissions.
+- **Decision** · Compare to approved changes and correlate independent observations
+- **False positives** · Approved maintenance and legitimate service operations
+- **Blind spots** · Missing audit, short retention, unobserved actions
+- **Follow-up** · Change ticket, source, account, related service and network records
+
+</details>
+
+<details>
+<summary>Q101 · Defender XDR exact-CVE exposure lookup</summary>
+
+- **Objective** · List onboarded devices where Defender Vulnerability Management maps CVE-2026-129243, CVE-2026-120705, CVE-2026-129244, CVE-2026-129245, CVE-2026-129242 to installed GeoServer software.
+- **Data** · Defender for Endpoint with Defender Vulnerability Management. This table is not streamed to Microsoft Sentinel by the Defender XDR connector.
+- **Lookback** · Current assessment snapshot. Historical exposure needs retained build and deployment records (native investigation).
+- **Decision** · Any row is an exposure lead; group by device and version.
+- **False positives** · Stale assessment after patching, or a package present but not in use.
+- **Blind spots** · Unonboarded hosts, unsupported distributions, containers, bundled or vendored copies, and software Defender Vulnerability Management does not inventory. An empty result is not evidence of absence.
+- **Follow-up** · Confirm the running build on the host, the vendor fixed boundary and the serving interval; hand confirmed hosts to the impact investigation.
+
+</details>
+
+## Sources
+
+[geoserver.org](https://geoserver.org/vulnerability/2026/11/23/cve-update.html) · [CVE-2026-129243](https://www.cve.org/CVERecord?id=CVE-2026-129243) · [CVE-2026-120705](https://www.cve.org/CVERecord?id=CVE-2026-120705) · [CVE-2026-129244](https://www.cve.org/CVERecord?id=CVE-2026-129244) · [CVE-2026-129245](https://www.cve.org/CVERecord?id=CVE-2026-129245) · [CVE-2026-129242](https://www.cve.org/CVERecord?id=CVE-2026-129242)
+
+<details>
+<summary>Source register</summary>
+
+E1: https://geoserver.org/vulnerability/2026/11/23/cve-update.html
+
+E2: https://www.cyber.gc.ca/en/alerts-advisories/geoserver-security-advisory-av26-1207
+
+</details>
+
+<details>
+<summary>Evidence register</summary>
+
+| ID | Finding and limitations | Source date | Reference |
+|---|---|---|---|
+| E1 | Upstream describes a group of service authorization and input-handling flaws. Canadian Cyber Centre reports KEV additions for the first two on November 27. | Unspecified | [Source](https://geoserver.org/vulnerability/2026/11/23/cve-update.html) |
+| E2 | Related advisory; reconciliation pending | Unspecified | [Source](https://www.cyber.gc.ca/en/alerts-advisories/geoserver-security-advisory-av26-1207) |
+
+</details>
+
+[Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/geoserver-nov-2026.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/geoserver-nov-2026/coverage-assessment.json)
