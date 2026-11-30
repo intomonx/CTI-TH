@@ -1,16 +1,18 @@
 # 1Password backend and source-control security incident — November 2026
 
+[1. Executive Briefing](#sec-01) · [2. Incident Intelligence](#sec-02) · [3. Technical Architecture](#sec-03) · [4. Exposure Assessment](#sec-04) · [5. Attack Paths and Blast Radius](#sec-05) · [6. Incident Response and Containment](#sec-06) · [7. Forensic Visibility and Telemetry](#sec-07) · [8. Asset Inventory and Coverage](#sec-08) · [9. Detection Engineering](#sec-09) · [10. Anomaly-Based Threat Hunting](#sec-10) · [11. Credential and Identity Threat Hunting](#sec-11) · [13. MITRE ATT&CK Mapping](#sec-13) · [14. SOC Investigation and Response](#sec-14) · [15. Closure Criteria and References](#sec-15)
+
+<a name="sec-01"></a>
+
+## 1. Executive Briefing
+
 1Password reported that an intruder copied some customer account metadata after gaining access to backend services. The operator said vault contents and their protecting keys were unaffected.
 
-## Investigate
+**First decision.** Review unexpected invitation, provisioning or recovery messages with the account owner. Correlate a suspicious message with sign-in and account-audit events before declaring account compromise.
 
-Review unexpected invitation, provisioning or recovery messages with the account owner. Correlate a suspicious message with sign-in and account-audit events before declaring account compromise.
+<a name="sec-02"></a>
 
-## Respond
-
-Use trusted 1Password channels to verify account requests. The operator did not require a blanket vault reset. Handle evidence of an individual account takeover through the usual identity-response process.
-
-## Disclosure timeline and confidence
+## 2. Incident Intelligence
 
 - 19 Nov 2026: vendor began investigating indications of compromised corporate GitHub access [E01](https://1password.com/blog/update-on-nov-2026-security-incident).
 - 25 Nov: public incident disclosure [E01](https://1password.com/blog/update-on-nov-2026-security-incident).
@@ -20,15 +22,50 @@ Evidence: [E01](https://1password.com/blog/update-on-nov-2026-security-incident)
 
 No actor identity, motive, geography or targeting attribution established from retrieved vendor evidence [E01](https://1password.com/blog/update-on-nov-2026-security-incident). Account-recovery phishing and downstream identity misuse are defensive hypotheses, not a confirmed campaign. No third-party attribution asserted.
 
-## Affected versions and exposure
+**Source update · 30 November 2026.** 1Password reported that a small number of people had provisioning or recovery invitations outstanding and were notified. The company also described CI/CD access and rotation of potentially exposed infrastructure credentials. Prioritize verification of unexpected recovery messages and preserve the recipient and timing. [Source](https://1password.com/blog/update-on-nov-2026-security-incident)
+
+> [!NOTE]
+> The cited incident reporting establishes the public event. Evidence of impact on a particular tenant or customer requires local records.
+
+<a name="sec-03"></a>
+
+## 3. Technical Architecture
+
+```mermaid
+flowchart TD
+  node_a["Corporate source control"] --> node_b["Build and release"]
+  node_b --> node_c["Service backend"]
+  node_c --> node_d["Account metadata"]
+  node_e["Customer device"] --> node_f["Encrypted vault"]
+  node_e --> node_g["Customer identity and audit"]
+  node_g --> node_h["Authorized SIEM"]
+```
+
+*Figure 1. Architecture and trust boundaries for 1Password backend and source-control security incident.*
+
+<a name="sec-04"></a>
+
+## 4. Exposure Assessment
 
 This is an incident report, not an established product CVE. CVE, CWE, CVSS, EPSS, KEV and patch version: not assigned or not established in retrieved evidence; no invented score. Ransomware association unknown. The vendor reports containment and clean service restoration [E01](https://1password.com/blog/update-on-nov-2026-security-incident). Assess local account exposure only via verified vendor notices and owned audit evidence; no generic vulnerable client version asserted.
 
 List owned Business accounts, admins, recovery owners, provisioning integrations, identity provider, approved CI/CD, and audit retention. Verify vendor notices using known channels; only owners can assess account scope. Use customer Events Reporting when configured [E02](https://support.1password.com/events-reporting/). Do not access vendor systems, collect vault contents or infer customer exposure from service usage.
 
-## Business impact and telemetry
+<a name="sec-05"></a>
+
+## 5. Attack Paths and Blast Radius
 
 The vendor describes affected account information as including contact and account metadata, and some invitation/recovery link data; it says vaults were not affected [E01](https://1password.com/blog/update-on-nov-2026-security-incident). Assess privacy and social-engineering risk separately from encrypted secret exposure. Local owners map recovery dependencies, privileged groups, provisioning and business continuity; document RTO/RPO and escalation paths without storing personal data here.
+
+<a name="sec-06"></a>
+
+## 6. Incident Response and Containment
+
+- [ ] Use trusted 1Password channels to verify account requests. The operator did not require a blanket vault reset. Handle evidence of an individual account takeover through the usual identity-response process.
+
+<a name="sec-07"></a>
+
+## 7. Forensic Visibility and Telemetry
 
 | Evidence | Source | Gap |
 |---|---|---|
@@ -39,44 +76,24 @@ The vendor describes affected account information as including contact and accou
 
 Document UTC time, collector, source, SHA-256, scope and custody transfers in restricted case storage. Never place user identifiers, raw events or secrets in this repository.
 
-## Incident response and recovery
-
-1. Verify vendor notice through known channel and identify impacted account owners.
-2. Preserve authorized mail, audit, identity and change evidence.
-3. Confirm event coverage with Q01 when authorized; run H01–H03 against scoped records.
-4. Escalate corroborated unexplained recovery, privilege or release changes to IR.
-5. Record per-account and service disposition; maintain privacy and access controls.
-
-Vendor advises vigilance for unexpected 1Password-related contact and states routine customer account changes are not required on the disclosed facts [E01](https://1password.com/blog/update-on-nov-2026-security-incident). Follow current official guidance, confirm suspicious notices independently, and have the account owner determine any targeted recovery or credential actions based on evidence. Preserve records before owner-approved changes; plan rollback and continuity for any affected owned integration. No remediation executed.
-
-Monitor for at least 14 days following local disposition: unexpected recovery requests, administrative changes, unusual account activity and owner-confirmed release discrepancies. Record coverage and exceptions daily; extend where evidence gaps persist. Validate integration health and normal workflows after any authorized change.
-
-Close only after notification status, owners and scoped accounts are dispositioned; relevant logs are reviewed or gaps documented; unexplained findings are resolved or formally accepted; recovery workflow and business continuity checked; post-remediation monitoring completed. No local closure asserted.
-
-## Publication evidence, 29 November 2026
-
-1Password reported that an attacker copied some customer account metadata. The operator reported that customers’ vault contents and the keys protecting them remained secure. [Primary source](https://1password.com/blog/update-on-nov-2026-security-incident)
-
-The KQL block passed syntax parsing. Offline semantic analysis returned no diagnostics for 1 of 1 exports.
-
-## Investigation diagrams
+[Open the 3 indicator records](../indicators/1password-backend-incident-nov-2026.json). Classifications in the original register include 3 behavioral ioa.
 
 <details>
-<summary>Architecture and trust boundaries</summary>
+<summary>Indicator values and handling</summary>
 
-```mermaid
-flowchart LR
-  A[Corporate source control] --> B[Build and release]
-  B --> C[Service backend]
-  C --> D[Account metadata]
-  E[Customer device] --> F[Encrypted vault]
-  E --> G[Customer identity and audit]
-  G --> H[Authorized SIEM]
-```
+| Type | Observable | Classification | Handling | Limitations |
+|---|---|---|---|---|
+| behavior | Unsolicited 1Password recovery or invitation request with unexplained identity activity | behavioral_ioa | hunt | Analyst defensive hypothesis; not published actor infrastructure or observed customer compromise; do not block automatically. |
+| behavior | Unexpected 1Password administrative or privileged access change | behavioral_ioa | hunt | Analyst defensive hypothesis; not published actor infrastructure or observed customer compromise; do not block automatically. |
+| behavior | Unapproved source-control or CI release provenance change in an owned environment | behavioral_ioa | hunt | Analyst defensive hypothesis; not published actor infrastructure or observed customer compromise; do not block automatically. |
 
 </details>
 
-## Scenario coverage
+<a name="sec-08"></a>
+
+## 8. Asset Inventory and Coverage
+
+### Scenario-to-platform coverage
 
 **S01** · Unexpected recovery or invitation requests
 
@@ -98,7 +115,54 @@ flowchart LR
 - **Sentinel** · Query available. Existing Sentinel query mapped to this scenario on documented tables OnePasswordEventLogs_CL. Evidence: OnePasswordEventLogs_CL. Hunts: Q01.
 - **Defender XDR** · Native investigation or visibility gap. Provider-side incident. Customer Defender XDR data covers only the organisation's own identities, endpoints and API use, not the provider's systems; the native investigations define what to review. Evidence: Sentinel event coverage for investigation. Hunts: H03.
 
-## Hunting queries and procedures
+<details>
+<summary>Q01 · Sentinel event coverage for investigation</summary>
+
+- **Objective** · Establish whether the expected account event categories are present across the incident window
+- **Data** · OnePasswordEventLogs_CL; TimeGenerated and log_source from connector definition
+- **Lookback** · 19–28 Nov 2026 UTC; compare 20 Oct–18 Nov UTC when retained (Q01 counts current window only)
+- **Procedure** · Run only with approval in dedicated workspace after setting ApprovedDedicatedWorkspace true; inspect daily event counts. Compare each expected event category to connector health and retention; missing rows mean unknown, not zero activity. Query is a visibility check, not an alert.
+- **Decision** · Review counts by category and day; do not interpret as attack signal. Missing categories require ingestion/retention review.
+- **False positives** · Legitimate low usage, disabled event categories, ingest delay
+- **Blind spots** · Missing table, partial ingestion, shared workspace
+- **Follow-up** · Day, category, count and connector status
+- **Hypothesis** · Missing or inconsistent telemetry limits investigation; counts alone do not establish compromise
+- **Evidence** · E02 E03 E04
+- **Scenario** · S04
+- **IOC/IOA** · No indicator; visibility only
+- **Platform** · Microsoft Sentinel
+- **Fields or native evidence** · TimeGenerated, log_source (public connector definition); local schema not tested
+- **Scope and parameters** · A dedicated authorized workspace containing only in-scope account data; default disabled
+- **Tuning** · Keep default false until scope confirmed; adjust dates and confirm expected data types
+- **Positive fixture** · Synthetic authorized records within window
+- **Negative fixture** · Synthetic records outside window or disabled scope
+- **Edge fixture** · Synthetic missing event category or empty dataset
+- **Prerequisites** · Authorized read-only dedicated workspace, connector confirmed, scope enabled by owner
+- **Frequency** · Once per investigation and daily if needed
+- **Severity / entities** · Informational visibility; workspace and category
+- **SOC response** · Route coverage gaps to monitoring owner before concluding no compromise
+
+**Microsoft Sentinel** · [Query file](../detections/Microsoft-Sentinel/1password-backend-incident-nov-2026/Q01.kql) · [OnePasswordEventLogs_CL](https://github.com/Azure/Azure-Sentinel/blob/master/Solutions/1Password/Data%20Connectors/1Password_ccpv2/1Password_tables.json)
+
+```kusto
+let ApprovedDedicatedWorkspace = false; // Set true only after owner confirms the workspace contains only in-scope account data.
+let Start = datetime(2026-11-19T00:00:00Z);
+let End = datetime(2026-11-29T00:00:00Z);
+OnePasswordEventLogs_CL
+| where ApprovedDedicatedWorkspace and TimeGenerated >= Start and TimeGenerated < End
+| where log_source in ('signinattempts', 'auditevents', 'itemusages')
+| summarize EventCount=count() by log_source, bin(TimeGenerated, 1d)
+| order by TimeGenerated asc
+```
+
+</details>
+
+<a name="sec-09"></a>
+
+## 9. Detection Engineering
+
+> [!IMPORTANT]
+> The KQL was checked offline. Run it first on a known asset and verify table coverage, time range and permissions before interpreting empty results. Queries with empty scope parameters require local values.
 
 <details>
 <summary>Shared hunt specifications</summary>
@@ -142,31 +206,7 @@ flowchart LR
 
 </details>
 
-<details>
-<summary>H02 · Account and privileged access changes</summary>
 
-- **Objective** · Identify unusual sign-in, group or vault access activity
-- **Data** · Events Reporting sign-in attempts, audit and item usage; approved IdP records
-- **Lookback** · 19–28 Nov 2026 UTC; compare 20 Oct–18 Nov UTC when retained (Q01 counts current window only)
-- **Procedure** · Review account and group changes and item-usage deviations against prior authorized activity and change records. Validate actor, timestamp, action, outcome in actual event fields; never collect vault contents.
-- **Decision** · Unexplained privileged change or unusual access with corroboration triggers investigation. Missing data means unknown.
-- **False positives** · Approved administrative changes and onboarding
-- **Blind spots** · Retention gaps or uncollected activity
-- **Follow-up** · Account, group, vault identifier held privately, timestamp, change ticket
-- **Hypothesis** · Potential identity abuse may cause unexplained privileged changes; not observed locally
-- **Evidence** · E01 E02 E03
-- **Scenario** · S02
-- **IOC/IOA** · I02 (analyst-derived behavior, not malicious IOC)
-- **Scope and parameters** · Owned 1Password Business tenant
-- **Tuning** · Disjoint baseline; exclude only approved changes
-- **Positive fixture** · Synthetic unapproved privilege change with sign-in anomaly
-- **Negative fixture** · Synthetic approved group update
-- **Edge fixture** · Synthetic missing actor ID
-- **Frequency** · Daily and after owner recovery
-- **Severity / entities** · High for corroborated privilege abuse; account and group
-- **SOC response** · Escalate to account owner and IR; preserve relevant event IDs
-
-</details>
 
 <details>
 <summary>H03 · Source-control and release provenance review</summary>
@@ -194,40 +234,94 @@ flowchart LR
 
 </details>
 
-<details>
-<summary>Q01 · Sentinel event coverage for investigation</summary>
+<a name="sec-10"></a>
 
-- **Objective** · Establish whether the expected account event categories are present across the incident window
-- **Data** · OnePasswordEventLogs_CL; TimeGenerated and log_source from connector definition
+## 10. Anomaly-Based Threat Hunting
+
+Monitor for at least 14 days following local disposition: unexpected recovery requests, administrative changes, unusual account activity and owner-confirmed release discrepancies. Record coverage and exceptions daily; extend where evidence gaps persist. Validate integration health and normal workflows after any authorized change.
+
+<a name="sec-11"></a>
+
+## 11. Credential and Identity Threat Hunting
+
+<details>
+<summary>H02 · Account and privileged access changes</summary>
+
+- **Objective** · Identify unusual sign-in, group or vault access activity
+- **Data** · Events Reporting sign-in attempts, audit and item usage; approved IdP records
 - **Lookback** · 19–28 Nov 2026 UTC; compare 20 Oct–18 Nov UTC when retained (Q01 counts current window only)
-- **Procedure** · Run only with approval in dedicated workspace after setting ApprovedDedicatedWorkspace true; inspect daily event counts. Compare each expected event category to connector health and retention; missing rows mean unknown, not zero activity. Query is a visibility check, not an alert.
-- **Decision** · Review counts by category and day; do not interpret as attack signal. Missing categories require ingestion/retention review.
-- **False positives** · Legitimate low usage, disabled event categories, ingest delay
-- **Blind spots** · Missing table, partial ingestion, shared workspace
-- **Follow-up** · Day, category, count and connector status
-- **Hypothesis** · Missing or inconsistent telemetry limits investigation; counts alone do not establish compromise
-- **Evidence** · E02 E03 E04
-- **Scenario** · S04
-- **IOC/IOA** · No indicator; visibility only
-- **Platform** · Microsoft Sentinel
-- **Fields or native evidence** · TimeGenerated, log_source (public connector definition); local schema not tested
-- **Scope and parameters** · A dedicated authorized workspace containing only in-scope account data; default disabled
-- **Tuning** · Keep default false until scope confirmed; adjust dates and confirm expected data types
-- **Positive fixture** · Synthetic authorized records within window
-- **Negative fixture** · Synthetic records outside window or disabled scope
-- **Edge fixture** · Synthetic missing event category or empty dataset
-- **Prerequisites** · Authorized read-only dedicated workspace, connector confirmed, scope enabled by owner
-- **Frequency** · Once per investigation and daily if needed
-- **Severity / entities** · Informational visibility; workspace and category
-- **SOC response** · Route coverage gaps to monitoring owner before concluding no compromise
+- **Procedure** · Review account and group changes and item-usage deviations against prior authorized activity and change records. Validate actor, timestamp, action, outcome in actual event fields; never collect vault contents.
+- **Decision** · Unexplained privileged change or unusual access with corroboration triggers investigation. Missing data means unknown.
+- **False positives** · Approved administrative changes and onboarding
+- **Blind spots** · Retention gaps or uncollected activity
+- **Follow-up** · Account, group, vault identifier held privately, timestamp, change ticket
+- **Hypothesis** · Potential identity abuse may cause unexplained privileged changes; not observed locally
+- **Evidence** · E01 E02 E03
+- **Scenario** · S02
+- **IOC/IOA** · I02 (analyst-derived behavior, not malicious IOC)
+- **Scope and parameters** · Owned 1Password Business tenant
+- **Tuning** · Disjoint baseline; exclude only approved changes
+- **Positive fixture** · Synthetic unapproved privilege change with sign-in anomaly
+- **Negative fixture** · Synthetic approved group update
+- **Edge fixture** · Synthetic missing actor ID
+- **Frequency** · Daily and after owner recovery
+- **Severity / entities** · High for corroborated privilege abuse; account and group
+- **SOC response** · Escalate to account owner and IR; preserve relevant event IDs
 
 </details>
 
-## Indicators and observables
+<a name="sec-13"></a>
 
-[Open the 3 indicator records](../indicators/1password-backend-incident-nov-2026.json). Classifications in the original register include 3 behavioral ioa.
+## 13. MITRE ATT&CK Mapping
 
-## Sources
+**Analyst assessment.** Use the disclosed employee account compromise as the vendor-side context. For a customer case, require identity or account-audit evidence of unauthorized use. The mapping is conditional on that observation.
+
+The mappings below describe investigation hypotheses or coverage. A matching event needs corroboration before attributing an adversary technique.
+
+| Technique | Name | Tactic | Related hunt |
+|---|---|---|---|
+| [T1078](https://attack.mitre.org/techniques/T1078/) | Valid Accounts | Stealth, Persistence, Privilege Escalation, Initial Access | Native investigation; see evidence condition above |
+
+<a name="sec-14"></a>
+
+## 14. SOC Investigation and Response
+
+1. Verify vendor notice through known channel and identify impacted account owners.
+2. Preserve authorized mail, audit, identity and change evidence.
+3. Confirm event coverage with Q01 when authorized; run H01–H03 against scoped records.
+4. Escalate corroborated unexplained recovery, privilege or release changes to IR.
+5. Record per-account and service disposition; maintain privacy and access controls.
+
+Vendor advises vigilance for unexpected 1Password-related contact and states routine customer account changes are not required on the disclosed facts [E01](https://1password.com/blog/update-on-nov-2026-security-incident). Follow current official guidance, confirm suspicious notices independently, and have the account owner determine any targeted recovery or credential actions based on evidence. Preserve records before owner-approved changes; plan rollback and continuity for any affected owned integration. No remediation executed.
+
+```mermaid
+flowchart TD
+    node_history["Build and release: historical inventory"] --> node_exposed{"Affected during the review window?"}
+    node_exposed -->|Confirmed| node_logs["Correlate service and downstream audit records"]
+    node_exposed -->|Uncertain| node_gap["Recover build, routing and retention evidence"]
+    node_logs --> node_change{"Unexplained activity corroborated?"}
+    node_change -->|Yes| node_ir["Preserve evidence and scope incident response"]
+    node_change -->|No| node_verify["Record coverage and verify remediation"]
+```
+
+*Figure 2. Evidence and escalation decisions for 1Password backend and source-control security incident.*
+
+<a name="sec-15"></a>
+
+## 15. Closure Criteria and References
+
+- [ ] Close only after notification status, owners and scoped accounts are dispositioned; relevant logs are reviewed or gaps documented; unexplained findings are resolved or formally accepted; recovery workflow and business continuity checked; post-remediation monitoring completed. No local closure asserted.
+
+<details>
+<summary>Previous publication checks · 29 November 2026</summary>
+
+1Password reported that an attacker copied some customer account metadata. The operator reported that customers’ vault contents and the keys protecting them remained secure. [Primary source](https://1password.com/blog/update-on-nov-2026-security-incident)
+
+The KQL block passed syntax parsing. Offline semantic analysis returned no diagnostics for 1 of 1 exports.
+
+</details>
+
+### References and evidence registers
 
 [1password.com](https://1password.com/blog/update-on-nov-2026-security-incident)
 
@@ -257,3 +351,14 @@ flowchart LR
 </details>
 
 [Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/1password-backend-incident-nov-2026.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/1password-backend-incident-nov-2026/coverage-assessment.json) · [Source evidence](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/1password-backend-incident-nov-2026/source-evidence.csv) · [Recorded hunt checks](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/1password-backend-incident-nov-2026/hunt-validation.json)
+
+### Validation and open questions · 30 November 2026
+
+All 1 KQL blocks passed offline syntax parsing. All 2 Mermaid figures rendered in the offline browser check. The reference check retrieved 5 of 6 distinct external URLs. Retrieval confirms access only. Attribution, affected local assets and the outcome of any activity depend on the evidence stated above. No query was run in a live tenant. Offline schema analysis used documented table columns.
+
+<details>
+<summary>References without a confirmed fresh retrieval</summary>
+
+- https://github.com/Azure/Azure-Sentinel/blob/master/Solutions/1Password/Data%20Connectors/1Password_ccpv2/1Password_tables.json
+
+</details>

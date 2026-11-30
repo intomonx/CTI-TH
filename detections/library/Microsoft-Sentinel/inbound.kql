@@ -1,0 +1,15 @@
+let TargetIPs = dynamic([]);
+let Ports = dynamic([]);
+let traffic = CommonSecurityLog
+    | where TimeGenerated >= ago(29d)
+    | where DestinationIP in (TargetIPs) and DestinationPort in (Ports)
+    | where isnotempty(SourceIP);
+let baseline = traffic
+    | where TimeGenerated < ago(1d)
+    | distinct SourceIP, DestinationIP, DestinationPort;
+traffic
+| where TimeGenerated >= ago(1d)
+| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(),
+            Actions=make_set(DeviceAction, 12) by SourceIP, DestinationIP, DestinationPort
+| join kind=leftanti baseline on SourceIP, DestinationIP, DestinationPort
+| order by Events desc

@@ -1,16 +1,18 @@
 # Barracuda ESG and appliances — CVE-2026-116606 / CVE-2026-111560
 
+[1. Executive Briefing](#sec-01) · [2. Incident Intelligence](#sec-02) · [3. Technical Architecture](#sec-03) · [4. Exposure Assessment](#sec-04) · [5. Attack Paths and Blast Radius](#sec-05) · [6. Incident Response and Containment](#sec-06) · [7. Forensic Visibility and Telemetry](#sec-07) · [8. Asset Inventory and Coverage](#sec-08) · [9. Detection Engineering](#sec-09) · [10. Anomaly-Based Threat Hunting](#sec-10) · [13. MITRE ATT&CK Mapping](#sec-13) · [14. SOC Investigation and Response](#sec-14) · [15. Closure Criteria and References](#sec-15)
+
+<a name="sec-01"></a>
+
+## 1. Executive Briefing
+
 Barracuda reported exploitation affecting exposed appliance administration. One CVE concerns ESG configuration integrity. The second affects privileged execution on several Barracuda product families.
 
-## Investigate
+**First decision.** Compare appliance configuration restores, administrator sessions and timezone changes with authorized maintenance. Investigate each device according to its model and historical management exposure.
 
-Compare appliance configuration restores, administrator sessions and timezone changes with authorized maintenance. Investigate each device according to its model and historical management exposure.
+<a name="sec-02"></a>
 
-## Respond
-
-Restrict administrative access to trusted networks and apply the product-specific patches. Confirm patch identifiers on the appliance, including intermediate updates required by older builds.
-
-## Disclosure timeline and confidence
+## 2. Incident Intelligence
 
 | Date (UTC unless stated) | Event | Source |
 |---|---|---|
@@ -27,7 +29,43 @@ Confidence: exploitation **high** (vendor, CISA KEV and two national CERTs agree
 
 No source attributes the exploitation to an actor, campaign, sector or geography [E1][E2][E7][E9]. 2023 ESG exploitation by UNC4841 (CVE-2023-2868, CVE-2023-7102) is historical context only; no source links it to these CVEs, and none is asserted. KEV known ransomware campaign use: Unknown [E7]. Do not infer local targeting.
 
-## Affected versions and exposure
+### Primary record check · 30 November 2026
+
+| Identifier | Source | Published (UTC date) | Record updated | CNA CVSS |
+|---|---|---|---|---|
+| [CVE-2026-116606](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/116xxx/CVE-2026-116606.json) | Mandiant | 2026-11-02 | 2026-11-16 | v4.0 9.3 |
+| [CVE-2026-111560](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/111xxx/CVE-2026-111560.json) | Mandiant | 2026-11-02 | 2026-11-11 | v4.0 8.6 |
+
+> [!NOTE]
+> The cited product record establishes the vulnerability. The incident scenarios below describe potential effects on an exposed deployment. Confirm build, reachability and observed activity separately.
+
+<a name="sec-03"></a>
+
+## 3. Technical Architecture
+
+The CNA’s assessment for CVE-2026-116606 describes the conditions below. Check them against the deployed service and its trust boundaries. [CVE record](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/116xxx/CVE-2026-116606.json)
+
+| Condition | CNA assessment |
+|---|---|
+| Access vector | Network |
+| Privileges required | None |
+| User interaction | None |
+| Attack complexity | Low |
+
+```mermaid
+flowchart TD
+    node_a["Appliance inventory"] --> node_b["ESG configuration history"]
+    node_a --> node_c["Administrative audit records"]
+    node_b --> node_d["Compare changes with approved maintenance"]
+    node_c --> node_d
+    node_d --> node_e["Preserve unexplained changes for investigation"]
+```
+
+*Figure 1. Architecture and trust boundaries for Barracuda ESG and appliances.*
+
+<a name="sec-04"></a>
+
+## 4. Exposure Assessment
 
 | CVE | Type / CWE | CNA CVSS 4.0 [E3][E4] | NVD CVSS 3.1 [E5][E6] | Vendor | KEV [E7] | EPSS 2026-11-27 [E8] |
 |---|---|---|---|---|---|---|
@@ -63,56 +101,51 @@ Treat the listed versions themselves as affected (CNA). The vendor page gives pa
 
 Inventory every ESG (physical and virtual), Load Balancer ADC, WAF, WSG, BMA and WCC instance. For each record: owner, model, firmware build, whether the relevant patch ID is applied [E1], and whether the administrative interface was reachable from the internet or other untrusted networks at any time since at least 2026-11-02 (earlier if configuration history allows). Classify as affected-unpatched, patched (with evidence), not affected, or unknown. Prioritize: ESG with exposed admin UI (unauthenticated chain), then other products with exposed admin UI, then internal-only.
 
-## Business impact and telemetry
+### Exploitation evidence
+
+[CISA KEV catalog 2026.11.27](https://github.com/cisagov/kev-data/blob/2e72167134c741e68926dacbbb632ab543b28f13/known_exploited_vulnerabilities.json) was checked on 30 November. A catalog listing records known exploitation in the wild. The dates do not establish when a particular asset was accessed. An absent listing leaves exploitation unresolved.
+
+| Identifier | Added | Catalog due date | Ransomware use (CISA) |
+|---|---|---|---|
+| CVE-2026-116606 | 2026-11-10 | 2026-11-13 | Unknown |
+| CVE-2026-111560 | 2026-11-10 | 2026-11-13 | Unknown |
+
+<a name="sec-05"></a>
+
+## 5. Attack Paths and Blast Radius
 
 ESG sits inline on mail flow and holds relay, policy and directory-integration configuration; root compromise could expose or alter mail in transit and integration credentials. ADC/WAF/WSG sit inline on web traffic; BMA holds archived mail. Record per asset: dependent services, identities and secrets stored on the appliance, data classes and recovery objectives. Blast radius is potential, not observed.
 
+<a name="sec-06"></a>
+
+## 6. Incident Response and Containment
+
+- [ ] Restrict administrative access to trusted networks and apply the product-specific patches. Confirm patch identifiers on the appliance, including intermediate updates required by older builds.
+
+<a name="sec-07"></a>
+
+## 7. Forensic Visibility and Telemetry
+
 Needed: appliance administrative web/audit logs (source IP, account, action), configuration change and backup/restore history, firmware/patch history, system logs available through vendor support, and network flow or firewall logs for management-interface access and appliance-initiated outbound connections. Verify retention back to at least 2026-11-02 and UTC normalization. Root compromise can alter on-box logs, so prefer off-box copies (syslog/SIEM) and vendor-assisted collection. Exact log field names are not documented in the sources and must be verified locally.
 
-## Incident response and recovery
-
-1. Confirm asset, model, build and patch ID; confirm admin UI exposure history.
-2. Preserve off-box logs and request vendor-assisted evidence collection before changes where feasible.
-3. Run H1 (ESG) and H2 (all listed products).
-4. Unmatched configuration import, unexplained timezone value or unexpected admin activity → escalate to incident response; treat the appliance as potentially root-compromised.
-5. Record per-asset disposition.
-
-Restrict administrative interfaces to trusted internal networks with network access controls [E1][E9]; apply the product patch IDs [E1] (devices several versions behind may need multiple updates, per vendor statement reported in news); verify the patch is reported as applied. For appliances with suspected compromise, follow vendor support guidance on rebuild or replacement, restore configuration only from a verified pre-incident backup, and rotate appliance-stored secrets (§15). Apply only through authorized change control; no live actions were recorded.
-
-After remediation: confirm patch state and admin UI restriction; re-run H1/H2 daily for at least seven days (adjust for retention and risk); monitor for configuration imports, timezone changes and new admin accounts; review use of rotated secrets.
-
-Close per asset only when: patch ID applied and verified; admin UI not reachable from untrusted networks; H1/H2 reviewed with no unexplained findings (or findings resolved through incident response); appliance-stored secrets rotated where compromise was possible; post-remediation monitoring period complete; residual risk accepted by the owner. No local closure asserted.
-
-## Publication evidence, 29 November 2026
-
-| Cited identifier | Primary record | CISA KEV addition | CISA due date |
-|---|---|---|---|
-| CVE-2026-116606 | [Published](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/116xxx/CVE-2026-116606.json) | 2026-11-10 | 2026-11-13 |
-| CVE-2026-111560 | [Published](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/111xxx/CVE-2026-111560.json) | 2026-11-10 | 2026-11-13 |
-| CVE-2023-2868 | [Published](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2023/2xxx/CVE-2023-2868.json) | 2023-05-26 | 2023-06-16 |
-| CVE-2023-7102 | [Published](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2023/7xxx/CVE-2023-7102.json) | Absent from snapshot | — |
-
-[CISA catalog 2026.11.27](https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json). Dates apply to the catalog entry. EPSS values use the observation dates in the published report.
-
-This revision contains no KQL exports.
-
-## Investigation diagrams
+[Open the 3 indicator records](../indicators/barracuda-nov-2026.json). Classifications in the original register include 2 behavioral ioa, 1 exposure.
 
 <details>
-<summary>Architecture and trust boundaries</summary>
+<summary>Indicator values and handling</summary>
 
-```mermaid
-flowchart TD
-    A["Appliance inventory"] --> B["ESG configuration history"]
-    A --> C["Administrative audit records"]
-    B --> D["Compare changes with approved maintenance"]
-    C --> D
-    D --> E["Preserve unexplained changes for investigation"]
-```
+| Type | Observable | Classification | Handling | Limitations |
+|---|---|---|---|---|
+| behavior | Configuration import or backup restore on ESG not matched to an approved change | behavioral_ioa | hunt | Source-derived hypothesis; approved maintenance may match; not an observed attacker artifact. |
+| behavior | Timezone configuration value containing characters outside a normal time-zone identifier | behavioral_ioa | hunt | Source-derived hypothesis, not an observed attacker artifact; verify legitimate configuration. |
+| behavior | Admin UI access from outside the management allowlist | exposure | enrich | Exposure context only; not evidence of compromise or a malicious IOC. |
 
 </details>
 
-## Scenario coverage
+<a name="sec-08"></a>
+
+## 8. Asset Inventory and Coverage
+
+### Scenario-to-platform coverage
 
 **S1** · Unapproved ESG configuration import/restore
 
@@ -134,7 +167,12 @@ flowchart TD
 - **Sentinel** · Native investigation or visibility gap. Barracuda ESG and appliances logs can reach Sentinel through CEF or Syslog (CommonSecurityLog, Syslog), but no documented field identifies the vulnerable build or exploitation of this CVE. Forwarded admin and authentication events are corroboration inside the native procedure. Evidence: Hypothesized downstream mail relay, rule or account changes. Hunts: H1.
 - **Defender XDR** · Native investigation or visibility gap. No Defender for Endpoint sensor runs on Barracuda ESG and appliances, so Defender XDR holds no inventory or event data from the device itself. Evidence: Hypothesized downstream mail relay, rule or account changes. Hunts: H1.
 
-## Hunting queries and procedures
+<a name="sec-09"></a>
+
+## 9. Detection Engineering
+
+> [!IMPORTANT]
+> The KQL was checked offline. Run it first on a known asset and verify table coverage, time range and permissions before interpreting empty results. Queries with empty scope parameters require local values.
 
 <details>
 <summary>Shared hunt specifications</summary>
@@ -201,11 +239,108 @@ flowchart TD
 
 </details>
 
-## Indicators and observables
+<a name="sec-10"></a>
 
-[Open the 3 indicator records](../indicators/barracuda-nov-2026.json). Classifications in the original register include 2 behavioral ioa, 1 exposure.
+## 10. Anomaly-Based Threat Hunting
 
-## Sources
+<details>
+<summary>Q201 · New sources reaching a scoped listener</summary>
+
+**Objective** · New sources reaching a scoped listener for barracuda administrative listeners separated by appliance family.
+
+**Inputs and scope** · Populate TargetIPs and Ports with the protected listener addresses and their actual destination ports as seen by this CEF sensor.
+
+**Decision and baseline** · Review any source, destination and port combination seen in the most recent day but absent in the preceding 28 days. Compare the returned action values with the firewall’s documented allow and deny semantics.
+
+**Triage** · Trace new clients to authenticated administrative events, configuration restores and approved backup jobs.
+
+**False positives** · A management backup service with a new IP.
+
+**Limitations** · Requires retained traffic on both sides of the comparison. NAT, forward proxies and a change of log source can create or conceal first-seen relationships. Network contact does not establish authentication.
+
+**ATT&CK** · Unassigned for this observation alone.
+
+**Microsoft Sentinel** · [Query file](../detections/library/Microsoft-Sentinel/inbound.kql) · [CommonSecurityLog](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/commonsecuritylog)
+
+```kusto
+let TargetIPs = dynamic([]);
+let Ports = dynamic([]);
+let traffic = CommonSecurityLog
+    | where TimeGenerated >= ago(29d)
+    | where DestinationIP in (TargetIPs) and DestinationPort in (Ports)
+    | where isnotempty(SourceIP);
+let baseline = traffic
+    | where TimeGenerated < ago(1d)
+    | distinct SourceIP, DestinationIP, DestinationPort;
+traffic
+| where TimeGenerated >= ago(1d)
+| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(),
+            Actions=make_set(DeviceAction, 12) by SourceIP, DestinationIP, DestinationPort
+| join kind=leftanti baseline on SourceIP, DestinationIP, DestinationPort
+| order by Events desc
+```
+
+</details>
+
+<a name="sec-13"></a>
+
+## 13. MITRE ATT&CK Mapping
+
+The mappings below describe investigation hypotheses or coverage. A matching event needs corroboration before attributing an adversary technique.
+
+| Technique | Name | Tactic | Related hunt |
+|---|---|---|---|
+| [T1059.004](https://attack.mitre.org/techniques/T1059/004/) | Command and Scripting Interpreter: Unix Shell | Execution | H2 |
+| [T1078](https://attack.mitre.org/techniques/T1078/) | Valid Accounts | Stealth, Persistence, Privilege Escalation, Initial Access | H2 |
+| [T1190](https://attack.mitre.org/techniques/T1190/) | Exploit Public-Facing Application | Initial Access | H1 |
+
+<a name="sec-14"></a>
+
+## 14. SOC Investigation and Response
+
+1. Confirm asset, model, build and patch ID; confirm admin UI exposure history.
+2. Preserve off-box logs and request vendor-assisted evidence collection before changes where feasible.
+3. Run H1 (ESG) and H2 (all listed products).
+4. Unmatched configuration import, unexplained timezone value or unexpected admin activity → escalate to incident response; treat the appliance as potentially root-compromised.
+5. Record per-asset disposition.
+
+Restrict administrative interfaces to trusted internal networks with network access controls [E1][E9]; apply the product patch IDs [E1] (devices several versions behind may need multiple updates, per vendor statement reported in news); verify the patch is reported as applied. For appliances with suspected compromise, follow vendor support guidance on rebuild or replacement, restore configuration only from a verified pre-incident backup, and rotate appliance-stored secrets (§15). Apply only through authorized change control; no live actions were recorded.
+
+After remediation: confirm patch state and admin UI restriction; re-run H1/H2 daily for at least seven days (adjust for retention and risk); monitor for configuration imports, timezone changes and new admin accounts; review use of rotated secrets.
+
+```mermaid
+flowchart TD
+    node_history["ESG configuration history: historical inventory"] --> node_exposed{"Affected during the review window?"}
+    node_exposed -->|Confirmed| node_logs["Correlate service and downstream audit records"]
+    node_exposed -->|Uncertain| node_gap["Recover build, routing and retention evidence"]
+    node_logs --> node_change{"Unexplained activity corroborated?"}
+    node_change -->|Yes| node_ir["Preserve evidence and scope incident response"]
+    node_change -->|No| node_verify["Record coverage and verify remediation"]
+```
+
+*Figure 2. Evidence and escalation decisions for Barracuda ESG and appliances.*
+
+<a name="sec-15"></a>
+
+## 15. Closure Criteria and References
+
+- [ ] Close per asset only when: patch ID applied and verified; admin UI not reachable from untrusted networks; H1/H2 reviewed with no unexplained findings (or findings resolved through incident response); appliance-stored secrets rotated where compromise was possible; post-remediation monitoring period complete; residual risk accepted by the owner. No local closure asserted.
+
+<details>
+<summary>Previous publication checks · 29 November 2026</summary>
+
+Related identifiers checked in the original edition:
+
+| Cited identifier | Primary record | CISA KEV addition | CISA due date |
+|---|---|---|---|
+| CVE-2023-2868 | [Published](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2023/2xxx/CVE-2023-2868.json) | 2023-05-26 | 2023-06-16 |
+| CVE-2023-7102 | [Published](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2023/7xxx/CVE-2023-7102.json) | Absent from snapshot | — |
+
+The 29 November edition contained no KQL exports.
+
+</details>
+
+### References and evidence registers
 
 [trust.barracuda.com](https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection) · [CVE-2026-116606](https://www.cve.org/CVERecord?id=CVE-2026-116606) · [CVE-2026-111560](https://www.cve.org/CVERecord?id=CVE-2026-111560)
 
@@ -249,3 +384,18 @@ flowchart TD
 </details>
 
 [Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/barracuda-nov-2026.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/barracuda-nov-2026/coverage-assessment.json) · [Source evidence](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/barracuda-nov-2026/source-evidence.csv) · [Recorded hunt checks](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/barracuda-nov-2026/hunt-validation.json)
+
+### Validation and open questions · 30 November 2026
+
+All 1 KQL blocks passed offline syntax parsing. All 2 Mermaid figures rendered in the offline browser check. The reference check retrieved 15 of 20 distinct external URLs. Retrieval confirms access only. Attribution, affected local assets and the outcome of any activity depend on the evidence stated above. No query was run in a live tenant. Offline schema analysis used documented table columns.
+
+<details>
+<summary>References without a confirmed fresh retrieval</summary>
+
+- https://api.first.org/data/v1/epss?cve=CVE-2026-116606,CVE-2026-111560
+- https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk
+- https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+- https://www.cve.org/CVERecord?id=CVE-2026-111560
+- https://www.cve.org/CVERecord?id=CVE-2026-116606
+
+</details>

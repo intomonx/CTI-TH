@@ -1,0 +1,7 @@
+let ExpectedHosts = dynamic([]);
+let logs = Syslog | where TimeGenerated >= ago(14d) and Computer in~ (ExpectedHosts);
+let expected = logs | where TimeGenerated < ago(2h)
+    | summarize DaysWithEvents=dcount(startofday(TimeGenerated)), LastPrior=max(TimeGenerated) by Computer
+    | where DaysWithEvents >= 5;
+let recent = logs | where TimeGenerated >= ago(2h) | distinct Computer;
+expected | join kind=leftanti recent on Computer | order by LastPrior desc

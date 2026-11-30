@@ -1,0 +1,6 @@
+IntuneDevices
+| where TimeGenerated >= ago(30d)
+| where Manufacturer =~ "Google" and Model startswith "Pixel" and isnotempty(DeviceId)
+| summarize arg_max(TimeGenerated, DeviceName, Model, OSVersion, AndroidPatchLevel, LastContact) by DeviceId
+| project TimeGenerated, DeviceId, DeviceName, Model, OSVersion, AndroidPatchLevel, LastContact
+| order by AndroidPatchLevel asc

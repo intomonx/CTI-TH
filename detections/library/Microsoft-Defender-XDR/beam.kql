@@ -1,0 +1,8 @@
+let RunnerIds = dynamic([]);
+let Start = datetime(2026-11-23T00:00:00Z);
+let End = datetime(2026-11-26T00:00:00Z);
+DeviceProcessEvents
+| where Timestamp >= Start and Timestamp < End and DeviceId in (RunnerIds)
+| where FileName in~ ("mix","mix.exe","elixir","elixir.exe","beam.smp","erl.exe")
+| project Timestamp, DeviceId, DeviceName, FileName, InitiatingProcessFileName, AccountName
+| order by Timestamp asc

@@ -1,16 +1,18 @@
 # Hex.pm registry security incident — CVE-2026-129514
 
+[1. Executive Briefing](#sec-01) · [2. Incident Intelligence](#sec-02) · [3. Technical Architecture](#sec-03) · [4. Exposure Assessment](#sec-04) · [5. Attack Paths and Blast Radius](#sec-05) · [6. Incident Response and Containment](#sec-06) · [7. Forensic Visibility and Telemetry](#sec-07) · [8. Asset Inventory and Coverage](#sec-08) · [9. Detection Engineering](#sec-09) · [10. Anomaly-Based Threat Hunting](#sec-10) · [11. Credential and Identity Threat Hunting](#sec-11) · [12. Downstream and Resource-Level Hunting](#sec-12) · [13. MITRE ATT&CK Mapping](#sec-13) · [14. SOC Investigation and Response](#sec-14) · [15. Closure Criteria and References](#sec-15)
+
+<a name="sec-01"></a>
+
+## 1. Executive Briefing
+
 Hex reported unauthorized execution on its registry servers on 23 November. The operator found no unexpected package modifications. Gaps in read logging left some confidentiality questions open.
 
-## Investigate
+**First decision.** For a dependent build, compare package identity and checksums with trusted release records. For registry accounts, review publishing activity and sessions separately from package integrity.
 
-For a dependent build, compare package identity and checksums with trusted release records. For registry accounts, review publishing activity and sessions separately from package integrity.
+<a name="sec-02"></a>
 
-## Respond
-
-Follow the operator's password, two-factor and client-update guidance. Use the official package service and verify the registry-signing transition before relying on a mirror.
-
-## Disclosure timeline and confidence
+## 2. Incident Intelligence
 
 | Date (UTC) | Source-supported event |
 |---|---|
@@ -22,7 +24,45 @@ Evidence register: [E01](https://hex.pm/blog/security-incident-on-hexpm) [E02](h
 
 Actor, campaign, geography, motivation and victim distribution are unknown in reviewed operator/CNA sources [E01](https://hex.pm/blog/security-incident-on-hexpm) [E02](https://cna.erlef.org/cves/CVE-2026-129514.html). Do not attribute activity to any prior supply-chain campaign. Customer phishing and dependency misuse are defensive hypotheses, not observed findings.
 
-## Affected versions and exposure
+**Source update · 30 November 2026.** Hex places the registry intrusion on 23 November and reports blocking the traffic and deploying a fix within 20 minutes. Pin that interval when reviewing registry-side events. Use the actual dependency fetch and build times for downstream investigations. [Source](https://hex.pm/blog/security-incident-on-hexpm)
+
+### Primary record check · 30 November 2026
+
+| Identifier | Source | Published (UTC date) | Record updated | CNA CVSS |
+|---|---|---|---|---|
+| [CVE-2026-129514](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/129xxx/CVE-2026-129514.json) | EEF | 2026-11-24 | 2026-11-24 | v4.0 10 |
+
+> [!NOTE]
+> The cited incident reporting establishes the public event. Evidence of impact on a particular tenant or customer requires local records.
+
+<a name="sec-03"></a>
+
+## 3. Technical Architecture
+
+The CNA’s assessment for CVE-2026-129514 describes the conditions below. Check them against the deployed service and its trust boundaries. [CVE record](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/129xxx/CVE-2026-129514.json)
+
+| Condition | CNA assessment |
+|---|---|
+| Access vector | Network |
+| Privileges required | None |
+| User interaction | None |
+| Attack complexity | Low |
+
+```mermaid
+flowchart TD
+  node_a["Registry client"] --> node_b["Registry service"]
+  node_b --> node_c["Package storage"]
+  node_b --> node_d["Account data"]
+  node_a --> node_e["Build pipeline"]
+  node_e --> node_f["Deployed artifact"]
+  node_b --> node_g["Audit and error records"]
+```
+
+*Figure 1. Architecture and trust boundaries for Hex.pm registry security incident.*
+
+<a name="sec-04"></a>
+
+## 4. Exposure Assessment
 
 | Field | Value |
 |---|---|
@@ -40,9 +80,29 @@ No local build or patch state asserted. EPSS is predictive, not evidence against
 
 Using existing CMDB, approved release records and CI configuration, enumerate owned Hex consumers and any self-hosted registry. Record running server revision, verified fix ancestry, package sources, signature verification settings, account owners, log retention and dependent services. Compare against CNA range [E03](https://github.com/hexpm/hexpm/security/advisories/GHSA-9pmm-hf4r-27pg) and client configuration guidance [E05](https://hex.hexdocs.pm/Mix.Tasks.Hex.Config.html). Assign affected, unaffected, patched-with-evidence or unknown; no live probing.
 
-## Business impact and telemetry
+### Exploitation evidence
+
+[CISA KEV catalog 2026.11.27](https://github.com/cisagov/kev-data/blob/2e72167134c741e68926dacbbb632ab543b28f13/known_exploited_vulnerabilities.json) was checked on 30 November. A catalog listing records known exploitation in the wild. The dates do not establish when a particular asset was accessed. An absent listing leaves exploitation unresolved.
+
+| Identifier | Added | Catalog due date | Ransomware use (CISA) |
+|---|---|---|---|
+| CVE-2026-129514 | Absent | — | — |
+
+<a name="sec-05"></a>
+
+## 5. Attack Paths and Blast Radius
 
 Operator found no unexpected package modifications, but unlogged database reads and some private reads could not be ruled out [E01](https://hex.pm/blog/security-incident-on-hexpm). Assess conditional confidentiality exposure separately from supply-chain integrity. Business owners map builds, release signing, package publishing identities, repositories and dependent production systems. Record RTO/RPO locally; no customer outage asserted.
+
+<a name="sec-06"></a>
+
+## 6. Incident Response and Containment
+
+- [ ] Follow the operator's password, two-factor and client-update guidance. Use the official package service and verify the registry-signing transition before relying on a mirror.
+
+<a name="sec-07"></a>
+
+## 7. Forensic Visibility and Telemetry
 
 | Evidence plane | Required existing evidence | Gap / alternative |
 |---|---|---|
@@ -53,48 +113,25 @@ Operator found no unexpected package modifications, but unlogged database reads 
 
 For each acquisition record collector role, UTC timestamp, source, scope, SHA-256 and transfers in restricted case storage; no personal data or secrets in repo. No actual connector/table schema verified; native procedures used.
 
-## Incident response and recovery
-
-1. Identify service owner and classify registry versus consumer exposure.
-2. Preserve approved deployment, CI, package and account records.
-3. Run H01–H04 read-only when authorized; record gaps and scope.
-4. Escalate unexplained integrity or account change to incident response with corroboration.
-5. Track affected builds and owners; avoid organization-wide conclusions from a single missing record.
-
-Operator recommends account password/2FA reset and using the official package service rather than untrusted mirrors while registry-signing changes were pending [E01](https://hex.pm/blog/security-incident-on-hexpm). Verify latest vendor guidance before owner-approved changes. Self-hosted owners review patched ancestry, plan safe change and rollback. Consumers preserve evidence, independently verify build provenance, quarantine suspicious artifacts through authorized process, then rebuild from approved dependencies if warranted. No actual containment or changes performed.
-
-For at least 14 days after owner-approved recovery, review unexpected release/ownership events, package provenance and identity recovery anomalies daily; extend if gaps persist. Record dates, covered assets, source retention and findings. Review trusted registry configuration after upgrades; do not relax signature checks.
-
-Close a local case only after every scoped registry/build/account owner records disposition, provenance or patch evidence is verified, unexplained findings resolved or formally accepted, monitoring interval completed, and recovery/continuity tested by the owner. No closure asserted in this draft.
-
-## Publication evidence, 29 November 2026
-
-| Cited identifier | Primary record | CISA KEV addition | CISA due date |
-|---|---|---|---|
-| CVE-2026-129514 | [Published](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/129xxx/CVE-2026-129514.json) | Absent from snapshot | — |
-
-[CISA catalog 2026.11.27](https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json). Dates apply to the catalog entry. EPSS values use the observation dates in the published report.
-
-This revision contains no KQL exports.
-
-## Investigation diagrams
+[Open the 4 indicator records](../indicators/hex-pm-security-incident-nov-2026.json). Classifications in the original register include 3 behavioral ioa, 1 exposure.
 
 <details>
-<summary>Architecture and trust boundaries</summary>
+<summary>Indicator values and handling</summary>
 
-```mermaid
-flowchart LR
-  A[Registry client] --> B[Registry service]
-  B --> C[Package storage]
-  B --> D[Account data]
-  A --> E[Build pipeline]
-  E --> F[Deployed artifact]
-  B --> G[Audit and error records]
-```
+| Type | Observable | Classification | Handling | Limitations |
+|---|---|---|---|---|
+| behavior | Registry deployed revision before confirmed fix or unknown ancestry | exposure | enrich | Analyst hypothesis derived from cited incident and guidance; not a published malicious indicator, not for automated blocking. |
+| behavior | Unapproved dependency source or unexplained package integrity mismatch | behavioral_ioa | hunt | Analyst hypothesis derived from cited incident and guidance; not a published malicious indicator, not for automated blocking. |
+| behavior | Unapproved package release or ownership change | behavioral_ioa | hunt | Analyst hypothesis derived from cited incident and guidance; not a published malicious indicator, not for automated blocking. |
+| behavior | Unexpected Hex-themed recovery request with independent identity anomaly | behavioral_ioa | hunt | Analyst hypothesis derived from cited incident and guidance; not a published malicious indicator, not for automated blocking. |
 
 </details>
 
-## Scenario coverage
+<a name="sec-08"></a>
+
+## 8. Asset Inventory and Coverage
+
+### Scenario-to-platform coverage
 
 **S01** · Self-hosted registry integrity
 
@@ -116,7 +153,12 @@ flowchart LR
 - **Sentinel** · Native investigation or visibility gap. Provider-side incident. Customer Sentinel data covers only the organisation's own identities, endpoints and API use, not the provider's systems; the native investigations define what to review. Evidence: Phishing and downstream identity review. Hunts: H02.
 - **Defender XDR** · Native investigation or visibility gap. Provider-side incident. Customer Defender XDR data covers only the organisation's own identities, endpoints and API use, not the provider's systems; the native investigations define what to review. Evidence: Phishing and downstream identity review. Hunts: H02.
 
-## Hunting queries and procedures
+<a name="sec-09"></a>
+
+## 9. Detection Engineering
+
+> [!IMPORTANT]
+> The KQL was checked offline. Run it first on a known asset and verify table coverage, time range and permissions before interpreting empty results. Queries with empty scope parameters require local values.
 
 <details>
 <summary>Shared hunt specifications</summary>
@@ -185,6 +227,46 @@ flowchart LR
 
 </details>
 
+<a name="sec-10"></a>
+
+## 10. Anomaly-Based Threat Hunting
+
+<details>
+<summary>Q201 · Hex build-runner execution scope</summary>
+
+**Objective** · Hex build-runner execution scope for owned build runners which consumed Hex packages in the incident interval.
+
+**Inputs and scope** · Set RunnerIds to onboarded developer or CI machines and adjust the UTC interval to the suspected package consumption window.
+
+**Decision and baseline** · Return BEAM, Elixir and Mix process launches on known runners in the stated incident window. Use their timestamps to find the matching CI job and verify dependency provenance.
+
+**Triage** · Identify runners that executed the BEAM runtime, then check package checksums, lockfiles, publish credentials and the registry signing transition.
+
+**False positives** · Routine builds and dependency verification.
+
+**Limitations** · Execution of BEAM is expected. This cannot identify registry reads, malicious packages or remote registry compromise. Retention gaps require CI evidence.
+
+**ATT&CK** · Unassigned for this observation alone.
+
+**Microsoft Defender XDR** · [Query file](../detections/library/Microsoft-Defender-XDR/beam.kql) · [DeviceProcessEvents](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table)
+
+```kusto
+let RunnerIds = dynamic([]);
+let Start = datetime(2026-11-23T00:00:00Z);
+let End = datetime(2026-11-26T00:00:00Z);
+DeviceProcessEvents
+| where Timestamp >= Start and Timestamp < End and DeviceId in (RunnerIds)
+| where FileName in~ ("mix","mix.exe","elixir","elixir.exe","beam.smp","erl.exe")
+| project Timestamp, DeviceId, DeviceName, FileName, InitiatingProcessFileName, AccountName
+| order by Timestamp asc
+```
+
+</details>
+
+<a name="sec-11"></a>
+
+## 11. Credential and Identity Threat Hunting
+
 <details>
 <summary>H03 · Registry account and publishing activity</summary>
 
@@ -209,6 +291,10 @@ flowchart LR
 - **SOC response** · Escalate to package owner and IR; follow vendor account recovery guidance
 
 </details>
+
+<a name="sec-12"></a>
+
+## 12. Downstream and Resource-Level Hunting
 
 <details>
 <summary>H04 · Phishing and downstream identity review</summary>
@@ -235,11 +321,58 @@ flowchart LR
 
 </details>
 
-## Indicators and observables
+<a name="sec-13"></a>
 
-[Open the 4 indicator records](../indicators/hex-pm-security-incident-nov-2026.json). Classifications in the original register include 3 behavioral ioa, 1 exposure.
+## 13. MITRE ATT&CK Mapping
 
-## Sources
+**Analyst assessment.** A supply-chain impact on consumers would require altered package or release provenance. The registry operator reported no unexpected package modifications. The mapping is conditional on that observation.
+
+The mappings below describe investigation hypotheses or coverage. A matching event needs corroboration before attributing an adversary technique.
+
+| Technique | Name | Tactic | Related hunt |
+|---|---|---|---|
+| [T1195.002](https://attack.mitre.org/techniques/T1195/002/) | Supply Chain Compromise: Compromise Software Supply Chain | Initial Access | Native investigation; see evidence condition above |
+
+<a name="sec-14"></a>
+
+## 14. SOC Investigation and Response
+
+1. Identify service owner and classify registry versus consumer exposure.
+2. Preserve approved deployment, CI, package and account records.
+3. Run H01–H04 read-only when authorized; record gaps and scope.
+4. Escalate unexplained integrity or account change to incident response with corroboration.
+5. Track affected builds and owners; avoid organization-wide conclusions from a single missing record.
+
+Operator recommends account password/2FA reset and using the official package service rather than untrusted mirrors while registry-signing changes were pending [E01](https://hex.pm/blog/security-incident-on-hexpm). Verify latest vendor guidance before owner-approved changes. Self-hosted owners review patched ancestry, plan safe change and rollback. Consumers preserve evidence, independently verify build provenance, quarantine suspicious artifacts through authorized process, then rebuild from approved dependencies if warranted. No actual containment or changes performed.
+
+For at least 14 days after owner-approved recovery, review unexpected release/ownership events, package provenance and identity recovery anomalies daily; extend if gaps persist. Record dates, covered assets, source retention and findings. Review trusted registry configuration after upgrades; do not relax signature checks.
+
+```mermaid
+flowchart TD
+    node_history["Registry service: historical inventory"] --> node_exposed{"Affected during the review window?"}
+    node_exposed -->|Confirmed| node_logs["Correlate service and downstream audit records"]
+    node_exposed -->|Uncertain| node_gap["Recover build, routing and retention evidence"]
+    node_logs --> node_change{"Unexplained activity corroborated?"}
+    node_change -->|Yes| node_ir["Preserve evidence and scope incident response"]
+    node_change -->|No| node_verify["Record coverage and verify remediation"]
+```
+
+*Figure 2. Evidence and escalation decisions for Hex.pm registry security incident.*
+
+<a name="sec-15"></a>
+
+## 15. Closure Criteria and References
+
+- [ ] Close a local case only after every scoped registry/build/account owner records disposition, provenance or patch evidence is verified, unexplained findings resolved or formally accepted, monitoring interval completed, and recovery/continuity tested by the owner. No closure asserted in this draft.
+
+<details>
+<summary>Previous publication checks · 29 November 2026</summary>
+
+The 29 November edition contained no KQL exports.
+
+</details>
+
+### References and evidence registers
 
 [hex.pm](https://hex.pm/blog/security-incident-on-hexpm) · [CVE-2026-129514](https://www.cve.org/CVERecord?id=CVE-2026-129514)
 
@@ -274,3 +407,15 @@ flowchart LR
 </details>
 
 [Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/hex-pm-security-incident-nov-2026.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/hex-pm-security-incident-nov-2026/coverage-assessment.json) · [Source evidence](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/hex-pm-security-incident-nov-2026/source-evidence.csv) · [Recorded hunt checks](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/hex-pm-security-incident-nov-2026/hunt-validation.json)
+
+### Validation and open questions · 30 November 2026
+
+All 1 KQL blocks passed offline syntax parsing. All 2 Mermaid figures rendered in the offline browser check. The reference check retrieved 9 of 11 distinct external URLs. Retrieval confirms access only. Attribution, affected local assets and the outcome of any activity depend on the evidence stated above. No query was run in a live tenant. Offline schema analysis used documented table columns.
+
+<details>
+<summary>References without a confirmed fresh retrieval</summary>
+
+- https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+- https://www.cve.org/CVERecord?id=CVE-2026-129514
+
+</details>

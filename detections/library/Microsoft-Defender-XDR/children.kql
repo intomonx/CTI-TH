@@ -1,0 +1,12 @@
+let DeviceIds = dynamic([]);
+let ParentNames = dynamic([]);
+let children = DeviceProcessEvents
+    | where Timestamp >= ago(29d) and DeviceId in (DeviceIds)
+    | where InitiatingProcessFileName in~ (ParentNames)
+    | extend Parent=tolower(InitiatingProcessFileName), Child=tolower(FileName);
+let known = children | where Timestamp < ago(1d) | distinct DeviceId, Parent, Child;
+children
+| where Timestamp >= ago(1d)
+| join kind=leftanti known on DeviceId, Parent, Child
+| project Timestamp, DeviceId, DeviceName, Parent, Child, AccountName, FolderPath
+| order by Timestamp desc

@@ -1,0 +1,13 @@
+let ManagementIPs = dynamic([]);
+let SshPorts = dynamic([22]);
+let connections = CommonSecurityLog
+    | where TimeGenerated >= ago(29d)
+    | where DestinationIP in (ManagementIPs) and DestinationPort in (SshPorts)
+    | where isnotempty(SourceIP);
+let prior = connections | where TimeGenerated < ago(1d) | distinct SourceIP, DestinationIP, DestinationPort;
+connections
+| where TimeGenerated >= ago(1d)
+| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(),
+            FirewallActions=make_set(DeviceAction, 12) by SourceIP, DestinationIP, DestinationPort
+| join kind=leftanti prior on SourceIP, DestinationIP, DestinationPort
+| order by FirstSeen asc

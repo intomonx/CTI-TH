@@ -1,0 +1,15 @@
+let TargetIPs = dynamic([]);
+let Ports = dynamic([]);
+let cutoff = bin(now(),15m);
+let buckets = CommonSecurityLog
+    | where TimeGenerated >= cutoff-15d and TimeGenerated < cutoff
+    | where DestinationIP in (TargetIPs) and DestinationPort in (Ports)
+    | summarize Events=count(), Sources=dcount(SourceIP) by DestinationIP, DestinationPort, Slot=bin(TimeGenerated,15m);
+let typical = buckets | where Slot < cutoff-1d
+    | summarize P95=percentile(Events,95), PriorBuckets=count() by DestinationIP, DestinationPort;
+buckets
+| where Slot >= cutoff-1d
+| join kind=inner typical on DestinationIP, DestinationPort
+| where PriorBuckets >= 20 and Events >= 10 and Events > 2.0 * P95
+| project Slot, DestinationIP, DestinationPort, Events, Sources, P95, PriorBuckets
+| order by Slot desc

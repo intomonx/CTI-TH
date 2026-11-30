@@ -1,0 +1,11 @@
+let ServiceIPs = dynamic([]);
+let flows = CommonSecurityLog
+    | where TimeGenerated >= ago(29d) and SourceIP in (ServiceIPs)
+    | where isnotempty(DestinationIP);
+let known = flows | where TimeGenerated < ago(1d) | distinct SourceIP, DestinationIP, DestinationPort;
+flows
+| where TimeGenerated >= ago(1d)
+| summarize Events=count(), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated),
+            Actions=make_set(DeviceAction,12) by SourceIP, DestinationIP, DestinationPort
+| join kind=leftanti known on SourceIP, DestinationIP, DestinationPort
+| order by LastSeen desc
