@@ -1,6 +1,6 @@
 # 1Password backend and source-control security incident — November 2026
 
-[1. Executive Briefing](#sec-01) · [2. Incident Intelligence](#sec-02) · [3. Technical Architecture](#sec-03) · [4. Exposure Assessment](#sec-04) · [5. Attack Paths and Blast Radius](#sec-05) · [6. Incident Response and Containment](#sec-06) · [7. Forensic Visibility and Telemetry](#sec-07) · [8. Asset Inventory and Coverage](#sec-08) · [9. Detection Engineering](#sec-09) · [10. Anomaly-Based Threat Hunting](#sec-10) · [11. Credential and Identity Threat Hunting](#sec-11) · [13. MITRE ATT&CK Mapping](#sec-13) · [14. SOC Investigation and Response](#sec-14) · [15. Closure Criteria and References](#sec-15)
+[1. Executive Briefing](#sec-01) · [2. Incident Intelligence](#sec-02) · [3. Technical Architecture](#sec-03) · [4. Exposure Assessment](#sec-04) · [5. Attack Paths and Blast Radius](#sec-05) · [6. Incident Response and Containment](#sec-06) · [7. Forensic Visibility and Telemetry](#sec-07) · [8. Asset Inventory and Coverage](#sec-08) · [9. Detection Engineering](#sec-09) · [10. Anomaly-Based Threat Hunting](#sec-10) · [11. Credential and Identity Threat Hunting](#sec-11) · [12. Downstream and Resource-Level Hunting](#sec-12) · [13. MITRE ATT&CK Mapping](#sec-13) · [14. SOC Investigation and Response](#sec-14) · [15. Closure Criteria and References](#sec-15)
 
 <a name="sec-01"></a>
 
@@ -18,7 +18,7 @@
 - 25 Nov: public incident disclosure [E01](https://1password.com/blog/update-on-nov-2026-security-incident).
 - 28 Nov: scoped source review for this report; RCA still pending in the retrieved disclosure.
 
-Evidence: [E01](https://1password.com/blog/update-on-nov-2026-security-incident) [E02](https://support.1password.com/events-reporting/) [E03](https://support.1password.com/1password-sentinel-integration/) E04 [E05](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization). Independent forensic confirmation and precise exposure interval remain open.
+Evidence: [E01](https://1password.com/blog/update-on-nov-2026-security-incident) [E02](https://support.1password.com/events-reporting/) [E03](https://support.1password.com/1password-sentinel-integration/) [E04](https://github.com/Azure/Azure-Sentinel/blob/master/Solutions/1Password/Data%20Connectors/1Password_ccpv2/1Password_tables.json) [E05](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization). Independent forensic confirmation and precise exposure interval remain open.
 
 No actor identity, motive, geography or targeting attribution established from retrieved vendor evidence [E01](https://1password.com/blog/update-on-nov-2026-security-incident). Account-recovery phishing and downstream identity misuse are defensive hypotheses, not a confirmed campaign. No third-party attribution asserted.
 
@@ -70,7 +70,7 @@ The vendor describes affected account information as including contact and accou
 | Evidence | Source | Gap |
 |---|---|---|
 | Sign-in, audit, item usage | Owned 1Password Events Reporting [E02](https://support.1password.com/events-reporting/) | Confirm retention and event availability |
-| Sentinel | OnePasswordEventLogs_CL; TimeGenerated, log_source E04 | Confirm installed schema, scope and ingest delay |
+| Sentinel | OnePasswordEventLogs_CL; TimeGenerated, log_source [E04](https://github.com/Azure/Azure-Sentinel/blob/master/Solutions/1Password/Data%20Connectors/1Password_ccpv2/1Password_tables.json) | Confirm installed schema, scope and ingest delay |
 | Mail and IdP | Authorized local logs | Exact connector and fields unknown |
 | Source-control audit | Owned GitHub organization [E05](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization) | Confirm audit scope and CI coverage |
 
@@ -95,15 +95,9 @@ Document UTC time, collector, source, SHA-256, scope and custody transfers in re
 
 ### Scenario-to-platform coverage
 
-**S01** · Unexpected recovery or invitation requests
+**S01** · Unexpected recovery or invitation requests. H01 checks the recipient's account history. Q02 checks mail delivery in Defender XDR when Defender for Office 365 covers the mailbox.
 
-- **Sentinel** · Native investigation or visibility gap. Provider-side incident. Customer Sentinel data covers only the organisation's own identities, endpoints and API use, not the provider's systems; the native investigations define what to review. Evidence: Unexpected recovery or invitation requests. Hunts: H03.
-- **Defender XDR** · Native investigation or visibility gap. Provider-side incident. Customer Defender XDR data covers only the organisation's own identities, endpoints and API use, not the provider's systems; the native investigations define what to review. Evidence: Unexpected recovery or invitation requests. Hunts: H03.
-
-**S02** · Account and privileged access changes
-
-- **Sentinel** · Native investigation or visibility gap. Provider-side incident. Customer Sentinel data covers only the organisation's own identities, endpoints and API use, not the provider's systems; the native investigations define what to review. Evidence: Account and privileged access changes. Hunts: H03.
-- **Defender XDR** · Native investigation or visibility gap. Provider-side incident. Customer Defender XDR data covers only the organisation's own identities, endpoints and API use, not the provider's systems; the native investigations define what to review. Evidence: Account and privileged access changes. Hunts: H03.
+**S02** · Account and privileged access changes. H02 checks 1Password audit records. Q03 adds the Entra sign-in history for a confirmed recipient in Sentinel where the relevant account is federated.
 
 **S03** · Source-control and release provenance review
 
@@ -270,6 +264,52 @@ Monitor for at least 14 days following local disposition: unexpected recovery re
 
 </details>
 
+<a name="sec-12"></a>
+
+## 12. Downstream and Resource-Level Hunting
+
+The vendor reports that invitation or recovery tokens required an additional SSO sign-in or emailed code. For a notified user, establish who controlled the mailbox or SSO session at completion. A delivered message, a successful sign-in and a completed recovery are three distinct observations. [Vendor disclosure](https://1password.com/blog/update-on-nov-2026-security-incident)
+
+<details>
+<summary>Q02 · Defender XDR · Find recovery-themed messages delivered to a notified recipient</summary>
+
+Use the verified recipient address and the case window. The result preserves the message ID for mail tracing. Start with one matching delivery and compare sender history and ticketed provisioning with the preceding 30 days. Legitimate onboarding can match. Ask the recipient through a known channel, inspect message authentication, and verify completion in the 1Password audit trail. Subject filtering misses translated or generic lures, and delivery does not establish a click. Conditional mapping for a confirmed lure is [T1566, Phishing](https://attack.mitre.org/techniques/T1566/). [EmailEvents schema](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table)
+
+```kusto
+let Recipient = "replace-with-notified-recipient@example.invalid";
+EmailEvents
+| where Timestamp >= ago(14d) and RecipientEmailAddress =~ Recipient
+| where Subject contains "1Password" and (Subject contains "recover" or Subject contains "invit" or Subject contains "provision")
+| where DeliveryAction =~ "Delivered"
+| project Timestamp, NetworkMessageId, SenderFromAddress, RecipientEmailAddress, Subject, DeliveryLocation
+| order by Timestamp asc
+```
+
+</details>
+
+<details>
+<summary>Q03 · Sentinel · Identify an unfamiliar source IP following a recovery notice</summary>
+
+Set the recipient's Entra object ID and the UTC time of the verified notice. Compare successful interactive sign-ins in the following 24 hours with the preceding 14 days. Review each new IP against device, MFA and travel records. Prioritize a new source corroborated by an unrequested account change. Mobile networks, VPNs and a new employee can all produce matches. Incomplete history, an established attacker IP and non-federated recovery limit coverage. Conditional mapping for corroborated account use is [T1078, Valid Accounts](https://attack.mitre.org/techniques/T1078/). [SigninLogs schema](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs)
+
+```kusto
+let RecipientObjectId = "replace-with-entra-object-id";
+let Notice = datetime(2026-11-25T00:00:00Z); // Replace with the verified UTC notice time.
+let Successes = SigninLogs
+| where UserId =~ RecipientObjectId and ResultType == "0" and IsInteractive == true and isnotempty(IPAddress)
+| project TimeGenerated, IPAddress, AppDisplayName, CorrelationId;
+let Prior = Successes | where TimeGenerated >= Notice - 14d and TimeGenerated < Notice | distinct IPAddress;
+Successes
+| where TimeGenerated >= Notice and TimeGenerated < Notice + 1d
+| join kind=leftanti Prior on IPAddress
+| order by TimeGenerated asc
+```
+
+</details>
+
+> [!TIP]
+> Check item usage only for the verified account and time interval. A vault item event can narrow the investigation to a relying service. Ask its owner for authentication and resource-access records before declaring that a stored credential was used.
+
 <a name="sec-13"></a>
 
 ## 13. MITRE ATT&CK Mapping
@@ -352,13 +392,6 @@ The KQL block passed syntax parsing. Offline semantic analysis returned no diagn
 
 [Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/1password-backend-incident-nov-2026.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/1password-backend-incident-nov-2026/coverage-assessment.json) · [Source evidence](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/1password-backend-incident-nov-2026/source-evidence.csv) · [Recorded hunt checks](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/1password-backend-incident-nov-2026/hunt-validation.json)
 
-### Validation and open questions · 30 November 2026
+### Validation and remaining gaps · 1 December 2026
 
-All 1 KQL blocks passed offline syntax parsing. All 2 Mermaid figures rendered in the offline browser check. The reference check retrieved 5 of 6 distinct external URLs. Retrieval confirms access only. Attribution, affected local assets and the outcome of any activity depend on the evidence stated above. No query was run in a live tenant. Offline schema analysis used documented table columns.
-
-<details>
-<summary>References without a confirmed fresh retrieval</summary>
-
-- https://github.com/Azure/Azure-Sentinel/blob/master/Solutions/1Password/Data%20Connectors/1Password_ccpv2/1Password_tables.json
-
-</details>
+The vendor disclosure, Events Reporting guide, connector table definition and Microsoft schemas support this review. The report's Mermaid flowcharts passed grammar checks. KQL received offline review only. Local mail routing, sign-in retention, invitation completion and downstream credential use require tenant evidence. The vendor's full root-cause analysis was pending in the cited disclosure.
