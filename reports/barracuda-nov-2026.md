@@ -67,6 +67,23 @@ flowchart TD
 
 ## 4. Exposure Assessment
 
+<details>
+<summary>Product and version entries from the assigning authority</summary>
+
+| Product and platform | Recorded status | Version or range |
+|---|---|---|
+| CVE-2026-116606 · Barracuda Email Security Gateway (ESG) | affected | `0` before `9.4.0.030` |
+| CVE-2026-111560 · Barracuda Email Security Gateway (ESG) | affected | `0` through `9.4.0.27` |
+| CVE-2026-111560 · Barracuda Load Balancer Application Delivery Controller (ADC) | affected | `0` through `6.4.0` |
+| CVE-2026-111560 · Barracuda Web Application Firewall (WAF) | affected | `0` through `11.0.1` |
+| CVE-2026-111560 · Barracuda Web Security Gateway (WSG) | affected | `0` through `16.1.100.100` |
+| CVE-2026-111560 · Barracuda Message Archiver (BMA) | affected | `0` through `5.5.4.0` |
+| CVE-2026-111560 · Barracuda WAF Control Center (WCC) | affected | `0` through `2.2.1` |
+
+Apply each row to its product and release branch. Version labels, including vendor-defined ranges, retain the authority's meaning. For backported fixes, match the distributor's build or package release. [CVE-2026-116606](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/116xxx/CVE-2026-116606.json) · [CVE-2026-111560](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/111xxx/CVE-2026-111560.json)
+
+</details>
+
 | CVE | Type / CWE | CNA CVSS 4.0 [E3][E4] | NVD CVSS 3.1 [E5][E6] | Vendor | KEV [E7] | EPSS 2026-11-27 [E8] |
 |---|---|---|---|---|---|---|
 | CVE-2026-116606 | Authentication bypass, CWE-288 | 9.3 `AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N` | 9.8 `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H` | High, 9.3 | 2026-11-10 / due 2026-11-13; ransomware Unknown | 0.13801 (p 0.97184) |
@@ -101,14 +118,14 @@ Treat the listed versions themselves as affected (CNA). The vendor page gives pa
 
 Inventory every ESG (physical and virtual), Load Balancer ADC, WAF, WSG, BMA and WCC instance. For each record: owner, model, firmware build, whether the relevant patch ID is applied [E1], and whether the administrative interface was reachable from the internet or other untrusted networks at any time since at least 2026-11-02 (earlier if configuration history allows). Classify as affected-unpatched, patched (with evidence), not affected, or unknown. Prioritize: ESG with exposed admin UI (unauthenticated chain), then other products with exposed admin UI, then internal-only.
 
-### Exploitation evidence
+### Exploitation evidence reviewed on 1 December 2026
 
-[CISA KEV catalog 2026.11.27](https://github.com/cisagov/kev-data/blob/2e72167134c741e68926dacbbb632ab543b28f13/known_exploited_vulnerabilities.json) was checked on 30 November. A catalog listing records known exploitation in the wild. The dates do not establish when a particular asset was accessed. An absent listing leaves exploitation unresolved.
-
-| Identifier | Added | Catalog due date | Ransomware use (CISA) |
+| Identifier | Assigning authority and record update | SSVC exploitation field and assessment date | CISA KEV 2026.11.27 |
 |---|---|---|---|
-| CVE-2026-116606 | 2026-11-10 | 2026-11-13 | Unknown |
-| CVE-2026-111560 | 2026-11-10 | 2026-11-13 | Unknown |
+| [CVE-2026-116606](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/116xxx/CVE-2026-116606.json) | Mandiant · 2026-11-16 | active (2026-11-11) | Listed · 2026-11-10 · due 2026-11-13 · ransomware use: Unknown |
+| [CVE-2026-111560](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/111xxx/CVE-2026-111560.json) | Mandiant · 2026-11-11 | active (2026-11-02) | Listed · 2026-11-10 · due 2026-11-13 · ransomware use: Unknown |
+
+The SSVC column reports a dated assessment in the CVE record. A catalog listing establishes exploitation in the wild. An absent listing or an older assessment leaves exploitation unresolved unless a separate source establishes it. Local impact requires the asset and activity evidence below. [CISA catalog snapshot](https://github.com/cisagov/kev-data/blob/2e72167134c741e68926dacbbb632ab543b28f13/known_exploited_vulnerabilities.json)
 
 <a name="sec-05"></a>
 
@@ -242,6 +259,38 @@ Needed: appliance administrative web/audit logs (source IP, account, action), co
 <a name="sec-10"></a>
 
 ## 10. Anomaly-Based Threat Hunting
+
+<details>
+<summary>Q301 · Unexpected egress from a Barracuda appliance · Sentinel</summary>
+
+**Objective and scope.** Investigate the appliance egress address before NAT, using the observing firewall's address convention. Use a CEF firewall or equivalent sensor feeding CommonSecurityLog that covers the egress path. Set the address as recorded at that sensor. Confirm the pre- or post-NAT representation with one known session.
+
+**Data and logic.** Compare the current day's destination IP, port and firewall action combinations with the previous fourteen days. Retain permits and denies for separate disposition. [CommonSecurityLog schema](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/commonsecuritylog)
+
+```kusto
+let AssetIP = "replace-with-observed-address";
+let WindowEnd = now();
+let WindowStart = WindowEnd - 1d;
+let Observations = CommonSecurityLog
+| where TimeGenerated >= WindowStart - 14d and TimeGenerated < WindowEnd
+| where SourceIP == AssetIP and isnotempty(DestinationIP)
+| project TimeGenerated, SourceIP, DestinationIP, DestinationPort, DeviceAction, DeviceVendor, DeviceProduct;
+let Prior = Observations | where TimeGenerated < WindowStart | distinct DestinationIP, DestinationPort, DeviceAction;
+Observations
+| where TimeGenerated >= WindowStart
+| join kind=leftanti Prior on DestinationIP, DestinationPort, DeviceAction
+| order by TimeGenerated desc
+```
+
+**Threshold and baseline.** Review each new pair or combination. First confirm that the baseline contains normal events for this asset. Extend it through a representative service cycle when retention allows.
+
+**Triage.** Match destinations to appliance configuration revisions and vendor support sessions. Compare the ESG configuration case separately from privileged execution on other appliance models.
+
+**False positives and coverage.** Failover, service discovery, DNS changes and new approved integrations can introduce destinations. A flow can represent a blocked attempt or a shared proxy. Existing connections, same-host actions and unobserved segments are outside coverage. Firewall records alone cannot prove application success or data transfer.
+
+**ATT&CK.** A match alone does not establish an adversary technique. Apply the evidence conditions in [MITRE ATT&CK Mapping](#sec-13) after corroboration.
+
+</details>
 
 <details>
 <summary>Q201 · New sources reaching a scoped listener</summary>
@@ -385,7 +434,11 @@ The 29 November edition contained no KQL exports.
 
 [Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/barracuda-nov-2026.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/barracuda-nov-2026/coverage-assessment.json) · [Source evidence](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/barracuda-nov-2026/source-evidence.csv) · [Recorded hunt checks](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/barracuda-nov-2026/hunt-validation.json)
 
-### Validation and open questions · 30 November 2026
+### Validation and remaining gaps · 1 December 2026
+
+The report's Mermaid flowcharts passed offline syntax checks. Q301 uses documented Sentinel fields and received an offline logic and schema review. Live query execution, tenant-specific parser output, event retention and case outcomes remain unverified. The CVE and CISA records above were checked for this edition. Older publication checks below apply to their dated editions.
+
+### Earlier publication checks · 30 November 2026
 
 All 1 KQL blocks passed offline syntax parsing. All 2 Mermaid figures rendered in the offline browser check. The reference check retrieved 15 of 20 distinct external URLs. Retrieval confirms access only. Attribution, affected local assets and the outcome of any activity depend on the evidence stated above. No query was run in a live tenant. Offline schema analysis used documented table columns.
 
