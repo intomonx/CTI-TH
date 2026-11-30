@@ -1,5 +1,0 @@
-"scenario_id","evidence_id","scenario","investigation_id","hunt_id","coverage","limitation"
-"S1","E3","Unapproved ESG configuration import/restore","barracuda-nov-2026-H1","","partial","E1/E3/E7; V0; no local confirmation"
-"S2","E4","Unexplained timezone configuration change on ESG","barracuda-nov-2026-H2","","partial","E1/E4/E7; V0; no local confirmation"
-"S3","E4","Unapproved administrative timezone change on other listed appliances","barracuda-nov-2026-H2","","partial","E4; V0; no local confirmation"
-"S4","E3","Hypothesized downstream mail relay, rule or account changes","barracuda-nov-2026-H1","","gap","E3 context only; no observed downstream behavior asserted; V0"

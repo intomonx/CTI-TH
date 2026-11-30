@@ -1,5 +1,0 @@
-# Shared detection library — v3.0
-
-[Registry](registry.json) maps nine retired standalone copies to two exact canonical query variants. Each affected manifest and review references its canonical path; per-report query IDs, scenario links, maturity and original report KQL are unchanged. Previous files remain at immutable historical ref b5fa09231246f9074b9a55d9649fbce5b57ac89e, recorded in the registry. Run `python3 tools/export_legacy_queries.py --output /path/outside/repository` for offline compatibility. Do not commit generated copies.
-
-Two variants retain different output aliases; semantic equivalence is not certified. These generic network hunts remain UNASSESSED, not product-specific exploitation evidence or deployment-ready rules. Replace documentation-only asset scope with approved assets and validate local telemetry, direction, action, baseline and output before use. New shared hunts require versioned definitions and complete threat-specific 27-field mapping. Do not reintroduce exact duplicate KQL files.

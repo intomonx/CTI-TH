@@ -1,0 +1,137 @@
+[
+  {
+    "type": "IPv4",
+    "value": "95.135.181[.]84",
+    "classification": "unknown",
+    "confidence": "unknown",
+    "source_urls": [],
+    "handling": "enrich",
+    "limitations": "This value has not been independently verified. Handle as enrichment only until reconciled with the original source."
+  },
+  {
+    "type": "IPv4",
+    "value": "95.135.181[.]151",
+    "classification": "unknown",
+    "confidence": "unknown",
+    "source_urls": [],
+    "handling": "enrich",
+    "limitations": "This value has not been independently verified. Handle as enrichment only until reconciled with the original source."
+  },
+  {
+    "type": "IPv4",
+    "value": "103.179.143[.]219",
+    "classification": "unknown",
+    "confidence": "unknown",
+    "source_urls": [],
+    "handling": "enrich",
+    "limitations": "This value has not been independently verified. Handle as enrichment only until reconciled with the original source."
+  },
+  {
+    "type": "IPv4",
+    "value": "23.27.13[.]72",
+    "classification": "unknown",
+    "confidence": "unknown",
+    "source_urls": [],
+    "handling": "enrich",
+    "limitations": "This value has not been independently verified. Handle as enrichment only until reconciled with the original source."
+  },
+  {
+    "type": "IPv4",
+    "value": "166.88.134[.]75",
+    "classification": "unknown",
+    "confidence": "unknown",
+    "source_urls": [],
+    "handling": "enrich",
+    "limitations": "This value has not been independently verified. Handle as enrichment only until reconciled with the original source."
+  },
+  {
+    "type": "URL",
+    "value": "hxxp://95.135.181[.]84:443/0x/cls",
+    "classification": "unknown",
+    "confidence": "unknown",
+    "source_urls": [],
+    "handling": "enrich",
+    "limitations": "This value has not been independently verified. Handle as enrichment only until reconciled with the original source."
+  },
+  {
+    "type": "URL",
+    "value": "hxxp://95.135.181[.]84:443/0x/ls",
+    "classification": "unknown",
+    "confidence": "unknown",
+    "source_urls": [],
+    "handling": "enrich",
+    "limitations": "This value has not been independently verified. Handle as enrichment only until reconciled with the original source."
+  },
+  {
+    "type": "SHA-256",
+    "value": "45f1e5c405d1253b0014a17619581d31e1b94fdca8733519d84b9795a460f53a",
+    "classification": "unknown",
+    "confidence": "unknown",
+    "source_urls": [],
+    "handling": "enrich",
+    "limitations": "This value has not been independently verified. Handle as enrichment only until reconciled with the original source."
+  },
+  {
+    "type": "SHA-256",
+    "value": "adf94e02b0dea9efbf0c02c522fd39d7b833adc41067e747c3eb0843e36a1f91",
+    "classification": "unknown",
+    "confidence": "unknown",
+    "source_urls": [],
+    "handling": "enrich",
+    "limitations": "This value has not been independently verified. Handle as enrichment only until reconciled with the original source."
+  },
+  {
+    "type": "Git blob",
+    "value": "0302eeba73c5e1b9717b60e6c07de110349cb4e9",
+    "classification": "unknown",
+    "confidence": "unknown",
+    "source_urls": [],
+    "handling": "enrich",
+    "limitations": "This value has not been independently verified. Handle as enrichment only until reconciled with the original source."
+  },
+  {
+    "type": "Git blob",
+    "value": "e9e0e43379fbb8297d0b2d57b57b4ab94217d7e4",
+    "classification": "unknown",
+    "confidence": "unknown",
+    "source_urls": [],
+    "handling": "enrich",
+    "limitations": "This value has not been independently verified. Handle as enrichment only until reconciled with the original source."
+  },
+  {
+    "type": "Ethereum wallet",
+    "value": "0x3b1574417524c11a7403c4b232CAcBb320CceBC6",
+    "classification": "unknown",
+    "confidence": "unknown",
+    "source_urls": [],
+    "handling": "enrich",
+    "limitations": "This value has not been independently verified. Handle as enrichment only until reconciled with the original source."
+  },
+  {
+    "type": "Ethereum wallet",
+    "value": "0x1eEf0849EDa15d87f64e51C73C8442Cf3c8bCEF3",
+    "classification": "unknown",
+    "confidence": "unknown",
+    "source_urls": [],
+    "handling": "enrich",
+    "limitations": "This value has not been independently verified. Handle as enrichment only until reconciled with the original source."
+  },
+  {
+    "type": "Ethereum wallet",
+    "value": "0x6e82b409a357be8d8e88e7d4fcb588ded3de104f",
+    "classification": "unknown",
+    "confidence": "unknown",
+    "source_urls": [],
+    "handling": "enrich",
+    "limitations": "This value has not been independently verified. Handle as enrichment only until reconciled with the original source."
+  },
+  {
+    "type": "Shared service domains",
+    "value": "api.ethplorer[.]io; ethereum.publicnode[.]com",
+    "classification": "malicious",
+    "confidence": "unknown",
+    "source_urls": [],
+    "handling": "enrich",
+    "limitations": "This value has not been independently verified. Handle as enrichment only until reconciled with the original source."
+  }
+]

@@ -1,5 +1,0 @@
-{
-  "schema_version": "1.0",
-  "entries": [],
-  "note": "Approver of record: the repository owner, or a reviewer the owner names here (policy v4.7 §0.5). Each entry approves one exact revision hash at one tier and must include check_attempts in state/verification.json. The authoring agent never approves its own work. Real execution evidence remains mandatory for higher tiers."
-}
