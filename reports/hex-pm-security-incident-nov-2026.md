@@ -119,6 +119,21 @@ flowchart LR
 ## Hunting queries and procedures
 
 <details>
+<summary>Shared hunt specifications</summary>
+
+| Applies to | Field | Archived guidance |
+|---|---|---|
+| All hunts | ATT&CK (status) | Not asserted; no observed ATT&CK mapping from this review |
+| All hunts | Platform | Native read-only investigation |
+| All hunts | Fields or native evidence | Use actual local field names for event time, asset/account, action, outcome and relevant provenance; schema unverified |
+| All hunts | Expected result and interpretation | Correlated lead with source and timestamp; absence does not establish safety |
+| All hunts | Validation at time of drafting | V0 — conceptual; execution NOT EXECUTED |
+| All hunts | Prerequisites | Authorized read-only evidence, owner, UTC timestamps, coverage and retention checks |
+| H03, H04 | Evidence | E01 |
+
+</details>
+
+<details>
 <summary>H01 · Self-hosted registry integrity</summary>
 
 - **Objective** · Identify affected or unverified registry deployments
@@ -129,6 +144,18 @@ flowchart LR
 - **False positives** · Approved backport; different registry implementation
 - **Blind spots** · Incomplete inventory or build provenance
 - **Follow-up** · Build ID, asset, time, change ticket
+- **Hypothesis** · A deployed source revision may predate the fixed build
+- **Evidence** · E02 E03
+- **Scenario** · S01
+- **IOC/IOA** · I01 (contextual exposure/behavior, not malicious IOC)
+- **Scope and parameters** · Owned registry and deployment inventory
+- **Tuning** · Only compare vendor-confirmed lineage; no live probing
+- **Positive fixture** · Synthetic pre-fix build in inventory
+- **Negative fixture** · Synthetic verified fixed deployment
+- **Edge fixture** · Synthetic missing running revision
+- **Frequency** · Daily until exposure disposition
+- **Severity / entities** · High for affected exposed owned server; service and owner
+- **SOC response** · Escalate to registry owner for patch decision and forensic review
 
 </details>
 
@@ -143,6 +170,18 @@ flowchart LR
 - **False positives** · Approved dependency update or authorized internal repository
 - **Blind spots** · Missing logs or compromised baseline
 - **Follow-up** · Project, package version, build ID, source, approval
+- **Hypothesis** · A consumer could have downloaded from an untrusted mirror or used weakened integrity controls; not observed in incident
+- **Evidence** · E01 E05
+- **Scenario** · S02
+- **IOC/IOA** · I02 (contextual exposure/behavior, not malicious IOC)
+- **Scope and parameters** · Owned Hex consumer CI projects
+- **Tuning** · Require independent trusted reference; distinguish public registry from private internal repositories
+- **Positive fixture** · Synthetic unexpected mirror and unexplained checksum mismatch
+- **Negative fixture** · Synthetic approved package change with matching provenance
+- **Edge fixture** · Synthetic absent checksum or truncated logs
+- **Frequency** · Per build review and daily during triage
+- **Severity / entities** · High for confirmed mismatch; project and build
+- **SOC response** · Quarantine affected build artifacts through authorized owner and preserve records
 
 </details>
 
@@ -157,6 +196,17 @@ flowchart LR
 - **False positives** · Legitimate release or owner transfer
 - **Blind spots** · Unlogged reads; incomplete account history
 - **Follow-up** · Account alias in restricted case, package, version, release time, owner
+- **Hypothesis** · Credential or session misuse may manifest in unusual package ownership or releases; hypothetical
+- **Scenario** · S03
+- **IOC/IOA** · I03 (contextual exposure/behavior, not malicious IOC)
+- **Scope and parameters** · Owned Hex organizations and package accounts
+- **Tuning** · Exclude documented approved operations; keep separate baseline
+- **Positive fixture** · Synthetic unexpected ownership change with missing ticket
+- **Negative fixture** · Synthetic approved release by known maintainer
+- **Edge fixture** · Synthetic missing ownership history
+- **Frequency** · Daily for 14 days after recovery decisions, adjusted by owner
+- **Severity / entities** · High for unapproved release with corroboration; package and owner
+- **SOC response** · Escalate to package owner and IR; follow vendor account recovery guidance
 
 </details>
 
@@ -171,6 +221,17 @@ flowchart LR
 - **False positives** · Legitimate vendor notification or approved recovery
 - **Blind spots** · Unavailable mail telemetry or off-platform social engineering
 - **Follow-up** · Message ID, recipient pseudonym, identity event time, support ticket
+- **Hypothesis** · Potentially disclosed account metadata may support social engineering; no observed campaign asserted
+- **Scenario** · S04
+- **IOC/IOA** · I04 (contextual exposure/behavior, not malicious IOC)
+- **Scope and parameters** · Owned email and identity environment, known Hex maintainers
+- **Tuning** · Use known sender validation and approved ticket context; do not retain secrets
+- **Positive fixture** · Synthetic unsolicited reset-themed email and unexpected recovery
+- **Negative fixture** · Synthetic verified vendor notice and no identity anomaly
+- **Edge fixture** · Synthetic message without headers
+- **Frequency** · Daily during 14-day monitoring window
+- **Severity / entities** · Medium initially, high with corroboration; account and message
+- **SOC response** · Preserve headers in restricted storage; route to identity IR
 
 </details>
 
@@ -212,4 +273,4 @@ flowchart LR
 
 </details>
 
-[Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/hex-pm-security-incident-nov-2026.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/hex-pm-security-incident-nov-2026/coverage-assessment.json)
+[Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/hex-pm-security-incident-nov-2026.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/hex-pm-security-incident-nov-2026/coverage-assessment.json) · [Source evidence](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/hex-pm-security-incident-nov-2026/source-evidence.csv) · [Recorded hunt checks](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/hex-pm-security-incident-nov-2026/hunt-validation.json)

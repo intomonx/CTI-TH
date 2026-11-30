@@ -306,6 +306,36 @@ node_verify --> node_monitor["Monitor for recurrence"]
 ## Hunting queries and procedures
 
 <details>
+<summary>Shared hunt specifications</summary>
+
+| Applies to | Field | Archived guidance |
+|---|---|---|
+| Q001, Q005, Q006 | Intelligence and evidence | POLINRIDER-SUPPLY-CHAIN-E01 |
+| Q001, Q005, Q006 | Scenario | POLINRIDER-SUPPLY-CHAIN-S01 |
+| All hunts | IOC or IOA | Behavioural lead from the query logic; staged indicators are listed in the indicator export. |
+| Q001, Q002, Q003, Q004, Q005, Q006, Q007, Q010, Q012, Q016 | Platform | Microsoft Defender XDR Advanced Hunting |
+| Q001, Q002, Q004, Q005, Q006, Q010, Q011, Q012, Q013, Q014, Q015 | Asset scope and parameters | Query parameters: none declared in the query. |
+| All hunts | Tuning and exclusions | Add approved sources or assets to the query parameters; do not suppress unknowns. |
+| Q001, Q002, Q003, Q004, Q005, Q006, Q007, Q008, Q009, Q010, Q011, Q012, Q013, Q014, Q015, Q016 | Positive example | An event inside the window that meets every filter returns a row. |
+| Q001, Q002, Q003, Q004, Q005, Q006, Q007, Q008, Q009, Q010, Q011, Q012, Q013, Q014, Q015, Q016 | Negative example | An event outside the scoped assets or window, or excluded by a filter, returns no row. |
+| All hunts | Edge case | A missing or empty table returns no rows; record that as a visibility gap, not a clean result. |
+| All hunts | Validation at time of drafting | UNASSESSED; parser NOT EXECUTED, synthetic NOT EXECUTED, environment NOT EXECUTED. See hunt-validation.json. |
+| All hunts | Frequency | On demand during the investigation; schedule only after historical review and tuning. |
+| All hunts | Response and escalation | Preserve evidence, confirm with the service owner and escalate corroborated unauthorized activity to incident response. |
+| Q002, Q003, Q004, Q007, Q017 | Intelligence and evidence | POLINRIDER-SUPPLY-CHAIN-E02 |
+| Q002, Q003, Q004, Q007, Q017 | Scenario | POLINRIDER-SUPPLY-CHAIN-S02 |
+| Q002, Q010 | Prerequisites | Read access to Microsoft Defender XDR Advanced Hunting with DeviceProcessEvents populated. |
+| Q003, Q007 | Hypothesis | Activity matching the query logic in DeviceNetworkEvents is a lead for scenario POLINRIDER-SUPPLY-CHAIN-S02. |
+| Q003, Q007 | Prerequisites | Read access to Microsoft Defender XDR Advanced Hunting with DeviceNetworkEvents populated. |
+| Q008, Q009, Q010, Q011, Q012 | Intelligence and evidence | POLINRIDER-SUPPLY-CHAIN-E03 |
+| Q008, Q009, Q010, Q011, Q012 | Scenario | POLINRIDER-SUPPLY-CHAIN-S03 |
+| Q008, Q009, Q011, Q013, Q014, Q015, Q017 | Platform | Microsoft Sentinel |
+| Q013, Q014, Q015, Q016 | Intelligence and evidence | POLINRIDER-SUPPLY-CHAIN-E04 |
+| Q013, Q014, Q015, Q016 | Scenario | POLINRIDER-SUPPLY-CHAIN-S04 |
+
+</details>
+
+<details>
 <summary>Hunting queries (17)</summary>
 
 - [Developer runtime inventory](../detections/Microsoft-Defender-XDR/polinrider-supply-chain/Q001.kql) (Defender XDR)
@@ -338,6 +368,12 @@ node_verify --> node_monitor["Monitor for recurrence"]
 - **False positives** · Non-developers using runtimes; legitimate shared runners.
 - **Blind spots** · No visibility into unreported assets; runtime names incomplete.
 - **Follow-up** · Compare roster, managed and personal devices, runners and WSL; escalate missing or stale sensors.
+- **Hypothesis** · Activity matching the query logic in DeviceInfo, DeviceProcessEvents is a lead for scenario POLINRIDER-SUPPLY-CHAIN-S01.
+- **ATT&CK mapping** · Coverage only; no malicious technique inferred.
+- **Native evidence fields** · DeviceInfo, DeviceProcessEvents columns used in output: DeviceId, DeviceName, OSPlatform, SensorHealthState, LastSeen=Timestamp, LastTool, Tools
+- **Expected output** · Rows with: DeviceId, DeviceName, OSPlatform, SensorHealthState, LastSeen=Timestamp, LastTool, Tools.
+- **Prerequisites** · Read access to Microsoft Defender XDR Advanced Hunting with DeviceInfo, DeviceProcessEvents populated.
+- **Severity and entities** · Investigation lead until corroborated. Entities: DeviceId, DeviceName, OSPlatform, SensorHealthState, LastSeen=Timestamp, LastTool, Tools.
 
 </details>
 
@@ -351,6 +387,11 @@ node_verify --> node_monitor["Monitor for recurrence"]
 - **False positives** · Python build wrappers, frontend integrations.
 - **Blind spots** · Indirect shell ancestry, renamed binaries, missing EDR; stdin payload not logged.
 - **Follow-up** · Inspect parent, repository, test run, temporary script and network within 10 minutes; isolate if corroborated.
+- **Hypothesis** · Activity matching the query logic in DeviceProcessEvents is a lead for scenario POLINRIDER-SUPPLY-CHAIN-S02.
+- **ATT&CK mapping** · T1059.006, T1059.007
+- **Native evidence fields** · DeviceProcessEvents columns used in output: Timestamp, DeviceId, DeviceName, ReportId, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine
+- **Expected output** · Rows with: Timestamp, DeviceId, DeviceName, ReportId, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine.
+- **Severity and entities** · Investigation lead until corroborated. Entities: Timestamp, DeviceId, DeviceName, ReportId, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine.
 
 </details>
 
@@ -364,6 +405,11 @@ node_verify --> node_monitor["Monitor for recurrence"]
 - **False positives** · Web3 tooling, recycled IP, blocked attempts.
 - **Blind spots** · URL may be absent; no payload or byte evidence; IP may be stale.
 - **Follow-up** · Check event outcome, historical IOC interval, process tree, proxy URL and bytes; enrich offline.
+- **ATT&CK mapping** · T1102, T1071.001, T1105
+- **Native evidence fields** · DeviceNetworkEvents columns used in output: Timestamp, DeviceId, DeviceName, ReportId, RemoteIP, RemotePort, RemoteUrl, ActionType, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchType
+- **Asset scope and parameters** · Query parameters: iocs = dynamic(["95.135.181.84","95.135.181.151","103.179.143.219","23.27.13.72","166.8.
+- **Expected output** · Rows with: Timestamp, DeviceId, DeviceName, ReportId, RemoteIP, RemotePort, RemoteUrl, ActionType, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchType.
+- **Severity and entities** · Investigation lead until corroborated. Entities: Timestamp, DeviceId, DeviceName, ReportId, RemoteIP, RemotePort, RemoteUrl, ActionType, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchType.
 
 </details>
 
@@ -377,6 +423,12 @@ node_verify --> node_monitor["Monitor for recurrence"]
 - **False positives** · Routine checkout, edits, test setup.
 - **Blind spots** · File events may not record hashes; Git blob IDs are not file SHA-1; no file-content visibility.
 - **Follow-up** · Compare with trusted Git objects, check actual diff and code provenance; confirm hashes offline.
+- **Hypothesis** · Activity matching the query logic in DeviceFileEvents is a lead for scenario POLINRIDER-SUPPLY-CHAIN-S02.
+- **ATT&CK mapping** · T1195.001, T1027
+- **Native evidence fields** · DeviceFileEvents columns used in output: Timestamp, DeviceId, DeviceName, ReportId, ActionType, FileName, FolderPath, SHA256, SHA1, InitiatingProcessFileName, ExactHash
+- **Expected output** · Rows with: Timestamp, DeviceId, DeviceName, ReportId, ActionType, FileName, FolderPath, SHA256, SHA1, InitiatingProcessFileName, ExactHash.
+- **Prerequisites** · Read access to Microsoft Defender XDR Advanced Hunting with DeviceFileEvents populated.
+- **Severity and entities** · Investigation lead until corroborated. Entities: Timestamp, DeviceId, DeviceName, ReportId, ActionType, FileName, FolderPath, SHA256, SHA1, InitiatingProcessFileName, ExactHash.
 
 </details>
 
@@ -390,6 +442,12 @@ node_verify --> node_monitor["Monitor for recurrence"]
 - **False positives** · Approved rebases, key enrollment, app installs.
 - **Blind spots** · Raw text discovery may match incidental values; cannot prove force push; connector may not exist. Git events require specific collection.
 - **Follow-up** · Extract actual actor/repo from raw schema; correlate signed push webhook forced=true, before/after, ref, delivery ID and independent Git history. Review PR/build changes and approved change record.
+- **Hypothesis** · Activity matching the query logic in GitHubAuditLogsV3_CL is a lead for scenario POLINRIDER-SUPPLY-CHAIN-S01.
+- **ATT&CK mapping** · T1195.001, T1098, T1078
+- **Native evidence fields** · GitHubAuditLogsV3_CL columns used in output: TimeGenerated, Raw
+- **Expected output** · Rows with: TimeGenerated, Raw.
+- **Prerequisites** · Read access to Microsoft Defender XDR Advanced Hunting with GitHubAuditLogsV3_CL populated.
+- **Severity and entities** · Investigation lead until corroborated. Entities: TimeGenerated, Raw.
 
 </details>
 
@@ -403,6 +461,12 @@ node_verify --> node_monitor["Monitor for recurrence"]
 - **False positives** · Authorized history repair.
 - **Blind spots** · Fixture is not production telemetry; no actor IP in guaranteed push fields; missed delivery means missed signal.
 - **Follow-up** · Verify one synthetic hit after tenant execution; ingest verified webhook payload and delivery metadata, compare changed objects.
+- **Hypothesis** · Activity matching the query logic in the queried table is a lead for scenario POLINRIDER-SUPPLY-CHAIN-S01.
+- **ATT&CK mapping** · T1195.001
+- **Native evidence fields** · Queried table columns used in output: TimeGenerated, Repo=tostring(Payload.repository.full_name), Ref=tostring(Payload.ref), Actor=tostring(Payload.sender.login), Before=tostring(Payload.before), After=tostring(Payload.after)
+- **Expected output** · Rows with: TimeGenerated, Repo=tostring(Payload.repository.full_name), Ref=tostring(Payload.ref), Actor=tostring(Payload.sender.login), Before=tostring(Payload.before), After=tostring(Payload.after).
+- **Prerequisites** · Read access to Microsoft Defender XDR Advanced Hunting with the queried table populated.
+- **Severity and entities** · Investigation lead until corroborated. Entities: TimeGenerated, Repo=tostring(Payload.repository.full_name), Ref=tostring(Payload.ref), Actor=tostring(Payload.sender.login), Before=tostring(Payload.before), After=tostring(Payload.after).
 
 </details>
 
@@ -416,6 +480,11 @@ node_verify --> node_monitor["Monitor for recurrence"]
 - **False positives** · New dependencies, CDN, transient runner.
 - **Blind spots** · Sparse baseline, NAT/CDN, full URL churn; no traffic bytes.
 - **Follow-up** · Compare business purpose, process lineage, known IOC and proxy records.
+- **ATT&CK mapping** · T1071.001, T1105
+- **Native evidence fields** · DeviceNetworkEvents columns used in output: FirstSeen=min(Timestamp), Events=count(), IPs=make_set(RemoteIP,20) by DeviceId, DeviceName, Dest, InitiatingProcessFileName
+- **Asset scope and parameters** · Query parameters: prior = events | where Timestamp < ago(1d) | summarize by DeviceId, Dest.
+- **Expected output** · Rows with: FirstSeen=min(Timestamp), Events=count(), IPs=make_set(RemoteIP,20) by DeviceId, DeviceName, Dest, InitiatingProcessFileName.
+- **Severity and entities** · Investigation lead until corroborated. Entities: DeviceId, DeviceName, Dest, InitiatingProcessFileName.
 
 </details>
 
@@ -429,6 +498,13 @@ node_verify --> node_monitor["Monitor for recurrence"]
 - **False positives** · VPN, mobile networks, newly onboarded user.
 - **Blind spots** · Interactive table only; noninteractive and replay may be missed.
 - **Follow-up** · Correlate developer roster, device, conditional access, session and compromised-host time.
+- **Hypothesis** · Activity matching the query logic in SigninLogs is a lead for scenario POLINRIDER-SUPPLY-CHAIN-S03.
+- **ATT&CK mapping** · T1078.004
+- **Native evidence fields** · SigninLogs columns used in output: TimeGenerated, UserId, UserPrincipalName, IPAddress, AppDisplayName, CorrelationId, ConditionalAccessStatus
+- **Asset scope and parameters** · Query parameters: prior = SigninLogs | where TimeGenerated between (ago(15d)..ago(1d)) | where tostring(Re.
+- **Expected output** · Rows with: TimeGenerated, UserId, UserPrincipalName, IPAddress, AppDisplayName, CorrelationId, ConditionalAccessStatus.
+- **Prerequisites** · Read access to Microsoft Sentinel with SigninLogs populated.
+- **Severity and entities** · Investigation lead until corroborated. Entities: TimeGenerated, UserId, UserPrincipalName, IPAddress, AppDisplayName, CorrelationId, ConditionalAccessStatus.
 
 </details>
 
@@ -442,6 +518,13 @@ node_verify --> node_monitor["Monitor for recurrence"]
 - **False positives** · Scheduled rotations, hosted runner egress.
 - **Blind spots** · Empty key IDs, aggregated logs, new applications; managed identity log separate.
 - **Follow-up** · Check deployment history, app owner, credential creation, trust claims and resource accesses.
+- **Hypothesis** · Activity matching the query logic in AADServicePrincipalSignInLogs is a lead for scenario POLINRIDER-SUPPLY-CHAIN-S03.
+- **ATT&CK mapping** · T1078.004, T1528
+- **Native evidence fields** · AADServicePrincipalSignInLogs columns used in output: TimeGenerated, ServicePrincipalId, ServicePrincipalName, IPAddress, ServicePrincipalCredentialKeyId, FederatedCredentialId, ResultType, ResourceDisplayName, CorrelationId
+- **Asset scope and parameters** · Query parameters: prior = AADServicePrincipalSignInLogs | where TimeGenerated between (ago(15d)..ago(1d)) .
+- **Expected output** · Rows with: TimeGenerated, ServicePrincipalId, ServicePrincipalName, IPAddress, ServicePrincipalCredentialKeyId, FederatedCredentialId, ResultType, ResourceDisplayName, CorrelationId.
+- **Prerequisites** · Read access to Microsoft Sentinel with AADServicePrincipalSignInLogs populated.
+- **Severity and entities** · Investigation lead until corroborated. Entities: TimeGenerated, ServicePrincipalId, ServicePrincipalName, IPAddress, ServicePrincipalCredentialKeyId, FederatedCredentialId, ResultType, ResourceDisplayName, CorrelationId.
 
 </details>
 
@@ -455,6 +538,11 @@ node_verify --> node_monitor["Monitor for recurrence"]
 - **False positives** · Git setup, authorized SSH, automation.
 - **Blind spots** · Command lines may contain secrets; native EDR does not guarantee file-read or environment-variable access.
 - **Follow-up** · Review safely in restricted case; redact secrets; inspect parent, network and issuer token history.
+- **Hypothesis** · Activity matching the query logic in DeviceProcessEvents is a lead for scenario POLINRIDER-SUPPLY-CHAIN-S03.
+- **ATT&CK mapping** · T1552.001, T1552.004, T1528
+- **Native evidence fields** · DeviceProcessEvents columns used in output: Timestamp, DeviceId, DeviceName, ReportId, AccountName, FileName, InitiatingProcessFileName, ProcessCommandLine
+- **Expected output** · Rows with: Timestamp, DeviceId, DeviceName, ReportId, AccountName, FileName, InitiatingProcessFileName, ProcessCommandLine.
+- **Severity and entities** · Investigation lead until corroborated. Entities: Timestamp, DeviceId, DeviceName, ReportId, AccountName, FileName, InitiatingProcessFileName, ProcessCommandLine.
 
 </details>
 
@@ -468,6 +556,12 @@ node_verify --> node_monitor["Monitor for recurrence"]
 - **False positives** · PIM activations, approved onboarding, rotation.
 - **Blind spots** · Substring discovery, not exhaustive exact operation catalog; review raw target IDs.
 - **Follow-up** · Compare target app/role with incident principals and approved changes; revoke unauthorized grants.
+- **Hypothesis** · Activity matching the query logic in AuditLogs is a lead for scenario POLINRIDER-SUPPLY-CHAIN-S03.
+- **ATT&CK mapping** · T1098, T1098.001, T1098.003
+- **Native evidence fields** · AuditLogs columns used in output: TimeGenerated, OperationName, Category, Result, InitiatedBy, TargetResources, CorrelationId
+- **Expected output** · Rows with: TimeGenerated, OperationName, Category, Result, InitiatedBy, TargetResources, CorrelationId.
+- **Prerequisites** · Read access to Microsoft Sentinel with AuditLogs populated.
+- **Severity and entities** · Investigation lead until corroborated. Entities: TimeGenerated, OperationName, Category, Result, InitiatedBy, TargetResources, CorrelationId.
 
 </details>
 
@@ -481,6 +575,12 @@ node_verify --> node_monitor["Monitor for recurrence"]
 - **False positives** · Admin jump boxes, file shares, scanners.
 - **Blind spots** · NAT and dynamic IP, Linux/SSH semantics and sensor coverage vary.
 - **Follow-up** · Match known affected workstation IP at event time and account; review destination process and SSH/server logs separately.
+- **Hypothesis** · Activity matching the query logic in DeviceLogonEvents is a lead for scenario POLINRIDER-SUPPLY-CHAIN-S03.
+- **ATT&CK mapping** · T1021, T1078
+- **Native evidence fields** · DeviceLogonEvents columns used in output: Events=count(), FirstSeen=min(Timestamp), LastSeen=max(Timestamp), Types=make_set(LogonType,10) by DeviceId, DeviceName, AccountName, AccountDomain, RemoteIP, ActionType
+- **Expected output** · Rows with: Events=count(), FirstSeen=min(Timestamp), LastSeen=max(Timestamp), Types=make_set(LogonType,10) by DeviceId, DeviceName, AccountName, AccountDomain, RemoteIP, ActionType.
+- **Prerequisites** · Read access to Microsoft Defender XDR Advanced Hunting with DeviceLogonEvents populated.
+- **Severity and entities** · Investigation lead until corroborated. Entities: DeviceId, DeviceName, AccountName, AccountDomain, RemoteIP, ActionType.
 
 </details>
 
@@ -494,6 +594,12 @@ node_verify --> node_monitor["Monitor for recurrence"]
 - **False positives** · Infrastructure-as-code, deployments, automation.
 - **Blind spots** · ARM not data plane; caller representation varies; aggregated lists truncated.
 - **Follow-up** · Filter to exposed callers and app identities, check RBAC changes and ARM correlation IDs in raw events.
+- **Hypothesis** · Activity matching the query logic in AzureActivity, Resources is a lead for scenario POLINRIDER-SUPPLY-CHAIN-S04.
+- **ATT&CK mapping** · T1098.003, T1078.004
+- **Native evidence fields** · AzureActivity, Resources columns used in output: Events=count(), Operations=make_set(OperationNameValue,50), Resources=make_set(_ResourceId,50) by Caller, CallerIpAddress, ActivityStatusValue, bin(TimeGenerated,1h)
+- **Expected output** · Rows with: Events=count(), Operations=make_set(OperationNameValue,50), Resources=make_set(_ResourceId,50) by Caller, CallerIpAddress, ActivityStatusValue, bin(TimeGenerated,1h).
+- **Prerequisites** · Read access to Microsoft Sentinel with AzureActivity, Resources populated.
+- **Severity and entities** · Investigation lead until corroborated. Entities: Caller, CallerIpAddress, ActivityStatusValue, bin(TimeGenerated,1h).
 
 </details>
 
@@ -507,6 +613,12 @@ node_verify --> node_monitor["Monitor for recurrence"]
 - **False positives** · Normal application fetches, certificate rotation.
 - **Blind spots** · Resource-specific diagnostic log must exist; counts include failures; cannot infer secret contents.
 - **Follow-up** · Resolve identity claims, compare known principal scopes, verify secret versions and issuer-side rotation.
+- **Hypothesis** · Activity matching the query logic in AZKVAuditLogs is a lead for scenario POLINRIDER-SUPPLY-CHAIN-S04.
+- **ATT&CK mapping** · T1555.006, T1078.004
+- **Native evidence fields** · AZKVAuditLogs columns used in output: Events=count(), Operations=make_set(OperationName,30), Outcomes=make_set(ResultType,10) by _ResourceId, CallerIpAddress, Identity=tostring(Identity), bin(TimeGenerated,1h)
+- **Expected output** · Rows with: Events=count(), Operations=make_set(OperationName,30), Outcomes=make_set(ResultType,10) by _ResourceId, CallerIpAddress, Identity=tostring(Identity), bin(TimeGenerated,1h).
+- **Prerequisites** · Read access to Microsoft Sentinel with AZKVAuditLogs populated.
+- **Severity and entities** · Investigation lead until corroborated. Entities: _ResourceId, CallerIpAddress, Identity=tostring(Identity), bin(TimeGenerated,1h).
 
 </details>
 
@@ -520,6 +632,12 @@ node_verify --> node_monitor["Monitor for recurrence"]
 - **False positives** · Backup, analytics, migration.
 - **Blind spots** · No requester ID for some auth modes; URI cardinality approximate; data reads are not proof of exfiltration.
 - **Follow-up** · Confirm object sensitivity, client, SAS/shared key scope, approved jobs, response bytes and egress logs.
+- **Hypothesis** · Activity matching the query logic in StorageBlobLogs is a lead for scenario POLINRIDER-SUPPLY-CHAIN-S04.
+- **ATT&CK mapping** · T1530, T1041 (conditional)
+- **Native evidence fields** · StorageBlobLogs columns used in output: Reads=count(), Bytes=sum(ResponseBodySize), Objects=dcount(Uri) by _ResourceId, RequesterObjectId, CallerIpAddress, AuthenticationType, bin(TimeGenerated,1h)
+- **Expected output** · Rows with: Reads=count(), Bytes=sum(ResponseBodySize), Objects=dcount(Uri) by _ResourceId, RequesterObjectId, CallerIpAddress, AuthenticationType, bin(TimeGenerated,1h).
+- **Prerequisites** · Read access to Microsoft Sentinel with StorageBlobLogs populated.
+- **Severity and entities** · Investigation lead until corroborated. Entities: _ResourceId, RequesterObjectId, CallerIpAddress, AuthenticationType, bin(TimeGenerated,1h).
 
 </details>
 
@@ -533,6 +651,13 @@ node_verify --> node_monitor["Monitor for recurrence"]
 - **False positives** · Legitimate tooling, stale IP.
 - **Blind spots** · Cutover example must be replaced; does not prove old credentials revoked; no unmanaged assets.
 - **Follow-up** · Match affected asset list and approved tooling; any corroborated recurrence reopens incident; separately replay Git and identity hunts after cutover.
+- **Hypothesis** · Activity matching the query logic in DeviceNetworkEvents, DeviceProcessEvents is a lead for scenario POLINRIDER-SUPPLY-CHAIN-S04.
+- **ATT&CK mapping** · T1059.007, T1071.001
+- **Native evidence fields** · DeviceNetworkEvents, DeviceProcessEvents columns used in output: Timestamp, DeviceId, DeviceName, ReportId, Signal="Reported IP", Detail=RemoteIP)
+- **Asset scope and parameters** · Query parameters: Cutover = datetime(2026-11-27T00:00:00Z).
+- **Expected output** · Rows with: Timestamp, DeviceId, DeviceName, ReportId, Signal="Reported IP", Detail=RemoteIP).
+- **Prerequisites** · Read access to Microsoft Defender XDR Advanced Hunting with DeviceNetworkEvents, DeviceProcessEvents populated.
+- **Severity and entities** · Investigation lead until corroborated. Entities: Timestamp, DeviceId, DeviceName, ReportId, Signal="Reported IP", Detail=RemoteIP).
 
 </details>
 
@@ -546,6 +671,15 @@ node_verify --> node_monitor["Monitor for recurrence"]
 - **False positives** · Reassigned IP, shared proxies, benign blocked events, unmonitored hosted runners.
 - **Blind spots** · Activity absent from CommonSecurityLog (missing connector, retention gap or unlogged path) is not visible.
 - **Follow-up** · Correlate developer or CI host, Git activity, process tree and original loader hashes; use separate enrichment for subsequent dates.
+- **Hypothesis** · Activity matching the query logic in CommonSecurityLog is a lead for scenario POLINRIDER-SUPPLY-CHAIN-S02.
+- **ATT&CK mapping** · T1071.001 contextual only; confirm traffic.
+- **Native evidence fields** · CommonSecurityLog columns used in output: Hits=count(),First=min(TimeGenerated),Last=max(TimeGenerated),Actions=make_set(DeviceAction,10) by Indicator,SourceIP,DestinationIP,DestinationPort
+- **Asset scope and parameters** · Query parameters: Indicators = datatable(Indicator:string,ValidFrom:datetime,ValidTo:datetime)["95.135.181.84",.
+- **Expected output** · Rows with: Hits=count(),First=min(TimeGenerated),Last=max(TimeGenerated),Actions=make_set(DeviceAction,10) by Indicator,SourceIP,DestinationIP,DestinationPort.
+- **Positive example** · matching IP inside recorded interval
+- **Negative example** · same IP outside source interval
+- **Prerequisites** · Read access to Microsoft Sentinel with CommonSecurityLog populated.
+- **Severity and entities** · Investigation lead until corroborated. Entities: Indicator,SourceIP,DestinationIP,DestinationPort.
 
 </details>
 
@@ -604,4 +738,4 @@ node_verify --> node_monitor["Monitor for recurrence"]
 
 </details>
 
-[Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/polinrider-supply-chain.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/polinrider-supply-chain/coverage-assessment.json)
+[Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/polinrider-supply-chain.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/polinrider-supply-chain/coverage-assessment.json) · [Source evidence](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/polinrider-supply-chain/source-evidence.csv) · [Recorded hunt checks](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/polinrider-supply-chain/hunt-validation.json)

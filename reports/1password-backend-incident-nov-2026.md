@@ -100,6 +100,20 @@ flowchart LR
 
 ## Hunting queries and procedures
 
+<details>
+<summary>Shared hunt specifications</summary>
+
+| Applies to | Field | Archived guidance |
+|---|---|---|
+| All hunts | ATT&CK (status) | No observed ATT&CK mapping asserted |
+| H01, H02, H03 | Platform | Native read-only investigation |
+| H01, H02, H03 | Fields or native evidence | Use actual local event fields, action, actor, outcome and time; verify coverage |
+| All hunts | Expected result and interpretation | Correlated lead or visibility gap; absence is not proof of safety |
+| All hunts | Validation at time of drafting | V0 conceptual, execution NOT EXECUTED |
+| H01, H02, H03 | Prerequisites | Owner authorization, read-only evidence, UTC normalization and retention |
+
+</details>
+
 **Hunting queries**  [Q01](../detections/Microsoft-Sentinel/1password-backend-incident-nov-2026/Q01.kql) (Sentinel)
 
 <details>
@@ -113,6 +127,18 @@ flowchart LR
 - **False positives** · Legitimate invitation or help-desk recovery
 - **Blind spots** · Off-platform phishing, unavailable logs
 - **Follow-up** · Restricted message ID, pseudonymous account, event time, approved ticket
+- **Hypothesis** · Exposed contact metadata may enable convincing phishing; no customer campaign asserted
+- **Evidence** · E01 E02
+- **Scenario** · S01
+- **IOC/IOA** · I01 (analyst-derived behavior, not malicious IOC)
+- **Scope and parameters** · Owned 1Password Business accounts and approved mail/identity records
+- **Tuning** · Use trusted channel and owner confirmation, not display name
+- **Positive fixture** · Synthetic unexpected request plus unexplained account change
+- **Negative fixture** · Synthetic approved recovery
+- **Edge fixture** · Synthetic missing mail headers
+- **Frequency** · Daily during 14-day watch
+- **Severity / entities** · Medium, high when corroborated; account and message
+- **SOC response** · Preserve evidence and escalate through identity IR
 
 </details>
 
@@ -127,6 +153,18 @@ flowchart LR
 - **False positives** · Approved administrative changes and onboarding
 - **Blind spots** · Retention gaps or uncollected activity
 - **Follow-up** · Account, group, vault identifier held privately, timestamp, change ticket
+- **Hypothesis** · Potential identity abuse may cause unexplained privileged changes; not observed locally
+- **Evidence** · E01 E02 E03
+- **Scenario** · S02
+- **IOC/IOA** · I02 (analyst-derived behavior, not malicious IOC)
+- **Scope and parameters** · Owned 1Password Business tenant
+- **Tuning** · Disjoint baseline; exclude only approved changes
+- **Positive fixture** · Synthetic unapproved privilege change with sign-in anomaly
+- **Negative fixture** · Synthetic approved group update
+- **Edge fixture** · Synthetic missing actor ID
+- **Frequency** · Daily and after owner recovery
+- **Severity / entities** · High for corroborated privilege abuse; account and group
+- **SOC response** · Escalate to account owner and IR; preserve relevant event IDs
 
 </details>
 
@@ -141,6 +179,18 @@ flowchart LR
 - **False positives** · Approved automation and releases
 - **Blind spots** · Incomplete Git audit and CI retention
 - **Follow-up** · Repository, commit, build ID, change owner, timestamp
+- **Hypothesis** · Unexpected source-control access or release provenance may expose an owned build; hypothetical, not a claim about customer compromise
+- **Evidence** · E01 E05
+- **Scenario** · S03
+- **IOC/IOA** · I03 (analyst-derived behavior, not malicious IOC)
+- **Scope and parameters** · Authorized GitHub organization and its own CI/CD pipelines
+- **Tuning** · Use owner-maintained scope and verified release reference
+- **Positive fixture** · Synthetic release with unapproved workflow change
+- **Negative fixture** · Synthetic approved signed release
+- **Edge fixture** · Synthetic missing CI audit history
+- **Frequency** · Per release plus daily review
+- **Severity / entities** · High for confirmed provenance discrepancy; repo and build
+- **SOC response** · Escalate to engineering security owner; preserve artifacts, no live modification
 
 </details>
 
@@ -155,6 +205,21 @@ flowchart LR
 - **False positives** · Legitimate low usage, disabled event categories, ingest delay
 - **Blind spots** · Missing table, partial ingestion, shared workspace
 - **Follow-up** · Day, category, count and connector status
+- **Hypothesis** · Missing or inconsistent telemetry limits investigation; counts alone do not establish compromise
+- **Evidence** · E02 E03 E04
+- **Scenario** · S04
+- **IOC/IOA** · No indicator; visibility only
+- **Platform** · Microsoft Sentinel
+- **Fields or native evidence** · TimeGenerated, log_source (public connector definition); local schema not tested
+- **Scope and parameters** · A dedicated authorized workspace containing only in-scope account data; default disabled
+- **Tuning** · Keep default false until scope confirmed; adjust dates and confirm expected data types
+- **Positive fixture** · Synthetic authorized records within window
+- **Negative fixture** · Synthetic records outside window or disabled scope
+- **Edge fixture** · Synthetic missing event category or empty dataset
+- **Prerequisites** · Authorized read-only dedicated workspace, connector confirmed, scope enabled by owner
+- **Frequency** · Once per investigation and daily if needed
+- **Severity / entities** · Informational visibility; workspace and category
+- **SOC response** · Route coverage gaps to monitoring owner before concluding no compromise
 
 </details>
 
@@ -191,4 +256,4 @@ flowchart LR
 
 </details>
 
-[Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/1password-backend-incident-nov-2026.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/1password-backend-incident-nov-2026/coverage-assessment.json)
+[Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/1password-backend-incident-nov-2026.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/1password-backend-incident-nov-2026/coverage-assessment.json) · [Source evidence](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/1password-backend-incident-nov-2026/source-evidence.csv) · [Recorded hunt checks](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/1password-backend-incident-nov-2026/hunt-validation.json)

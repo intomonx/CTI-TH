@@ -96,6 +96,24 @@ flowchart LR
 - **False positives** · Approved maintenance and legitimate service operations
 - **Blind spots** · Missing audit, short retention, unobserved actions
 - **Follow-up** · Change ticket, source, account, related service and network records
+- **Hypothesis** · Unauthorized product or downstream activity may be visible in local records; not an observed IOC
+- **Intelligence and evidence** · E1; E2
+- **Scenario** · S1; S2
+- **IOC or IOA** · None recorded in the source record
+- **ATT&CK mapping** · Pending; no observed mapping asserted
+- **Platform** · Native
+- **Native evidence fields** · Local audit field names pending; collect time, asset, actor, action and outcome where present
+- **Asset scope and parameters** · Authorized GeoServer inventory only
+- **Expected output** · Asset-specific leads with timestamp and actor where available; absence is not proof of safety
+- **Tuning and exclusions** · Exclude only documented expected changes
+- **Positive example** · Benign synthetic unapproved change with corroborating event, not executed
+- **Negative example** · Benign synthetic approved maintenance, not executed
+- **Edge case** · Missing audit field, not executed
+- **Validation at time of drafting** · V0 conceptual; tests NOT EXECUTED
+- **Prerequisites** · Read-only access, scoped assets, local field verification, UTC normalization
+- **Frequency** · Analyst-run daily during triage
+- **Severity and entities** · High only if corroborated; asset and actor where known
+- **Response and escalation** · Preserve evidence and escalate to service owner and incident response upon corroboration
 
 </details>
 
@@ -109,6 +127,24 @@ flowchart LR
 - **False positives** · Stale assessment after patching, or a package present but not in use.
 - **Blind spots** · Unonboarded hosts, unsupported distributions, containers, bundled or vendored copies, and software Defender Vulnerability Management does not inventory. An empty result is not evidence of absence.
 - **Follow-up** · Confirm the running build on the host, the vendor fixed boundary and the serving interval; hand confirmed hosts to the impact investigation.
+- **Hypothesis** · Hosts running an affected GeoServer build appear in DeviceTvmSoftwareVulnerabilities with the exact CVE ID.
+- **Intelligence and evidence** · E1; schema https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table
+- **Scenario** · S1
+- **IOC or IOA** · Exposure artifact (CVE ID); no malicious indicator
+- **ATT&CK mapping** · Exposure inventory; no ATT&CK technique asserted.
+- **Platform** · Microsoft Defender XDR Advanced Hunting
+- **Native evidence fields** · DeviceTvmSoftwareVulnerabilities: DeviceId, DeviceName, OSPlatform, SoftwareVendor, SoftwareName, SoftwareVersion, CveId, VulnerabilitySeverityLevel, RecommendedSecurityUpdate (all string).
+- **Asset scope and parameters** · All onboarded devices; restrict to device groups that host GeoServer before triage. CVE list parameter: CVE-2026-129243, CVE-2026-120705, CVE-2026-129244, CVE-2026-129245, CVE-2026-129242.
+- **Expected output** · One row per device, software and version with the recommended update; leads only, not compromise.
+- **Tuning and exclusions** · No suppression. Exclude a device only with dated evidence that it no longer runs the product.
+- **Positive example** · A device with CVE-2026-129243 in its assessment returns one row.
+- **Negative example** · A device assessed only for other CVEs returns no row.
+- **Edge case** · A device whose assessment has not run yet returns no row; its status stays unknown.
+- **Validation at time of drafting** · V0 design; parser and schema binding are recorded in hunt validation; no fixture or tenant execution.
+- **Prerequisites** · Read-only Advanced Hunting access and a Defender Vulnerability Management licence.
+- **Frequency** · On demand during the incident, then after each remediation wave.
+- **Severity and entities** · Exposure priority per device; entities: device, software, version.
+- **Response and escalation** · Hand affected devices to the GeoServer owner for patching and to the impact investigation; escalate any corroborated compromise to incident response.
 
 </details>
 
@@ -135,4 +171,4 @@ E2: https://www.cyber.gc.ca/en/alerts-advisories/geoserver-security-advisory-av2
 
 </details>
 
-[Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/geoserver-nov-2026.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/geoserver-nov-2026/coverage-assessment.json)
+[Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/geoserver-nov-2026.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/geoserver-nov-2026/coverage-assessment.json) · [Source evidence](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/geoserver-nov-2026/source-evidence.csv) · [Recorded hunt checks](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/geoserver-nov-2026/hunt-validation.json)

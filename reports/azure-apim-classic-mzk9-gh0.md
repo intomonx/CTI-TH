@@ -315,6 +315,38 @@ flowchart TD
 ## Hunting queries and procedures
 
 <details>
+<summary>Shared hunt specifications</summary>
+
+| Applies to | Field | Archived guidance |
+|---|---|---|
+| Q001, Q002, Q003, Q004, Q005, Q006 | Intelligence and evidence | AZURE-APIM-CLASSIC-MZK9-GH0-E01 |
+| Q001, Q002, Q003, Q004, Q005, Q006 | Scenario | AZURE-APIM-CLASSIC-MZK9-GH0-S01 |
+| All hunts | IOC or IOA | Behavioural lead from the query logic; staged indicators are listed in the indicator export. |
+| All hunts | ATT&CK mapping | Not asserted in the report for this hunt. |
+| Q001, Q002, Q003, Q004, Q005, Q007 | Asset scope and parameters | Query parameters: none declared in the query. |
+| All hunts | Tuning and exclusions | Add approved sources or assets to the query parameters; do not suppress unknowns. |
+| All hunts | Positive example | An event inside the window that meets every filter returns a row. |
+| All hunts | Negative example | An event outside the scoped assets or window, or excluded by a filter, returns no row. |
+| Q001, Q002, Q003, Q004, Q005, Q006, Q007, Q010 | Edge case | A missing or empty table returns no rows; record that as a visibility gap, not a clean result. |
+| All hunts | Validation at time of drafting | UNASSESSED; parser NOT EXECUTED, synthetic NOT EXECUTED, environment NOT EXECUTED. See hunt-validation.json. |
+| All hunts | Frequency | On demand during the investigation; schedule only after historical review and tuning. |
+| All hunts | Response and escalation | Preserve evidence, confirm with the service owner and escalate corroborated unauthorized activity to incident response. |
+| Q002, Q003, Q004, Q006, Q007, Q008, Q009, Q010, Q011 | Platform | Microsoft Sentinel |
+| Q003, Q004 | Hypothesis | Activity matching the query logic in AzureActivity is a lead for scenario listed in the coverage matrix. |
+| Q003, Q004, Q007 | Prerequisites | Read access to Microsoft Sentinel with AzureActivity populated. |
+| Q005, Q006 | Hypothesis | Activity matching the query logic in AzureActivity, Resources is a lead for scenario AZURE-APIM-CLASSIC-MZK9-GH0-S01. |
+| Q005, Q006 | Prerequisites | Read access to Microsoft Sentinel with AzureActivity, Resources populated. |
+| Q007, Q008 | Intelligence and evidence | AZURE-APIM-CLASSIC-MZK9-GH0-E02 |
+| Q007, Q008 | Scenario | AZURE-APIM-CLASSIC-MZK9-GH0-S02 |
+| Q008, Q009, Q011 | Edge case | Placeholder parameters return no rows until real assets are supplied; report that as unexecuted, not clean. |
+| Q009, Q010, Q011 | Intelligence and evidence | AZURE-APIM-CLASSIC-MZK9-GH0-E03 |
+| Q009, Q010, Q011 | Scenario | AZURE-APIM-CLASSIC-MZK9-GH0-S03 |
+| Q010, Q011 | Expected output | Rows with: Requests=count(), FirstSeen=min(TimeGenerated),. |
+| Q010, Q011 | Severity and entities | Investigation lead until corroborated. Entities: Requests=count(), FirstSeen=min(TimeGenerated),. |
+
+</details>
+
+<details>
 <summary>Hunting queries (11)</summary>
 
 - [Inventory and coverage](../detections/Unclassified/azure-apim-classic-mzk9-gh0/Q001.kql) (Unclassified)
@@ -341,6 +373,12 @@ flowchart TD
 - **False positives** · Approved administration, maintenance and expected service traffic that match the same conditions.
 - **Blind spots** · Activity absent from Resources (missing connector, retention gap or unlogged path) is not visible.
 - **Follow-up** · Correlate returned entities with change records, owner inventory and the product-native audit in section 16.
+- **Hypothesis** · Activity matching the query logic in Resources is a lead for scenario AZURE-APIM-CLASSIC-MZK9-GH0-S01.
+- **Platform** · Microsoft Defender XDR Advanced Hunting
+- **Native evidence fields** · Resources columns used in output: APIMId=tolower(id), ServiceName=name, subscriptionId,
+- **Expected output** · Rows with: APIMId=tolower(id), ServiceName=name, subscriptionId,.
+- **Prerequisites** · Read access to Microsoft Defender XDR Advanced Hunting with Resources populated.
+- **Severity and entities** · Investigation lead until corroborated. Entities: APIMId=tolower(id), ServiceName=name, subscriptionId,.
 
 </details>
 
@@ -354,6 +392,11 @@ flowchart TD
 - **False positives** · Approved administration, maintenance and expected service traffic that match the same conditions.
 - **Blind spots** · Activity absent from the queried table (missing connector, retention gap or unlogged path) is not visible.
 - **Follow-up** · Correlate returned entities with change records, owner inventory and the product-native audit in section 16.
+- **Hypothesis** · Activity matching the query logic in the queried table is a lead for scenario listed in the coverage matrix.
+- **Native evidence fields** · Queried table columns used in output: Rows=count(), DistinctAssets=dcount(tolower(tostring(SearchKey)))
+- **Expected output** · Rows with: Rows=count(), DistinctAssets=dcount(tolower(tostring(SearchKey))).
+- **Prerequisites** · Read access to Microsoft Sentinel with the queried table populated.
+- **Severity and entities** · Investigation lead until corroborated. Entities: Rows=count(), DistinctAssets=dcount(tolower(tostring(SearchKey))).
 
 </details>
 
@@ -367,6 +410,9 @@ flowchart TD
 - **False positives** · Approved administration, maintenance and expected service traffic that match the same conditions.
 - **Blind spots** · Activity absent from AzureActivity (missing connector, retention gap or unlogged path) is not visible.
 - **Follow-up** · Correlate returned entities with change records, owner inventory and the product-native audit in section 16.
+- **Native evidence fields** · AzureActivity columns used in output: Records=count(), FirstSeen=min(TimeGenerated),
+- **Expected output** · Rows with: Records=count(), FirstSeen=min(TimeGenerated),.
+- **Severity and entities** · Investigation lead until corroborated. Entities: Records=count(), FirstSeen=min(TimeGenerated),.
 
 </details>
 
@@ -380,6 +426,9 @@ flowchart TD
 - **False positives** · Approved administration, maintenance and expected service traffic that match the same conditions.
 - **Blind spots** · Activity absent from AzureActivity (missing connector, retention gap or unlogged path) is not visible.
 - **Follow-up** · Correlate returned entities with change records, owner inventory and the product-native audit in section 16.
+- **Native evidence fields** · AzureActivity columns used in output: Events=count() by OperationNameValue, ActivityStatusValue
+- **Expected output** · Rows with: Events=count() by OperationNameValue, ActivityStatusValue.
+- **Severity and entities** · Investigation lead until corroborated. Entities: OperationNameValue, ActivityStatusValue.
 
 </details>
 
@@ -393,6 +442,9 @@ flowchart TD
 - **False positives** · Approved administration, maintenance and expected service traffic that match the same conditions.
 - **Blind spots** · Activity absent from AzureActivity, Resources (missing connector, retention gap or unlogged path) is not visible.
 - **Follow-up** · Correlate returned entities with change records, owner inventory and the product-native audit in section 16.
+- **Native evidence fields** · AzureActivity, Resources columns used in output: Operations=count(), OpTypes=dcount(Op),
+- **Expected output** · Rows with: Operations=count(), OpTypes=dcount(Op),.
+- **Severity and entities** · Investigation lead until corroborated. Entities: Operations=count(), OpTypes=dcount(Op),.
 
 </details>
 
@@ -406,6 +458,10 @@ flowchart TD
 - **False positives** · Approved administration, maintenance and expected service traffic that match the same conditions.
 - **Blind spots** · Activity absent from AzureActivity, Resources (missing connector, retention gap or unlogged path) is not visible.
 - **Follow-up** · Correlate returned entities with change records, owner inventory and the product-native audit in section 16.
+- **Native evidence fields** · AzureActivity, Resources columns used in output: FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated),
+- **Asset scope and parameters** · Query parameters: Review = 7d; Baseline = 60d.
+- **Expected output** · Rows with: FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated),.
+- **Severity and entities** · Investigation lead until corroborated. Entities: FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated),.
 
 </details>
 
@@ -419,6 +475,10 @@ flowchart TD
 - **False positives** · Approved administration, maintenance and expected service traffic that match the same conditions.
 - **Blind spots** · Activity absent from AzureActivity (missing connector, retention gap or unlogged path) is not visible.
 - **Follow-up** · Correlate returned entities with change records, owner inventory and the product-native audit in section 16.
+- **Hypothesis** · Activity matching the query logic in AzureActivity is a lead for scenario AZURE-APIM-CLASSIC-MZK9-GH0-S02.
+- **Native evidence fields** · AzureActivity columns used in output: TimeGenerated, Category, Caller, CallerIpAddress, OperationNameValue,
+- **Expected output** · Rows with: TimeGenerated, Category, Caller, CallerIpAddress, OperationNameValue,.
+- **Severity and entities** · Investigation lead until corroborated. Entities: TimeGenerated, Category, Caller, CallerIpAddress, OperationNameValue,.
 
 </details>
 
@@ -432,6 +492,12 @@ flowchart TD
 - **False positives** · Approved administration, maintenance and expected service traffic that match the same conditions.
 - **Blind spots** · Activity absent from AZKVAuditLogs (missing connector, retention gap or unlogged path) is not visible.
 - **Follow-up** · Correlate returned entities with change records, owner inventory and the product-native audit in section 16.
+- **Hypothesis** · Activity matching the query logic in AZKVAuditLogs is a lead for scenario AZURE-APIM-CLASSIC-MZK9-GH0-S02.
+- **Native evidence fields** · AZKVAuditLogs columns used in output: Requests=count(),
+- **Asset scope and parameters** · Query parameters: Vaults = dynamic([]). Replace the documentation example values with authorized assets before running.
+- **Expected output** · Rows with: Requests=count(),.
+- **Prerequisites** · Read access to Microsoft Sentinel with AZKVAuditLogs populated. Replace example parameters.
+- **Severity and entities** · Investigation lead until corroborated. Entities: Requests=count(),.
 
 </details>
 
@@ -445,6 +511,12 @@ flowchart TD
 - **False positives** · Approved administration, maintenance and expected service traffic that match the same conditions.
 - **Blind spots** · Activity absent from AADManagedIdentitySignInLogs, AADServicePrincipalSignInLogs, Resources (missing connector, retention gap or unlogged path) is not visible.
 - **Follow-up** · Correlate returned entities with change records, owner inventory and the product-native audit in section 16.
+- **Hypothesis** · Activity matching the query logic in AADManagedIdentitySignInLogs, AADServicePrincipalSignInLogs, Resources is a lead for scenario AZURE-APIM-CLASSIC-MZK9-GH0-S03.
+- **Native evidence fields** · AADManagedIdentitySignInLogs, AADServicePrincipalSignInLogs, Resources columns used in output: SignIns=count(), FirstSeen=min(TimeGenerated),
+- **Asset scope and parameters** · Query parameters: AppIds = dynamic([]); MIObjectIds = dynamic([]). Replace the documentation example values with authorized assets before running.
+- **Expected output** · Rows with: SignIns=count(), FirstSeen=min(TimeGenerated),.
+- **Prerequisites** · Read access to Microsoft Sentinel with AADManagedIdentitySignInLogs, AADServicePrincipalSignInLogs, Resources populated. Replace example parameters.
+- **Severity and entities** · Investigation lead until corroborated. Entities: SignIns=count(), FirstSeen=min(TimeGenerated),.
 
 </details>
 
@@ -458,6 +530,10 @@ flowchart TD
 - **False positives** · Approved administration, maintenance and expected service traffic that match the same conditions.
 - **Blind spots** · Activity absent from ApiManagementGatewayLogs (missing connector, retention gap or unlogged path) is not visible.
 - **Follow-up** · Correlate returned entities with change records, owner inventory and the product-native audit in section 16.
+- **Hypothesis** · Activity matching the query logic in ApiManagementGatewayLogs is a lead for scenario AZURE-APIM-CLASSIC-MZK9-GH0-S03.
+- **Native evidence fields** · ApiManagementGatewayLogs columns used in output: Requests=count(), FirstSeen=min(TimeGenerated),
+- **Asset scope and parameters** · Query parameters: Review = 7d.
+- **Prerequisites** · Read access to Microsoft Sentinel with ApiManagementGatewayLogs populated.
 
 </details>
 
@@ -471,6 +547,10 @@ flowchart TD
 - **False positives** · Approved administration, maintenance and expected service traffic that match the same conditions.
 - **Blind spots** · Activity absent from MicrosoftGraphActivityLogs (missing connector, retention gap or unlogged path) is not visible.
 - **Follow-up** · Correlate returned entities with change records, owner inventory and the product-native audit in section 16.
+- **Hypothesis** · Activity matching the query logic in MicrosoftGraphActivityLogs is a lead for scenario AZURE-APIM-CLASSIC-MZK9-GH0-S03.
+- **Native evidence fields** · MicrosoftGraphActivityLogs columns used in output: Requests=count(), FirstSeen=min(TimeGenerated),
+- **Asset scope and parameters** · Query parameters: AppIds = dynamic([]). Replace the documentation example values with authorized assets before running.
+- **Prerequisites** · Read access to Microsoft Sentinel with MicrosoftGraphActivityLogs populated. Replace example parameters.
 
 </details>
 
@@ -519,4 +599,4 @@ flowchart TD
 
 </details>
 
-[Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/azure-apim-classic-mzk9-gh0.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/azure-apim-classic-mzk9-gh0/coverage-assessment.json)
+[Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/azure-apim-classic-mzk9-gh0.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/azure-apim-classic-mzk9-gh0/coverage-assessment.json) · [Source evidence](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/azure-apim-classic-mzk9-gh0/source-evidence.csv) · [Recorded hunt checks](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/azure-apim-classic-mzk9-gh0/hunt-validation.json)

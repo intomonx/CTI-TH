@@ -137,6 +137,21 @@ flowchart TD
 ## Hunting queries and procedures
 
 <details>
+<summary>Shared hunt specifications</summary>
+
+| Applies to | Field | Archived guidance |
+|---|---|---|
+| All hunts | Platform | Native |
+| All hunts | Expected result and interpretation | Asset-specific leads with timestamp, source and account; absence is not proof of safety |
+| All hunts | Tuning | Exclude only documented approved changes |
+| All hunts | Validation at time of drafting | V0 conceptual; tests NOT EXECUTED |
+| All hunts | Prerequisites | Read-only access, scoped assets, local field verification, UTC normalization, off-box log copy |
+| All hunts | Frequency | Analyst-run daily during triage |
+| All hunts | SOC response | Preserve evidence, treat appliance as potentially compromised, escalate to incident response and vendor support |
+
+</details>
+
+<details>
 <summary>H1 · ESG unauthorized configuration import/restore</summary>
 
 - **Objective** · Find configuration imports/restores and configuration drift on ESG consistent with CVE-2026-116606 abuse
@@ -147,6 +162,17 @@ flowchart TD
 - **False positives** · Approved restores, migrations, vendor support actions
 - **Blind spots** · On-box log tampering after root, short retention, missing backup history
 - **Follow-up** · Change tickets, source IP, admin account, firewall logs, outbound connections from appliance
+- **Hypothesis** · If CVE-2026-116606 was exploited, configuration history shows an import/restore not matched to an approved change, and the configuration differs from a known-good backup (source-derived from E3; not an observed IOC)
+- **Evidence** · E1 E3 E7
+- **Scenario** · S1 S4
+- **IOC/IOA** · I01 I03 (behavior/exposure hypotheses; no atomic IOC)
+- **ATT&CK (status)** · T1190 (contextual, vulnerability class)
+- **Fields or native evidence** · Local field names unverified; collect time (UTC), source IP, account, action (import/restore), outcome, configuration diff
+- **Scope and parameters** · Authorized ESG inventory only
+- **Positive fixture** · Benign synthetic restore event without matching ticket, not executed
+- **Negative fixture** · Benign synthetic restore with matching approved ticket, not executed
+- **Edge fixture** · Restore event with missing source IP field, not executed
+- **Severity / entities** · High if unmatched import on exposed ESG; entities: appliance, source IP, account
 
 </details>
 
@@ -161,6 +187,17 @@ flowchart TD
 - **False positives** · Legitimate timezone changes during maintenance
 - **Blind spots** · Value reverted after execution, log tampering, short retention
 - **Follow-up** · Admin account history, source IP, outbound connections, configuration diff
+- **Hypothesis** · If CVE-2026-111560 was exploited, the timezone setting holds or held a value that is not a plain time-zone identifier, changed without approval (source-derived from E4; not an observed IOC)
+- **Evidence** · E1 E4 E7
+- **Scenario** · S2 S3
+- **IOC/IOA** · I02 I03 (behavior/exposure hypotheses; no atomic IOC)
+- **ATT&CK (status)** · T1059.004, T1078 (contextual)
+- **Fields or native evidence** · Local field names unverified; collect time (UTC), account, source IP, setting name, old/new value
+- **Scope and parameters** · Authorized ESG, Load Balancer ADC, WAF, WSG, BMA and WCC inventory
+- **Positive fixture** · Benign synthetic timezone change containing non-identifier characters without ticket, not executed
+- **Negative fixture** · Benign synthetic change between two valid identifiers with ticket, not executed
+- **Edge fixture** · Change record missing old value, not executed
+- **Severity / entities** · High if unexplained non-identifier value; entities: appliance, account, source IP
 
 </details>
 
@@ -211,4 +248,4 @@ flowchart TD
 
 </details>
 
-[Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/barracuda-nov-2026.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/barracuda-nov-2026/coverage-assessment.json)
+[Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/barracuda-nov-2026.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/barracuda-nov-2026/coverage-assessment.json) · [Source evidence](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/barracuda-nov-2026/source-evidence.csv) · [Recorded hunt checks](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/barracuda-nov-2026/hunt-validation.json)
