@@ -352,7 +352,6 @@ DeviceInfo
 </details>
 
 
-
 <details>
 <summary>Q002 · Python to Node.js process lineage</summary>
 
@@ -501,17 +500,6 @@ datatable(TimeGenerated:datetime, Payload:dynamic)
 </details>
 
 
-
-
-
-
-
-
-
-
-
-
-
 <details>
 <summary>Q013 · Cloud administrative actions</summary>
 
@@ -540,9 +528,6 @@ AzureActivity
 ```
 
 </details>
-
-
-
 
 
 <details>
@@ -612,6 +597,39 @@ CommonSecurityLog
 <a name="sec-10"></a>
 
 ## 10. Anomaly-Based Threat Hunting
+
+<details>
+<summary>Q301 · Unusual child images on a Python test runner · Defender XDR</summary>
+
+**Objective and scope.** Investigate the Python or test-runner executable used in the affected checkout. Enter the endpoint ID and the parent image name from service inventory. Use the process tree to check which instance spawned the child on a shared host.
+
+**Data and logic.** Find child image and execution-account pairs under that parent in the last day which did not appear in the previous fourteen days. [DeviceProcessEvents schema](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table)
+
+```kusto
+let Device = "replace-with-device-id";
+let Parent = "replace-with-service-image";
+let WindowEnd = now();
+let WindowStart = WindowEnd - 1d;
+let Observations = DeviceProcessEvents
+| where Timestamp >= WindowStart - 14d and Timestamp < WindowEnd
+| where DeviceId == Device and InitiatingProcessFileName =~ Parent and isnotempty(FileName)
+| project Timestamp, DeviceName, TimestampParent = InitiatingProcessCreationTime, InitiatingProcessId, ProcessId, FileName, AccountName, FolderPath;
+let Prior = Observations | where Timestamp < WindowStart | distinct FileName, AccountName;
+Observations
+| where Timestamp >= WindowStart
+| join kind=leftanti Prior on FileName, AccountName
+| order by Timestamp desc
+```
+
+**Threshold and baseline.** Review each new pair or combination. First confirm that the baseline contains normal events for this asset. Extend it through a representative service cycle when retention allows.
+
+**Triage.** Map the PID to a particular CI job and immutable commit; check whether the test actually ran and whether the job held credentials. Examine release provenance independently.
+
+**False positives and coverage.** Patching, maintenance helpers and a newly enabled integration can introduce a legitimate process. Requires a monitored OS and retained process telemetry. In-process execution and an attacker reusing a familiar child can evade this comparison.
+
+**ATT&CK.** A match alone does not establish an adversary technique. Apply the evidence conditions in [MITRE ATT&CK Mapping](#sec-13) after corroboration.
+
+</details>
 
 <details>
 <summary>Q007 · Rare developer-runtime destinations</summary>
@@ -956,6 +974,8 @@ node_incident --> node_recovery["Rebuild, verify and monitor"]
 
 ## 15. Closure Criteria and References
 
+- [ ] Link each affected checkout to its immutable revision and CI job IDs. Where a job ran, inventory the credentials available at job time and verify revocation at each issuer. Check release digests independently of the affected runner. Where job history expired, leave execution unresolved and assign the residual risk to the release owner. [SafeDep investigation](https://safedep.io/blog/polinrider-python-loader-ethereum-calldata)
+
 - [ ] Verify the owner’s remediation on all serving replicas and document any exceptions.
 - [ ] Resolve or hand over unexplained findings, record visibility gaps, and confirm recovery with the service owner.
 
@@ -1023,6 +1043,10 @@ All 17 KQL blocks passed syntax parsing. Offline semantic analysis returned no d
 
 [Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/polinrider-supply-chain.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/polinrider-supply-chain/coverage-assessment.json) · [Source evidence](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/polinrider-supply-chain/source-evidence.csv) · [Recorded hunt checks](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/polinrider-supply-chain/hunt-validation.json)
 
-### Validation and open questions · 30 November 2026
+### Validation and remaining gaps · 1 December 2026
+
+The report's Mermaid flowcharts passed offline syntax checks. Q301 uses documented Defender XDR fields and received an offline logic and schema review. Live query execution, tenant-specific parser output, event retention and case outcomes remain unverified. The [primary incident source](https://safedep.io/blog/polinrider-python-loader-ethereum-calldata) was reviewed for this edition. Older publication checks below apply to their dated editions.
+
+### Earlier publication checks · 30 November 2026
 
 All 17 KQL blocks passed offline syntax parsing. All 9 Mermaid figures rendered in the offline browser check. The reference check retrieved 42 of 42 distinct external URLs. Retrieval confirms access only. Attribution, affected local assets and the outcome of any activity depend on the evidence stated above. No query was run in a live tenant. Offline schema analysis used documented table columns and explicit environment-specific declarations for Q005.
