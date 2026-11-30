@@ -6,7 +6,7 @@
 
 ## 1. Executive Briefing
 
-GeoServer disclosed five related issues affecting service authorization, data exposure and administrative trust. Their applicability varies with enabled services and configuration.
+This report covers five linked issues in GeoServer's broader November advisory. They affect service authorization, data exposure and administrative trust. Their applicability varies with enabled services and configuration.
 
 **First decision.** Compare workspace and layer-access rules with approved snapshots. Match unusual service activity to changes in GIS configuration and underlying data stores.
 
@@ -49,23 +49,35 @@ flowchart TD
 
 ## 4. Exposure Assessment
 
+<details>
+<summary>Product and version entries from the assigning authority</summary>
+
+| Product and platform | Recorded status | Version or range |
+|---|---|---|
+| CVE-2026-129243 · geoserver | affected | `< 2.27.7`, `>= 2.28.0, < 2.28.6`, `>= 3.0.0, < 3.0.2` |
+| CVE-2026-120705 · geoserver | affected | `< 33.7`, `>= 34.0, < 34.6`, `>= 35.0, < 35.2`, `< 2.27.7`, `>= 2.28.0, < 2.28.6`, `>= 3.0.0, < 3.0.2` |
+
+Apply each row to its product and release branch. Version labels, including vendor-defined ranges, retain the authority's meaning. For backported fixes, match the distributor's build or package release. [CVE-2026-129243](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/129xxx/CVE-2026-129243.json) · [CVE-2026-120705](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/120xxx/CVE-2026-120705.json)
+
+</details>
+
 Use supported security releases 3.0.2, 2.28.6 or 2.27.7 as applicable; confirm modules and branch-specific fixes. CVSS, EPSS and KEV not independently verified unless specifically attributed above; no inferred ransomware classification.
 
 Inventory owner, actual running build, historical reachability and applicable controls for GeoServer. Document affected, unaffected with evidence, and unknown separately.
 
 **Defender XDR exposure lookup (geoserver-nov-2026-Q101).** Where Defender Vulnerability Management runs, this query lists onboarded devices it assesses as affected by CVE-2026-129243, CVE-2026-120705, CVE-2026-129244, CVE-2026-129245, CVE-2026-129242. Rows are exposure leads to confirm against the running build. An empty result does not prove absence: unonboarded hosts, containers and bundled copies are not inventoried. Microsoft Sentinel does not receive this table, so Sentinel coverage relies on the native inventory investigation. Schema: [DeviceTvmSoftwareVulnerabilities](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table).
 
-### Exploitation evidence
+### Exploitation evidence reviewed on 1 December 2026
 
-[CISA KEV catalog 2026.11.27](https://github.com/cisagov/kev-data/blob/2e72167134c741e68926dacbbb632ab543b28f13/known_exploited_vulnerabilities.json) was checked on 30 November. A catalog listing records known exploitation in the wild. The dates do not establish when a particular asset was accessed. An absent listing leaves exploitation unresolved.
-
-| Identifier | Added | Catalog due date | Ransomware use (CISA) |
+| Identifier | Assigning authority and record update | SSVC exploitation field and assessment date | CISA KEV 2026.11.27 |
 |---|---|---|---|
-| CVE-2026-129243 | 2026-11-27 | 2026-11-30 | Unknown |
-| CVE-2026-120705 | 2026-11-27 | 2026-11-30 | Unknown |
-| CVE-2026-129244 | Absent | — | — |
-| CVE-2026-129245 | Absent | — | — |
-| CVE-2026-129242 | Absent | — | — |
+| [CVE-2026-129243](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/129xxx/CVE-2026-129243.json) | GitHub_M · 2026-11-30 | active (2026-11-30) | Listed · 2026-11-27 · due 2026-11-30 · ransomware use: Unknown |
+| [CVE-2026-120705](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/120xxx/CVE-2026-120705.json) | GitHub_M · 2026-11-30 | active (2026-11-30) | Listed · 2026-11-27 · due 2026-11-30 · ransomware use: Unknown |
+| CVE-2026-129244 | See the vendor bulletin. The individual CNA record was unavailable during this review. | No dated exploitation assessment extracted | Absent from this snapshot |
+| CVE-2026-129245 | See the vendor bulletin. The individual CNA record was unavailable during this review. | No dated exploitation assessment extracted | Absent from this snapshot |
+| CVE-2026-129242 | See the vendor bulletin. The individual CNA record was unavailable during this review. | No dated exploitation assessment extracted | Absent from this snapshot |
+
+The SSVC column reports a dated assessment in the CVE record. A catalog listing establishes exploitation in the wild. An absent listing or an older assessment leaves exploitation unresolved unless a separate source establishes it. Local impact requires the asset and activity evidence below. [CISA catalog snapshot](https://github.com/cisagov/kev-data/blob/2e72167134c741e68926dacbbb632ab543b28f13/known_exploited_vulnerabilities.json)
 
 <a name="sec-05"></a>
 
@@ -188,6 +200,39 @@ DeviceTvmSoftwareVulnerabilities
 
 ## 10. Anomaly-Based Threat Hunting
 
+<details>
+<summary>Q301 · Unexpected changes to GeoServer configuration · Defender XDR</summary>
+
+**Objective and scope.** Investigate the data-directory subfolder holding security or service configuration of the instance. Enter a monitored device ID and the exact parent folder as recorded on that OS. Run separately for nested folders of interest.
+
+**Data and logic.** Report file activity by a writer image and account pair absent from the preceding fourteen days. Review the action type to distinguish creation, modification, rename and other events. [DeviceFileEvents schema](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table)
+
+```kusto
+let Device = "replace-with-device-id";
+let Folder = "replace-with-exact-folder";
+let WindowEnd = now();
+let WindowStart = WindowEnd - 1d;
+let Observations = DeviceFileEvents
+| where Timestamp >= WindowStart - 14d and Timestamp < WindowEnd
+| where DeviceId == Device and FolderPath == Folder and isnotempty(InitiatingProcessFileName)
+| project Timestamp, DeviceName, ActionType, FolderPath, FileName, InitiatingProcessFileName, InitiatingProcessAccountName;
+let Prior = Observations | where Timestamp < WindowStart | distinct InitiatingProcessFileName, InitiatingProcessAccountName;
+Observations
+| where Timestamp >= WindowStart
+| join kind=leftanti Prior on InitiatingProcessFileName, InitiatingProcessAccountName
+| order by Timestamp desc
+```
+
+**Threshold and baseline.** Review each new pair or combination. First confirm that the baseline contains normal events for this asset. Extend it through a representative service cycle when retention allows.
+
+**Triage.** Compare the file version with the authorized deployment. Independently inspect layer and feature access records because a disclosure may leave files unchanged.
+
+**False positives and coverage.** A package upgrade, first deployment or renamed service account may introduce a legitimate writer. The endpoint sensor must cover the host and file operation. Previously seen writers can make unauthorized changes, and permission-only changes may produce no event.
+
+**ATT&CK.** A match alone does not establish an adversary technique. Apply the evidence conditions in [MITRE ATT&CK Mapping](#sec-13) after corroboration.
+
+</details>
+
 Verify running build and control state after approved remediation, repeat native hunt daily for at least seven days adjusted for retention and risk, and review service health and old identity activity.
 
 <a name="sec-13"></a>
@@ -260,7 +305,11 @@ E2: https://www.cyber.gc.ca/en/alerts-advisories/geoserver-security-advisory-av2
 
 [Publication record and source revision](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/publications/2026-11-29/reports/geoserver-nov-2026.md) · [Detailed platform assessment](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/geoserver-nov-2026/coverage-assessment.json) · [Source evidence](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/geoserver-nov-2026/source-evidence.csv) · [Recorded hunt checks](https://github.com/intomonx/CTI-TH/blob/3fc45d362a254448a102dc375eaadfb9bdb40be4/validation/geoserver-nov-2026/hunt-validation.json)
 
-### Validation and open questions · 30 November 2026
+### Validation and remaining gaps · 1 December 2026
+
+The report's Mermaid flowcharts passed offline syntax checks. Q301 uses documented Defender XDR fields and received an offline logic and schema review. Live query execution, tenant-specific parser output, event retention and case outcomes remain unverified. The CVE and CISA records above were checked for this edition. Older publication checks below apply to their dated editions.
+
+### Earlier publication checks · 30 November 2026
 
 All 1 KQL blocks passed offline syntax parsing. All 2 Mermaid figures rendered in the offline browser check. The reference check retrieved 5 of 10 distinct external URLs. Retrieval confirms access only. Attribution, affected local assets and the outcome of any activity depend on the evidence stated above. No query was run in a live tenant. Offline schema analysis used documented table columns.
 
