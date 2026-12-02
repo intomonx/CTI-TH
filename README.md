@@ -20,6 +20,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [Adobe ColdFusion file boundaries — CVE-2026-48282](reports/adobe-coldfusion-file-boundaries-cve-2026-48282.md) — 2 KQL · 3 figures · 9 source URLs
 - [Adobe Commerce media handling — CVE-2026-48356](reports/adobe-commerce-media-handling-cve-2026-48356.md) — 2 KQL · 3 figures · 10 source URLs
 - [Adobe Experience Manager code execution — CVE-2026-123266](reports/Adobe_Experience_Manager_CVE-2026-123266_02%20Dec%202026.md) — 4 KQL · 4 figures · 9 source URLs
+- [AhsayCBS replication receiver command injection — CVE-2026-105134](reports/AhsayCBS_Replication_Receiver_CVE-2026-105134_02%20Dec%202026.md) — 4 KQL · 5 figures · 10 source URLs
 - [Ajax.NET Professional application services — CVE-2021-23758](reports/ajax-net-professional-application-services-cve-2021-23758.md) — 1 KQL · 3 figures · 7 source URLs
 - [Apache Axis 1.x — CVE-2026-90436](reports/apache-axis-cve-2026-90436.md) — 1 KQL · 3 figures · 9 source URLs
 - [Apache HTTP Server HTTP/2 — CVE-2026-119618](reports/apache-http-server-cve-2026-119618.md) — 3 KQL · 3 figures · 19 source URLs
@@ -43,6 +44,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [Cisco Expressway Series — CVE-2026-76466](reports/cisco-expressway-cve-2026-76466.md) — 4 KQL · 4 figures · 13 source URLs
 - [Cisco Identity Services Engine API authorization — CVE-2026-76460](reports/cisco-identity-services-engine-api-authorization-cve-2026-76460.md) — 1 KQL · 3 figures · 8 source URLs
 - [Cisco IOS 871 web administration — CVE-2008-4128](reports/cisco-ios-871-web-administration-cve-2008-4128.md) — 1 KQL · 3 figures · 7 source URLs
+- [Cisco Secure Email Gateway mail-parser command execution — CVE-2026-76461](reports/Cisco_Secure_Email_Gateway_CVE-2026-76461_02%20Dec%202026.md) — 4 KQL · 5 figures · 7 source URLs
 - [Cisco Secure Email Gateway — CVE-2026-76519](reports/cisco-secure-email-gateway-cve-2026-76519.md) — 1 KQL · 3 figures · 8 source URLs
 - [Cisco Secure Firewall Management Center web trust — CVE-2026-20079](reports/cisco-secure-firewall-management-center-web-trust-cve-2026-20079.md) — 1 KQL · 3 figures · 8 source URLs
 - [Collabora built-in CODE Server — CVE-2026-110447](reports/collabora-built-in-code-server-cve-2026-110447.md) — 1 KQL · 3 figures · 8 source URLs
@@ -70,6 +72,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [IBM Langflow OSS administration — CVE-2026-9198](reports/ibm-langflow-oss-administration-cve-2026-9198.md) — 1 KQL · 3 figures · 8 source URLs
 - [Idunno.AntiCsrf legacy ASP.NET module — CVE-2026-131914](reports/idunno-anticsrf-cve-2026-131914.md) — 7 KQL · 3 figures · 20 source URLs
 - [ISC BIND availability — CVE-2015-5477](reports/isc-bind-availability-cve-2015-5477.md) — 1 KQL · 3 figures · 9 source URLs
+- [Ivanti Connect Secure broker privilege escalation — CVE-2026-111357](reports/Ivanti_Connect_Secure_CVE-2026-111357_02%20Dec%202026.md) — 4 KQL · 5 figures · 11 source URLs
 - [Ivanti Connect Secure file handling — CVE-2026-118527](reports/ivanti-connect-secure-file-handling-cve-2026-118527.md) — 1 KQL · 3 figures · 8 source URLs
 
 ### J–N
@@ -77,6 +80,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [Java SE and OpenJDK — CVE-2026-114938 (Java4Shell)](reports/java-cve-2026-114938.md) — 1 KQL · 2 figures · 9 source URLs
 - [Jenkins Pipeline Groovy sandbox escape — CVE-2026-136834](reports/Jenkins_Pipeline_Groovy_CVE-2026-136834_02%20Dec%202026.md) — 5 KQL · 4 figures · 8 source URLs
 - [JetBrains TeamCity server and agent trust — CVE-2026-63077](reports/jetbrains-teamcity-server-and-agent-trust-cve-2026-63077.md) — 2 KQL · 3 figures · 9 source URLs
+- [JFrog Artifactory anonymous-token exposure — CVE-2026-42018](reports/JFrog_Artifactory_CVE-2026-42018_02%20Dec%202026.md) — 5 KQL · 5 figures · 12 source URLs
 - [JFrog Artifactory token scope — CVE-2026-42016](reports/jfrog-artifactory-token-scope-cve-2026-42016.md) — 1 KQL · 3 figures · 8 source URLs
 - [Juniper Session Smart Conductor and Router — CVE-2026-103406](reports/juniper-session-smart-cve-2026-103406.md) — 4 KQL · 4 figures · 16 source URLs
 - [Kestra OSS workflow authorization — CVE-2026-49869](reports/kestra-oss-workflow-authorization-cve-2026-49869.md) — 1 KQL · 3 figures · 8 source URLs
@@ -94,6 +98,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [N-able MailAssure / SpamExperts — CVE-2026-134624](reports/n-able-mailassure-cve-2026-134624.md) — 4 KQL · 4 figures · 14 source URLs
 - [N-able N-central management service — CVE-2026-86218](reports/n-able-n-central-management-service-cve-2026-86218.md) — 1 KQL · 3 figures · 9 source URLs
 - [NetScaler ADC and Gateway memory safety — CVE-2026-88779](reports/netscaler-adc-and-gateway-memory-safety-cve-2026-88779.md) — 1 KQL · 3 figures · 9 source URLs
+- [NetScaler ADC and Gateway unauthenticated command execution — CVE-2026-88771](reports/NetScaler_ADC_Gateway_CVE-2026-88771_02%20Dec%202026.md) — 4 KQL · 3 figures · 7 source URLs
 
 ### O–S
 
@@ -107,6 +112,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [Palo Alto Networks PAN-OS management — CVE-2026-0322](reports/palo-alto-networks-pan-os-management-cve-2026-0322.md) — 1 KQL · 3 figures · 8 source URLs
 - [PaperCut database connection utilities — CVE-2026-82078](reports/papercut-database-connection-utilities-cve-2026-82078.md) — 1 KQL · 3 figures · 9 source URLs
 - [PHP runtime (PHP2Shell) — CVE-2026-109618 / CVE-2026-109619](reports/php2shell.md) — 1 KQL · 2 figures · 9 source URLs
+- [Plex Media Server transcode request forgery — CVE-2026-96655](reports/Plex_Media_Server_Transcoder_CVE-2026-96655_02%20Dec%202026.md) — 3 KQL · 4 figures · 7 source URLs
 - [Plex Media Server — CVE-2026-96656](reports/plex-media-server-cve-2026-96656.md) — 2 KQL · 3 figures · 10 source URLs
 - [PolinRider — Global Software Supply-Chain Attack](reports/polinrider-supply-chain.md) — 17 KQL · 9 figures · 42 source URLs
 - [ProFTPD copy-module access — CVE-2015-3306](reports/proftpd-copy-module-access-cve-2015-3306.md) — 1 KQL · 3 figures · 7 source URLs
@@ -116,6 +122,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [Ray developer dashboard trust — CVE-2025-62593](reports/ray-developer-dashboard-trust-cve-2025-62593.md) — 1 KQL · 3 figures · 8 source URLs
 - [Red Hat ABRT privileged crash handling — CVE-2015-5287](reports/red-hat-abrt-privileged-crash-handling-cve-2015-5287.md) — 1 KQL · 3 figures · 7 source URLs
 - [REDCap — CVE-2026-90817](reports/redcap-cve-2026-90817.md) — 1 KQL · 3 figures · 9 source URLs
+- [Rejetto HFS administrator session forgery — CVE-2026-61500](reports/Rejetto_HFS_CVE-2026-61500_02%20Dec%202026.md) — 4 KQL · 5 figures · 8 source URLs
 - [Sangoma Switchvox SMB — CVE-2026-9586](reports/sangoma-switchvox-smb-cve-2026-9586.md) — 1 KQL · 3 figures · 8 source URLs
 - [SAP ABAP SAML service-provider impersonation — CVE-2026-120017](reports/SAP_ABAP_SAML_CVE-2026-120017_02%20Dec%202026.md) — 4 KQL · 3 figures · 9 source URLs
 - [SAP Cloud SDK for Python tenant identity — CVE-2026-109799](reports/SAP_Cloud_SDK_Python_CVE-2026-109799_02%20Dec%202026.md) — 3 KQL · 3 figures · 7 source URLs
@@ -136,13 +143,16 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [Thunderbird forwarded-attachment disclosure — CVE-2026-126132](reports/Mozilla_Thunderbird_CVE-2026-126132_02%20Dec%202026.md) — 3 KQL · 3 figures · 9 source URLs
 - [Traefik Proxy — CVE-2026-137481](reports/traefik-cve-2026-137481.md) — 2 KQL · 3 figures · 20 source URLs
 - [TrueConf Server communications service — CVE-2026-72530](reports/trueconf-server-communications-service-cve-2026-72530.md) — 1 KQL · 3 figures · 8 source URLs
+- [TYPO3 form upload path disclosure — CVE-2026-125160](reports/TYPO3_Form_Framework_CVE-2026-125160_02%20Dec%202026.md) — 3 KQL · 4 figures · 6 source URLs
 - [UniFi Access controller privilege escalation — CVE-2026-132802](reports/UniFi_Access_CVE-2026-132802_02%20Dec%202026.md) — 5 KQL · 4 figures · 7 source URLs
 - [UnrealIRCd — CVE-2026-114713](reports/unrealircd-cve-2026-114713.md) — 1 KQL · 3 figures · 8 source URLs
 - [Vates Xen Orchestra — CVE-2026-133469](reports/xen-orchestra-cve-2026-133469.md) — 7 KQL · 3 figures · 23 source URLs
 - [VMware ESX audit coverage — CVE-2026-41709](reports/vmware-esx-audit-coverage-cve-2026-41709.md) — 1 KQL · 3 figures · 7 source URLs
 - [Windows IKE service extensions — CVE-2026-33824](reports/windows-ike-service-extensions-cve-2026-33824.md) — 1 KQL · 3 figures · 8 source URLs
+- [Windows Shell security-feature bypass — CVE-2026-96951](reports/Windows_Shell_CVE-2026-96951_02%20Dec%202026.md) — 4 KQL · 3 figures · 10 source URLs
 - [Windows Update Stack local privilege escalation — CVE-2026-81963](reports/Windows_Update_Stack_CVE-2026-81963_02%20Dec%202026.md) — 4 KQL · 5 figures · 11 source URLs
 - [WordPress Core upgrade integrity — CVE-2026-119977](reports/wordpress-cve-2026-119977.md) — 1 KQL · 3 figures · 8 source URLs
+- [WordPress page-template file inclusion — CVE-2026-87902](reports/WordPress_Page_Templates_CVE-2026-87902_02%20Dec%202026.md) — 4 KQL · 4 figures · 9 source URLs
 - [WP Rocket — CVE-2026-125812](reports/wp-rocket-cve-2026-125812.md) — 5 KQL · 3 figures · 26 source URLs
 - [Zammad package privilege boundary — CVE-2026-102490](reports/zammad-package-privilege-boundary-cve-2026-102490.md) — 1 KQL · 3 figures · 9 source URLs
 - [Zimbra Collaboration SNMP integration — CVE-2026-73570](reports/zimbra-collaboration-snmp-integration-cve-2026-73570.md) — 2 KQL · 3 figures · 9 source URLs
