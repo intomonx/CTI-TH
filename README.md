@@ -28,7 +28,9 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [Apache Struts legacy action processing — CVE-2016-3081](reports/apache-struts-legacy-action-processing-cve-2016-3081.md) — 2 KQL · 3 figures · 10 source URLs
 - [Apache Tomcat cluster encryption — CVE-2026-34486](reports/apache-tomcat-cluster-encryption-cve-2026-34486.md) — 2 KQL · 3 figures · 10 source URLs
 - [Apache Tomcat cluster peer authentication — CVE-2026-133325](reports/Apache_Tomcat_Cluster_CVE-2026-133325_02%20Dec%202026.md) — 5 KQL · 4 figures · 8 source URLs
+- [Apple CoreGraphics targeted file-processing vulnerability — CVE-2026-86950](reports/Apple_CoreGraphics_CVE-2026-86950_03%20Dec%202026.md) — 4 KQL · 4 figures · 14 source URLs
 - [Apple platform pointer authentication — CVE-2024-27834](reports/apple-platform-pointer-authentication-cve-2024-27834.md) — 1 KQL · 3 figures · 9 source URLs
+- [Arista VeloCloud Orchestrator privileged functionality exposure — CVE-2026-93952](reports/Arista_VeloCloud_Orchestrator_CVE-2026-93952_03%20Dec%202026.md) — 6 KQL · 4 figures · 10 source URLs
 - [Arista VeloCloud Orchestrator — CVE-2026-114625](reports/arista-velocloud-orchestrator-cve-2026-114625.md) — 1 KQL · 3 figures · 8 source URLs
 - [Atlassian Data Center file exposure — CVE-2026-21589](reports/atlassian-data-center-file-exposure-cve-2026-21589.md) — 1 KQL · 3 figures · 8 source URLs
 - [Azure API Management Classic](reports/azure-apim-classic-mzk9-gh0.md) — 12 KQL · 7 figures · 21 source URLs
@@ -37,6 +39,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [BeyondTrust Remote Support — CVE-2026-102764](reports/beyondtrust-remote-support-cve-2026-102764.md) — 1 KQL · 3 figures · 9 source URLs
 - [Broadcom VMware vCenter Directory Service — CVE-2026-123890](reports/vmware-vcenter-cve-2026-123890.md) — 6 KQL · 4 figures · 22 source URLs
 - [Check Point Gaia DynamicCLI — CVE-2026-123039](reports/checkpoint-cve-2026-123039.md) — 1 KQL · 3 figures · 7 source URLs
+- [Check Point Security Management pre-authentication code execution — CVE-2026-93616](reports/Check_Point_Security_Management_CVE-2026-93616_03%20Dec%202026.md) — 5 KQL · 5 figures · 12 source URLs
 - [Check Point SmartConsole authentication — CVE-2026-16232](reports/check-point-smartconsole-authentication-cve-2026-16232.md) — 1 KQL · 3 figures · 9 source URLs
 - [Cisco ASA and FTD remote-access availability — CVE-2026-76418](reports/cisco-asa-and-ftd-remote-access-availability-cve-2026-76418.md) — 1 KQL · 3 figures · 8 source URLs
 - [Cisco BroadWorks — CVE-2026-20320](reports/cisco-broadworks-cve-2026-20320.md) — 1 KQL · 3 figures · 9 source URLs
@@ -49,6 +52,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [Cisco Secure Firewall Management Center web trust — CVE-2026-20079](reports/cisco-secure-firewall-management-center-web-trust-cve-2026-20079.md) — 1 KQL · 3 figures · 8 source URLs
 - [Collabora built-in CODE Server — CVE-2026-110447](reports/collabora-built-in-code-server-cve-2026-110447.md) — 1 KQL · 3 figures · 8 source URLs
 - [ConnectWise ScreenConnect client consent — CVE-2026-84869](reports/connectwise-screenconnect-client-consent-cve-2026-84869.md) — 1 KQL · 3 figures · 8 source URLs
+- [CRuby string case-conversion heap overflow — CVE-2026-132825](reports/CRuby_String_Case_Conversion_CVE-2026-132825_03%20Dec%202026.md) — 3 KQL · 4 figures · 9 source URLs
 
 ### D–I
 
@@ -63,6 +67,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [GeoServer — CVE-2026-129243 / CVE-2026-120705 / CVE-2026-129244 / CVE-2026-129245 / CVE-2026-129242](reports/geoserver-nov-2026.md) — 1 KQL · 2 figures · 10 source URLs
 - [Gitea repository hook integrity — CVE-2026-60004](reports/gitea-repository-hook-integrity-cve-2026-60004.md) — 2 KQL · 3 figures · 9 source URLs
 - [GitLab CI configuration processing — CVE-2026-97229](reports/gitlab-ci-configuration-processing-cve-2026-97229.md) — 2 KQL · 3 figures · 9 source URLs
+- [GitLab repository commits API unauthenticated file read — CVE-2026-85706](reports/GitLab_Repository_Commits_API_CVE-2026-85706_03%20Dec%202026.md) — 6 KQL · 5 figures · 12 source URLs
 - [Google Brotli decoder — CVE-2026-111497](reports/google-brotli-decoder-cve-2026-111497.md) — 1 KQL · 3 figures · 6 source URLs
 - [Google Chrome desktop — CVE-2026-125350](reports/chromium-cve-2026-125350.md) — 1 KQL · 3 figures · 8 source URLs
 - [Google Pixel cellular modem — CVE-2026-58704](reports/google-pixel-cellular-modem-cve-2026-58704.md) — 1 KQL · 3 figures · 7 source URLs
@@ -78,6 +83,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 ### J–N
 
 - [Java SE and OpenJDK — CVE-2026-114938 (Java4Shell)](reports/java-cve-2026-114938.md) — 1 KQL · 2 figures · 9 source URLs
+- [Jenkins Gradle Plugin controller-side XML disclosure — CVE-2026-136836](reports/Jenkins_Gradle_Plugin_CVE-2026-136836_03%20Dec%202026.md) — 5 KQL · 4 figures · 9 source URLs
 - [Jenkins Pipeline Groovy sandbox escape — CVE-2026-136834](reports/Jenkins_Pipeline_Groovy_CVE-2026-136834_02%20Dec%202026.md) — 5 KQL · 4 figures · 8 source URLs
 - [JetBrains TeamCity server and agent trust — CVE-2026-63077](reports/jetbrains-teamcity-server-and-agent-trust-cve-2026-63077.md) — 2 KQL · 3 figures · 9 source URLs
 - [JFrog Artifactory anonymous-token exposure — CVE-2026-42018](reports/JFrog_Artifactory_CVE-2026-42018_02%20Dec%202026.md) — 5 KQL · 5 figures · 12 source URLs
@@ -92,6 +98,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [Microsoft Outlook — CVE-2026-124194](reports/outlook-cve-2026-124194.md) — 5 KQL · 3 figures · 15 source URLs
 - [Microsoft SharePoint application integrity — CVE-2026-65660](reports/microsoft-sharepoint-application-integrity-cve-2026-65660.md) — 6 KQL · 3 figures · 14 source URLs
 - [Microsoft SQL Server internal processing — CVE-2019-1068](reports/microsoft-sql-server-internal-processing-cve-2019-1068.md) — 5 KQL · 3 figures · 14 source URLs
+- [MikroTik RouterOS bandwidth-test memory disclosure and restart — CVE-2026-67277](reports/MikroTik_RouterOS_Bandwidth_Test_CVE-2026-67277_03%20Dec%202026.md) — 4 KQL · 4 figures · 6 source URLs
 - [MikroTik RouterOS SSH authorization — CVE-2026-67279](reports/mikrotik-routeros-ssh-authorization-cve-2026-67279.md) — 1 KQL · 3 figures · 9 source URLs
 - [Mitel MiCollab — CVE-2026-133323](reports/mitel-micollab-cve-2026-133323.md) — 25 KQL · 10 figures · 77 source URLs
 - [MLflow webhook destination trust — CVE-2026-64849](reports/mlflow-webhook-destination-trust-cve-2026-64849.md) — 1 KQL · 3 figures · 8 source URLs
@@ -99,6 +106,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [N-able N-central management service — CVE-2026-86218](reports/n-able-n-central-management-service-cve-2026-86218.md) — 1 KQL · 3 figures · 9 source URLs
 - [NetScaler ADC and Gateway memory safety — CVE-2026-88779](reports/netscaler-adc-and-gateway-memory-safety-cve-2026-88779.md) — 1 KQL · 3 figures · 9 source URLs
 - [NetScaler ADC and Gateway unauthenticated command execution — CVE-2026-88771](reports/NetScaler_ADC_Gateway_CVE-2026-88771_02%20Dec%202026.md) — 4 KQL · 3 figures · 7 source URLs
+- [Node.js websocket-driver message duplication and process crash — CVE-2026-140004](reports/Node_WebSocket_Driver_CVE-2026-140004_03%20Dec%202026.md) — 3 KQL · 3 figures · 6 source URLs
 
 ### O–S
 
@@ -111,6 +119,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [ownCloud file-access authorization — CVE-2023-49105](reports/owncloud-file-access-authorization-cve-2023-49105.md) — 1 KQL · 3 figures · 8 source URLs
 - [Palo Alto Networks PAN-OS management — CVE-2026-0322](reports/palo-alto-networks-pan-os-management-cve-2026-0322.md) — 1 KQL · 3 figures · 8 source URLs
 - [PaperCut database connection utilities — CVE-2026-82078](reports/papercut-database-connection-utilities-cve-2026-82078.md) — 1 KQL · 3 figures · 9 source URLs
+- [PaperCut NG and MF administrative configuration access — CVE-2026-81578](reports/PaperCut_NG_MF_Management_CVE-2026-81578_03%20Dec%202026.md) — 4 KQL · 5 figures · 10 source URLs
 - [PHP runtime (PHP2Shell) — CVE-2026-109618 / CVE-2026-109619](reports/php2shell.md) — 1 KQL · 2 figures · 9 source URLs
 - [Plex Media Server transcode request forgery — CVE-2026-96655](reports/Plex_Media_Server_Transcoder_CVE-2026-96655_02%20Dec%202026.md) — 3 KQL · 4 figures · 7 source URLs
 - [Plex Media Server — CVE-2026-96656](reports/plex-media-server-cve-2026-96656.md) — 2 KQL · 3 figures · 10 source URLs
@@ -127,6 +136,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [SAP ABAP SAML service-provider impersonation — CVE-2026-120017](reports/SAP_ABAP_SAML_CVE-2026-120017_02%20Dec%202026.md) — 4 KQL · 3 figures · 9 source URLs
 - [SAP Cloud SDK for Python tenant identity — CVE-2026-109799](reports/SAP_Cloud_SDK_Python_CVE-2026-109799_02%20Dec%202026.md) — 3 KQL · 3 figures · 7 source URLs
 - [SAP NetWeaver Enterprise Portal — CVE-2025-42884](reports/sap-netweaver-cve-2025-42884.md) — 6 KQL · 4 figures · 21 source URLs
+- [SAP NetWeaver Knowledge Management XML Forms code injection — CVE-2026-109803](reports/SAP_NetWeaver_XML_Forms_CVE-2026-109803_03%20Dec%202026.md) — 4 KQL · 3 figures · 11 source URLs
 - [SAP Web Intelligence OLAP connection requests — CVE-2026-109798](reports/SAP_Web_Intelligence_CVE-2026-109798_02%20Dec%202026.md) — 4 KQL · 4 figures · 9 source URLs
 - [Siemens Software Center — CVE-2026-110936](reports/siemens-software-center-cve-2026-110936.md) — 1 KQL · 3 figures · 9 source URLs
 - [SimpleHelp OIDC session identity — CVE-2026-48558](reports/simplehelp-oidc-session-identity-cve-2026-48558.md) — 1 KQL · 3 figures · 8 source URLs
