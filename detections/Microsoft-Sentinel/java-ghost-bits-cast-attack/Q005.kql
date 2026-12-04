@@ -1,0 +1,10 @@
+let CaseUserIds = dynamic([]);
+let SignIns = SigninLogs
+| where TimeGenerated >= ago(15d) and ResultType == "0"
+| where UserId in~ (CaseUserIds) and isnotempty(IPAddress)
+| project TimeGenerated, UserId, IPAddress, AppDisplayName, CorrelationId;
+let Prior = SignIns | where TimeGenerated < ago(1d) | distinct UserId, IPAddress;
+SignIns
+| where TimeGenerated >= ago(1d)
+| join kind=leftanti Prior on UserId, IPAddress
+| order by TimeGenerated asc

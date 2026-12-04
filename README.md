@@ -69,6 +69,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [FreeSWITCH — CVE-2026-116779](reports/freeswitch-cve-2026-116779.md) — 1 KQL · 3 figures · 8 source URLs
 - [GeoServer — CVE-2026-129243 / CVE-2026-120705 / CVE-2026-129244 / CVE-2026-129245 / CVE-2026-129242](reports/geoserver-nov-2026.md) — 1 KQL · 2 figures · 10 source URLs
 - [Gitea repository hook integrity — CVE-2026-60004](reports/gitea-repository-hook-integrity-cve-2026-60004.md) — 2 KQL · 3 figures · 9 source URLs
+- [Ghost Bits in Java — Cast Attack](reports/Java_Ghost_Bits_Cast_Attack_04%20Dec%202026.md) — 7 KQL · 3 figures · 17 source URLs
 - [GitLab CI configuration processing — CVE-2026-97229](reports/gitlab-ci-configuration-processing-cve-2026-97229.md) — 2 KQL · 3 figures · 9 source URLs
 - [GitLab repository commits API unauthenticated file read — CVE-2026-85706](reports/GitLab_Repository_Commits_API_CVE-2026-85706_03%20Dec%202026.md) — 6 KQL · 5 figures · 12 source URLs
 - [Google Brotli decoder — CVE-2026-111497](reports/google-brotli-decoder-cve-2026-111497.md) — 1 KQL · 3 figures · 6 source URLs

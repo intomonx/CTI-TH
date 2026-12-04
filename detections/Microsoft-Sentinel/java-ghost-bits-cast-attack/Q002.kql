@@ -1,0 +1,12 @@
+let Roles = dynamic([]);
+let SuccessEvent = "";
+let AuthorizedKey = "";
+let ResolvedKey = "";
+AppEvents
+| where TimeGenerated >= ago(14d) and AppRoleName in (Roles)
+| where isnotempty(SuccessEvent) and Name == SuccessEvent
+| where isnotempty(AuthorizedKey) and isnotempty(ResolvedKey)
+| extend Authorized=tostring(Properties[AuthorizedKey]), Resolved=tostring(Properties[ResolvedKey])
+| where isnotempty(Authorized) and isnotempty(Resolved) and Authorized != Resolved
+| project TimeGenerated, AppRoleName, AppRoleInstance, AppVersion, OperationId, Authorized, Resolved
+| order by TimeGenerated asc

@@ -1,0 +1,13 @@
+let Cutover = datetime(null);
+let Roles = dynamic([]);
+let SuccessEvent = "";
+let AuthorizedKey = "";
+let ResolvedKey = "";
+AppEvents
+| where isnotnull(Cutover) and TimeGenerated >= Cutover - 7d and TimeGenerated < Cutover + 7d
+| where AppRoleName in (Roles) and isnotempty(SuccessEvent) and Name == SuccessEvent
+| extend A=tostring(Properties[AuthorizedKey]), B=tostring(Properties[ResolvedKey])
+| extend Complete=isnotempty(A) and isnotempty(B), Phase=iff(TimeGenerated < Cutover,"Before","After")
+| summarize Observations=count(), Comparable=countif(Complete), Different=countif(Complete and A != B)
+    by AppRoleName, AppVersion, Phase, bin(TimeGenerated, 1d)
+| order by TimeGenerated asc

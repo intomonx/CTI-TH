@@ -1,0 +1,20 @@
+let Roles = dynamic([]);
+let LossAuditName = "";
+let CompletedAuditName = "";
+let FieldKey = "";
+let ScopedFields = dynamic([]);
+let Events = AppEvents
+| where TimeGenerated >= ago(7d) and AppRoleName in (Roles) and isnotempty(OperationId)
+| project TimeGenerated, AppRoleName, OperationId, Name, Properties;
+let Loss = Events
+| where isnotempty(LossAuditName) and Name == LossAuditName
+| extend Field=tostring(Properties[FieldKey])
+| where Field in (ScopedFields)
+| summarize LossTime=min(TimeGenerated) by AppRoleName, OperationId, Field;
+Events
+| where isnotempty(CompletedAuditName) and Name == CompletedAuditName
+| project AppRoleName, OperationId, CompletedTime=TimeGenerated
+| join kind=inner Loss on AppRoleName, OperationId
+| where CompletedTime between (LossTime .. (LossTime + 2m))
+| project AppRoleName, OperationId, Field, LossTime, CompletedTime
+| order by LossTime asc

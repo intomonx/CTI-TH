@@ -1,0 +1,13 @@
+let Roles = dynamic([]);
+let SensitiveNames = dynamic([]);
+let Calls = AppRequests
+| where TimeGenerated >= ago(15d) and AppRoleName in (Roles) and Name in (SensitiveNames)
+| where Success == true and isnotempty(UserAuthenticatedId)
+| project TimeGenerated, AppRoleName, Name, UserAuthenticatedId, OperationId;
+let Previously = Calls | where TimeGenerated < ago(1d)
+| distinct AppRoleName, Name, UserAuthenticatedId;
+Calls
+| where TimeGenerated >= ago(1d)
+| join kind=leftanti Previously on AppRoleName, Name, UserAuthenticatedId
+| project TimeGenerated, AppRoleName, Name, UserAuthenticatedId, OperationId
+| order by TimeGenerated asc

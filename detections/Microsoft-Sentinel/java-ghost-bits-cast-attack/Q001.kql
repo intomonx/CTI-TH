@@ -1,0 +1,6 @@
+let JavaRoles = dynamic([]);
+AppRequests
+| where TimeGenerated >= ago(14d) and AppRoleName in (JavaRoles)
+| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Requests=sum(ItemCount)
+    by AppRoleName, AppRoleInstance, AppVersion
+| order by AppRoleName asc, LastSeen desc

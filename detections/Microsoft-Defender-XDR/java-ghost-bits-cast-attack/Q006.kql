@@ -1,0 +1,6 @@
+let CaseMessageIds = dynamic([]);
+EmailEvents
+| where Timestamp >= ago(30d) and InternetMessageId in (CaseMessageIds)
+| project Timestamp, InternetMessageId, NetworkMessageId, SenderFromAddress,
+          RecipientEmailAddress, EmailDirection, DeliveryAction, DeliveryLocation
+| order by Timestamp asc
