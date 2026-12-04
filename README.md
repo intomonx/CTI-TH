@@ -21,7 +21,9 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [Adobe Commerce media handling — CVE-2026-48356](reports/adobe-commerce-media-handling-cve-2026-48356.md) — 2 KQL · 3 figures · 10 source URLs
 - [Adobe Experience Manager code execution — CVE-2026-123266](reports/Adobe_Experience_Manager_CVE-2026-123266_02%20Dec%202026.md) — 4 KQL · 4 figures · 9 source URLs
 - [AhsayCBS replication receiver command injection — CVE-2026-105134](reports/AhsayCBS_Replication_Receiver_CVE-2026-105134_02%20Dec%202026.md) — 4 KQL · 5 figures · 10 source URLs
+- [aiohttp pure-Python request header parsing — CVE-2025-69224](reports/aiohttp_Python_Parser_CVE-2025-69224_04%20Dec%202026.md) — 4 KQL · 4 figures · 6 source URLs
 - [Ajax.NET Professional application services — CVE-2021-23758](reports/ajax-net-professional-application-services-cve-2021-23758.md) — 1 KQL · 3 figures · 7 source URLs
+- [Akamai Ghost edge-to-origin request framing — CVE-2026-26365](reports/Akamai_Ghost_CVE-2026-26365_04%20Dec%202026.md) — 4 KQL · 5 figures · 7 source URLs
 - [Apache Axis 1.x — CVE-2026-90436](reports/apache-axis-cve-2026-90436.md) — 1 KQL · 3 figures · 9 source URLs
 - [Apache HTTP Server HTTP/2 — CVE-2026-119618](reports/apache-http-server-cve-2026-119618.md) — 3 KQL · 3 figures · 19 source URLs
 - [Apache Roller — CVE-2026-129448 / CVE-2026-82384](reports/apache-roller-cve-2026-129448.md) — 1 KQL · 2 figures · 9 source URLs
@@ -32,6 +34,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [Apple platform pointer authentication — CVE-2024-27834](reports/apple-platform-pointer-authentication-cve-2024-27834.md) — 1 KQL · 3 figures · 9 source URLs
 - [Arista VeloCloud Orchestrator privileged functionality exposure — CVE-2026-93952](reports/Arista_VeloCloud_Orchestrator_CVE-2026-93952_03%20Dec%202026.md) — 6 KQL · 4 figures · 10 source URLs
 - [Arista VeloCloud Orchestrator — CVE-2026-114625](reports/arista-velocloud-orchestrator-cve-2026-114625.md) — 1 KQL · 3 figures · 8 source URLs
+- [ASP.NET Core Kestrel HTTP request smuggling — CVE-2025-55315](reports/ASP_NET_Core_Kestrel_CVE-2025-55315_04%20Dec%202026.md) — 6 KQL · 4 figures · 12 source URLs
 - [Atlassian Data Center file exposure — CVE-2026-21589](reports/atlassian-data-center-file-exposure-cve-2026-21589.md) — 1 KQL · 3 figures · 8 source URLs
 - [Azure API Management Classic](reports/azure-apim-classic-mzk9-gh0.md) — 12 KQL · 7 figures · 21 source URLs
 - [Balbooa Forms file integrity — CVE-2026-56291](reports/balbooa-forms-file-integrity-cve-2026-56291.md) — 1 KQL · 3 figures · 8 source URLs
@@ -95,6 +98,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [Linux libuser account database integrity — CVE-2015-3246](reports/linux-libuser-account-database-integrity-cve-2015-3246.md) — 1 KQL · 3 figures · 9 source URLs
 - [LiteLLM proxy — CVE-2026-40217](reports/litellm-cve-2026-40217.md) — 1 KQL · 3 figures · 7 source URLs
 - [Metabase authentication and database access — CVE-2026-72898](reports/metabase-authentication-and-database-access-cve-2026-72898.md) — 1 KQL · 3 figures · 8 source URLs
+- [Microsoft IIS response tampering — CVE-2020-0645](reports/Microsoft_IIS_CVE-2020-0645_04%20Dec%202026.md) — 4 KQL · 4 figures · 9 source URLs
 - [Microsoft Outlook — CVE-2026-124194](reports/outlook-cve-2026-124194.md) — 5 KQL · 3 figures · 15 source URLs
 - [Microsoft SharePoint application integrity — CVE-2026-65660](reports/microsoft-sharepoint-application-integrity-cve-2026-65660.md) — 6 KQL · 3 figures · 14 source URLs
 - [Microsoft SQL Server internal processing — CVE-2019-1068](reports/microsoft-sql-server-internal-processing-cve-2019-1068.md) — 5 KQL · 3 figures · 14 source URLs
@@ -120,7 +124,9 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [Palo Alto Networks PAN-OS management — CVE-2026-0322](reports/palo-alto-networks-pan-os-management-cve-2026-0322.md) — 1 KQL · 3 figures · 8 source URLs
 - [PaperCut database connection utilities — CVE-2026-82078](reports/papercut-database-connection-utilities-cve-2026-82078.md) — 1 KQL · 3 figures · 9 source URLs
 - [PaperCut NG and MF administrative configuration access — CVE-2026-81578](reports/PaperCut_NG_MF_Management_CVE-2026-81578_03%20Dec%202026.md) — 4 KQL · 5 figures · 10 source URLs
+- [PHP legacy CGI query argument handling — CVE-2012-1823](reports/PHP_CGI_Legacy_CVE-2012-1823_04%20Dec%202026.md) — 4 KQL · 6 figures · 11 source URLs
 - [PHP runtime (PHP2Shell) — CVE-2026-109618 / CVE-2026-109619](reports/php2shell.md) — 1 KQL · 2 figures · 9 source URLs
+- [PHP-CGI on Windows argument injection — CVE-2024-4577](reports/PHP_CGI_Windows_CVE-2024-4577_04%20Dec%202026.md) — 7 KQL · 6 figures · 18 source URLs
 - [Plex Media Server transcode request forgery — CVE-2026-96655](reports/Plex_Media_Server_Transcoder_CVE-2026-96655_02%20Dec%202026.md) — 3 KQL · 4 figures · 7 source URLs
 - [Plex Media Server — CVE-2026-96656](reports/plex-media-server-cve-2026-96656.md) — 2 KQL · 3 figures · 10 source URLs
 - [PolinRider — Global Software Supply-Chain Attack](reports/polinrider-supply-chain.md) — 17 KQL · 9 figures · 42 source URLs
@@ -132,6 +138,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [Red Hat ABRT privileged crash handling — CVE-2015-5287](reports/red-hat-abrt-privileged-crash-handling-cve-2015-5287.md) — 1 KQL · 3 figures · 7 source URLs
 - [REDCap — CVE-2026-90817](reports/redcap-cve-2026-90817.md) — 1 KQL · 3 figures · 9 source URLs
 - [Rejetto HFS administrator session forgery — CVE-2026-61500](reports/Rejetto_HFS_CVE-2026-61500_02%20Dec%202026.md) — 4 KQL · 5 figures · 8 source URLs
+- [Ruby Rack host allowlist and generated URL integrity — CVE-2026-34835](reports/Ruby_Rack_Host_CVE-2026-34835_04%20Dec%202026.md) — 4 KQL · 5 figures · 8 source URLs
 - [Sangoma Switchvox SMB — CVE-2026-9586](reports/sangoma-switchvox-smb-cve-2026-9586.md) — 1 KQL · 3 figures · 8 source URLs
 - [SAP ABAP SAML service-provider impersonation — CVE-2026-120017](reports/SAP_ABAP_SAML_CVE-2026-120017_02%20Dec%202026.md) — 4 KQL · 3 figures · 9 source URLs
 - [SAP Cloud SDK for Python tenant identity — CVE-2026-109799](reports/SAP_Cloud_SDK_Python_CVE-2026-109799_02%20Dec%202026.md) — 3 KQL · 3 figures · 7 source URLs
@@ -143,7 +150,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [SiteGuard Server Edition — CVE-2026-106931](reports/siteguard-server-edition-cve-2026-106931.md) — 1 KQL · 3 figures · 8 source URLs
 - [SonicWall SMA1000 appliance requests — CVE-2026-83548](reports/sonicwall-sma1000-appliance-requests-cve-2026-83548.md) — 1 KQL · 3 figures · 8 source URLs
 - [SonicWall SonicOS SSLVPN — CVE-2026-19868](reports/sonicwall-cve-2026-19868.md) — 1 KQL · 3 figures · 9 source URLs
-- [Starlette request URL integrity — CVE-2026-48710](reports/starlette-request-url-integrity-cve-2026-48710.md) — 1 KQL · 3 figures · 8 source URLs
+- [Starlette request URL integrity — CVE-2026-48710](reports/starlette-request-url-integrity-cve-2026-48710.md) — 5 KQL · 4 figures · 18 source URLs
 - [Strapi user-data exposure — CVE-2023-22894](reports/strapi-user-data-exposure-cve-2023-22894.md) — 1 KQL · 3 figures · 8 source URLs
 - [Synology DSM and BeeStation OAuth Service — CVE-2026-120382](reports/Synology_OAuth_Service_CVE-2026-120382_02%20Dec%202026.md) — 5 KQL · 5 figures · 7 source URLs
 - [Synology DSM and BeeStation — CVE-2024-10441](reports/synology-cve-2024-10441.md) — 1 KQL · 3 figures · 8 source URLs
@@ -158,6 +165,7 @@ When using the reports, preserve the source, custodian and UTC time for evidence
 - [UnrealIRCd — CVE-2026-114713](reports/unrealircd-cve-2026-114713.md) — 1 KQL · 3 figures · 8 source URLs
 - [Vates Xen Orchestra — CVE-2026-133469](reports/xen-orchestra-cve-2026-133469.md) — 7 KQL · 3 figures · 23 source URLs
 - [VMware ESX audit coverage — CVE-2026-41709](reports/vmware-esx-audit-coverage-cve-2026-41709.md) — 1 KQL · 3 figures · 7 source URLs
+- [Windows HTTP.sys resource exhaustion — CVE-2026-49787](reports/Windows_HTTPsys_CVE-2026-49787_04%20Dec%202026.md) — 4 KQL · 4 figures · 9 source URLs
 - [Windows IKE service extensions — CVE-2026-33824](reports/windows-ike-service-extensions-cve-2026-33824.md) — 1 KQL · 3 figures · 8 source URLs
 - [Windows Shell security-feature bypass — CVE-2026-96951](reports/Windows_Shell_CVE-2026-96951_02%20Dec%202026.md) — 4 KQL · 3 figures · 10 source URLs
 - [Windows Update Stack local privilege escalation — CVE-2026-81963](reports/Windows_Update_Stack_CVE-2026-81963_02%20Dec%202026.md) — 4 KQL · 5 figures · 11 source URLs
